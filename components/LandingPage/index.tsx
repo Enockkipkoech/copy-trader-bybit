@@ -1,5 +1,6 @@
 
-import { CardImage, Container, Ellipse, Ring1, Ring2, Subtitle, TextSection, Title, UnderlinedWord } from './styles';
+import SwipeButton from '../SwipeButton';
+import { CardImage, Container, Ellipse, MoneyText, Ring1, Ring2, Subtitle, TextSection, Title, Underline } from './styles';
 
 const LandingPage = () => {
   return (
@@ -13,13 +14,16 @@ const LandingPage = () => {
       />
       <TextSection>
         <Title>
-          Make <UnderlinedWord>Money</UnderlinedWord>
-          <span>Copying Experts</span>
+          Make <MoneyText>Money
+          <Underline src="/Vector.svg" alt="" />
+          </MoneyText>
+          <span className="experts">Copying Experts</span>
         </Title>
         <Subtitle>
           You don't need extensive knowledge - just follow and copy Trading Pros
         </Subtitle>
       </TextSection>
+      <SwipeButton />
     </Container>
   );
 };
