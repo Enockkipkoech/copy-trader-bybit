@@ -2,7 +2,8 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  height: 100dvh;
+  min-height: 100dvh;
+  min-height: 100vh
   width: 100%;
   position: relative;
   overflow: hidden;
@@ -75,24 +76,24 @@ export const Title = styled.h1`
   line-height: 52px;
   margin: 0;
 
-  span {
+  span.experts {
     display: block;
   }
 `;
 
-export const UnderlinedWord = styled.div`
+export const MoneyText = styled.span`
   position: relative;
   display: inline-block;
+  margin-left: 8px;
+`;
 
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: #FFA000;
-  }
+export const Underline = styled.img`
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  max-width: 108px;
+  width: 100%;
+  height: auto;
 `;
 
 export const Subtitle = styled.p`
