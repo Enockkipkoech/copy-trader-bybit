@@ -1,8 +1,7 @@
 // pages/_app.tsx
 import type { AppProps } from 'next/app';
-
+import ThemeProvider from '../components/ThemeProvider';
 import Layout from '../components/Layout';
-import { ThemeProvider } from '../components/ThemeProvider';
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -15,4 +14,3 @@ function MyApp({ Component, pageProps }: AppProps) {
 }
 
 export default MyApp;
-

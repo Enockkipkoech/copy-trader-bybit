@@ -1,8 +1,9 @@
-// components/Layout.tsx
+// components/Layout/index.tsx
 import React from 'react';
 import { FaMoon, FaSun } from 'react-icons/fa';
 import styled from 'styled-components';
 import { useTheme } from './ThemeProvider';
+import { useRouter } from 'next/router';
 
 const Header = styled.header`
   display: flex;
@@ -23,15 +24,19 @@ const ThemeToggle = styled.button`
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { toggleTheme, isDarkMode } = useTheme();
+  const router = useRouter();
+  const isLandingPage = router.pathname === '/';
 
   return (
     <>
-      <Header>
-        <h1>My Themed App</h1>
-        <ThemeToggle onClick={toggleTheme}>
-          {isDarkMode ? <FaSun /> : <FaMoon />}
-        </ThemeToggle>
-      </Header>
+      {!isLandingPage && (
+        <Header>
+          <h1>My Themed App</h1>
+          <ThemeToggle onClick={toggleTheme}>
+            {isDarkMode ? <FaSun /> : <FaMoon />}
+          </ThemeToggle>
+        </Header>
+      )}
       <main>{children}</main>
     </>
   );
