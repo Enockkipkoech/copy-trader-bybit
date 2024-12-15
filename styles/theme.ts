@@ -15,9 +15,9 @@ export const lightTheme: DefaultTheme = {
 
 export const darkTheme: DefaultTheme = {
   colors: {
-    background: '#121212',
+    background: ' #1B262C',
     foreground: '#ffffff',
-    primary: '#007FFF',
+    primary: ' #1B262C',
     secondary: '#ffffff',
   },
   typography: {
