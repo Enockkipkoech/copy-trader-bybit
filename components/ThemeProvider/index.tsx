@@ -1,7 +1,7 @@
 // components/ThemeProvider/index.tsx
 import React, { createContext, useContext, useCallback } from "react";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
-import { darkTheme, lightTheme } from "../../styles/theme";
+import { lightTheme, darkTheme } from "../../styles/theme";
 import GlobalStyle from "../../styles/GlobalStyle";
 
 interface ThemeContextType {
@@ -23,6 +23,7 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [isDarkMode, setIsDarkMode] = React.useState(false);
+  const [isThemeLoaded, setIsThemeLoaded] = React.useState(false);
 
   React.useEffect(() => {
     if (typeof window !== "undefined") {
@@ -31,6 +32,7 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 
       const handler = (e: MediaQueryListEvent) => setIsDarkMode(e.matches);
       mediaQuery.addEventListener("change", handler);
+      setIsThemeLoaded(true);
       return () => mediaQuery.removeEventListener("change", handler);
     }
   }, []);
@@ -38,6 +40,10 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   const toggleTheme = useCallback(() => {
     setIsDarkMode((prev) => !prev);
   }, []);
+
+  if (!isThemeLoaded) {
+    return null; // return null when theme not loaded
+  }
 
   return (
     <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>

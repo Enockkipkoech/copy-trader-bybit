@@ -3,7 +3,7 @@ import styled from "styled-components";
 
 export const Container = styled.div`
   min-height: 100dvh;
-  min-height: 100vh
+  min-height: 100vh;
   width: 100%;
   position: relative;
   overflow: hidden;
@@ -21,7 +21,10 @@ export const Container = styled.div`
   @media (min-width: 600px) {
     width: 400px;
   }  
-  
+    
+  @media screen and (max-width: 768px) {
+    padding-bottom: 100px;
+  }
 `;
 
 export const Ring1 = styled.img`
