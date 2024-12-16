@@ -1,9 +1,9 @@
 // components/LandingPage/styles.ts
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
   min-height: 100dvh;
-  min-height: 100vh
+  min-height: 100vh;
   width: 100%;
   position: relative;
   overflow: hidden;
@@ -19,7 +19,6 @@ export const Container = styled.div`
   }
 `;
 
-
 export const Ring1 = styled.img`
   position: absolute;
   width: auto;
@@ -34,8 +33,8 @@ export const Ring2 = styled.img`
   width: auto;
   height: 225.89px;
   top: 240px;
-  right:0px;
-   z-index: 1;
+  right: 0px;
+  z-index: 1;
 `;
 
 export const Ellipse = styled.div`
@@ -69,7 +68,7 @@ export const TextSection = styled.div`
 `;
 
 export const Title = styled.h1`
-  color: #FFFFFF;
+  color: #ffffff;
   font-family: 'Inter', sans-serif;
   font-size: 40px;
   font-weight: 700;
