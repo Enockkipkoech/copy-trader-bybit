@@ -1,33 +1,11 @@
 import styled from "styled-components";
 
 export const HomeContainer = styled.div`
-  width: 100%;
-  height: 100dvh;
-  max-width: 480px; // Common mobile breakpoint
-  background: #1b262c;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-
-  @supports not (height: 100dvh) {
-    height: 100vh;
-  }
-
-  @media (min-width: 481px) {
-    height: 100%;
-    max-height: 844px; // Common mobile height
-    border-radius: 20px;
-    margin: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    height: 100dvh;
-  }
-`;
-export const Home = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-top: 30px;
+  top: 30px;
   position: relative;
   width: 100%;
   height: auto;
