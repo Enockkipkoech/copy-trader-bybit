@@ -41,7 +41,7 @@ const SwipeButton = memo(() => {
 
     if (position > threshold) {
       setPosition(0);
-      router.push('/next-page');
+      router.push("/auth");
     } else {
       setPosition(0);
     }
