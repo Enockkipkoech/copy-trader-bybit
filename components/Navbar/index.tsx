@@ -3,7 +3,7 @@ import { NavbarWrapper } from "./navbar-styles";
 import { IoChevronBackOutline, IoNotificationsOutline } from "react-icons/io5";
 import { HiOutlineUser } from "react-icons/hi";
 import { useRouter } from "next/router";
-import { IconButtons } from "../commons/styles";
+import { IconButtons } from "../common/common-styles";
 
 const Navbar = () => {
   const router = useRouter();
@@ -13,10 +13,10 @@ const Navbar = () => {
         <IoChevronBackOutline size={22} />
       </IconButtons>
       <div className="right_side">
-        <IconButtons>
+        <IconButtons onClick={() => router.push("#notifications")}>
           <IoNotificationsOutline size={22} />
         </IconButtons>
-        <IconButtons>
+        <IconButtons onClick={() => router.push("/profile")}>
           <HiOutlineUser size={22} />
         </IconButtons>
       </div>

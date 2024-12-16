@@ -4,7 +4,7 @@ import {
   IconButtons,
   InputBox,
   YellowButton,
-} from "../components/commons/styles";
+} from "../components/common/common-styles";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { MdOutlineEmail } from "react-icons/md";
 import { useRouter } from "next/router";

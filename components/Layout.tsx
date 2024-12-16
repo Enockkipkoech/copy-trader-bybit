@@ -12,7 +12,6 @@ const MainWrapper = styled("main")(({ theme }) => ({
   padding: "20px auto 0 auto",
   top: "60px",
   backgroundColor: theme.colors.background,
-
   "@media (min-width: 600px)": {
     width: "400px",
   },

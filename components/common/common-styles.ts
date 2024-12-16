@@ -3,7 +3,6 @@ import styled from "styled-components";
 interface ButtonProps {
   sx?: any;
 }
-
 /**
  * IconButtons is a button component with a circular background, hover effect and a scale effect on click
  * @param {ButtonProps} props use sx to pass styles
@@ -78,7 +77,6 @@ interface InputProps {
   sx?: any;
   isInputValid?: boolean;
 }
-
 /**
  * InputBox is a div component with input and icon
  * @param {InputProps} props use sx to pass styles
@@ -112,11 +110,9 @@ export const InputBox = styled("div")<InputProps>(
       "::placeholder": {
         color: "#fff",
       },
-
       "&:focus-within": {
         border: `1px solid ${isInputValid ? "#D6FC3E" : "red"}`, // Dynamically update based on validation
       },
-
       input: {
         outline: "none",
         border: "none",
@@ -126,12 +122,10 @@ export const InputBox = styled("div")<InputProps>(
         color: "#fff",
         fontSize: "16px",
       },
-
       svg: {
         width: "24px",
         height: "24px",
       },
-
       img: {
         width: "24px",
         height: "24px",

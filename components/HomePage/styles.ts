@@ -137,26 +137,3 @@ export const DetailedContainer = styled.div`
   height: auto;
   padding: 0 10px;
 `;
-
-export const CopyButton = styled.button`
-  display: flex;
-  width: 100%;
-  height: 50px;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  border-radius: 8px;
-  background: #d6fc3e;
-  color: #131316;
-  /* font-family: 'DM Sans'; */
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: none;
-  border: none;
-  cursor: pointer;
-
-  /* on hover */
-  &:hover {
-    background: #b4d831;
-  }
-`;
