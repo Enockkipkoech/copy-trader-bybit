@@ -1,5 +1,5 @@
 // components/LandingPage/styles.ts
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
   min-height: 100dvh;
@@ -17,8 +17,12 @@ export const Container = styled.div`
   @supports not (height: 100dvh) {
     height: 100vh;
   }
+    
+  @media (min-width: 600px) {
+    width: 400px;
+  }  
+  
 `;
-
 
 export const Ring1 = styled.img`
   position: absolute;
@@ -34,8 +38,8 @@ export const Ring2 = styled.img`
   width: auto;
   height: 225.89px;
   top: 240px;
-  right:0px;
-   z-index: 1;
+  right: 0px;
+  z-index: 1;
 `;
 
 export const Ellipse = styled.div`
@@ -59,7 +63,7 @@ export const CardImage = styled.img`
   width: 344px;
   height: auto;
   margin: 0 auto;
-  padding-top: 181.440px;
+  padding-top: 181.44px;
   transform: rotate(-15deg);
 `;
 
@@ -69,8 +73,8 @@ export const TextSection = styled.div`
 `;
 
 export const Title = styled.h1`
-  color: #FFFFFF;
-  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
   font-size: 40px;
   font-weight: 700;
   line-height: 52px;
@@ -100,7 +104,7 @@ export const Subtitle = styled.p`
   color: rgba(255, 255, 255, 0.6);
   font-size: 16px;
   line-height: 20.8px;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   margin-top: 24px;
   // max-width: 380px;
 `;

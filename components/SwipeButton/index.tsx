@@ -1,9 +1,16 @@
 // components/SwipeButton/index.tsx
-import { useRouter } from 'next/router';
-import { useState, useRef, memo } from 'react';
-import { BsArrowRight } from 'react-icons/bs';
-import { HiChevronRight } from 'react-icons/hi';
-import { SwipeButtonContainer, ButtonContainer, SwipeIcon, RightArrows, Arrow, SwipeText } from './styles';
+import { useRouter } from "next/router";
+import { useState, useRef, memo } from "react";
+import { BsArrowRight } from "react-icons/bs";
+import { HiChevronRight } from "react-icons/hi";
+import {
+  SwipeButtonContainer,
+  ButtonContainer,
+  SwipeIcon,
+  RightArrows,
+  Arrow,
+  SwipeText,
+} from "./styles";
 
 const SwipeButton = memo(() => {
   const router = useRouter();
@@ -19,11 +26,11 @@ const SwipeButton = memo(() => {
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (!isDragging) return;
-    
+
     const containerWidth = containerRef.current?.offsetWidth || 0;
     const maxSwipe = containerWidth - 100;
     const newPosition = e.touches[0].clientX - startX.current;
-    
+
     setPosition(Math.max(0, Math.min(newPosition, maxSwipe)));
   };
 
@@ -34,7 +41,7 @@ const SwipeButton = memo(() => {
 
     if (position > threshold) {
       setPosition(0);
-      router.push('/next-page');
+      router.push("/auth");
     } else {
       setPosition(0);
     }
@@ -68,7 +75,6 @@ const SwipeButton = memo(() => {
   );
 });
 
-
-SwipeButton.displayName = 'SwipeButton';
+SwipeButton.displayName = "SwipeButton";
 
 export default SwipeButton;
