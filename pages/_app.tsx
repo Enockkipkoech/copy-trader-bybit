@@ -1,22 +1,31 @@
-// pages/_app.tsx
-import type { AppProps } from 'next/app';
-import ThemeProvider from '../components/ThemeProvider';
-import Layout from '../components/Layout';
-import Head from 'next/head';
+import { NextPage } from "next";
+import type { AppProps } from "next/app";
+import { ReactElement, ReactNode, useEffect, useState } from "react";
+import ThemeProvider from "../components/ThemeProvider";
 
-function MyApp({ Component, pageProps }: AppProps) {
+// Types for page and layout props
+export type NextPageWithLayout<P = object, IP = P> = NextPage<P, IP> & {
+  getLayout?: (page: ReactElement) => ReactNode;
+};
+
+type AppPropsWithLayout = AppProps & {
+  Component: NextPageWithLayout;
+};
+
+export default function App({ Component, pageProps }: AppPropsWithLayout) {
+  const getLayout = Component.getLayout ?? ((page) => page);
+
+  const [isMounted, setIsMounted] = useState(false); //
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, [isMounted]);
+
+  if (!isMounted) {
+    return null;
+  }
+
   return (
-    <>
-    <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-      </Head>
-    <ThemeProvider>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
-    </ThemeProvider>
-    </>
+    <ThemeProvider>{getLayout(<Component {...pageProps} />)}</ThemeProvider>
   );
 }
-
-export default MyApp;

@@ -1,19 +1,17 @@
 // components/SwipeButton/styles.ts
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const SwipeButtonContainer = styled.div`
-  position: fixed;
-  bottom: -72px;
-  left: 50%;
-  transform: translateX(-50%);
+  display: flex;
+  margin: 40px auto 100px auto;
   width: calc(100% - 48px);
   max-width: 400px;
-  overflow: hidden; 
-  border-radius: 16px; 
+  overflow: hidden;
+  border-radius: 16px;
   isolation: isolate;
   background: rgba(27, 38, 44, 1);
+  position: relative;
 `;
-
 
 export const ButtonContainer = styled.div`
   width: 100%;
@@ -55,10 +53,10 @@ export const SwipeIcon = styled.div<{ $position: number }>`
   justify-content: center;
   color: black;
   position: absolute;
-  transform: translateX(${props => props.$position}px);
+  transform: translateX(${(props) => props.$position}px);
   cursor: grab;
   transition: transform 0.2s ease;
-  
+
   &:active {
     cursor: grabbing;
   }
@@ -72,7 +70,7 @@ export const RightArrows = styled.div`
 `;
 
 export const Arrow = styled.div<{ $opacity: number }>`
-  color: rgba(255, 255, 255, ${props => props.$opacity});
+  color: rgba(255, 255, 255, ${(props) => props.$opacity});
   display: flex;
   align-items: center;
 `;

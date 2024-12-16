@@ -2,30 +2,30 @@
 import styled from 'styled-components';
 
 export const PageContainer = styled.div`
-  min-height: 100dvh;
+  // min-height: 100dvh;
   width: 100%;
   background: #1B262C;
   display: flex;
   justify-content: center;
   align-items: center;
   
-  @supports not (height: 100dvh) {
-    min-height: 100vh;
-  }
+  // @supports not (height: 100dvh) {
+  //   min-height: 100vh;
+  // }
 `;
 
 export const WalletContainer = styled.div`
   width: 100%;
-  height: 100dvh;
+  // height: 100dvh;
   max-width: 480px;  // Common mobile breakpoint
   background: #1B262C;
   position: relative;
   display: flex;
   flex-direction: column;
   
-  @supports not (height: 100dvh) {
-    height: 100vh;
-  }
+  // @supports not (height: 100dvh) {
+  //   height: 100vh;
+  // }
 
   @media (min-width: 481px) {
     height: 100%;
