@@ -1,7 +1,9 @@
+import "../styles/globals.css";
 import { NextPage } from "next";
 import type { AppProps } from "next/app";
 import { ReactElement, ReactNode, useEffect, useState } from "react";
 import ThemeProvider from "../components/ThemeProvider";
+import { Toaster } from "react-hot-toast";
 
 // Types for page and layout props
 export type NextPageWithLayout<P = object, IP = P> = NextPage<P, IP> & {
@@ -19,13 +21,16 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
   useEffect(() => {
     setIsMounted(true);
-  }, [isMounted]);
+  }, []);
 
   if (!isMounted) {
     return null;
   }
 
   return (
-    <ThemeProvider>{getLayout(<Component {...pageProps} />)}</ThemeProvider>
+    <ThemeProvider>
+      {getLayout(<Component {...pageProps} />)}
+      <Toaster />
+    </ThemeProvider>
   );
 }
