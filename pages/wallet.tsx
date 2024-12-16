@@ -1,6 +1,11 @@
 // pages/wallet.tsx
-import Wallet from '../components/Wallet';
+import Layout from "../components/Layout";
+import Wallet from "../components/Wallet";
 
 export default function WalletPage() {
-  return <Wallet />;
+  return (
+    <Layout>
+      <Wallet />
+    </Layout>
+  );
 }

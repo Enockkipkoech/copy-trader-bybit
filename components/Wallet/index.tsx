@@ -10,7 +10,7 @@ const Wallet = () => {
   return (
     <PageContainer>
       <WalletContainer>
-        <HeaderContainer>
+        {/* <HeaderContainer>
           <IconButton onClick={() => router.back()}>
             <IoChevronBackOutline size={22} />
           </IconButton>
@@ -22,7 +22,7 @@ const Wallet = () => {
               <HiOutlineUser size={22} />
             </IconButton>
           </HeaderRight>
-        </HeaderContainer>
+        </HeaderContainer> */}
 
         <BalanceSection>
           <BalanceLabel>
