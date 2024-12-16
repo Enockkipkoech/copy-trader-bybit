@@ -17,6 +17,14 @@ export const Container = styled.div`
   @supports not (height: 100dvh) {
     height: 100vh;
   }
+    
+  @media (min-width: 600px) {
+    width: 400px;
+  }  
+
+  @media screen and (max-width: 768px) {
+    padding-bottom: 100px;
+  }
 `;
 
 export const Ring1 = styled.img`
@@ -58,7 +66,7 @@ export const CardImage = styled.img`
   width: 344px;
   height: auto;
   margin: 0 auto;
-  padding-top: 181.440px;
+  padding-top: 181.44px;
   transform: rotate(-15deg);
 `;
 
@@ -99,7 +107,7 @@ export const Subtitle = styled.p`
   color: rgba(255, 255, 255, 0.6);
   font-size: 16px;
   line-height: 20.8px;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   margin-top: 24px;
   // max-width: 380px;
 `;

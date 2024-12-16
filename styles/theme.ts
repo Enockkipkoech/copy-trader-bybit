@@ -1,26 +1,34 @@
 // styles/theme.ts
-import { DefaultTheme } from 'styled-components';
+import { DefaultTheme } from "styled-components";
 
 export const lightTheme: DefaultTheme = {
+  mode: "light",
   colors: {
-    background: '#ffffff',
-    foreground: '#171717',
-    primary: '#007FFF',
-    secondary: '#171717',
+    background: "#ffffff",
+    foreground: "#171717",
+    text: "#171717",
+    primary: "#D6FC3E", //mostly on buttons
+    secondary: "#171717",
+    secondaryBackground: "#1F2C33",
+    fadedBackground: "rgba(255, 255, 255, 0.08)",
   },
   typography: {
-    fontFamily: 'Arial, sans-serif',
+    fontFamily: "Arial, sans-serif",
   },
 };
 
 export const darkTheme: DefaultTheme = {
+  mode: "dark",
   colors: {
-    background: ' #1B262C',
-    foreground: '#ffffff',
-    primary: ' #1B262C',
-    secondary: '#ffffff',
+    background: " #1B262C",
+    foreground: "#ffffff",
+    text: "#ffffff",
+    primary: " #D6FC3E", //mostly on buttons
+    secondary: "#ffffff",
+    secondaryBackground: "#1F2C33",
+    fadedBackground: "rgba(255, 255, 255, 0.08)",
   },
   typography: {
-    fontFamily: 'Arial, sans-serif',
+    fontFamily: "Arial, sans-serif",
   },
 };

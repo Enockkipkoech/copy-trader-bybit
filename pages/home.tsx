@@ -1,5 +1,10 @@
 import HomePage from "../components/HomePage";
+import Layout from "../components/Layout";
 
 export default function homepage() {
-  return <HomePage />;
+  return (
+    <Layout>
+      <HomePage />
+    </Layout>
+  );
 }

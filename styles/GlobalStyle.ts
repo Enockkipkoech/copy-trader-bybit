@@ -1,19 +1,22 @@
 // styles/GlobalStyle.ts
-import { createGlobalStyle } from 'styled-components';
+import { createGlobalStyle } from "styled-components";
 
 const GlobalStyle = createGlobalStyle`
   html,
   body {
     max-width: 100vw;
-    overflow-x: hidden;
   }
 
   body {
     color: ${({ theme }) => theme.colors.foreground};
-    background: ${({ theme }) => theme.colors.background};
+    background: #222E34;
     font-family: ${({ theme }) => theme.typography.fontFamily};
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   * {
