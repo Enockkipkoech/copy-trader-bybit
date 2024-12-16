@@ -9,7 +9,6 @@ export const MyTradeContainer = styled.div`
   background: #29363d;
   border-radius: 16px;
   padding: 18px 21px 11px 20px;
-  top: 16px;
   .token {
     font-size: 16px;
     font-weight: 400;
@@ -20,7 +19,7 @@ export const MyTradeContainer = styled.div`
     font-size: 16px;
     font-weight: 600;
     line-height: 18.2px;
-    color: #c1c5c8;
+    color: #C1C5C8;
   }
   .amount-change {
     font-size: 16px;
