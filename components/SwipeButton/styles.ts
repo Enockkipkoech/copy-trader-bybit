@@ -18,7 +18,7 @@ export const SwipeButtonContainer = styled.div`
 export const ButtonContainer = styled.div`
   width: 100%;
   background: rgba(255, 255, 255, 0.1);
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   height: 72px;
   border-radius: 16px;
   padding: 8px;
