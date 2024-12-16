@@ -1,7 +1,6 @@
 // components/Layout/index.tsx
 import React from "react";
 import styled from "styled-components";
-import { useRouter } from "next/router";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
@@ -24,14 +23,11 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const router = useRouter();
-  const isLandingPage = router.pathname === "/auth";
-
   return (
     <>
-      {!isLandingPage && <Navbar />}
+      <Navbar />
       <MainWrapper>{children}</MainWrapper>
-      {!isLandingPage && <Footer />}
+      <Footer />
     </>
   );
 };

@@ -1,8 +1,9 @@
 import React from "react";
-import { IconButtons, NavbarWrapper } from "./navbar-styles";
+import { NavbarWrapper } from "./navbar-styles";
 import { IoChevronBackOutline, IoNotificationsOutline } from "react-icons/io5";
 import { HiOutlineUser } from "react-icons/hi";
 import { useRouter } from "next/router";
+import { IconButtons } from "../commons/styles";
 
 const Navbar = () => {
   const router = useRouter();
