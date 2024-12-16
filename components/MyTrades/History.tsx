@@ -1,0 +1,178 @@
+import React from "react";
+import {
+  MyTradeContainer,
+  TokenIcon
+} from "../common/MyTradesContainer/styles";
+
+interface TradeProps {
+  icon: string;
+  tokenName: string;
+  leverage: number;
+  token: string;
+  amount: number;
+  income: number;
+  percentage: number;
+  status?: string;
+}
+const History = () => {
+  const trades: TradeProps[] = [
+    {
+      icon: "/mytrades/icon.svg",
+      tokenName: "BTCUSD",
+      leverage: 3,
+      token: "USDT",
+      amount: 5.0,
+      income: -5.288,
+      percentage: +9.34,
+      status: "Buy"
+    },
+    {
+      icon: "/mytrades/icon.svg",
+      tokenName: "BTCUSD",
+      leverage: 2,
+      token: "USDT",
+      amount: 10.0,
+      income: +5.088,
+      percentage: +9.34,
+      status: "Sell"
+    },
+    {
+      icon: "/mytrades/icon.svg",
+      tokenName: "BTCUSD",
+      leverage: 1,
+      token: "USDT",
+      amount: 15.0,
+      income: -5.288,
+      percentage: -9.34,
+      status: "Buy"
+    }
+  ];
+  return (
+    <div style={{ display: "flex", gap: "20px", flexDirection: "column" }}>
+      {trades.map((trade, index) => (
+        <MyTradeContainer key={index}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "flex-start",
+              height: "100%",
+              gap: "20px"
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                gap: "10px",
+                alignItems: "center"
+              }}
+            >
+              <TokenIcon>
+                <img src="/mytrades/icon.svg" alt="Bitcoin" />
+              </TokenIcon>
+              <span className="token">{trade.tokenName}</span>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                gap: "17px",
+                alignItems: "center",
+                justifyContent: "center"
+              }}
+            >
+              <span className="amount">
+                {trade.amount} {trade.token}
+              </span>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  justifyContent: "center"
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "4px 8px",
+                    borderRadius: "4px",
+                    width: "67px",
+                    background: "#303F47",
+                    color: "rgba(255, 255, 255, 0.7)",
+                    fontWeight: 400,
+                    fontSize: "12px"
+                  }}
+                >
+                  Leverage
+                </div>
+                <span className="leverage">X {trade.leverage}</span>
+              </div>
+            </div>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              //   gap: "3px",
+              alignItems: "flex-end",
+              height: "100%"
+            }}
+          >
+            <div
+              style={{
+                width: "47px",
+                height: "23px",
+                background:
+                  trade.status === "Buy"
+                    ? "rgba(40, 164, 112, 0.15)"
+                    : "rgba(252, 66, 74, 0.15)",
+                padding: "5px 12px",
+                borderRadius: "6px",
+                color: trade.status === "Buy" ? "#28A470" : "#FC424A",
+                fontWeight: 500,
+                fontSize: "11px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer"
+              }}
+            >
+              {trade.status}
+            </div>
+            <div
+              style={{
+                gap: "3px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-end"
+              }}
+            >
+              <span
+                className="amount-change"
+                style={{
+                  color: trade.income > 0.0 ? "#28A745" : "#E73F3F"
+                }}
+              >
+                ${trade.income}
+              </span>
+              <span
+                className="percentage-change"
+                style={{
+                  color: trade.percentage > 0.0 ? "#28A745" : "#E73F3F"
+                }}
+              >
+                {trade.percentage}%
+              </span>
+            </div>
+          </div>
+        </MyTradeContainer>
+      ))}
+    </div>
+  );
+};
+
+export default History;
