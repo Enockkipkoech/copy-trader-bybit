@@ -29,14 +29,14 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <>
-      {!isLandingPage && (
+      {/* {!isLandingPage && (
         <Header>
-          <h1>My Themed App</h1>
+    
           <ThemeToggle onClick={toggleTheme}>
             {isDarkMode ? <FaSun /> : <FaMoon />}
           </ThemeToggle>
         </Header>
-      )}
+      )} */}
       <main>{children}</main>
     </>
   );
