@@ -1,33 +1,11 @@
 import styled from "styled-components";
 
 export const HomeContainer = styled.div`
-  width: 100%;
-  height: 100dvh;
-  max-width: 480px; // Common mobile breakpoint
-  background: #1b262c;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-
-  @supports not (height: 100dvh) {
-    height: 100vh;
-  }
-
-  @media (min-width: 481px) {
-    height: 100%;
-    max-height: 844px; // Common mobile height
-    border-radius: 20px;
-    margin: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    height: 100dvh;
-  }
-`;
-export const Home = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-top: 30px;
+  top: 30px;
   position: relative;
   width: 100%;
   height: auto;
@@ -158,27 +136,4 @@ export const DetailedContainer = styled.div`
   width: 100%;
   height: auto;
   padding: 0 10px;
-`;
-
-export const CopyButton = styled.button`
-  display: flex;
-  width: 100%;
-  height: 50px;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  border-radius: 8px;
-  background: #d6fc3e;
-  color: #131316;
-  /* font-family: 'DM Sans'; */
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: none;
-  border: none;
-  cursor: pointer;
-
-  /* on hover */
-  &:hover {
-    background: #b4d831;
-  }
 `;
