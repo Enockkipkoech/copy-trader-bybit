@@ -21,7 +21,7 @@ export const Container = styled.div`
   @media (min-width: 600px) {
     width: 400px;
   }  
-    
+
   @media screen and (max-width: 768px) {
     padding-bottom: 100px;
   }
@@ -77,7 +77,7 @@ export const TextSection = styled.div`
 
 export const Title = styled.h1`
   color: #ffffff;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 40px;
   font-weight: 700;
   line-height: 52px;
