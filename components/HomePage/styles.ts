@@ -7,8 +7,8 @@ export const HomeContainer = styled.div`
   gap: 10px;
   top: 30px;
   position: relative;
-  width: 100%;
   height: auto;
+  width: 100% !important;
 `;
 export const HomeWrapper = styled.div`
   display: flex;
@@ -16,11 +16,11 @@ export const HomeWrapper = styled.div`
   align-items: center;
   gap: 20px;
   position: relative;
-  width: 92%;
+  width: 100%;
   height: auto;
 
   h1 {
-    font-size: 16px;
+    font-size: 20px;
     /* font-family: 'DM Sans'; */
     font-weight: 700;
     color: #ffffff;
@@ -39,13 +39,14 @@ export const CarouselContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   height: 100%;
   position: relative;
   overflow-y: hidden;
   overflow-x: auto;
   z-index: 1;
   /* top: 14px; */
-  padding: 0 0 20px 0;
+  padding: 0 0 30px 0;
   width: 100%;
   margin: 0;
 
@@ -58,7 +59,7 @@ export const CarouselCustomDotsContainer = styled.div`
   display: flex;
   align-items: center;
   position: absolute;
-  left: calc(50% - 40px);
+  left: calc(50%);
   transform: translateX(-50%);
   bottom: 10px;
   z-index: 1;
@@ -136,4 +137,27 @@ export const DetailedContainer = styled.div`
   width: 100%;
   height: auto;
   padding: 0 10px;
+`;
+
+export const CopyButton = styled.button`
+  display: flex;
+  width: 100%;
+  height: 50px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #d6fc3e;
+  color: #131316;
+  /* font-family: 'DM Sans'; */
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+  border: none;
+  cursor: pointer;
+
+  /* on hover */
+  &:hover {
+    background: #b4d831;
+  }
 `;

@@ -3,7 +3,7 @@ import {
   HeaderContainer,
   HeaderRight,
   IconButton,
-  PageContainer,
+  PageContainer
 } from "../Wallet/styles";
 import {
   CarouselContainer,
@@ -13,7 +13,7 @@ import {
   ProfileCard,
   ProSubTitle,
   TopCard,
-  TradersContiner,
+  TradersContiner
 } from "./styles";
 
 import { HiOutlineUser } from "react-icons/hi";
@@ -45,7 +45,7 @@ const HomePage = () => {
     { id: 1, name: "Hillary", winrate: "90.11%", leverage: 3, duration: 14 },
     { id: 2, name: "Ken", winrate: "90%", leverage: 3, duration: 14 },
     { id: 3, name: "Samu", winrate: "90%", leverage: 3, duration: 14 },
-    { id: 4, name: "Owen", winrate: "90%", leverage: 3, duration: 14 },
+    { id: 4, name: "Owen", winrate: "90%", leverage: 3, duration: 14 }
   ];
   const router = useRouter();
   const onDotClick = useCallback((index: number) => {
@@ -81,7 +81,7 @@ const HomePage = () => {
   const CarouselCustomDots = ({
     itemsCount,
     activeIndex,
-    onDotClick,
+    onDotClick
   }: {
     itemsCount: number;
     activeIndex: number;
@@ -127,7 +127,7 @@ const HomePage = () => {
                       style={{
                         display: "flex",
                         gap: "10px",
-                        alignItems: "center",
+                        alignItems: "center"
                       }}
                     >
                       <ProfileCard>
@@ -137,7 +137,7 @@ const HomePage = () => {
                           style={{
                             width: "52px",
                             height: "52px",
-                            borderRadius: "50%",
+                            borderRadius: "50%"
                           }}
                         />
                       </ProfileCard>
@@ -145,7 +145,7 @@ const HomePage = () => {
                         style={{
                           display: "flex",
                           flexDirection: "column",
-                          gap: "5px",
+                          gap: "5px"
                         }}
                       >
                         <ProSubTitle>{trader.name}</ProSubTitle>
@@ -155,7 +155,7 @@ const HomePage = () => {
                             //   fontFamily: "DM Sans",
                             fontSize: "12px",
                             fontWeight: 400,
-                            lineHeight: "17.4px",
+                            lineHeight: "17.4px"
                           }}
                         >
                           Top trader
@@ -174,7 +174,7 @@ const HomePage = () => {
                         width: "48px",
                         height: "48px",
                         cursor: "pointer",
-                        position: "relative",
+                        position: "relative"
                       }}
                     >
                       {/* {trader.id && likedTraders[trader.id] ? (
@@ -208,7 +208,7 @@ const HomePage = () => {
                       fontSize: "14px",
                       display: "flex",
                       width: "80%",
-                      lineHeight: "20px",
+                      lineHeight: "20px"
                     }}
                   >
                     Hey buddy!
@@ -226,14 +226,14 @@ const HomePage = () => {
                       height: "180px",
                       borderRadius: "17px",
                       background: "#28363D",
-                      padding: "23px 28px 23px 27px",
+                      padding: "23px 28px 23px 27px"
                     }}
                   >
                     <div
                       style={{
                         display: "flex",
                         justifyContent: "space-between",
-                        width: "100%",
+                        width: "100%"
                       }}
                     >
                       <div
@@ -241,14 +241,14 @@ const HomePage = () => {
                           display: "flex",
                           flexDirection: "column",
                           alignItems: "flex-start",
-                          gap: "4px",
+                          gap: "4px"
                         }}
                       >
                         <span
                           style={{
                             fontWeight: 400,
                             fontSize: "12px",
-                            color: "#BAC2CC",
+                            color: "#BAC2CC"
                             // fontFamily: "DM Sans",
                           }}
                         >
@@ -259,7 +259,7 @@ const HomePage = () => {
                             fontWeight: 700,
                             fontSize: "28px",
                             color: "#28A470",
-                            lineHeight: "35px",
+                            lineHeight: "35px"
                           }}
                         >
                           {trader.winrate}
@@ -278,7 +278,7 @@ const HomePage = () => {
                       style={{
                         display: "flex",
                         justifyContent: "space-between",
-                        width: "100%",
+                        width: "100%"
                       }}
                     >
                       <div
@@ -286,14 +286,14 @@ const HomePage = () => {
                           display: "flex",
                           flexDirection: "column",
                           alignItems: "flex-start",
-                          gap: "4px",
+                          gap: "4px"
                         }}
                       >
                         <span
                           style={{
                             fontWeight: 400,
                             fontSize: "12px",
-                            color: "#BAC2CC",
+                            color: "#BAC2CC"
                             // fontFamily: "DM Sans",
                           }}
                         >
@@ -304,7 +304,7 @@ const HomePage = () => {
                             fontWeight: 700,
                             fontSize: "16px",
                             color: "#FFFFFF",
-                            lineHeight: "20.83px",
+                            lineHeight: "20.83px"
                           }}
                         >
                           43,000.55
@@ -315,14 +315,14 @@ const HomePage = () => {
                           display: "flex",
                           flexDirection: "column",
                           alignItems: "flex-end",
-                          gap: "4px",
+                          gap: "4px"
                         }}
                       >
                         <span
                           style={{
                             fontWeight: 400,
                             fontSize: "12px",
-                            color: "#BAC2CC",
+                            color: "#BAC2CC"
                             // fontFamily: "DM Sans",
                           }}
                         >
@@ -333,7 +333,7 @@ const HomePage = () => {
                             fontWeight: 700,
                             fontSize: "16px",
                             color: "#FFFFFF",
-                            lineHeight: "20.83px",
+                            lineHeight: "20.83px"
                           }}
                         >
                           4
@@ -346,7 +346,7 @@ const HomePage = () => {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      width: "100%",
+                      width: "100%"
                     }}
                   >
                     <div
@@ -354,7 +354,7 @@ const HomePage = () => {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        width: "90%",
+                        width: "90%"
                       }}
                     >
                       <div
@@ -362,7 +362,7 @@ const HomePage = () => {
                           display: "flex",
                           flexDirection: "column",
                           gap: "1px",
-                          alignItems: "center",
+                          alignItems: "center"
                         }}
                       >
                         <Image
@@ -379,7 +379,7 @@ const HomePage = () => {
                             color: "#FFFFFF",
                             //   fontFamily: "DM Sans",
                             alignItems: "center",
-                            textAlign: "center",
+                            textAlign: "center"
                           }}
                         >
                           Risk Level
@@ -391,7 +391,7 @@ const HomePage = () => {
                           flexDirection: "column",
                           width: "100px",
                           alignItems: "center",
-                          gap: "3px",
+                          gap: "3px"
                         }}
                       >
                         <div
@@ -404,7 +404,7 @@ const HomePage = () => {
                             borderRadius: "34px",
                             color: "#BAC2CC",
                             fontWeight: 500,
-                            fontSize: "12px",
+                            fontSize: "12px"
                             //   fontFamily: "DM Sans"
                           }}
                         >
@@ -425,7 +425,7 @@ const HomePage = () => {
                             color: "#FFFFFF",
                             //   fontFamily: "DM Sans",
                             alignItems: "center",
-                            textAlign: "center",
+                            textAlign: "center"
                           }}
                         >
                           Duration
@@ -436,7 +436,7 @@ const HomePage = () => {
                           display: "flex",
                           flexDirection: "column",
                           width: "100px",
-                          alignItems: "center",
+                          alignItems: "center"
                         }}
                       >
                         <Image
@@ -453,7 +453,7 @@ const HomePage = () => {
                             color: "#FFFFFF",
                             //   fontFamily: "DM Sans",
                             alignItems: "center",
-                            textAlign: "center",
+                            textAlign: "center"
                           }}
                         >
                           Pairs
@@ -468,7 +468,7 @@ const HomePage = () => {
                 0: { items: 1 },
                 300: { items: 1 },
                 375: { items: 1 },
-                400: { items: 1 },
+                400: { items: 1 }
               }}
               disableDotsControls
               infinite

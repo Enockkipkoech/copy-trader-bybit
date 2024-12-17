@@ -48,7 +48,14 @@ const History = () => {
     }
   ];
   return (
-    <div style={{ display: "flex", gap: "20px", flexDirection: "column" }}>
+    <div
+      style={{
+        display: "flex",
+        gap: "20px",
+        flexDirection: "column",
+        width: "100%"
+      }}
+    >
       {trades.map((trade, index) => (
         <MyTradeContainer key={index}>
           <div
