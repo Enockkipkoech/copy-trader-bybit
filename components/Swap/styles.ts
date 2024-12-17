@@ -4,9 +4,9 @@ export const SwapContainer = styled.div`
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
+  // justify-content: center;
   width: 100%;
-  height: 100vh;
+  height: 100%;
   background: #1b262c;
 `;
 
@@ -142,8 +142,8 @@ export const TokenGrid = styled.div`
 `;
 
 export const TokenImage = styled.img`
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 `;
 
 export const TokenSymbol = styled.span`
@@ -273,9 +273,9 @@ export const MaxButtonStyled = styled.button`
   background: none;
   border: none;
   padding: 0;
-  color: #3b82f6;
+  color: #D6FC3E;
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 700;
   margin-left: 4px;
   transition: opacity 0.2s ease;
 
