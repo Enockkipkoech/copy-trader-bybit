@@ -1,21 +1,28 @@
-
-import SwipeButton from '../SwipeButton';
-import { CardImage, Container, Ellipse, MoneyText, Ring1, Ring2, Subtitle, TextSection, Title, Underline } from './styles';
+import SwipeButton from "../SwipeButton";
+import {
+  CardImage,
+  Container,
+  MoneyText,
+  Ring1,
+  Ring2,
+  Subtitle,
+  TextSection,
+  Title,
+  Underline,
+} from "./styles";
 
 const LandingPage = () => {
   return (
     <Container>
-      <Ellipse />
       <Ring1 src="/ring1.png" alt="Decorative ring 1" />
       <Ring2 src="/ring2.png" alt="Decorative ring 1" />
-      <CardImage
-        src="/card.png"
-        alt="Wallet with credit card and bitcoin coins"
-      />
+      <CardImage />
       <TextSection>
         <Title>
-          Make <MoneyText>Money
-          <Underline src="/Vector.svg" alt="" />
+          Make{" "}
+          <MoneyText>
+            Money
+            <Underline src="/Vector.svg" alt="" />
           </MoneyText>
           <span className="experts">Copying Experts</span>
         </Title>

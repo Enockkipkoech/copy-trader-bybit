@@ -1,14 +1,14 @@
 // components/Wallet/styles.ts
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const PageContainer = styled.div`
   // min-height: 100dvh;
   width: 100%;
-  background: #1B262C;
+  background: #1b262c;
   display: flex;
   justify-content: center;
   align-items: center;
-  
+
   // @supports not (height: 100dvh) {
   //   min-height: 100vh;
   // }
@@ -17,21 +17,19 @@ export const PageContainer = styled.div`
 export const WalletContainer = styled.div`
   width: 100%;
   // height: 100dvh;
-  max-width: 480px;  // Common mobile breakpoint
-  background: #1B262C;
+  background: #1b262c;
   position: relative;
   display: flex;
   flex-direction: column;
-  
+
   // @supports not (height: 100dvh) {
   //   height: 100vh;
   // }
 
   @media (min-width: 481px) {
     height: 100%;
-    max-height: 844px;  // Common mobile height
+    max-height: 844px; // Common mobile height
     border-radius: 20px;
-    margin: 20px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
   }
 `;
@@ -82,7 +80,7 @@ export const BalanceLabel = styled.div`
 export const BalanceAmount = styled.div`
   font-size: 48px;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #ffffff;
   margin-bottom: 48px;
 `;
 
@@ -100,7 +98,7 @@ export const ActionButton = styled.button`
   gap: 8px;
   background: none;
   border: none;
-  color: #FFFFFF;
+  color: #ffffff;
   cursor: pointer;
 `;
 
@@ -117,5 +115,5 @@ export const IconCircle = styled.div`
 
 export const ActionLabel = styled.span`
   font-size: 14px;
-  color: #FFFFFF;
+  color: #ffffff;
 `;

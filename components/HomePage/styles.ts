@@ -1,36 +1,14 @@
 import styled from "styled-components";
 
 export const HomeContainer = styled.div`
-  width: 100%;
-  height: 100dvh;
-  max-width: 480px; // Common mobile breakpoint
-  background: #1b262c;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-
-  @supports not (height: 100dvh) {
-    height: 100vh;
-  }
-
-  @media (min-width: 481px) {
-    height: 100%;
-    max-height: 844px; // Common mobile height
-    border-radius: 20px;
-    margin: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    height: 100dvh;
-  }
-`;
-export const Home = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-top: 30px;
+  top: 30px;
   position: relative;
-  width: 100%;
   height: auto;
+  width: 100% !important;
 `;
 export const HomeWrapper = styled.div`
   display: flex;
@@ -38,11 +16,11 @@ export const HomeWrapper = styled.div`
   align-items: center;
   gap: 20px;
   position: relative;
-  width: 92%;
+  width: 100%;
   height: auto;
 
   h1 {
-    font-size: 16px;
+    font-size: 20px;
     /* font-family: 'DM Sans'; */
     font-weight: 700;
     color: #ffffff;
@@ -61,13 +39,14 @@ export const CarouselContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   height: 100%;
   position: relative;
   overflow-y: hidden;
   overflow-x: auto;
   z-index: 1;
   /* top: 14px; */
-  padding: 0 0 20px 0;
+  padding: 0 0 30px 0;
   width: 100%;
   margin: 0;
 
@@ -80,7 +59,7 @@ export const CarouselCustomDotsContainer = styled.div`
   display: flex;
   align-items: center;
   position: absolute;
-  left: calc(50% - 40px);
+  left: calc(50%);
   transform: translateX(-50%);
   bottom: 10px;
   z-index: 1;

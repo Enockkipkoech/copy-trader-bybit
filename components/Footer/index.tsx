@@ -24,7 +24,7 @@ const Footer = () => {
         <span>My Trades</span>
       </div>
 
-      <div className="logo" onClick={() => router.push("/auth")}>
+      <div className="logo" onClick={() => router.push("/home")}>
         <img src="/logo.svg" alt="logo" />
       </div>
 

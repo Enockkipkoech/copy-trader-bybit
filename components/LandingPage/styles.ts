@@ -14,13 +14,9 @@ export const Container = styled.div`
     z-index: 2;
   }
 
-  @supports not (height: 100dvh) {
-    height: 100vh;
-  }
-    
   @media (min-width: 600px) {
     width: 400px;
-  }  
+  }
 
   @media screen and (max-width: 768px) {
     padding-bottom: 100px;
@@ -45,29 +41,24 @@ export const Ring2 = styled.img`
   z-index: 1;
 `;
 
-export const Ellipse = styled.div`
-  position: absolute;
-  width: 542.32px;
-  height: 220.95px;
-  top: 251.86px;
-  left: -115px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(214, 252, 62, 1) 0%,
-    rgba(214, 252, 62, 0) 70%
-  );
-  transform: rotate(-22.88deg);
-  backdrop-filter: blur(200px);
-  border-radius: 50%;
-  z-index: 1;
-`;
+export const CardImage = styled.div`
+  width: 100%;
+  height: 500px;
+  position: relative;
 
-export const CardImage = styled.img`
-  width: 344px;
-  height: auto;
-  margin: 0 auto;
-  padding-top: 181.44px;
-  transform: rotate(-15deg);
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    height: 600px;
+    background-image: url("/radial-gradient.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1;
+  }
 `;
 
 export const TextSection = styled.div`
@@ -77,7 +68,7 @@ export const TextSection = styled.div`
 
 export const Title = styled.h1`
   color: #ffffff;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 40px;
   font-weight: 700;
   line-height: 52px;
