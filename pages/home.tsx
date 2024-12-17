@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import HomePage from "../components/HomePage";
 import Layout from "../components/Layout";
 

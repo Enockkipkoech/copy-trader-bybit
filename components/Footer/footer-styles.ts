@@ -84,10 +84,6 @@ export const FooterWrapper = styled("footer")(({ theme }) => ({
 
       "&:hover": {
         backgroundColor: theme.colors.fadedBackground,
-
-        span: {
-          color: theme.colors.primary,
-        },
       },
     },
   },

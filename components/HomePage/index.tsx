@@ -8,7 +8,6 @@ import {
 import {
   CarouselContainer,
   CarouselCustomDotsContainer,
-  CopyButton,
   HomeContainer,
   HomeWrapper,
   ProfileCard,
@@ -27,6 +26,7 @@ import AliceCarousel from "react-alice-carousel";
 import toast from "react-hot-toast";
 import { AvatarGenerator } from "random-avatar-generator";
 import { FcLike } from "react-icons/fc";
+import { YellowButton } from "../common/common-styles";
 
 const generator = new AvatarGenerator();
 
@@ -461,7 +461,7 @@ const HomePage = () => {
                       </div>
                     </div>
                   </div>
-                  <CopyButton>Copy</CopyButton>
+                  <YellowButton>Copy</YellowButton>
                 </TradersContiner>
               ))}
               responsive={{
