@@ -48,7 +48,7 @@ const ClosedTrades = () => {
     }
   ];
   return (
-    <div style={{ display: "flex", gap: "20px", flexDirection: "column" }}>
+    <>
       {trades.map((trade, index) => (
         <MyTradeContainer key={index}>
           <div
@@ -57,7 +57,7 @@ const ClosedTrades = () => {
               flexDirection: "column",
               justifyContent: "center",
               alignItems: "flex-start",
-              height: "100%",
+              width: "100%",
               gap: "20px"
             }}
           >
@@ -171,7 +171,7 @@ const ClosedTrades = () => {
           </div>
         </MyTradeContainer>
       ))}
-    </div>
+    </>
   );
 };
 

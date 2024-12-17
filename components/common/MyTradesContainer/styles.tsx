@@ -4,7 +4,7 @@ export const MyTradeContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 345px;
+  width: 100%;
   height: 114px;
   background: #29363d;
   border-radius: 16px;
@@ -19,7 +19,7 @@ export const MyTradeContainer = styled.div`
     font-size: 16px;
     font-weight: 600;
     line-height: 18.2px;
-    color: #C1C5C8;
+    color: #c1c5c8;
   }
   .amount-change {
     font-size: 16px;

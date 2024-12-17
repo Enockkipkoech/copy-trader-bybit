@@ -9,12 +9,12 @@ const MainWrapper = styled("main")(({ theme }) => ({
   flexDirection: "column",
   minHeight: "calc(100vh - 130px)",
   width: "100vw",
-  padding: "20px auto 0 auto",
+  padding: "20px 5% 0 5%",
   top: "60px",
   backgroundColor: theme.colors.background,
   "@media (min-width: 600px)": {
-    width: "400px",
-  },
+    width: "400px"
+  }
 }));
 
 interface LayoutProps {
