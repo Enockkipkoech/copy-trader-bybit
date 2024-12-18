@@ -61,7 +61,11 @@ const History = () => {
       }}
     >
       {trades.map((trade, index) => (
-        <MyTradeContainer key={index}>
+        <MyTradeContainer
+          key={index}
+          style={{ cursor: "pointer" }}
+          onClick={() => router.push("/copytrading/tradedetails")}
+        >
           <div
             style={{
               display: "flex",
