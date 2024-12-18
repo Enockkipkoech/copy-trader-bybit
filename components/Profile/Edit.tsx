@@ -5,7 +5,6 @@ import { useRouter } from "next/router";
 import {
   ProfieContainer,
   ProfileWrapper,
-  IconButton2,
   ProfileHeader,
   HeaderGrid,
   ProfileImage,

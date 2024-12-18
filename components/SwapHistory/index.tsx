@@ -1,5 +1,4 @@
 import React from "react";
-import styled from "styled-components";
 import {
   Amount,
   Container,
@@ -9,8 +8,6 @@ import {
   SwapItem,
   SwapList,
   SwapSection,
-  TabButton,
-  TabContainer,
   Title,
   Value,
 } from "./style";

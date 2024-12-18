@@ -20,7 +20,8 @@ import { FiEdit2 } from "react-icons/fi";
 import { useRouter } from "next/router";
 
 const Information = () => {
-  const router = useRouter();
+    const router = useRouter();
+
 
   return (
     <>
