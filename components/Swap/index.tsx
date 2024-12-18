@@ -154,8 +154,7 @@ const Swap = () => {
               <SwapGridText>
                 <SwapText>From</SwapText>
                 <BalanceText>
-                Available: 1.34 ETH
-
+                  Available: 1.34 ETH
                   <MaxButtonStyled onClick={handleMaxClick}>
                     MAX
                   </MaxButtonStyled>

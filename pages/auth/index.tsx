@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { AuthWrapper, TypoGetStarted } from "../components/Auth/auth-styles";
+import { AuthWrapper, TypoGetStarted } from "@/components/Auth/auth-styles";
 import {
   IconButtons,
   InputBox,
   YellowButton,
-} from "../components/common/common-styles";
+} from "@/components/common/common-styles";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { MdOutlineEmail } from "react-icons/md";
 import { useRouter } from "next/router";
@@ -13,6 +13,7 @@ const Auth = () => {
   const router = useRouter();
   const [value, setValue] = useState("");
   const [isValid, setIsValid] = useState(true); // Track validity of input
+  const [enterOtp, setEnterOtp] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setValue(e.target.value);
@@ -55,7 +56,7 @@ const Auth = () => {
       >
         <TypoGetStarted>Let’s Get Started</TypoGetStarted>
         <form onSubmit={handleSubmit}>
-          <InputBox sx={{ marginBottom: "20px" }} isInputValid={isValid}>
+          <InputBox $sx={{ marginBottom: "20px" }} $isInputValid={isValid}>
             <MdOutlineEmail />
             <input
               type="text"
@@ -66,7 +67,7 @@ const Auth = () => {
               required
             />
           </InputBox>
-          <YellowButton sx={{ width: "100%" }} type="submit">
+          <YellowButton $sx={{ width: "100%" }} type="submit">
             Continue
           </YellowButton>
         </form>
