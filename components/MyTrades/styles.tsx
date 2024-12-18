@@ -38,7 +38,7 @@ export const OngoingTradesContainer = styled("div")(({ theme }) => ({
       width: "52px",
       height: "52px",
       borderRadius: "50%",
-      backgroundColor: "#fff",
+      backgroundColor: "#fff"
     },
 
     ".name_bio": {
@@ -55,11 +55,11 @@ export const OngoingTradesContainer = styled("div")(({ theme }) => ({
         lineHeight: "20px",
         color: "#fff",
         "@media (min-width: 600px)": {
-          cursor: "pointer",
+          cursor: "pointer"
         },
         "&:active": {
-          transform: "scale(0.98)",
-        },
+          transform: "scale(0.98)"
+        }
       },
 
       ".bio": {
@@ -67,10 +67,10 @@ export const OngoingTradesContainer = styled("div")(({ theme }) => ({
         fontSize: "12px",
         fontWeight: 400,
         lineHeight: "15px",
-        color: "#ffffff99",
-      },
-    },
-  },
+        color: "#ffffff99"
+      }
+    }
+  }
 }));
 export const ChartHeader = styled("div")(({ theme }) => ({
   display: "flex",
@@ -96,9 +96,9 @@ export const ChartHeader = styled("div")(({ theme }) => ({
 
     img: {
       width: "20px",
-      height: "20px",
-    },
-  },
+      height: "20px"
+    }
+  }
 }));
 
 export const ChartContainer = styled("div")(() => ({
@@ -107,8 +107,8 @@ export const ChartContainer = styled("div")(() => ({
   borderRadius: "10px",
 
   ".tv-lightweight-charts": {
-    borderRadius: " 0 0 20px 20px",
-  },
+    borderRadius: " 0 0 20px 20px"
+  }
 }));
 
 export const MyTradeDetailsContainer = styled("div")(({}) => ({
@@ -147,14 +147,14 @@ export const MyTradeDetailsContainer = styled("div")(({}) => ({
   }
 }));
 
-export const MyTradeDetaiFlex = styled("div")(({}) => ({
+export const MyTradeDetailsFlex = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "row",
   width: "100%",
   justifyContent: "space-between",
   alignItems: "center"
 }));
-export const MyTradeDetaiFlexColumn = styled("div")(({}) => ({
+export const MyTradeDetailsFlexColumn = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   width: "100%",

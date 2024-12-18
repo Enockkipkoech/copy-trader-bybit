@@ -44,7 +44,7 @@ const MyTrades = () => {
               justifyContent: "center",
               backgroundColor: selectedTab === 0 ? "#303F47" : "#222D33",
               borderRadius: "6px",
-              padding: "5px 10px",
+              padding: "5px 12px",
               cursor: "pointer",
               alignItems: "center",
               gap: "5px"
@@ -67,7 +67,7 @@ const MyTrades = () => {
               justifyContent: "center",
               backgroundColor: selectedTab === 1 ? "#303F47" : "#222D33",
               borderRadius: "6px",
-              padding: "5px 10px",
+              padding: "5px 12px",
               cursor: "pointer",
               alignItems: "center",
               gap: "5px"
