@@ -1,8 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
-  HeaderContainer,
-  HeaderRight,
-  IconButton,
   PageContainer
 } from "../Wallet/styles";
 import {
@@ -16,16 +13,12 @@ import {
   TradersContiner
 } from "./styles";
 
-import { HiOutlineUser } from "react-icons/hi";
-import { IoChevronBackOutline, IoNotificationsOutline } from "react-icons/io5";
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import Image from "next/image";
 import setting from "../../public/home/setting.svg";
 import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
-import toast from "react-hot-toast";
 import { AvatarGenerator } from "random-avatar-generator";
-import { FcLike } from "react-icons/fc";
 import { YellowButton } from "../common/common-styles";
 
 const generator = new AvatarGenerator();
@@ -47,7 +40,7 @@ const HomePage = () => {
     { id: 3, name: "Samu", winrate: "90%", leverage: 3, duration: 14 },
     { id: 4, name: "Owen", winrate: "90%", leverage: 3, duration: 14 }
   ];
-  const router = useRouter();
+  // const router = useRouter();
   const onDotClick = useCallback((index: number) => {
     if (carouselRef.current) {
       carouselRef.current.slideTo(index);
