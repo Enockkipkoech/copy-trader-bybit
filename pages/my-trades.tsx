@@ -1,17 +1,15 @@
 import React, { useState } from "react";
-import { HomeContainer, HomeWrapper } from "../components/HomePage/styles";
-import { MyTradesContainer } from "../components/MyTrades/styles";
-import History from "../components/MyTrades/History";
-import OngoingTrades from "../components/MyTrades/OngoingTrades";
-import ClosedTrades from "../components/MyTrades/ClosedTrades";
-import Layout from "../components/Layout";
-import { PageContainer } from "../components/Wallet/styles";
+import { HomeContainer } from "@/components/HomePage/styles";
+import History from "@/components/MyTrades/History";
+import ClosedTrades from "@/components/MyTrades/ClosedTrades";
+import Layout from "@/components/Layout";
+import OngoingTrades from "@/components/MyTrades/OngoingTrades";
 
 const MyTrades = () => {
   const [selectedTab, setSelectedTab] = useState(0);
 
   // Handles tab selection
-  const handleTabChange = (tabIndex: any) => {
+  const handleTabChange = (tabIndex: number) => {
     setSelectedTab(tabIndex);
   };
 
@@ -24,7 +22,7 @@ const MyTrades = () => {
             fontWeight: 700,
             color: "#fff",
             textAlign: "left",
-            width: "100%"
+            width: "100%",
           }}
         >
           My trades
@@ -36,7 +34,7 @@ const MyTrades = () => {
             gap: "1rem",
             alignItems: "left",
             justifyContent: "left",
-            width: "100%"
+            width: "100%",
           }}
         >
           {/* tabs */}
@@ -50,14 +48,14 @@ const MyTrades = () => {
               padding: "5px 10px",
               cursor: "pointer",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
             <span
               style={{
                 color: selectedTab === 0 ? "#ffffff" : "#fff",
                 fontWeight: 400,
-                fontSize: "12px"
+                fontSize: "12px",
               }}
             >
               History
@@ -73,14 +71,14 @@ const MyTrades = () => {
               padding: "5px 10px",
               cursor: "pointer",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
             <span
               style={{
                 color: selectedTab === 1 ? "#ffffff" : "#fff",
                 fontWeight: 400,
-                fontSize: "12px"
+                fontSize: "12px",
               }}
             >
               Ongoing
@@ -96,14 +94,14 @@ const MyTrades = () => {
               padding: "5px 10px",
               cursor: "pointer",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
             <span
               style={{
                 color: selectedTab === 2 ? "#ffffff" : "#fff",
                 fontWeight: 400,
-                fontSize: "12px"
+                fontSize: "12px",
               }}
             >
               Closed
