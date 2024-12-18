@@ -79,7 +79,7 @@ export const ChartHeader = styled("div")(({ theme }) => ({
   padding: "40px 30px 10px 30px",
   borderRadius: "20px 20px 0 0",
   backgroundColor: theme.chart.background,
-  marginTop: "50px",
+  marginTop: "25px",
 
   label: {
     display: "flex",

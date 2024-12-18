@@ -251,7 +251,6 @@ const OngoingTrades = () => {
         <label>
           <span>BTC-USDT</span>
         </label>
-
         <label>
           <span>pos: {positionSide}</span>
         </label>
