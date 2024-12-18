@@ -1,0 +1,31 @@
+import React from "react";
+import styled from "styled-components";
+import Footer from "./Footer";
+
+const MainWrapper = styled("main")(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  minHeight: "calc(100vh - 130px)",
+  width: "100vw",
+  padding: "20px 5% 0 5%",
+  top: "60px",
+  backgroundColor: theme.colors.background,
+  "@media (min-width: 600px)": {
+    width: "400px",
+  },
+}));
+
+interface LayoutProps {
+  children: React.ReactNode;
+}
+
+const LayoutWithoutNavbar = ({ children }: LayoutProps) => {
+  return (
+    <>
+      <MainWrapper>{children}</MainWrapper>
+      <Footer />
+    </>
+  );
+};
+
+export default LayoutWithoutNavbar;

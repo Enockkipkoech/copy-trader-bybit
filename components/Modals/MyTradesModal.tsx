@@ -1,0 +1,111 @@
+import React from "react";
+
+import { YellowButton } from "../common/common-styles";
+import styled from "styled-components";
+
+const MyTradesModalWrapper = styled("div")(({}) => ({
+  position: "fixed",
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  backgroundColor: "rgba(0, 0, 0, 0.5)",
+  zIndex: 999
+}));
+
+const MyTradesModalContainer = styled("div")(({}) => ({
+  position: "fixed",
+  background: "#18181C",
+  borderRadius: "16px",
+  top: "40%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: "100%",
+  maxWidth: "360px",
+  display: "flex",
+  flexDirection: "column",
+  gap: "16px",
+  zIndex: 1000,
+  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.25)"
+}));
+
+const SharePnlWrapper = styled("div")(({}) => ({
+  display: "flex",
+  alignItems: "center",
+  width: "100%",
+  // height: "464px",
+  background: "#222E34",
+  borderRadius: "18px",
+  flexDirection: "column",
+  padding: "26px 17px",
+  gap: "12px",
+  ".title": {
+    fontSize: "14px",
+    fontWeight: 600,
+    lineHeight: "21px",
+    color: "#FFFFFF",
+    textAlign: "start",
+    width: "100%"
+  }
+}));
+
+const ImageContainter = styled("div")(({}) => ({
+  display: "flex",
+  width: "100%",
+  height: "auto",
+  "& img": {
+    width: "100%",
+    height: "100%",
+    objectFit: "contain",
+    borderRadius: "16px"
+  }
+}));
+
+const MyTradesModal = ({ onClose }: { onClose: () => void }) => {
+  return (
+    <>
+      <MyTradesModalWrapper />
+      <MyTradesModalContainer>
+        <SharePnlWrapper>
+          <span className="title">Share PNL</span>
+          <ImageContainter>
+            <img src="/mytrades/pnl.png" alt="share-pnl" style={{}} />
+          </ImageContainter>
+          <div
+            style={{
+              width: "100%",
+              height: "70px",
+              background: "#FFFFFF",
+              borderRadius: "10px",
+              padding: "5px 30px 6px 6px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "21px"
+            }}
+          >
+            <img src="/mytrades/qr-code.png" alt="share-pnl" style={{}} />
+            <p
+              style={{
+                fontSize: "12px",
+                fontWeight: 500,
+                color: "#000000"
+              }}
+            >
+              Invite a friend and get $20 in copy trading bonuses
+            </p>
+          </div>
+        </SharePnlWrapper>
+        <YellowButton
+          onClick={() => {
+            onClose();
+          }}
+        >
+          Share
+        </YellowButton>
+      </MyTradesModalContainer>
+    </>
+  );
+};
+
+export default MyTradesModal;
