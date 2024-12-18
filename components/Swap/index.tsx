@@ -1,17 +1,10 @@
 import React, { useState } from "react";
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import { TfiExchangeVertical } from "react-icons/tfi";
-import { IoMdNotificationsOutline } from "react-icons/io";
-import {
-  IoChevronBackOutline,
-  IoPersonSharp,
-  IoChevronDown,
-} from "react-icons/io5";
+import { IoChevronDown } from "react-icons/io5";
 import {
   SwapContainer,
   SwapWrapper,
-  TopBar,
-  BarGrid,
   SwapCard,
   TabsContainer,
   TabList,
@@ -27,16 +20,21 @@ import {
   TokenImage,
   TokenSymbol,
   DropdownIcon,
-  DropdownMenu,
-  DropdownItem,
   TokenInfo,
   SwapButton,
-  IconButton,
   ExchangeRate,
   ConnectButton,
   BalanceText,
   MaxButtonStyled,
 } from "./styles";
+
+import TokenModal from "../Modals/tokenModal";
+
+interface Token {
+  symbol: string;
+  name: string;
+  icon: string;
+}
 
 interface EditableInputProps {
   value: string;
@@ -69,42 +67,44 @@ const EditableInput: React.FC<EditableInputProps> = ({
 );
 
 const Swap = () => {
-  const router = useRouter();
+  // const router = useRouter();
   const [activeTab, setActiveTab] = useState("Swap");
-  const [fromToken, setFromToken] = useState({
+  const [fromToken, setFromToken] = useState<Token>({
     symbol: "ETH",
     name: "Ethereum",
     icon: "/eth.svg",
   });
-  const [toToken, setToToken] = useState({
+  const [toToken, setToToken] = useState<Token>({
     symbol: "BTC",
     name: "Bitcoin",
     icon: "/btc.png",
   });
-  const [fromDropdownOpen, setFromDropdownOpen] = useState(false);
-  const [toDropdownOpen, setToDropdownOpen] = useState(false);
   const [fromAmount, setFromAmount] = useState("");
   const [toAmount, setToAmount] = useState("");
 
-  const tokens = [
+  const [isFromModalOpen, setIsFromModalOpen] = useState(false);
+  const [isToModalOpen, setIsToModalOpen] = useState(false);
+
+  const tokens: Token[] = [
     { symbol: "ETH", name: "Ethereum", icon: "/eth.svg" },
     { symbol: "BTC", name: "Bitcoin", icon: "/btc.png" },
+    { symbol: "USDT", name: "Tether", icon: "/usdt.svg" },
+    { symbol: "USDC", name: "USD Coin", icon: "/usdc.webp" },
+    { symbol: "BNB", name: "BNB", icon: "/bnb.svg" },
+    { symbol: "TRX", name: "TRX Coin", icon: "/trx.svg" },
+    { symbol: "UNI", name: "UNI", icon: "/uni.png" },
   ];
 
-  const tabs = ["Swap", "Limit", "P2P"];
+  const tabs = ["Swap"];
 
-  const handleBackClick = () => {
-    router.push("/");
-  };
-
-  const handleFromAmountChange = (e: any) => {
+  const handleFromAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       setFromAmount(value);
     }
   };
 
-  const handleToAmountChange = (e: any) => {
+  const handleToAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       setToAmount(value);
@@ -115,23 +115,19 @@ const Swap = () => {
     setFromAmount("");
   };
 
+  const handleFromTokenSelect = (token: Token) => {
+    setFromToken(token);
+    setIsFromModalOpen(false);
+  };
+
+  const handleToTokenSelect = (token: Token) => {
+    setToToken(token);
+    setIsToModalOpen(false);
+  };
+
   return (
     <SwapContainer>
       <SwapWrapper>
-        <TopBar>
-          <IconButton onClick={handleBackClick}>
-            <IoChevronBackOutline size={22} />
-          </IconButton>
-          <BarGrid>
-            <IconButton>
-              <IoMdNotificationsOutline size={24} />
-            </IconButton>
-            <IconButton>
-              <IoPersonSharp />
-            </IconButton>
-          </BarGrid>
-        </TopBar>
-
         <SwapCard>
           <TabsContainer>
             <TabList>
@@ -146,18 +142,20 @@ const Swap = () => {
               ))}
             </TabList>
             <IconsGrid>
-              <TokenImage src="/refresh.svg" alt="refresh" />
-              <TokenImage src="/add.svg" alt="add" />
-              <TokenImage src="/swap.svg" alt="swap" />
+              {/* <TokenImage src="/refresh.svg" alt="refresh" />
+              <TokenImage src="/add.svg" alt="add" /> */}
+              {/* <TokenImage src="/swap.svg" alt="swap" /> */}
+              <TokenImage src="/timer.svg" alt="swap" />
             </IconsGrid>
           </TabsContainer>
 
           <BoxGrid>
             <SwapBox>
               <SwapGridText>
-                <SwapText>You Sell</SwapText>
+                <SwapText>From</SwapText>
                 <BalanceText>
-                  Balance: 0
+                Available: 1.34 ETH
+
                   <MaxButtonStyled onClick={handleMaxClick}>
                     MAX
                   </MaxButtonStyled>
@@ -165,34 +163,13 @@ const Swap = () => {
               </SwapGridText>
 
               <TokenGrid>
-                <div style={{ position: "relative" }}>
-                  <TokenSelect
-                    onClick={() => setFromDropdownOpen(!fromDropdownOpen)}
-                  >
-                    <TokenImage src={fromToken.icon} alt={fromToken.symbol} />
-                    <TokenSymbol>{fromToken.symbol}</TokenSymbol>
-                    <DropdownIcon open={fromDropdownOpen}>
-                      <IoChevronDown />
-                    </DropdownIcon>
-                  </TokenSelect>
-
-                  {fromDropdownOpen && (
-                    <DropdownMenu>
-                      {tokens.map((token) => (
-                        <DropdownItem
-                          key={token.symbol}
-                          onClick={() => {
-                            setFromToken(token);
-                            setFromDropdownOpen(false);
-                          }}
-                        >
-                          <TokenImage src={token.icon} alt={token.symbol} />
-                          <TokenSymbol>{token.symbol}</TokenSymbol>
-                        </DropdownItem>
-                      ))}
-                    </DropdownMenu>
-                  )}
-                </div>
+                <TokenSelect onClick={() => setIsFromModalOpen(true)}>
+                  <TokenImage src={fromToken.icon} alt={fromToken.symbol} />
+                  <TokenSymbol>{fromToken.symbol}</TokenSymbol>
+                  <DropdownIcon open={isFromModalOpen}>
+                    <IoChevronDown />
+                  </DropdownIcon>
+                </TokenSelect>
                 <EditableInput
                   value={fromAmount}
                   onChange={handleFromAmountChange}
@@ -212,44 +189,23 @@ const Swap = () => {
 
             <SwapBox2>
               <SwapGridText>
-                <SwapText>You Buy</SwapText>
+                <SwapText>To</SwapText>
                 <BalanceText>
-                  Balance: 0
+                  {/* Available: 1.34 ETH */}
                   <MaxButtonStyled onClick={handleMaxClick}>
-                    MAX
+                    {/* MAX */}
                   </MaxButtonStyled>
                 </BalanceText>
               </SwapGridText>
 
               <TokenGrid>
-                <div style={{ position: "relative" }}>
-                  <TokenSelect
-                    onClick={() => setToDropdownOpen(!toDropdownOpen)}
-                  >
-                    <TokenImage src={toToken.icon} alt={toToken.symbol} />
-                    <TokenSymbol>{toToken.symbol}</TokenSymbol>
-                    <DropdownIcon open={toDropdownOpen}>
-                      <IoChevronDown />
-                    </DropdownIcon>
-                  </TokenSelect>
-
-                  {toDropdownOpen && (
-                    <DropdownMenu>
-                      {tokens.map((token) => (
-                        <DropdownItem
-                          key={token.symbol}
-                          onClick={() => {
-                            setToToken(token);
-                            setToDropdownOpen(false);
-                          }}
-                        >
-                          <TokenImage src={token.icon} alt={token.symbol} />
-                          <TokenSymbol>{token.symbol}</TokenSymbol>
-                        </DropdownItem>
-                      ))}
-                    </DropdownMenu>
-                  )}
-                </div>
+                <TokenSelect onClick={() => setIsToModalOpen(true)}>
+                  <TokenImage src={toToken.icon} alt={toToken.symbol} />
+                  <TokenSymbol>{toToken.symbol}</TokenSymbol>
+                  <DropdownIcon open={isToModalOpen}>
+                    <IoChevronDown />
+                  </DropdownIcon>
+                </TokenSelect>
                 <EditableInput
                   value={toAmount}
                   onChange={handleToAmountChange}
@@ -264,10 +220,25 @@ const Swap = () => {
             </SwapBox2>
           </BoxGrid>
 
-          <ExchangeRate>1 ETH = 0.099234 BTC ($56,653.80)</ExchangeRate>
+          <ExchangeRate>
+            1 {fromToken.symbol} = 0.099234 {toToken.symbol} ($56,653.80)
+          </ExchangeRate>
 
           <ConnectButton>Connect Wallet</ConnectButton>
         </SwapCard>
+
+        <TokenModal
+          isOpen={isFromModalOpen}
+          onClose={() => setIsFromModalOpen(false)}
+          tokens={tokens}
+          onSelect={handleFromTokenSelect}
+        />
+        <TokenModal
+          isOpen={isToModalOpen}
+          onClose={() => setIsToModalOpen(false)}
+          tokens={tokens}
+          onSelect={handleToTokenSelect}
+        />
       </SwapWrapper>
     </SwapContainer>
   );

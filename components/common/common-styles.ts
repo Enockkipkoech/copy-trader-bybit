@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import styled from "styled-components";
 
 interface ButtonProps {
@@ -44,7 +45,7 @@ export const IconButtons = styled("button")<ButtonProps>(({ theme, sx }) => {
  * @param {ButtonProps} props use sx to pass styles
  * @returns {JSX.Element}
  */
-export const YellowButton = styled("button")<ButtonProps>(({ theme, sx }) => {
+export const YellowButton = styled("button")<ButtonProps>(({ sx }) => {
   const { width, height, fontWeight, fontSize } = sx || {};
   return {
     ...sx,
@@ -86,50 +87,48 @@ interface InputProps {
  * </InputBox>
  */
 
-export const InputBox = styled("div")<InputProps>(
-  ({ theme, sx, isInputValid }) => {
-    const { width, height, borderRadius, backgroundColor } = sx || {};
-    return {
-      ...sx,
-      display: "flex",
-      flexDirection: "row",
-      width: width || "100%", // Fallback for width
-      height: height || "52px", // Fallback for height
-      borderRadius: borderRadius || "10px", // Fallback for borderRadius
-      backgroundColor: backgroundColor || "#222E34", // Fallback for backgroundColor
+export const InputBox = styled("div")<InputProps>(({ sx, isInputValid }) => {
+  const { width, height, borderRadius, backgroundColor } = sx || {};
+  return {
+    ...sx,
+    display: "flex",
+    flexDirection: "row",
+    width: width || "100%", // Fallback for width
+    height: height || "52px", // Fallback for height
+    borderRadius: borderRadius || "10px", // Fallback for borderRadius
+    backgroundColor: backgroundColor || "#222E34", // Fallback for backgroundColor
+    color: "#fff",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "0 20px",
+    gap: "10px",
+    fontFamily: "Inter",
+
+    // Border style for focus-within and validation
+    border: `1px solid ${isInputValid === false ? "red" : "transparent"}`,
+
+    "::placeholder": {
       color: "#fff",
-      justifyContent: "space-between",
-      alignItems: "center",
-      padding: "0 20px",
-      gap: "10px",
-      fontFamily: "Inter",
-
-      // Border style for focus-within and validation
-      border: `1px solid ${isInputValid === false ? "red" : "transparent"}`,
-
-      "::placeholder": {
-        color: "#fff",
-      },
-      "&:focus-within": {
-        border: `1px solid ${isInputValid ? "#D6FC3E" : "red"}`, // Dynamically update based on validation
-      },
-      input: {
-        outline: "none",
-        border: "none",
-        width: "100%",
-        height: "100%",
-        backgroundColor: "transparent",
-        color: "#fff",
-        fontSize: "16px",
-      },
-      svg: {
-        width: "24px",
-        height: "24px",
-      },
-      img: {
-        width: "24px",
-        height: "24px",
-      },
-    };
-  }
-);
+    },
+    "&:focus-within": {
+      border: `1px solid ${isInputValid ? "#D6FC3E" : "red"}`, // Dynamically update based on validation
+    },
+    input: {
+      outline: "none",
+      border: "none",
+      width: "100%",
+      height: "100%",
+      backgroundColor: "transparent",
+      color: "#fff",
+      fontSize: "16px",
+    },
+    svg: {
+      width: "24px",
+      height: "24px",
+    },
+    img: {
+      width: "24px",
+      height: "24px",
+    },
+  };
+});

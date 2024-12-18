@@ -5,4 +5,23 @@
 - main
 - develop
 
-- push to develop branch then create a pull request to merge to main branch for review
+### RECOMMENDATION
+
+- Use `develop` branch for development
+- Use `main` branch for production
+
+### ESLINT RULES AND WARNINGS
+
+Explicitly run the following comands to check for linting errors and warnings
+
+    ```bash
+    npm run lint  ||  yarn lint
+    ```
+
+    or 
+
+    ```bash
+    npm run build  ||  yarn build
+    ```
+
+
