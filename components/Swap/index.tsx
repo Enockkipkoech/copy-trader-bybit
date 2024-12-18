@@ -2,6 +2,7 @@ import React, { useState } from "react";
 // import { useRouter } from "next/router";
 import { TfiExchangeVertical } from "react-icons/tfi";
 import { IoChevronDown } from "react-icons/io5";
+import { useRouter } from "next/router";
 import {
   SwapContainer,
   SwapWrapper,
@@ -67,7 +68,7 @@ const EditableInput: React.FC<EditableInputProps> = ({
 );
 
 const Swap = () => {
-  // const router = useRouter();
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("Swap");
   const [fromToken, setFromToken] = useState<Token>({
     symbol: "ETH",
@@ -145,7 +146,12 @@ const Swap = () => {
               {/* <TokenImage src="/refresh.svg" alt="refresh" />
               <TokenImage src="/add.svg" alt="add" /> */}
               {/* <TokenImage src="/swap.svg" alt="swap" /> */}
-              <TokenImage src="/timer.svg" alt="swap" />
+              <TokenImage
+                src="/timer.svg"
+                alt="swap"
+                onClick={() => router.push("/swap-history")}
+                style={{ cursor: "pointer" }}
+              />
             </IconsGrid>
           </TabsContainer>
 

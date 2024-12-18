@@ -26,9 +26,20 @@ const Profile = () => {
     <>
       <ProfieContainer>
         <ProfileWrapper>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            padding: "0 10px",
+            position: "relative",
+          }}
+        >
           <IconButton2 onClick={() => router.back()}>
             <GoArrowLeft size={22} />
           </IconButton2>
+        </div>
           <ProfileHeader>
             <HeaderGrid>
               <ProfileImage src="/avatar.png" alt="Profile Image" />
@@ -38,7 +49,7 @@ const Profile = () => {
           </ProfileHeader>
           <Grid2>
             <GridHeader>Information</GridHeader>
-            <GridTab>
+            <GridTab onClick={() => router.push("/profile-information")}>
               <GridTabItem>
                 <GridImage src="/profile.png" alt="Profile Icon" />
                 <GridTitle>Personal Info</GridTitle>
