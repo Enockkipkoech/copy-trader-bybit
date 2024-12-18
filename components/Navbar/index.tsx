@@ -13,7 +13,7 @@ const Navbar = () => {
         <IoChevronBackOutline size={22} />
       </IconButtons>
       <div className="right_side">
-        <IconButtons onClick={() => router.push("#notifications")}>
+        <IconButtons onClick={() => router.push("/notifications")}>
           <IoNotificationsOutline size={22} />
         </IconButtons>
         <IconButtons onClick={() => router.push("/profile")}>
