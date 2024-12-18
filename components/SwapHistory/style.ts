@@ -1,0 +1,102 @@
+import styled from "styled-components";
+
+export const Container = styled.div`
+  background-color: #1b262c;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+`;
+
+export const Header = styled.div`
+  margin-bottom: 1.5rem;
+`;
+
+export const Title = styled.h2`
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+`;
+
+export const TabContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+`;
+
+export const TabButton = styled.button`
+  color: white;
+  opacity: 0.8;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    opacity: 1;
+  }
+`;
+
+export const SwapList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+`;
+
+export const SwapItem = styled.div`
+  background-color: #29363d;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #29363d;
+  }
+`;
+
+export const SwapContent = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`;
+
+interface SwapSectionProps {
+  $isTo?: boolean;
+}
+
+export const SwapSection = styled.div<SwapSectionProps>`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: ${(props) => (props.$isTo ? "right" : "left")};
+`;
+
+export const Label = styled.p`
+  color: rgba(255, 255, 255, 0.6);
+  font-family: Inter;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+`;
+
+export const Amount = styled.span`
+  color: #fff;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+`;
+
+export const Value = styled.p`
+  color: var(--White, #fff);
+  font-family: "DM Sans";
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  opacity: 0.6;
+`;
