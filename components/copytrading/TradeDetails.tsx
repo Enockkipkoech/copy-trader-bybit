@@ -5,7 +5,7 @@ import {
   MyTradeDetaiFlexColumn,
   MyTradeDetailsContainer
 } from "./styles";
-import MyTradesModal from "../modals/MyTradesModal";
+import MyTradesModal from "../Modals/MyTradesModal";
 
 const TradeDetails = () => {
   const [showModal, setShowModal] = useState(false);
