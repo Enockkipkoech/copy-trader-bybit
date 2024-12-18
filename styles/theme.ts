@@ -15,6 +15,16 @@ export const lightTheme: DefaultTheme = {
   typography: {
     fontFamily: "Arial, sans-serif",
   },
+  chart: {
+    background: "#29363D",
+    upColor: "#00C805",
+    downColor: "#FF0000",
+    wickUpColor: "#00C805",
+    wickDownColor: "#FF0000",
+    gridLinesColor: "#323E45",
+    takeProfitColor: "#00C805",
+    stopLossColor: "#FF0000",
+  },
 };
 
 export const darkTheme: DefaultTheme = {
@@ -30,5 +40,15 @@ export const darkTheme: DefaultTheme = {
   },
   typography: {
     fontFamily: "Arial, sans-serif",
+  },
+  chart: {
+    background: "#29363D",
+    upColor: "#00C805",
+    downColor: "#FF0000",
+    wickUpColor: "#00C805",
+    wickDownColor: "#FF0000",
+    gridLinesColor: "#323E45",
+    takeProfitColor: "#00C805",
+    stopLossColor: "#FF0000",
   },
 };
