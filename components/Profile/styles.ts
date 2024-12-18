@@ -96,6 +96,7 @@ export const GridTab = styled.div`
   align-items: center;
   justify-content: space-between;
   padding: 15px;
+  cursor: pointer;
 `;
 
 export const GridTabItem = styled.div`
