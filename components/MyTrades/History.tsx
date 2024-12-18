@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   MyTradeContainer,
   TokenIcon
 } from "../common/MyTradesContainer/styles";
+import MyTradesModal from "../modals/MyTradesModal";
+import { useRouter } from "next/router";
 
 interface TradeProps {
   icon: string;
@@ -15,6 +17,8 @@ interface TradeProps {
   status?: string;
 }
 const History = () => {
+  const router = useRouter();
+
   const trades: TradeProps[] = [
     {
       icon: "/mytrades/icon.svg",
@@ -51,7 +55,7 @@ const History = () => {
     <div
       style={{
         display: "flex",
-        gap: "20px",
+        gap: "10px",
         flexDirection: "column",
         width: "100%"
       }}
@@ -131,25 +135,53 @@ const History = () => {
           >
             <div
               style={{
-                width: "47px",
-                height: "23px",
-                background:
-                  trade.status === "Buy"
-                    ? "rgba(40, 164, 112, 0.15)"
-                    : "rgba(252, 66, 74, 0.15)",
-                padding: "5px 12px",
-                borderRadius: "6px",
-                color: trade.status === "Buy" ? "#28A470" : "#FC424A",
-                fontWeight: 500,
-                fontSize: "11px",
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer"
+                gap: "15px"
               }}
             >
-              {trade.status}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  // padding: "5px 12px",
+                  // background: "#303F47",
+                  // borderRadius: "6px",
+                  textTransform: "capitalize",
+                  maxWidth: "50px",
+                  // borderRadius: "6px",
+                  whiteSpace: "nowrap",
+                  textOverflow: "ellipsis",
+                  overflow: "hidden",
+                  fontSize: "11px",
+                  color: "#A7ABAD",
+                  fontWeight: 700
+                }}
+              >
+                Hilary Don
+              </div>
+              <div
+                style={{
+                  width: "47px",
+                  height: "23px",
+                  background:
+                    trade.status === "Buy"
+                      ? "rgba(40, 164, 112, 0.15)"
+                      : "rgba(252, 66, 74, 0.15)",
+                  padding: "5px 12px",
+                  borderRadius: "6px",
+                  color: trade.status === "Buy" ? "#28A470" : "#FC424A",
+                  fontWeight: 500,
+                  fontSize: "11px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer"
+                }}
+              >
+                {trade.status}
+              </div>
             </div>
+
             <div
               style={{
                 gap: "3px",
