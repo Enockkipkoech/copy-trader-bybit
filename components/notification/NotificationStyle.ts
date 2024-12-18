@@ -49,3 +49,66 @@ export const TabBtnStyle = styled.button<{ $isChecked?: boolean }>`
   border: none;
   cursor: pointer;
 `;
+
+export const NotificationItemContainer = styled.div`
+  font-family: "DM Sans";
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  h4 {
+    color: #ffffff40;
+  }
+`;
+
+export const NotificationCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  gap: 10px;
+  cursor: pointer;
+  p {
+    font-size: 14px;
+    color: #8b9199;
+  }
+`;
+
+export const NotificationCardTitleWrapper = styled.div<{ $isRead?: boolean }>`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  h5 {
+    position: relative;
+    padding-left: 20px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+    &:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: ${(props) => (props.$isRead ? "#8b9199" : "#177dff")};
+    }
+  }
+  p {
+    color: #8b9199;
+    font-size: 12px;
+    font-weight: 700;
+  }
+`;
+
+export const SingleNotificationContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  p {
+    color: #8b9199;
+    font-size: 14px;
+  }
+`;

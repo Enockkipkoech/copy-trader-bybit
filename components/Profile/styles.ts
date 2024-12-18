@@ -104,6 +104,16 @@ export const GridTabItem = styled.div`
   align-items: center;
   justify-content: center;
   gap: 10px;
+  
+`;
+
+export const GridTabItem2 = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 10px;
+  height: auto;
 `;
 
 export const GridImage = styled.img`
@@ -120,9 +130,37 @@ export const GridTitle = styled.div`
   line-height: normal;
 `;
 
+export const GridTitle2 = styled.div`
+  color: #8f94a3;
+  font-feature-settings: "liga" off, "clig" off;
+  font-family: Inter;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+`;
+
+export const SubTitle2 = styled.div`
+  color: #fff;
+  font-feature-settings: "liga" off, "clig" off;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.4px;
+`;
+
+interface IconButtonProps {
+  position?: string;
+  left?: string;
+  right?: string;
+  top?: string;
+}
+
 export const IconButton2 = styled.button`
-  position: absolute;
-  left: 30px;
+  position: relative;
+  left: -30px;
   top: 20px;
   background: #222e34;
   border: none;
@@ -135,4 +173,42 @@ export const IconButton2 = styled.button`
   align-items: center;
   justify-content: center;
   padding: 0;
+`;
+
+export const IconButton3 = styled.button<IconButtonProps>`
+  background: #222e34;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: ${(props) => props.position || "relative"};
+  left: ${(props) => props.left || "auto"};
+  right: ${(props) => props.right || "auto"};
+  top: ${(props) => props.top || "auto"};
+`;
+
+export const SaveButton = styled.button`
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  background: #d6fc3e;
+  color: #131316;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  font-family: "DM Sans";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
 `;
