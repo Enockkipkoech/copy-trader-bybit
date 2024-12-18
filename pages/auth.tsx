@@ -13,6 +13,11 @@ import {
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { MdOutlineEmail } from "react-icons/md";
 import { useRouter } from "next/router";
+import { useMutation } from "@apollo/client";
+import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
+import Loader from "@/components/common/Loader";
+import Cookies from "js-cookie";
+import toast from "react-hot-toast";
 
 const Auth = () => {
   const router = useRouter();
@@ -21,6 +26,14 @@ const Auth = () => {
   const [isOtpSend, setIsOtpSend] = useState(false);
   const [OtpValue, setOtpValue] = useState("");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  const [authUser, { loading: authUserLoading, error: authUserError }] =
+    useMutation(AUTH_USER_QUERY);
+
+  const [
+    authVerifyOtp,
+    { loading: authVerifyOtpLoading, error: authVerifyError },
+  ] = useMutation(AUTH_VERIFY_QUERY);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setEmailPhoneValue(e.target.value);
@@ -44,6 +57,7 @@ const Auth = () => {
     setOtpValue(newValueArray.join(""));
   };
 
+  // enable backspace to move to previous input
   const handleOtpKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
     index: number
@@ -53,33 +67,66 @@ const Auth = () => {
     }
   };
 
-  const handleOtpSend = () => {
-    setIsOtpSend(true); // Set OTP sent state
-  };
-
-  const handleAuth = (e: React.FormEvent<HTMLFormElement>): void => {
+  // Handle authentication with email or phone number
+  const handleAuth = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const pattern =
-      /^(?:\+254|254|0)(?:(7[0-9]{8})|(11[0-9]{7})|(3[0-9]{8})|(5[0-6][0-9]{7})|(8[0-9]{8})|(6[34][0-9]{7})|(7[0-6][0-9]{7}))$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
-    const valid = pattern.test(emailPhoneValue);
-    setIsValid(valid);
+    try {
+      const pattern =
+        /^(?:\+254|254|0)(?:(7[0-9]{8})|(11[0-9]{7})|(3[0-9]{8})|(5[0-6][0-9]{7})|(8[0-9]{8})|(6[34][0-9]{7})|(7[0-6][0-9]{7}))$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
+      const valid = pattern.test(emailPhoneValue);
+      setIsValid(valid);
+      if (!valid) return;
 
-    if (valid) {
-      handleOtpSend();
-      console.log("OTP sent to:", emailPhoneValue);
-    } else {
-      console.error("Invalid input: Form not submitted.");
+      const { data } = await authUser({
+        variables: { data: { phone: emailPhoneValue } },
+      });
+
+      console.log("Response:", data.authUser);
+      if (data.authUser.status === "success") {
+        setIsOtpSend(true); // Set OTP sent state
+      } else {
+        // console.error("Error occurred:", data.authUser.message);
+        console.log("Error:", authUserError);
+      }
+    } catch (error) {
+      console.error("Error occurred:", error);
     }
   };
 
-  const handleOtpSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  const handleVerifyOtp = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (OtpValue.length === 6) {
-      // Validate OTP here (e.g., by sending to the backend)
-      console.log("OTP submitted:", OtpValue);
-      router.push("/home"); // Proceed after successful OTP verification
-    } else {
-      console.error("OTP is incomplete.");
+    try {
+      if (OtpValue.length !== 6) {
+        console.error("Invalid OTP length");
+        return;
+      }
+
+      const { data } = await authVerifyOtp({
+        variables: {
+          where: {
+            token: OtpValue,
+            phone: emailPhoneValue,
+          },
+        },
+      });
+      console.log("Response:", data.authVerify);
+
+      if (data.authVerify.status === "success") {
+        Cookies.set("token", data.authVerify.token, { expires: 1 }); // Expires in 1 day
+        localStorage.setItem("token", data.authVerify.token);
+        toast.success("Successfully logged in");
+        // Redirect to home page
+        router.push("/home");
+      } else {
+        console.log("Error:", authVerifyError);
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log("Error occurred:", error.message);
+        toast.error(error.message || "An error occurred, please try again");
+      } else {
+        console.log("An unknown error occurred");
+      }
     }
   };
 
@@ -109,10 +156,10 @@ const Auth = () => {
       >
         <TypoGetStarted>Let’s Get Started</TypoGetStarted>
         {isOtpSend ? (
-          <form onSubmit={handleOtpSubmit}>
+          <form onSubmit={handleVerifyOtp}>
             <OtpWrapper>
               <p style={{ marginTop: "10px" }}>
-                A 6-digit OTP code has been sent to&nbsp;{emailPhoneValue}
+                A 6-digit OTP code has been sent to&nbsp;{emailPhoneValue},
                 &nbsp;Enter the code to continue.
               </p>
               <p style={{ marginTop: "24px" }}>Enter OTP</p>
@@ -138,7 +185,11 @@ const Auth = () => {
                 $sx={{ width: "100%", marginTop: "24px" }}
                 type="submit"
               >
-                Verify
+                {authVerifyOtpLoading ? (
+                  <Loader loaderMsg="verifying..." />
+                ) : (
+                  "Verify"
+                )}
               </YellowButton>
               <div
                 style={{
@@ -166,7 +217,7 @@ const Auth = () => {
               />
             </InputBox>
             <YellowButton $sx={{ width: "100%" }} type="submit">
-              Continue
+              {authUserLoading ? <Loader loaderMsg="loading..." /> : "Continue"}
             </YellowButton>
           </form>
         )}

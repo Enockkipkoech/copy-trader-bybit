@@ -32,7 +32,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const router = useRouter();
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { loading, data } = useQuery(GET_CURRENT_USER_QUERY);
+  const { loading, data, refetch } = useQuery(GET_CURRENT_USER_QUERY);
 
   useEffect(() => {
     if (data) {
@@ -43,6 +43,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setIsAuthenticated(false);
     }
   }, [data, router]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetch();
+    }, 5 * 1000); // Refetch every 5 sec
+    return () => clearInterval(interval); // Cleanup on component unmount
+  }, [refetch]);
 
   return (
     <AuthContext.Provider value={{ user, isAuthenticated }}>

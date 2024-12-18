@@ -7,7 +7,8 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated , user} = useAuth();
+  console.log(isAuthenticated, user);
   const router = useRouter();
   const excludedRoutes = ["/", "/auth"]; // Routes that don't need protection
 
