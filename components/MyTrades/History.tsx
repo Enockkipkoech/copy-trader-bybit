@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   MyTradeContainer,
   TokenIcon
 } from "../common/MyTradesContainer/styles";
-import MyTradesModal from "../modals/MyTradesModal";
 import { useRouter } from "next/router";
 
 interface TradeProps {

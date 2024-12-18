@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const MyTradeDetailsContainer = styled("div")(({ theme }) => ({
+export const MyTradeDetailsContainer = styled("div")(({}) => ({
   display: "flex",
   gap: "16px",
   flexDirection: "column",
@@ -36,14 +36,14 @@ export const MyTradeDetailsContainer = styled("div")(({ theme }) => ({
   }
 }));
 
-export const MyTradeDetaiFlex = styled("div")(({ theme }) => ({
+export const MyTradeDetaiFlex = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "row",
   width: "100%",
   justifyContent: "space-between",
   alignItems: "center"
 }));
-export const MyTradeDetaiFlexColumn = styled("div")(({ theme }) => ({
+export const MyTradeDetaiFlexColumn = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   width: "100%",

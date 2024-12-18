@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const MyTradesModalWrapper = styled("div")(({ theme }) => ({
+export const MyTradesModalWrapper = styled("div")(({}) => ({
   position: "fixed",
   top: 0,
   left: 0,
@@ -10,7 +10,7 @@ export const MyTradesModalWrapper = styled("div")(({ theme }) => ({
   zIndex: 999
 }));
 
-export const MyTradesModalContainer = styled("div")(({ theme }) => ({
+export const MyTradesModalContainer = styled("div")(({}) => ({
   position: "fixed",
   background: "#18181C",
   borderRadius: "16px",
@@ -26,7 +26,7 @@ export const MyTradesModalContainer = styled("div")(({ theme }) => ({
   boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.25)"
 }));
 
-export const SharePnlWrapper = styled("div")(({ theme }) => ({
+export const SharePnlWrapper = styled("div")(({}) => ({
   display: "flex",
   alignItems: "center",
   width: "100%",
@@ -46,7 +46,7 @@ export const SharePnlWrapper = styled("div")(({ theme }) => ({
   }
 }));
 
-export const ImageContainter = styled("div")(({ theme }) => ({
+export const ImageContainter = styled("div")(({}) => ({
   display: "flex",
   width: "100%",
   height: "auto",
