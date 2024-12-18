@@ -13,9 +13,12 @@ export const Header = styled.div`
 `;
 
 export const Title = styled.h2`
-  color: white;
-  font-size: 1.25rem;
-  font-weight: 600;
+  color: #fff;
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
   margin-bottom: 1rem;
 `;
 
