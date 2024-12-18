@@ -1,12 +1,12 @@
 // components/Wallet/index.tsx
-import { IoChevronBackOutline, IoEyeOutline, IoNotificationsOutline } from "react-icons/io5";
-import { HiMinus, HiOutlineUser, HiPlus } from "react-icons/hi";
-import { ActionButton, ActionButtons, ActionLabel, BalanceAmount, BalanceLabel, BalanceSection, HeaderContainer, HeaderRight, IconButton, IconCircle, PageContainer, WalletContainer } from './styles';
+import { IoEyeOutline } from "react-icons/io5";
+import { HiMinus, HiPlus } from "react-icons/hi";
+import { ActionButton, ActionButtons, ActionLabel, BalanceAmount, BalanceLabel, BalanceSection, IconCircle, PageContainer, WalletContainer } from './styles';
 import { HiArrowsUpDown } from "react-icons/hi2";
-import { useRouter } from 'next/router';
+// import { useRouter } from 'next/router';
 
 const Wallet = () => {
-  const router = useRouter();
+  // const router = useRouter();
   return (
     <PageContainer>
       <WalletContainer>

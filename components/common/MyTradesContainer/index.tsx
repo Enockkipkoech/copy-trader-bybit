@@ -11,13 +11,13 @@ interface TradeProps {
   percentage: number;
 }
 const index: React.FC<TradeProps> = ({
-  icon,
-  tokenName,
-  leverage,
-  token,
-  amount,
-  income,
-  percentage
+  // icon,
+  // tokenName,
+  // leverage,
+  // token,
+  // amount,
+  // income,
+  // percentage
 }) => {
   return <MyTradeContainer>index</MyTradeContainer>;
 };

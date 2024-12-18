@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import { TfiExchangeVertical } from "react-icons/tfi";
 import { IoChevronDown } from "react-icons/io5";
 import {
@@ -67,7 +67,7 @@ const EditableInput: React.FC<EditableInputProps> = ({
 );
 
 const Swap = () => {
-  const router = useRouter();
+  // const router = useRouter();
   const [activeTab, setActiveTab] = useState("Swap");
   const [fromToken, setFromToken] = useState<Token>({
     symbol: "ETH",
