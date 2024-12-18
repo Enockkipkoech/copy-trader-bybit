@@ -7,7 +7,7 @@ export const ProfieContainer = styled.div`
   justify-content: center;
   background: #1b262c;
   width: 100%;
-  height: 100vh;
+  height: 91vh;
   padding-top: 20px;
 `;
 
