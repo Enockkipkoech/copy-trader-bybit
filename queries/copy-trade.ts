@@ -98,7 +98,7 @@ export interface ICopyTrade {
 }
 
 export interface IShiller {
-  maxDrawdown30days: any;
+  maxDrawdown30days: string;
   id?: string;
   name?: string;
   tradeCount?: string;
@@ -292,8 +292,8 @@ export const MYTRADES_QUERY = gql`
 `;
 
 export const COPYTRADESINFO_QUERY = gql`
-  query TradeInformation {
-    tradeInformation {
+  query TradeInformation($where: TradeInformationWhereInput) {
+    tradeInformation(where: $where) {
       id
       unrealizedProfit
       realizedProfit
@@ -301,6 +301,7 @@ export const COPYTRADESINFO_QUERY = gql`
       avgExitPrice
       avgEntryPrice
       status
+      bybitOrderId
       copyTrades {
         id
         status
@@ -308,13 +309,21 @@ export const COPYTRADESINFO_QUERY = gql`
         closedPnl
         amount
         userId
+        leverage
+        image
+        shiller {
+          name
+        }
       }
       trade {
         token
         entryPrice
+        tokenImage
       }
       createdAt
       updatedAt
+      stopLoss
+      takeProfit
     }
   }
 `;

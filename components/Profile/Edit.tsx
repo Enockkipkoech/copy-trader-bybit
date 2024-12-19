@@ -1,13 +1,17 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { GoArrowLeft } from "react-icons/go";
 import { FiEdit2 } from "react-icons/fi";
 import { useRouter } from "next/router";
+import { useMutation, useQuery } from "@apollo/client";
+import { GET_CURRENT_USER_QUERY, UPDATE_USER_QUERY } from "@/queries/auth";
+import Image from "next/image";
+import toast from "react-hot-toast";
+import styled from "styled-components";
 import {
   ProfieContainer,
   ProfileWrapper,
   ProfileHeader,
   HeaderGrid,
-  ProfileImage,
   ProfileName,
   ProfileName2,
   Grid2,
@@ -20,73 +24,234 @@ import {
   IconButton3,
 } from "./styles";
 
+const AVATARS = [
+  "/Avatar.svg",
+  "/Avatar2.svg",
+  "/Avatar3.svg",
+  "/Avatar4.svg",
+
+  "/Avatar6.svg",
+];
+
+const AvatarPopover = styled.div`
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  z-index: 1000;
+  width: max-content;
+  min-width: 200px;
+  border: 1px solid #eee;
+`;
+
+const AvatarOption = styled.div`
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+  padding: 4px;
+  
+  &:hover {
+    transform: scale(1.1);
+    background: #f5f5f5;
+  }
+
+  img {
+    border-radius: 50%;
+  }
+`;
+
+const AvatarWrapper = styled.div`
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  
+  &:hover {
+    border-color: #007bff;
+  }
+  
+  &:hover::after {
+    content: "Change Avatar";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 12px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+`;
+
 type EditingState = {
-  name: boolean;
+  firstName: boolean;
+  lastName: boolean;
   email: boolean;
   phone: boolean;
+  username: boolean;
 };
 
 type FormData = {
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
   phone: string;
+  username: string;
+  photo: string;
 };
 
-type FieldName = keyof FormData;
+type EditableFieldName = keyof EditingState;
+
+const DEFAULT_AVATAR = "/avatarC.svg";
+
+const getValidImageUrl = (url: string | null | undefined): string => {
+  if (!url) return DEFAULT_AVATAR;
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  if (url.startsWith("/")) return url;
+  return `/${url}`;
+};
 
 const Edit = () => {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const [showAvatarSelector, setShowAvatarSelector] = useState(false);
+  const avatarPopoverRef = useRef<HTMLDivElement>(null);
+  const avatarWrapperRef = useRef<HTMLDivElement>(null);
+
+  const { data: userData, loading: userLoading } = useQuery(GET_CURRENT_USER_QUERY, {
+    fetchPolicy: "network-only",
+  });
+
+  const [updateProfile, { loading: updateLoading }] = useMutation(UPDATE_USER_QUERY, {
+    onCompleted: () => {
+      toast.success("Profile updated successfully!");
+      router.push("/profile-information");
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to update profile");
+      setIsSubmitting(false);
+    },
+  });
 
   const [isEditing, setIsEditing] = useState<EditingState>({
-    name: false,
+    firstName: false,
+    lastName: false,
     email: false,
     phone: false,
+    username: false,
   });
 
   const [formData, setFormData] = useState<FormData>({
-    name: "James Juma",
-    email: "johndoe@example.com",
-    phone: "+254 123 456",
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    username: "",
+    photo: "",
   });
 
-  const handleChange = (field: FieldName, value: string) => {
+  useEffect(() => {
+    if (userData?.currentUser) {
+      setFormData({
+        firstName: userData.currentUser.firstName || "",
+        lastName: userData.currentUser.lastName || "",
+        email: userData.currentUser.email || "",
+        phone: userData.currentUser.phone || "",
+        username: userData.currentUser.username || "",
+        photo: userData.currentUser.photo || "",
+      });
+    }
+  }, [userData]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        avatarPopoverRef.current &&
+        avatarWrapperRef.current &&
+        !avatarPopoverRef.current.contains(event.target as Node) &&
+        !avatarWrapperRef.current.contains(event.target as Node)
+      ) {
+        setShowAvatarSelector(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleChange = (field: keyof Omit<FormData, 'photo'>, value: string) => {
     setFormData((prev) => ({
       ...prev,
       [field]: value,
     }));
   };
 
-  const toggleEdit = (field: FieldName) => {
+  const toggleEdit = (field: EditableFieldName) => {
     setIsEditing((prev) => ({
       ...prev,
       [field]: !prev[field],
     }));
   };
 
+  const handleAvatarSelect = (avatar: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      photo: avatar,
+    }));
+    setShowAvatarSelector(false);
+    setImageError(false);
+  };
+
   const handleSave = async () => {
-    if (isSubmitting) return;
+    if (isSubmitting || updateLoading) return;
 
     try {
       setIsSubmitting(true);
 
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      console.log("Saving user data:", formData);
-
-      setIsEditing({
-        name: false,
-        email: false,
-        phone: false,
+      await updateProfile({
+        variables: {
+          input: {
+            firstName: formData.firstName,
+            lastName: formData.lastName,
+            email: formData.email,
+            phone: formData.phone,
+            username: formData.username,
+            photo: formData.photo,
+          },
+        },
+        refetchQueries: [{ query: GET_CURRENT_USER_QUERY }],
       });
-
-      router.push("/profile-information");
     } catch (error) {
       console.error("Error saving profile:", error);
+      toast.error("Failed to update profile");
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  const handleImageError = () => {
+    setImageError(true);
+  };
+
+  if (userLoading) {
+    return <div>Loading...</div>;
+  }
+
+  const profileImageSrc = imageError || !formData.photo
+    ? DEFAULT_AVATAR
+    : getValidImageUrl(formData.photo);
 
   return (
     <ProfieContainer>
@@ -108,9 +273,41 @@ const Edit = () => {
 
         <ProfileHeader>
           <HeaderGrid>
-            <ProfileImage src="/avatar.png" alt="Profile Image" />
-            <ProfileName>James Juma</ProfileName>
-            <ProfileName2>@degen1</ProfileName2>
+            <div style={{ position: 'relative' }}>
+              <AvatarWrapper 
+                ref={avatarWrapperRef}
+                onClick={() => setShowAvatarSelector(!showAvatarSelector)}
+              >
+                <Image
+                  src={profileImageSrc}
+                  alt="Profile Image"
+                  layout="fill"
+                  objectFit="cover"
+                  onError={handleImageError}
+                  priority
+                />
+              </AvatarWrapper>
+              {showAvatarSelector && (
+                <AvatarPopover ref={avatarPopoverRef}>
+                  {AVATARS.map((avatar, index) => (
+                    <AvatarOption 
+                      key={index} 
+                      onClick={() => handleAvatarSelect(avatar)}
+                    >
+                      <Image
+                        src={avatar}
+                        alt={`Avatar ${index + 1}`}
+                        width={50}
+                        height={50}
+                        objectFit="cover"
+                      />
+                    </AvatarOption>
+                  ))}
+                </AvatarPopover>
+              )}
+            </div>
+            <ProfileName>{`${formData.firstName} ${formData.lastName}`}</ProfileName>
+            <ProfileName2>{formData.username}</ProfileName2>
           </HeaderGrid>
         </ProfileHeader>
 
@@ -119,12 +316,12 @@ const Edit = () => {
 
           <GridTab>
             <GridTabItem2>
-              <GridTitle2>Name</GridTitle2>
-              {isEditing.name ? (
+              <GridTitle2>First Name</GridTitle2>
+              {isEditing.firstName ? (
                 <input
                   type="text"
-                  value={formData.name}
-                  onChange={(e) => handleChange("name", e.target.value)}
+                  value={formData.firstName}
+                  onChange={(e) => handleChange("firstName", e.target.value)}
                   style={{
                     padding: "8px",
                     border: "1px solid #ccc",
@@ -134,11 +331,38 @@ const Edit = () => {
                   }}
                 />
               ) : (
-                <SubTitle2>{formData.name}</SubTitle2>
+                <SubTitle2>{formData.firstName}</SubTitle2>
               )}
             </GridTabItem2>
             <div>
-              <IconButton3 onClick={() => toggleEdit("name")}>
+              <IconButton3 onClick={() => toggleEdit("firstName")}>
+                <FiEdit2 size={13} fill="#8F94A3" />
+              </IconButton3>
+            </div>
+          </GridTab>
+
+          <GridTab>
+            <GridTabItem2>
+              <GridTitle2>Last Name</GridTitle2>
+              {isEditing.lastName ? (
+                <input
+                  type="text"
+                  value={formData.lastName}
+                  onChange={(e) => handleChange("lastName", e.target.value)}
+                  style={{
+                    padding: "8px",
+                    border: "1px solid #ccc",
+                    borderRadius: "4px",
+                    fontSize: "14px",
+                    width: "100%",
+                  }}
+                />
+              ) : (
+                <SubTitle2>{formData.lastName}</SubTitle2>
+              )}
+            </GridTabItem2>
+            <div>
+              <IconButton3 onClick={() => toggleEdit("lastName")}>
                 <FiEdit2 size={13} fill="#8F94A3" />
               </IconButton3>
             </div>
@@ -198,15 +422,42 @@ const Edit = () => {
             </div>
           </GridTab>
 
+          <GridTab>
+            <GridTabItem2>
+              <GridTitle2>Username</GridTitle2>
+              {isEditing.username ? (
+                <input
+                  type="text"
+                  value={formData.username}
+                  onChange={(e) => handleChange("username", e.target.value)}
+                  style={{
+                    padding: "8px",
+                    border: "1px solid #ccc",
+                    borderRadius: "4px",
+                    fontSize: "14px",
+                    width: "100%",
+                  }}
+                />
+              ) : (
+                <SubTitle2>{formData.username}</SubTitle2>
+              )}
+            </GridTabItem2>
+            <div>
+              <IconButton3 onClick={() => toggleEdit("username")}>
+                <FiEdit2 size={13} fill="#8F94A3" />
+              </IconButton3>
+            </div>
+          </GridTab>
+
           <SaveButton
             onClick={handleSave}
-            disabled={isSubmitting}
+            disabled={isSubmitting || updateLoading}
             style={{
-              cursor: isSubmitting ? "not-allowed" : "pointer",
-              opacity: isSubmitting ? 0.7 : 1,
+              cursor: isSubmitting || updateLoading ? "not-allowed" : "pointer",
+              opacity: isSubmitting || updateLoading ? 0.7 : 1,
             }}
           >
-            {isSubmitting ? "Submitting..." : "Save"}
+            {isSubmitting || updateLoading ? "Saving..." : "Save"}
           </SaveButton>
         </Grid2>
       </ProfileWrapper>
