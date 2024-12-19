@@ -240,7 +240,7 @@ const OngoingTrades = () => {
     <OngoingTradesContainer>
       <div>
         <div role="button" className="trader_details">
-          <img src="" alt="" />
+          <img src="/star-img.svg" alt="" />
           <article className="name_bio">
             <h3 className="name">Trader Name</h3>
             <p className="bio">Trader</p>
@@ -262,7 +262,7 @@ const OngoingTrades = () => {
 
 export default OngoingTrades;
 
-//dummy data
+//dummy data //TODO: Remove this and fetch data from the server
 const data: ICandlestickData[] = [
   {
     timestamp: "1734499440000",
