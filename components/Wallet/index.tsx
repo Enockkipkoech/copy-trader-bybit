@@ -1,12 +1,18 @@
 // components/Wallet/index.tsx
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-import { ActionButton, ActionButtons, ActionLabel, BalanceAmount, BalanceLabel, BalanceSection, IconCircle, PageContainer, WalletContainer } from './styles';
-import { HiArrowsUpDown } from "react-icons/hi2";
+import { ActionButton, ActionButtons, ActionLabel, BalanceAmount, BalanceChange, BalanceLabel, BalanceSection, IconCircle, PageContainer, PercentageWrapper, WalletContainer } from './styles';
+import { HiArrowDownRight, HiArrowsUpDown, HiArrowUpRight,  } from "react-icons/hi2";
+import ReferRewards from "../ReferRewards/ReferRewards";
+import Transactions from "../Transactions";
 // import { useRouter } from 'next/router';
 
 const Wallet = () => {
   // const router = useRouter();
+
+  const percentageChange = 11.3;
+  const isPositive = percentageChange >= 0;
+
   return (
     <PageContainer>
       <WalletContainer>
@@ -15,7 +21,19 @@ const Wallet = () => {
             Total balance <IoEyeOutline size={20} />
           </BalanceLabel>
           <BalanceAmount>$344.50</BalanceAmount>
-
+          <BalanceChange>
+          <PercentageWrapper isPositive={isPositive}>
+              {isPositive ? (
+                <HiArrowUpRight size={14} strokeWidth={2.5} />
+              ) : (
+                <HiArrowDownRight size={14} strokeWidth={2.5} />
+              )}
+              {Math.abs(percentageChange)}%
+            </PercentageWrapper>
+            <span className="text">
+              {isPositive ? 'up' : 'down'} this month
+            </span>
+          </BalanceChange>
           <ActionButtons>
             <ActionButton>
               <IconCircle>
@@ -46,6 +64,8 @@ const Wallet = () => {
             </ActionButton>
           </ActionButtons>
         </BalanceSection>
+        <ReferRewards/>
+        <Transactions />
       </WalletContainer>
     </PageContainer>
   );
