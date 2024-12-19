@@ -1,17 +1,32 @@
-// components/Wallet/index.tsx
+import { useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-import { ActionButton, ActionButtons, ActionLabel, BalanceAmount, BalanceChange, BalanceLabel, BalanceSection, IconCircle, PageContainer, PercentageWrapper, WalletContainer } from './styles';
-import { HiArrowDownRight, HiArrowsUpDown, HiArrowUpRight,  } from "react-icons/hi2";
+import { 
+  ActionButton, 
+  ActionButtons, 
+  ActionLabel, 
+  BalanceAmount, 
+  BalanceChange, 
+  BalanceLabel, 
+  BalanceSection, 
+  IconCircle, 
+  PageContainer, 
+  PercentageWrapper, 
+  WalletContainer 
+} from './styles';
+import { HiArrowDownRight, HiArrowsUpDown, HiArrowUpRight } from "react-icons/hi2";
 import ReferRewards from "../ReferRewards/ReferRewards";
 import Transactions from "../Transactions";
-// import { useRouter } from 'next/router';
+import DepositModal from "../Modals/DepositModal";
 
 const Wallet = () => {
-  // const router = useRouter();
-
+  const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
   const percentageChange = 11.3;
   const isPositive = percentageChange >= 0;
+
+  const handleDeposit = () => {
+    setIsDepositModalOpen(true);
+  };
 
   return (
     <PageContainer>
@@ -22,7 +37,7 @@ const Wallet = () => {
           </BalanceLabel>
           <BalanceAmount>$344.50</BalanceAmount>
           <BalanceChange>
-          <PercentageWrapper isPositive={isPositive}>
+            <PercentageWrapper isPositive={isPositive}>
               {isPositive ? (
                 <HiArrowUpRight size={14} strokeWidth={2.5} />
               ) : (
@@ -35,27 +50,24 @@ const Wallet = () => {
             </span>
           </BalanceChange>
           <ActionButtons>
-            <ActionButton>
+            <ActionButton onClick={handleDeposit}>
               <IconCircle>
                 <HiPlus size={24} />
               </IconCircle>
               <ActionLabel>Deposit</ActionLabel>
             </ActionButton>
-
             <ActionButton>
               <IconCircle>
                 <HiMinus size={24} />
               </IconCircle>
               <ActionLabel>Withdraw</ActionLabel>
             </ActionButton>
-
             <ActionButton>
               <IconCircle>
                 <HiArrowsUpDown size={24} />
               </IconCircle>
               <ActionLabel>Swap</ActionLabel>
             </ActionButton>
-
             <ActionButton>
               <IconCircle>
                 <HiArrowsUpDown size={24} />
@@ -66,6 +78,10 @@ const Wallet = () => {
         </BalanceSection>
         <ReferRewards/>
         <Transactions />
+        <DepositModal 
+          isOpen={isDepositModalOpen} 
+          onClose={() => setIsDepositModalOpen(false)} 
+        />
       </WalletContainer>
     </PageContainer>
   );
