@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { HomeContainer } from "@/components/HomePage/styles";
 import ClosedTrades from "@/components/MyTrades/ClosedTrades";
 import Layout from "@/components/Layout";
 import OngoingTrades from "@/components/MyTrades/OngoingTrades";
 import { useTheme } from "styled-components";
+import { HomeContainer } from "@/components/copytrading/styles";
 
 const MyTrades = () => {
   const theme = useTheme();
@@ -18,8 +18,8 @@ const MyTrades = () => {
     width: "100%",
     position: "sticky",
     top: "-20px",
-    gap:"10px",
-    backgroundColor: theme.colors.background,
+    gap: "10px",
+    backgroundColor: theme.colors.background
   };
 
   const titleStyle: React.CSSProperties = {
@@ -27,7 +27,7 @@ const MyTrades = () => {
     fontWeight: 700,
     color: "#fff",
     textAlign: "left",
-    width: "100%",
+    width: "100%"
   };
 
   const tabsContainerStyle: React.CSSProperties = {
@@ -36,7 +36,7 @@ const MyTrades = () => {
     gap: "1rem",
     alignItems: "flex-start",
     justifyContent: "flex-start",
-    width: "100%",
+    width: "100%"
   };
 
   const tabStyle = (isActive: boolean): React.CSSProperties => ({
@@ -47,13 +47,13 @@ const MyTrades = () => {
     borderRadius: "6px",
     padding: "5px 10px",
     cursor: "pointer",
-    gap: "5px",
+    gap: "5px"
   });
 
   const tabTextStyle = (isActive: boolean): React.CSSProperties => ({
     color: isActive ? "#ffffff" : "#fff",
     fontWeight: 400,
-    fontSize: "12px",
+    fontSize: "12px"
   });
 
   return (

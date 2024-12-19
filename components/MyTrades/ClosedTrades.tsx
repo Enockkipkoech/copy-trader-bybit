@@ -4,6 +4,9 @@ import {
   TokenIcon
 } from "../common/MyTradesContainer/styles";
 import { useRouter } from "next/router";
+// import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+// import { useQuery } from "@apollo/client";
+// import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
 
 interface ClosedTradesProps {
   icon: string;
@@ -22,6 +25,46 @@ interface ClosedTradesProps {
 }
 const ClosedTrades = () => {
   const router = useRouter();
+
+  // const { data: currentUserData } = useQuery(GET_CURRENT_USER_QUERY);
+
+  // const {
+  //   data: closedSalesData
+  //   refetch: refetchclosedSalesData,
+  //   loading: loadingclosedSalesData,
+  //   error: closedSalesDataErrors
+  // } = useQuery(COPYTRADESINFO_QUERY, {
+  //   variables: {}
+  // });
+
+  // const userId = currentUserData?.currentUser?.id || null;
+
+  // const closedTradesInformation = closedSalesData?.tradeInformation || [];
+
+  // Filter trades with non-empty copyTrades
+  // interface CopyTrade {
+  //   userId: string;
+  //   status: string;
+  // }
+
+  // interface TradeInformation {
+  //   copyTrades: CopyTrade[];
+  //   createdAt: string;
+  // }
+
+  // const filteredTrades: TradeInformation[] = closedTradesInformation
+  //   .filter(
+  //     (trade: TradeInformation) =>
+  //       trade.copyTrades &&
+  //       trade.copyTrades.some(
+  //         (copyTrade: CopyTrade) =>
+  //           copyTrade.userId === userId && copyTrade.status === "Completed"
+  //       )
+  //   )
+  //   .sort(
+  //     (a: TradeInformation, b: TradeInformation) =>
+  //       new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  //   );
 
   const trades: ClosedTradesProps[] = [
     {
