@@ -27,6 +27,12 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
     color: "#8B9199",
   },
 
+  ".auth-resend-container": {
+    marginTop: "24px",
+    display: "flex",
+    alignItems: "baseline",
+  },
+
   ".resendBtnAstext": {
     fontFamily: "DM Sans",
     fontSize: "16px",
@@ -37,16 +43,21 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
     "@media (min-width: 600px)": {
       cursor: "pointer",
     },
-
     "&:hover": {
       textDecoration: "underline",
     },
-
     "&:active": {
       color: `${theme.colors.primary}99`,
     },
   },
-
+  ".enabled": {
+    cursor: "pointer",
+  },
+  ".disabled": {
+    cursor: "not-allowed",
+    color: `${theme.colors.primary}99`,
+    textDecoration: "none !important",
+  },
   "@media (min-width: 600px)": {
     width: "400px",
   },
@@ -106,7 +117,7 @@ export const OtpInputBox = styled("div")(({ theme }) => ({
       outline: "none",
       border: `1px solid ${theme.colors.primary}`,
     },
-    //styles to remove the spinner buttons 
+    //styles to remove the spinner buttons
     "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
       "-webkit-appearance": "none",
       margin: 0,
