@@ -2,17 +2,17 @@
 import styled from "styled-components";
 
 interface ButtonProps {
-  sx?: any;
+  $sx?: any;
 }
 /**
  * IconButtons is a button component with a circular background, hover effect and a scale effect on click
  * @param {ButtonProps} props use sx to pass styles
  * u can override the following properties: @param { width, height, borderRadius, backgroundColor}
  */
-export const IconButtons = styled("button")<ButtonProps>(({ theme, sx }) => {
-  const { width, height, borderRadius, backgroundColor } = sx || {};
+export const IconButtons = styled("button")<ButtonProps>(({ theme, $sx }) => {
+  const { width, height, borderRadius, backgroundColor } = $sx || {};
   return {
-    ...sx,
+    ...$sx,
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -45,10 +45,10 @@ export const IconButtons = styled("button")<ButtonProps>(({ theme, sx }) => {
  * @param {ButtonProps} props use sx to pass styles
  * @returns {JSX.Element}
  */
-export const YellowButton = styled("button")<ButtonProps>(({ sx }) => {
-  const { width, height, fontWeight, fontSize } = sx || {};
+export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
+  const { width, height, fontWeight, fontSize } = $sx || {};
   return {
-    ...sx,
+    ...$sx,
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -75,8 +75,8 @@ export const YellowButton = styled("button")<ButtonProps>(({ sx }) => {
 });
 
 interface InputProps {
-  sx?: any;
-  isInputValid?: boolean;
+  $sx?: any;
+  $isInputValid?: boolean;
 }
 /**
  * InputBox is a div component with input and icon
@@ -87,10 +87,10 @@ interface InputProps {
  * </InputBox>
  */
 
-export const InputBox = styled("div")<InputProps>(({ sx, isInputValid }) => {
-  const { width, height, borderRadius, backgroundColor } = sx || {};
+export const InputBox = styled("div")<InputProps>(({ $sx, $isInputValid }) => {
+  const { width, height, borderRadius, backgroundColor } = $sx || {};
   return {
-    ...sx,
+    ...$sx,
     display: "flex",
     flexDirection: "row",
     width: width || "100%", // Fallback for width
@@ -105,13 +105,13 @@ export const InputBox = styled("div")<InputProps>(({ sx, isInputValid }) => {
     fontFamily: "Inter",
 
     // Border style for focus-within and validation
-    border: `1px solid ${isInputValid === false ? "red" : "transparent"}`,
+    border: `1px solid ${$isInputValid === false ? "red" : "transparent"}`,
 
     "::placeholder": {
       color: "#fff",
     },
     "&:focus-within": {
-      border: `1px solid ${isInputValid ? "#D6FC3E" : "red"}`, // Dynamically update based on validation
+      border: `1px solid ${$isInputValid ? "#D6FC3E" : "red"}`, // Dynamically update based on validation
     },
     input: {
       outline: "none",

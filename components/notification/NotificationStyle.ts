@@ -7,7 +7,7 @@ export const NotificationContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  height: 91vh;
+  // height: 91vh;
 `;
 
 export const NotificationHeaderWrapper = styled.div`
