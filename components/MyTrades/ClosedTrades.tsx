@@ -16,6 +16,7 @@ interface CopyTrade {
   amount: number;
   userId: string;
   leverage: number;
+  image: string;
   shiller: {
     name: string;
   };
@@ -24,6 +25,7 @@ interface CopyTrade {
 interface Trade {
   token: string;
   entryPrice: number;
+  tokenImage: string;
 }
 
 interface TradeInformation {
@@ -73,8 +75,7 @@ const ClosedTrades = () => {
       (a: TradeInformation, b: TradeInformation) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
-
-  console.log("copytrades", filteredTrades);
+  console.log("copytrades", userId);
   useEffect(() => {
     const intervalId = setInterval(() => {
       refetchclosedSalesData();
@@ -122,7 +123,7 @@ const ClosedTrades = () => {
                 }}
               >
                 <TokenIcon>
-                  <img src="/mytrades/icon.svg" alt="Bitcoin" />
+                  <img src={trader.trade.tokenImage} alt="token" />
                 </TokenIcon>
                 <span className="token">{trader?.trade?.token}</span>
               </div>
