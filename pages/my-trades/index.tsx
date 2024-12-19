@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { HomeContainer } from "@/components/HomePage/styles";
 import ClosedTrades from "@/components/MyTrades/ClosedTrades";
 import Layout from "@/components/Layout";
 import OngoingTrades from "@/components/MyTrades/OngoingTrades";
 import { useTheme } from "styled-components";
+import { HomeContainer } from "@/components/copytrading/styles";
 
 const MyTrades = () => {
   const theme = useTheme();
