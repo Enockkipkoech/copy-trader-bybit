@@ -5,6 +5,9 @@ import { ReactElement, ReactNode, useEffect, useState } from "react";
 import ThemeProvider from "../components/ThemeProvider";
 import { Toaster } from "react-hot-toast";
 import { ApolloWrapper } from "@/apollo/ApolloWrapper";
+import { FavoritesTradersProvider } from "@/context/addTradeToFav";
+import { AuthProvider } from "@/context/auth-provider-and-protected-route/Authprovider";
+import ProtectedRoute from "@/context/auth-provider-and-protected-route/ProtectedRoute";
 
 // Types for page and layout props
 export type NextPageWithLayout<P = object, IP = P> = NextPage<P, IP> & {
@@ -28,12 +31,31 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     return null;
   }
 
+  /**
+   * The component hierarchy is as follows:
+   * - ApolloWrapper: Provides Apollo Client context for GraphQL queries.
+   * - AuthProvider: Manages user authentication state and provides it to the rest of the app.
+   * - ProtectedRoute: Protects routes that require authentication.
+   *
+   * The order is mandatory for the first 3 components:
+   * 1. ApolloWrapper must wrap AuthProvider because GraphQL queries depend on the Apollo context.
+   * 2. AuthProvider must wrap ProtectedRoute to ensure authentication state is available before attempting to access protected routes.
+   * 3. ProtectedRoute must wrap the rest of the app to protect routes that require authentication.
+   *
+   */
+
   return (
     <ApolloWrapper>
-      <ThemeProvider>
-        {getLayout(<Component {...pageProps} />)}
-        <Toaster />
-      </ThemeProvider>
+      <AuthProvider>
+        <ProtectedRoute>
+          <FavoritesTradersProvider>
+            <ThemeProvider>
+              {getLayout(<Component {...pageProps} />)}
+              <Toaster />
+            </ThemeProvider>
+          </FavoritesTradersProvider>
+        </ProtectedRoute>
+      </AuthProvider>
     </ApolloWrapper>
   );
 }

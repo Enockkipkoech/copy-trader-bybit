@@ -1,7 +1,7 @@
-import { useRouter } from 'next/router';
-import { useState, useRef, memo } from 'react';
-import { BsArrowRight } from 'react-icons/bs';
-import { HiChevronRight } from 'react-icons/hi';
+import { useRouter } from "next/router";
+import { useState, useRef, memo } from "react";
+import { BsArrowRight } from "react-icons/bs";
+import { HiChevronRight } from "react-icons/hi";
 import {
   SwipeButtonContainer,
   ButtonContainer,
@@ -9,9 +9,11 @@ import {
   RightArrows,
   Arrow,
   SwipeText,
-} from './styles';
+} from "./styles";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 const SwipeButton = memo(() => {
+  const { isAuthenticated } = useAuth();
   const router = useRouter();
   const [position, setPosition] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -41,12 +43,16 @@ const SwipeButton = memo(() => {
 
     if (position > threshold) {
       setPosition(0);
-      router.push("/auth");
+
+      if (isAuthenticated) {
+        router.push("/home");
+      } else {
+        router.push("/auth");
+      }
     } else {
       setPosition(0);
     }
   };
-
 
   const handleMouseDown = (e: React.MouseEvent) => {
     handleStart(e.clientX);
@@ -80,7 +86,7 @@ const SwipeButton = memo(() => {
     <SwipeButtonContainer
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp} 
+      onMouseLeave={handleMouseUp}
     >
       <ButtonContainer ref={containerRef}>
         <SwipeIcon
@@ -109,6 +115,6 @@ const SwipeButton = memo(() => {
   );
 });
 
-SwipeButton.displayName = 'SwipeButton';
+SwipeButton.displayName = "SwipeButton";
 
 export default SwipeButton;

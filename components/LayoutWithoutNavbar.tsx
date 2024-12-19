@@ -5,11 +5,19 @@ import Footer from "./Footer";
 const MainWrapper = styled("main")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
-  minHeight: "calc(100vh - 130px)",
+  height: "calc(100vh - 70px)",
   width: "100vw",
-  padding: "20px 5% 0 5%",
+  padding: "20px 5% 100px 5%",
   top: "60px",
   backgroundColor: theme.colors.background,
+  overflowX: "hidden",
+  overflowY: "auto",
+
+  //hide the scrollbar
+  "&::-webkit-scrollbar": {
+    display: "none",
+  },
+
   "@media (min-width: 600px)": {
     width: "400px",
   },

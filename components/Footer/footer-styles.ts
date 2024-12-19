@@ -10,6 +10,7 @@ export const FooterWrapper = styled("footer")(({ theme }) => ({
   height: "70px",
   width: "100%",
   backgroundColor: theme.colors.fadedBackground,
+  zIndex: 9999,
   borderTop:
     theme.mode === "dark" ? "1.5px solid #3A4D57" : "1px solid #000000",
 
