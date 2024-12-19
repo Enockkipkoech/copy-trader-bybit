@@ -21,6 +21,7 @@ export const WalletContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
+  gap:20px;
 
   // @supports not (height: 100dvh) {
   //   height: 100vh;
@@ -30,7 +31,7 @@ export const WalletContainer = styled.div`
     height: 100%;
     max-height: 844px; // Common mobile height
     border-radius: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    // box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
   }
 `;
 
@@ -65,6 +66,8 @@ export const HeaderRight = styled.div`
 export const BalanceSection = styled.div`
   text-align: center;
   margin-top: 60px;
+  margin-bottom: 60px;
+
 `;
 
 export const BalanceLabel = styled.div`
@@ -73,15 +76,63 @@ export const BalanceLabel = styled.div`
   justify-content: center;
   gap: 8px;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 16px;
+  font-size: 14px;
+  font-weight:400;
   margin-bottom: 8px;
+  font-family: Inter;
+
 `;
 
 export const BalanceAmount = styled.div`
-  font-size: 48px;
-  font-weight: 700;
+  font-size: 40px;
+  font-weight: 600;
   color: #ffffff;
   margin-bottom: 48px;
+  line-height:52px
+  font-family: Inter;
+
+`;
+
+export const BalanceChange = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: -40px;
+  margin-bottom: 40px;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 500;
+
+  .percentage {
+    color:  #02C173;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 24px;
+    width: 24px;
+  }
+
+  .text {
+    font-family: DM Sans;
+font-size: 16px;
+font-weight: 400;
+line-height: 20.83px;
+letter-spacing: 0.01em;
+text-align: center;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+color: rgba(255, 255, 255, 0.6);
+
+
+  }
+`;
+
+export const PercentageWrapper = styled.span<{ isPositive: boolean }>`
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: ${props => props.isPositive ? '#00B087' : '#FF6B6B'};
 `;
 
 export const ActionButtons = styled.div`
@@ -103,8 +154,8 @@ export const ActionButton = styled.button`
 `;
 
 export const IconCircle = styled.div`
-  width: 56px;
-  height: 56px;
+  width: 45px;
+  height: 45px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
   display: flex;
@@ -114,6 +165,12 @@ export const IconCircle = styled.div`
 `;
 
 export const ActionLabel = styled.span`
-  font-size: 14px;
-  color: #ffffff;
+ font-family: Poppins;
+font-size: 14px;
+font-weight: 400;
+line-height: 21px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
 `;
