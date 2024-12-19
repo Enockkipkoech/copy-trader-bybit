@@ -2,9 +2,9 @@ import { TokenIcon } from "@/components/common/MyTradesContainer/styles";
 import Layout from "@/components/Layout";
 import MyTradesModal from "@/components/Modals/MyTradesModal";
 import {
-  MyTradeDetaiFlexColumn,
+  MyTradeDetailsFlexColumn,
   MyTradeDetailsContainer,
-  MyTradeDetaiFlex
+  MyTradeDetailsFlex
 } from "@/components/MyTrades/styles";
 import React, { useState } from "react";
 
@@ -20,7 +20,7 @@ const MyTradeDetails = () => {
   };
   return (
     <Layout>
-      <MyTradeDetaiFlexColumn>
+      <MyTradeDetailsFlexColumn>
         <div
           style={{
             display: "flex",
@@ -62,7 +62,7 @@ const MyTradeDetails = () => {
           </div>
         </div>
         <MyTradeDetailsContainer>
-          <MyTradeDetaiFlex>
+          <MyTradeDetailsFlex>
             <span className="pnl-text">Realized PNL</span>
             <div
               style={{
@@ -107,8 +107,8 @@ const MyTradeDetails = () => {
                 <img src="/mytrades/detail.svg" alt="plus" />
               </div>
             </div>
-          </MyTradeDetaiFlex>
-          <MyTradeDetaiFlex>
+          </MyTradeDetailsFlex>
+          <MyTradeDetailsFlex>
             <div
               style={{
                 display: "flex",
@@ -145,32 +145,32 @@ const MyTradeDetails = () => {
                 +9.34%
               </div>
             </div>
-          </MyTradeDetaiFlex>
+          </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
         <MyTradeDetailsContainer style={{ gap: "6px" }}>
-          <MyTradeDetaiFlex>
+          <MyTradeDetailsFlex>
             <span className="title">Fees</span>
             <span className="value">$0.89</span>
-          </MyTradeDetaiFlex>
-          <MyTradeDetaiFlex>
+          </MyTradeDetailsFlex>
+          <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
             <span className="value">$105,465.36</span>
-          </MyTradeDetaiFlex>
-          <MyTradeDetaiFlex>
+          </MyTradeDetailsFlex>
+          <MyTradeDetailsFlex>
             <span className="title">Exit Price</span>
             <span className="value">$105,465.36</span>
-          </MyTradeDetaiFlex>
-          <MyTradeDetaiFlex>
+          </MyTradeDetailsFlex>
+          <MyTradeDetailsFlex>
             <span className="title">Take Profit</span>
             <span className="value">$105,465.36</span>
-          </MyTradeDetaiFlex>
-          <MyTradeDetaiFlex>
+          </MyTradeDetailsFlex>
+          <MyTradeDetailsFlex>
             <span className="title">Stop Loss</span>
             <span className="value">$105,465.36</span>
-          </MyTradeDetaiFlex>
+          </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
         {showModal && <MyTradesModal onClose={handlesCloseModal} />}
-      </MyTradeDetaiFlexColumn>
+      </MyTradeDetailsFlexColumn>
     </Layout>
   );
 };

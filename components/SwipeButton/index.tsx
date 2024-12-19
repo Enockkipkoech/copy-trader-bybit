@@ -8,7 +8,7 @@ import {
   SwipeIcon,
   RightArrows,
   Arrow,
-  SwipeText,
+  SwipeText
 } from "./styles";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
@@ -45,7 +45,7 @@ const SwipeButton = memo(() => {
       setPosition(0);
 
       if (isAuthenticated) {
-        router.push("/home");
+        router.push("/copytrading");
       } else {
         router.push("/auth");
       }

@@ -26,6 +26,7 @@ const Auth = () => {
   const [isOtpSend, setIsOtpSend] = useState(false);
   const [OtpValue, setOtpValue] = useState("");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const [resendTimer, setResendTimer] = useState<number | null>(10); // Initial countdown value
 
   const [authUser, { loading: authUserLoading }] = useMutation(AUTH_USER_QUERY);
   const [authVerifyOtp, { loading: authVerifyOtpLoading }] =
@@ -84,9 +85,11 @@ const Auth = () => {
       if (data.authUser.status === "success") {
         setIsOtpSend(true);
         toast.success("OTP sent successfully");
+        setResendTimer(60);
       } else {
         toast.error(data.authUser.message || "Failed to send OTP");
       }
+      return data;
     } catch (error) {
       toast.error("An error occurred while authenticating.");
       console.error("Auth Error:", error);
@@ -119,8 +122,8 @@ const Auth = () => {
 
         // Delay navigation to allow token persistence
         setTimeout(() => {
-          router.push("/home");
-        }, 1000);
+          router.push("/copytrading");
+        }, 2000);
       } else {
         toast.error(data.authVerify.message || "Invalid OTP");
       }
@@ -129,6 +132,34 @@ const Auth = () => {
       console.error("Verify Error:", error);
     }
   };
+
+  //handle resend
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleResend = async (e: any) => {
+    try {
+      const data = await handleAuth(e);
+      console.log("resend data", data);
+      if (data.authUser.status !== "success") {
+        toast.error(data.authUser.message || "Failed to send OTP");
+      }
+    } catch (error) {
+      console.error("an error occurred, please try again", error);
+    }
+  };
+
+  useEffect(() => {
+    if (resendTimer && resendTimer > 0) {
+      const timer = setTimeout(() => {
+        setResendTimer((prev) => prev! - 1); // Decrement timer
+      }, 1000);
+
+      return () => clearTimeout(timer); // Cleanup timeout on change/unmount
+    }
+
+    if (resendTimer === 0) {
+      setResendTimer(null); // Reset state when countdown ends
+    }
+  }, [resendTimer]);
 
   return (
     <AuthWrapper>
@@ -191,15 +222,22 @@ const Auth = () => {
                   "Verify"
                 )}
               </YellowButton>
-              <div
-                style={{
-                  marginTop: "24px",
-                  display: "flex",
-                  alignItems: "baseline",
-                }}
-              >
-                <p>Didn&#39;t receive the code?</p>&nbsp;
-                <p className="resendBtnAstext">Resend OTP</p>
+              <div className="auth-resend-container">
+                <p>Didn’t receive the code?</p>&nbsp;
+                <p
+                  className={`resendBtnAstext ${
+                    resendTimer ? "disabled" : "enabled"
+                  }`}
+                  role="button"
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  onClick={(e: any) => {
+                    if (!resendTimer) {
+                      handleResend(e);
+                    }
+                  }}
+                >
+                  {resendTimer ? `Resend in ${resendTimer}s` : "Resend OTP"}
+                </p>
               </div>
             </OtpWrapper>
           </form>
