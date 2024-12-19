@@ -83,7 +83,13 @@ const SocialContainer = styled("div")(({}) => ({
   }
 }));
 
-const MyTradesModal = ({ onClose }: { onClose: () => void }) => {
+const MyTradesModal = ({
+  onClose,
+  imageUrl
+}: {
+  imageUrl: string;
+  onClose: () => void;
+}) => {
   const [openSocial, setOpenSocial] = React.useState(false);
 
   const handleOpenSocials = () => {
@@ -91,9 +97,9 @@ const MyTradesModal = ({ onClose }: { onClose: () => void }) => {
   };
 
   const handleDownload = () => {
-    const imageUrl = "/mytrades/pnl.png"; // Replace with your dynamic image URL if needed
+    const imageDonload = imageUrl; // Replace with your dynamic image URL if needed
     const link = document.createElement("a");
-    link.href = imageUrl;
+    link.href = imageDonload;
     link.download = "pnl.png";
     link.click();
   };
@@ -105,7 +111,7 @@ const MyTradesModal = ({ onClose }: { onClose: () => void }) => {
         <SharePnlWrapper>
           <span className="title">Share PNL</span>
           <ImageContainter>
-            <img src="/mytrades/pnl.png" alt="share-pnl" />
+            <img src={imageUrl} alt="share-pnl" />
           </ImageContainter>
           <div
             style={{

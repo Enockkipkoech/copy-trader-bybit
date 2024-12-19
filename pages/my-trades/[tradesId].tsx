@@ -264,7 +264,12 @@ const MyTradeDetails = () => {
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
-        {showModal && <MyTradesModal onClose={handlesCloseModal} />}
+        {showModal && (
+          <MyTradesModal
+            onClose={handlesCloseModal}
+            imageUrl={trader.copyTrades[0]?.image}
+          />
+        )}
       </MyTradeDetailsFlexColumn>
     </Layout>
   );
