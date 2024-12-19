@@ -61,6 +61,11 @@ const CopyTradeSingle = () => {
     setOpenSuccessModal(true);
   };
 
+  const handlecloseModal = () => {
+    setOpenSuccessModal(false);
+    setShowBlur(false);
+  };
+
   return (
     <Layout>
       <div
@@ -598,7 +603,20 @@ const CopyTradeSingle = () => {
                 top: "10px",
                 gap: "1.5rem"
               }}
-            ></div>
+            >
+              <YellowButton
+                style={{
+                  background: "#D6FC3E26",
+                  color: "#D6FC3E"
+                  //   hover
+                }}
+              >
+                Cancel
+              </YellowButton>
+              <YellowButton onClick={() => handlecloseModal()}>
+                Complete
+              </YellowButton>
+            </div>
           </div>
         </div>
       )}
