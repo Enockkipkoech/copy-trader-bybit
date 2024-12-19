@@ -165,7 +165,6 @@ const MyTradeDetails = () => {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  // padding: "5px 10px",
                   background: "#00D25B26",
                   borderRadius: "40px",
                   color: "#28A470",
