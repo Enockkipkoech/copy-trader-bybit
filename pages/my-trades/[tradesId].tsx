@@ -29,11 +29,35 @@ const MyTradeDetails = () => {
     setShowModal(true);
   };
 
-  if (loading) return <p>Loading...</p>;
+  if (loading)
+    return (
+      <div
+        style={{
+          height: "25vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          alignContent: "center",
+          width: "100%"
+        }}
+      >
+        <span
+          style={{
+            color: "#FFFFFF",
+            fontWeight: 400,
+            fontSize: "13px",
+            fontFamily: "DM Sans"
+          }}
+        >
+          Loading...
+        </span>
+      </div>
+    );
 
   if (error) return <p>Error: {error.message}</p>;
-
   const tradeInformation = data?.tradeInformation;
+  console.log("data", tradeInformation);
+
   if (!tradeInformation || tradeInformation.length === 0) {
     return (
       <div
@@ -59,8 +83,8 @@ const MyTradeDetails = () => {
       </div>
     );
   }
-
-  console.log("trade information", tradeInformation);
+  const trader = tradeInformation[0];
+  console.log("trade information", trader);
   return (
     <Layout>
       <MyTradeDetailsFlexColumn>
@@ -81,18 +105,24 @@ const MyTradeDetails = () => {
             }}
           >
             <TokenIcon>
-              <img src="/mytrades/icon.svg" alt="Bitcoin" />
+              <img
+                src={trader.trade.tokenImage || "/mytrades/icon.svg"}
+                alt={trader.status}
+              />
             </TokenIcon>
-            <span className="token">BTCUSD</span>
+            <span className="token">{trader?.trade.token}</span>
           </div>
           <div
             style={{
               width: "47px",
               height: "23px",
-              background: "rgba(40, 164, 112, 0.15)",
+              background:
+                trader.status === "closed"
+                  ? "rgba(40, 164, 112, 0.15)"
+                  : "rgba(252, 66, 74, 0.15)",
               padding: "5px 12px",
               borderRadius: "6px",
-              color: "#28A470",
+              color: trader.status === "closed" ? "#28A470" : "#FC424A",
               fontWeight: 500,
               fontSize: "11px",
               display: "flex",
@@ -101,7 +131,7 @@ const MyTradeDetails = () => {
               cursor: "pointer"
             }}
           >
-            Buy
+            {trader.status}
           </div>
         </div>
         <MyTradeDetailsContainer>
@@ -128,14 +158,13 @@ const MyTradeDetails = () => {
                   fontWeight: 700
                 }}
               >
-                Hilary Don
+                {trader.copyTrades[0]?.shiller?.name}
               </div>
               <div
                 onClick={() => handleOpenModal()}
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  // padding: "5px 10px",
                   background: "#00D25B26",
                   borderRadius: "40px",
                   color: "#28A470",
@@ -164,10 +193,13 @@ const MyTradeDetails = () => {
                   fontSize: "32px",
                   fontWeight: 400,
                   lineHeight: "41.6px",
-                  color: "#02C173"
+                  color:
+                    trader.copyTrades[0]?.closedPnl > 0.0
+                      ? "#28A745"
+                      : "#E73F3F"
                 }}
               >
-                +$5.288
+                {(trader.copyTrades[0]?.closedPnl || 0).toFixed(5)}
               </span>
               <div
                 style={{
@@ -193,23 +225,43 @@ const MyTradeDetails = () => {
         <MyTradeDetailsContainer style={{ gap: "6px" }}>
           <MyTradeDetailsFlex>
             <span className="title">Fees</span>
-            <span className="value">$0.89</span>
+            <span className="value">$0.8</span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
-            <span className="value">$105,465.36</span>
+            <span className="value">
+              $
+              {typeof trader.trade?.entryPrice === "number"
+                ? trader.trade?.entryPrice.toFixed(5)
+                : "-"}
+            </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Exit Price</span>
-            <span className="value">$105,465.36</span>
+            <span className="value">
+              $
+              {typeof trader.avgExitPrice === "number"
+                ? trader.avgExitPrice.toFixed(4)
+                : "-"}
+            </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Take Profit</span>
-            <span className="value">$105,465.36</span>
+            <span className="value">
+              $
+              {typeof trader.takeProfit === "number"
+                ? trader.takeProfit.toFixed(5)
+                : "-"}
+            </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Stop Loss</span>
-            <span className="value">$105,465.36</span>
+            <span className="value">
+              ${" "}
+              {typeof trader.stopLoss === "number"
+                ? trader.stopLoss.toFixed(5)
+                : "-"}
+            </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
         {showModal && <MyTradesModal onClose={handlesCloseModal} />}

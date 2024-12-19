@@ -38,9 +38,20 @@ const Settings = () => {
   return (
     <ProfieContainer>
       <ProfileWrapper>
-        <IconButton2 onClick={() => router.back()}>
-          <GoArrowLeft size={22} />
-        </IconButton2>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            padding: "0 10px",
+            position: "relative",
+          }}
+        >
+          <IconButton2 onClick={() => router.back()}>
+            <GoArrowLeft size={22} />
+          </IconButton2>
+        </div>
         <ProfileHeader>
           <HeaderGrid>
             <ProfileImage src="/avatar.png" alt="Profile Image" />
