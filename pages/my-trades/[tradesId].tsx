@@ -6,11 +6,21 @@ import {
   MyTradeDetailsContainer,
   MyTradeDetailsFlex
 } from "@/components/MyTrades/styles";
+import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
+import { useQuery } from "@apollo/client";
+import { useRouter } from "next/router";
 import React, { useState } from "react";
 
 const MyTradeDetails = () => {
   const [showModal, setShowModal] = useState(false);
 
+  const router = useRouter();
+  const { bybitOrderId } = router.query;
+
+  const { data, loading, error } = useQuery(COPYTRADESINFO_QUERY, {
+    variables: { where: { bybitOrderId } },
+    skip: !bybitOrderId
+  });
   const handlesCloseModal = () => {
     setShowModal(false);
   };
@@ -18,6 +28,39 @@ const MyTradeDetails = () => {
   const handleOpenModal = () => {
     setShowModal(true);
   };
+
+  if (loading) return <p>Loading...</p>;
+
+  if (error) return <p>Error: {error.message}</p>;
+
+  const tradeInformation = data?.tradeInformation;
+  if (!tradeInformation || tradeInformation.length === 0) {
+    return (
+      <div
+        style={{
+          height: "25vh",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          alignContent: "center",
+          width: "100%"
+        }}
+      >
+        <span
+          style={{
+            color: "#575B66",
+            fontWeight: 400,
+            fontSize: "13px",
+            fontFamily: "DM Sans"
+          }}
+        >
+          No closed trades details found!.
+        </span>
+      </div>
+    );
+  }
+
+  console.log("trade information", tradeInformation);
   return (
     <Layout>
       <MyTradeDetailsFlexColumn>
