@@ -2,14 +2,13 @@ import { YellowButton } from "@/components/common/common-styles";
 import {
   CheckBoxContainer,
   CopyTradingContainer,
-  CopyTradingFlexColumn
-} from "@/components/copytrading/styles";
-import {
+  CopyTradingFlexColumn,
   ProfileCard,
   ProSubTitle,
   TopCard,
   TradersContiner
-} from "@/components/HomePage/styles";
+} from "@/components/copytrading/styles";
+
 import Layout from "@/components/Layout";
 import Image from "next/image";
 import React, { useState } from "react";

@@ -7,6 +7,10 @@ import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
 import { AvatarGenerator } from "random-avatar-generator";
 import { YellowButton } from "@/components/common/common-styles";
+
+import { PageContainer } from "@/components/Wallet/styles";
+import Layout from "@/components/Layout";
+import { useRouter } from "next/router";
 import {
   CarouselCustomDotsContainer,
   HomeContainer,
@@ -16,10 +20,7 @@ import {
   TopCard,
   ProfileCard,
   ProSubTitle
-} from "@/components/HomePage/styles";
-import { PageContainer } from "@/components/Wallet/styles";
-import Layout from "@/components/Layout";
-import { useRouter } from "next/router";
+} from "@/components/copytrading/styles";
 
 const generator = new AvatarGenerator();
 
