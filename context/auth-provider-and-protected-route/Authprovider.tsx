@@ -41,15 +41,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     } else {
       setUser(null);
       setIsAuthenticated(false);
-    }
-  }, [data, router]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
       refetch();
-    }, 5 * 1000); // Refetch every 5 sec
-    return () => clearInterval(interval); // Cleanup on component unmount
-  }, [refetch]);
+    }
+  }, [data, router, refetch]);
 
   return (
     <AuthContext.Provider value={{ user, isAuthenticated }}>

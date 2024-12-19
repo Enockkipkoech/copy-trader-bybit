@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import {
   AuthWrapper,
   OtpInputBox,
@@ -22,42 +22,43 @@ import toast from "react-hot-toast";
 const Auth = () => {
   const router = useRouter();
   const [emailPhoneValue, setEmailPhoneValue] = useState("");
-  const [isValid, setIsValid] = useState(true); // Track validity of input
+  const [isValid, setIsValid] = useState(true);
   const [isOtpSend, setIsOtpSend] = useState(false);
   const [OtpValue, setOtpValue] = useState("");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  const [authUser, { loading: authUserLoading, error: authUserError }] =
-    useMutation(AUTH_USER_QUERY);
+  const [authUser, { loading: authUserLoading }] = useMutation(AUTH_USER_QUERY);
+  const [authVerifyOtp, { loading: authVerifyOtpLoading }] =
+    useMutation(AUTH_VERIFY_QUERY);
 
-  const [
-    authVerifyOtp,
-    { loading: authVerifyOtpLoading, error: authVerifyError },
-  ] = useMutation(AUTH_VERIFY_QUERY);
+  // Ensure user is redirected if already logged in
+  useEffect(() => {
+    const token = Cookies.get("token") || localStorage.getItem("token");
+
+    // Only navigate if the user is authenticated and hasn't already been redirected
+    if (token && !authUserLoading) {
+      router.push("/home");
+    }
+  }, [router, authUserLoading]); // Ensure this effect only runs when the router or loading state changes
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setEmailPhoneValue(e.target.value);
-    setIsValid(true); // Reset validity on change
+    setIsValid(true);
   };
 
   const handleOtpChange = (index: number, newValue: string): void => {
     const newValueArray = [...OtpValue.split("")];
-
-    // Update the value at the current index
     newValueArray[index] = newValue;
 
-    // Handle focusing based on new value
     if (newValue === "" && index > 0) {
       inputRefs.current[index - 1]?.focus();
     } else if (newValue && index < inputRefs.current.length - 1) {
       inputRefs.current[index + 1]?.focus();
     }
 
-    // Update the OTP value state
     setOtpValue(newValueArray.join(""));
   };
 
-  // enable backspace to move to previous input
   const handleOtpKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
     index: number
@@ -67,12 +68,11 @@ const Auth = () => {
     }
   };
 
-  // Handle authentication with email or phone number
   const handleAuth = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       const pattern =
-        /^(?:\+254|254|0)(?:(7[0-9]{8})|(11[0-9]{7})|(3[0-9]{8})|(5[0-6][0-9]{7})|(8[0-9]{8})|(6[34][0-9]{7})|(7[0-6][0-9]{7}))$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
+        /^(?:\+254|254|0)?[7-9][0-9]{8}$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
       const valid = pattern.test(emailPhoneValue);
       setIsValid(valid);
       if (!valid) return;
@@ -81,15 +81,15 @@ const Auth = () => {
         variables: { data: { phone: emailPhoneValue } },
       });
 
-      console.log("Response:", data.authUser);
       if (data.authUser.status === "success") {
-        setIsOtpSend(true); // Set OTP sent state
+        setIsOtpSend(true);
+        toast.success("OTP sent successfully");
       } else {
-        // console.error("Error occurred:", data.authUser.message);
-        console.log("Error:", authUserError);
+        toast.error(data.authUser.message || "Failed to send OTP");
       }
     } catch (error) {
-      console.error("Error occurred:", error);
+      toast.error("An error occurred while authenticating.");
+      console.error("Auth Error:", error);
     }
   };
 
@@ -97,7 +97,7 @@ const Auth = () => {
     e.preventDefault();
     try {
       if (OtpValue.length !== 6) {
-        console.error("Invalid OTP length");
+        toast.error("OTP must be 6 digits");
         return;
       }
 
@@ -109,24 +109,24 @@ const Auth = () => {
           },
         },
       });
-      console.log("Response:", data.authVerify);
 
       if (data.authVerify.status === "success") {
-        Cookies.set("token", data.authVerify.token, { expires: 1 }); // Expires in 1 day
-        localStorage.setItem("token", data.authVerify.token);
+        const token = data.authVerify.token;
+        Cookies.set("token", token, { expires: 1 });
+        localStorage.setItem("token", token);
+
         toast.success("Successfully logged in");
-        // Redirect to home page
-        router.push("/home");
+
+        // Delay navigation to allow token persistence
+        setTimeout(() => {
+          router.push("/home");
+        }, 1000);
       } else {
-        console.log("Error:", authVerifyError);
+        toast.error(data.authVerify.message || "Invalid OTP");
       }
     } catch (error) {
-      if (error instanceof Error) {
-        console.log("Error occurred:", error.message);
-        toast.error(error.message || "An error occurred, please try again");
-      } else {
-        console.log("An unknown error occurred");
-      }
+      toast.error("An error occurred during verification.");
+      console.error("Verify Error:", error);
     }
   };
 
@@ -159,8 +159,8 @@ const Auth = () => {
           <form onSubmit={handleVerifyOtp}>
             <OtpWrapper>
               <p style={{ marginTop: "10px" }}>
-                A 6-digit OTP code has been sent to&nbsp;{emailPhoneValue},
-                &nbsp;Enter the code to continue.
+                A 6-digit OTP code has been sent to {emailPhoneValue}. Enter the
+                code to continue.
               </p>
               <p style={{ marginTop: "24px" }}>Enter OTP</p>
               <OtpInputBox style={{ marginTop: "16px" }}>
@@ -177,7 +177,7 @@ const Auth = () => {
                     ref={(el) => {
                       inputRefs.current[index] = el;
                     }}
-                    onWheel={(e) => (e.target as HTMLInputElement).blur()} // Prevent scroll zooming
+                    onWheel={(e) => (e.target as HTMLInputElement).blur()}
                   />
                 ))}
               </OtpInputBox>
