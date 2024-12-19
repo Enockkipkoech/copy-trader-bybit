@@ -1,7 +1,534 @@
-import React from "react";
+import { YellowButton } from "@/components/common/common-styles";
+import {
+  CheckBoxContainer,
+  CopyTradingContainer,
+  CopyTradingFlexColumn
+} from "@/components/copytrading/styles";
+import {
+  ProfileCard,
+  ProSubTitle,
+  TopCard,
+  TradersContiner
+} from "@/components/HomePage/styles";
+import Layout from "@/components/Layout";
+import Image from "next/image";
+import React, { useState } from "react";
+import toast from "react-hot-toast";
+import styled from "styled-components";
 
-const index = () => {
-  return <div>index</div>;
+interface DialogOverlayProps {
+  open: boolean;
+}
+
+const CopyTrade = () => {
+  const [amount, setAmount] = useState("");
+  const [copyTradingChecked, setCopyTradingChecked] = useState(false);
+  const [termsChecked, setTermsChecked] = useState(false);
+  const [openTermsModal, setOpenTermsModal] = useState(false);
+  const [isClicked, setIsClicked] = useState(false);
+  const [selectLeverage, setSelectLeverage] = useState("1");
+  const [showBlur, setShowBlur] = useState(false);
+  const [openSuccessModal, setOpenSuccessModal] = useState(false);
+
+  const getInputBorderColor = () => {
+    const value: number = parseFloat(amount);
+    if (amount === "") return "transparent";
+    else return isNaN(value) || value > 0 ? "yellow" : "transparent";
+  };
+
+  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(event.target.value);
+  };
+  const handleLeverageChange = (
+    event: React.ChangeEvent<HTMLSelectElement>
+  ) => {
+    setSelectLeverage(event.target.value);
+  };
+  const isFormValid = () => {
+    const amountValue = parseFloat(amount);
+    return (
+      selectLeverage && amountValue > 0 && termsChecked && copyTradingChecked
+    );
+  };
+
+  const handleConfirmDisclaimer = async () => {
+    setIsClicked(isClicked);
+    if (!isFormValid()) {
+      toast.error("Please fill all fields correctly.");
+      setIsClicked(false);
+      return;
+    }
+    setShowBlur(true);
+    setOpenSuccessModal(true);
+  };
+
+  return (
+    <Layout>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          width: "100%"
+        }}
+      >
+        <CopyTradingContainer style={{ marginTop: "3rem" }}>
+          {showBlur && (
+            <div
+              style={{
+                position: "fixed",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                backgroundColor: "rgba(0, 0, 0, 0.5)",
+                backdropFilter: "blur(8px)",
+                zIndex: 1000
+              }}
+            />
+          )}
+          <TradersContiner>
+            <TopCard>
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "center"
+                }}
+              >
+                <ProfileCard>
+                  <div
+                    style={{
+                      width: "52px",
+                      height: "52px",
+                      borderRadius: "50%",
+                      background: "#BAC2CC"
+                    }}
+                  ></div>
+                  {/* <img
+                  src={"/home/random-avatar.png"}
+                  alt="Random Avatar"
+                  style={{
+                    width: "52px",
+                    height: "52px",
+                    borderRadius: "50%"
+                  }}
+                /> */}
+                </ProfileCard>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px"
+                  }}
+                >
+                  <ProSubTitle>GVR</ProSubTitle>
+                  <span
+                    style={{
+                      color: "#BAC2CC",
+                      //   fontFamily: "DM Sans",
+                      fontSize: "12px",
+                      fontWeight: 400,
+                      lineHeight: "17.4px"
+                    }}
+                  >
+                    Top trader
+                  </span>
+                </div>
+              </div>
+              <div
+                // onClick={() => toggleLike(trader.id)}
+                style={{
+                  display: "flex",
+                  padding: "12px",
+                  background: "#28363D",
+                  borderRadius: "16px",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "48px",
+                  height: "48px",
+                  cursor: "pointer",
+                  position: "relative"
+                }}
+              >
+                <Image
+                  src="/home/star.svg"
+                  alt="Liked"
+                  width={24}
+                  height={24}
+                />
+              </div>
+            </TopCard>
+            <CopyTradingFlexColumn>
+              <label
+                htmlFor="assets"
+                style={{
+                  fontSize: "12px",
+                  padding: "3px",
+                  color: "#BAC2CC",
+                  display: "flex",
+                  lineHeight: "16px",
+                  fontWeight: "400",
+                  fontFamily: "DM Sans"
+                }}
+              >
+                Asset
+              </label>
+              <select
+                id="assets"
+                style={{
+                  width: "100%",
+                  fontSize: "12px",
+                  borderRadius: "10px",
+                  border: "none",
+                  background: "#28363D",
+                  padding: "12px",
+                  marginTop: "2px",
+                  color: "#8B9199",
+                  lineHeight: "14px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "flex-start",
+                  appearance: "none",
+                  paddingRight: "30px",
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
+                  backgroundRepeat: "no-repeat",
+                  backgroundPosition: "right 8px top 50%",
+                  backgroundColor: "#28363D",
+                  fontFamily: "DM Sans",
+                  outline: "none"
+                }}
+              >
+                <option value="1" id="options">
+                  BTC
+                </option>
+                <option value="2" id="options">
+                  ETH
+                </option>
+                <option value="3" id="options">
+                  USDT
+                </option>
+              </select>
+            </CopyTradingFlexColumn>
+            <CopyTradingFlexColumn>
+              <label
+                htmlFor="leverage"
+                style={{
+                  fontSize: "12px",
+                  padding: "3px",
+                  color: "#BAC2CC",
+                  display: "flex",
+                  lineHeight: "16px",
+                  fontWeight: "400",
+                  fontFamily: "DM Sans"
+                }}
+              >
+                Leverage
+              </label>
+              <select
+                id="leverage"
+                value={selectLeverage}
+                onChange={handleLeverageChange}
+                style={{
+                  width: "100%",
+                  fontSize: "12px",
+                  borderRadius: "10px",
+                  border: "none",
+                  background: "#28363D",
+                  padding: "12px",
+                  marginTop: "2px",
+                  color: "#8B9199",
+                  lineHeight: "14px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "flex-start",
+                  appearance: "none",
+                  paddingRight: "30px",
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
+                  backgroundRepeat: "no-repeat",
+                  backgroundPosition: "right 8px top 50%",
+                  backgroundColor: "#28363D",
+                  fontFamily: "DM Sans",
+                  outline: "none"
+                }}
+              >
+                <option value="1" id="options">
+                  Trade 1 for 1
+                </option>
+                <option value="3" id="options">
+                  3x
+                </option>
+                <option value="5" id="options">
+                  5x
+                </option>
+              </select>
+            </CopyTradingFlexColumn>
+
+            <CopyTradingFlexColumn>
+              <label
+                htmlFor="input-items"
+                style={{
+                  fontSize: "12px",
+                  padding: "3px",
+                  color: "#BAC2CC",
+                  display: "flex",
+                  lineHeight: "21px",
+                  fontWeight: "400",
+                  fontFamily: "DM Sans"
+                }}
+              >
+                <div
+                  style={{
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "space-between"
+                  }}
+                >
+                  <span>Amount</span>
+                  <span>Min. 35 USD</span>
+                </div>
+              </label>
+              <input
+                id="input-items"
+                type="text"
+                value={amount}
+                onChange={handleAmountChange}
+                placeholder="0.00"
+                style={{
+                  fontSize: "12px",
+                  borderRadius: "4px",
+                  border: `1px solid ${getInputBorderColor()}`,
+                  outline: "none",
+                  padding: "12px",
+                  marginTop: "2px",
+                  background: "#28363D",
+                  color: "#8B9199",
+                  lineHeight: "14px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "flex-start",
+                  width: "100%",
+                  fontFamily: "DM Sans"
+                }}
+              />
+            </CopyTradingFlexColumn>
+
+            <CopyTradingFlexColumn style={{ padding: "10px 0 10px 10px" }}>
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "10px" }}
+              >
+                <CheckBoxContainer
+                  type="checkbox"
+                  checked={copyTradingChecked}
+                  onChange={(e) => setCopyTradingChecked(e.target.checked)}
+                />
+                <span
+                  style={{
+                    fontSize: "12px",
+                    color: "#575B66",
+                    fontFamily: "DM Sans"
+                  }}
+                >
+                  I agree to the DollarsApp profit sharing of 10%
+                </span>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  marginTop: "16px"
+                }}
+              >
+                <CheckBoxContainer
+                  type="checkbox"
+                  checked={termsChecked}
+                  onChange={(e) => setTermsChecked(e.target.checked)}
+                />
+                <div
+                  style={{
+                    fontSize: "12px",
+                    color: "#575B66",
+                    fontFamily: "DM Sans"
+                  }}
+                >
+                  I have read and agree to the DollarsApp &nbsp;
+                  <span
+                    onClick={() => setOpenTermsModal(true)}
+                    style={{
+                      color: "#1E90FF",
+                      fontSize: "12px",
+                      cursor: "pointer"
+                    }}
+                  >
+                    Terms
+                  </span>
+                </div>
+              </div>
+            </CopyTradingFlexColumn>
+
+            <DialogOverlay open={openTermsModal}>
+              <DialogContainer>
+                <DialogTitle>Copy Trading Terms of Use</DialogTitle>
+                <DialogContent>
+                  <Typography>
+                    Investing in copy trading is highly risky and can result in
+                    significant profits or losses. Please be aware that in the
+                    event of extreme market volatility, there is a possibility
+                    that all the margin balance in your copy trading wallet
+                    could be liquidated.
+                  </Typography>
+                  <Typography>Please note the following:</Typography>
+                  <ListContainer>
+                    <li>
+                      Once a portfolio is created, assets will be automatically
+                      transferred from your DollarsApp copy trading account to
+                      your Lead Trader&apos;s account.
+                    </li>
+                    <li>
+                      Assets cannot be transferred at any time while the
+                      portfolio is active. Once the portfolio has ended, the
+                      remaining assets will automatically return to your
+                      DollarsApp copy trading account.
+                    </li>
+                    <li>I agree to the DollarsApp profit sharing of 10%</li>
+                  </ListContainer>
+                </DialogContent>
+                <DialogActions>
+                  <ActionButton onClick={() => setOpenTermsModal(false)}>
+                    Close
+                  </ActionButton>
+                </DialogActions>
+              </DialogContainer>
+            </DialogOverlay>
+
+            <YellowButton
+              disabled={!isFormValid()}
+              onClick={handleConfirmDisclaimer}
+            >
+              Confirm
+            </YellowButton>
+          </TradersContiner>
+        </CopyTradingContainer>
+      </div>
+      {/* success modal */}
+      {openSuccessModal && (
+        <div
+          style={{
+            position: "fixed",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "100%",
+            maxWidth: "360px",
+            padding: "16px",
+            backgroundColor: "#222E34",
+            borderRadius: "16px",
+            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.3)",
+            zIndex: 1300
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              width: "100%",
+              height: "auto",
+              justifyContent: "flex-start",
+              alignItems: "center",
+              flexDirection: "column",
+              gap: "16px"
+            }}
+          >
+            <span
+              style={{
+                fontSize: "16px",
+                color: "#BAC2CC",
+                fontWeight: 700,
+                lineHeight: "21px",
+                fontFamily: "DM Sans"
+              }}
+            >
+              Summary
+            </span>
+          </div>
+        </div>
+      )}
+    </Layout>
+  );
 };
 
-export default index;
+export default CopyTrade;
+
+const DialogOverlay = styled.div<DialogOverlayProps>`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: ${(props) => (props.open ? "flex" : "none")};
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+`;
+const DialogContainer = styled.div`
+  background: white;
+  width: 100%;
+  max-width: 360px;
+  margin: 4rem auto;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #222e34;
+  padding: 20px;
+`;
+
+const DialogTitle = styled.p`
+  font-family: "DM Sans";
+  font-weight: 900;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  /* padding: 14px; */
+  /* border-bottom: 1px solid #e0e0e0; */
+`;
+
+const DialogContent = styled.div`
+  padding: 10px;
+`;
+
+const Typography = styled.p`
+  font-family: "DM Sans", sans-serif;
+  margin: 0 0 6px 0;
+  padding-bottom: 8px;
+`;
+
+const ListContainer = styled.ol`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: "DM Sans", sans-serif;
+  padding: 10px 0 0 1rem;
+`;
+
+const DialogActions = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+`;
+
+const ActionButton = styled.button`
+  font-family: "DM Sans", sans-serif;
+  border: none;
+  border-radius: 14px;
+  padding: 8px 16px;
+  background: #d6fc3e;
+  color: #000;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+
+  &:hover {
+    background: #c5e835;
+  }
+`;

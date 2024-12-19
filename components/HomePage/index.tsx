@@ -1,7 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
-import {
-  PageContainer
-} from "../Wallet/styles";
+import { PageContainer } from "../Wallet/styles";
 import {
   CarouselContainer,
   CarouselCustomDotsContainer,
@@ -15,7 +13,7 @@ import {
 
 // import { useRouter } from "next/router";
 import Image from "next/image";
-import setting from "../../public/home/setting.svg";
+// import setting from "../../public/home/setting.svg";
 import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
 import { AvatarGenerator } from "random-avatar-generator";
@@ -108,9 +106,9 @@ const HomePage = () => {
       <HomeContainer>
         <HomeWrapper>
           <h1>Select a Trader</h1>
-          <div className="setting">
+          {/* <div className="setting">
             <Image src={setting} alt="setting" width={26} height={26} />
-          </div>
+          </div> */}
           <CarouselContainer>
             <AliceCarousel
               items={traders.map((trader) => (
