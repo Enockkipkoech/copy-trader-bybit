@@ -3,12 +3,12 @@ import {
   AuthWrapper,
   OtpInputBox,
   OtpWrapper,
-  TypoGetStarted,
+  TypoGetStarted
 } from "@/components/Auth/auth-styles";
 import {
   IconButtons,
   InputBox,
-  YellowButton,
+  YellowButton
 } from "@/components/common/common-styles";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { MdOutlineEmail } from "react-icons/md";
@@ -78,7 +78,7 @@ const Auth = () => {
       if (!valid) return;
 
       const { data } = await authUser({
-        variables: { data: { phone: emailPhoneValue } },
+        variables: { data: { phone: emailPhoneValue } }
       });
 
       if (data.authUser.status === "success") {
@@ -105,9 +105,9 @@ const Auth = () => {
         variables: {
           where: {
             token: OtpValue,
-            phone: emailPhoneValue,
-          },
-        },
+            phone: emailPhoneValue
+          }
+        }
       });
 
       if (data.authVerify.status === "success") {
@@ -119,7 +119,7 @@ const Auth = () => {
 
         // Delay navigation to allow token persistence
         setTimeout(() => {
-          router.push("/home");
+          router.push("/copytrading");
         }, 1000);
       } else {
         toast.error(data.authVerify.message || "Invalid OTP");
@@ -151,7 +151,7 @@ const Auth = () => {
           flexDirection: "column",
           alignItems: "center",
           width: "100%",
-          margin: "auto",
+          margin: "auto"
         }}
       >
         <TypoGetStarted>Let’s Get Started</TypoGetStarted>
@@ -195,7 +195,7 @@ const Auth = () => {
                 style={{
                   marginTop: "24px",
                   display: "flex",
-                  alignItems: "baseline",
+                  alignItems: "baseline"
                 }}
               >
                 <p>Didn&#39;t receive the code?</p>&nbsp;
