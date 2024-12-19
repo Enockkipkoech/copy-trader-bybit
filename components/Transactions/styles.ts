@@ -1,0 +1,114 @@
+// components/Transactions/styles.ts
+import styled from 'styled-components';
+
+export const TransactionsContainer = styled.div`
+
+`;
+
+export const Title = styled.h2`
+width: 88px;
+height: 18px;
+gap: 0px;
+opacity: 0px;
+margin-bottom: 10px;
+  color: #FFFFFF;
+  font-family: DM Sans;
+font-size: 14px;
+font-weight: 700;
+line-height: 18.2px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+`;
+
+export const TransactionsList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+`;
+
+export const TransactionItem = styled.div`
+  background: #29363D;
+  width:100%;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+export const LeftSection = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+export const IconWrapper = styled.div<{ isPositive: boolean }>`
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: ${props => props.isPositive ? 'rgba(0, 210, 91, 0.15)' : 'rgba(252, 66, 74, 0.15)'};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: ${props => props.isPositive ? '#02C173' : '#FC424A'};
+`;
+
+export const TransactionInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+export const TransactionType = styled.span`
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: DM Sans;
+line-height: 20.8px;
+
+`;
+
+export const TransactionDate = styled.span`
+  color: rgba(255, 255, 255, 0.6);
+font-family: DM Sans;
+font-size: 12px;
+font-weight: 400;
+line-height: 15.6px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+`;
+
+export const RightSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+`;
+
+export const CryptoAmount = styled.span<{ isPositive: boolean }>`
+  color: ${props => props.isPositive ? '#02C173' : '#FC424A'};
+  font-family: DM Sans;
+font-size: 16px;
+font-weight: 400;
+line-height: 20.8px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+`;
+
+export const FiatAmount = styled.span`
+  color: rgba(255, 255, 255, 0.5);
+  font-family: DM Sans;
+font-size: 12px;
+font-weight: 400;
+line-height: 15.6px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+`;
