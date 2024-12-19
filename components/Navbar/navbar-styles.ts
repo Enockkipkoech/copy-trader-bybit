@@ -10,6 +10,7 @@ export const NavbarWrapper = styled("header")(({ theme }) => ({
   padding: "0 5%",
   top: 0,
   backgroundColor: theme.colors.background,
+  zIndex: 9999,
 
   ".back_button": {
     display: "flex",

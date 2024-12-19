@@ -5,7 +5,6 @@ export const HomeContainer = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  top: 30px;
   position: relative;
   height: auto;
   width: 100% !important;
