@@ -310,6 +310,7 @@ export const COPYTRADESINFO_QUERY = gql`
         amount
         userId
         leverage
+        image
         shiller {
           name
         }
@@ -321,6 +322,8 @@ export const COPYTRADESINFO_QUERY = gql`
       }
       createdAt
       updatedAt
+      stopLoss
+      takeProfit
     }
   }
 `;
