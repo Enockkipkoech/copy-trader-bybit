@@ -106,7 +106,18 @@ const MyTradeDetails = () => {
           >
             <TokenIcon>
               <img
-                src={trader.trade.tokenImage || "/mytrades/icon.svg"}
+                src={
+                  trader.trade.tokenImage || (
+                    <div
+                      style={{
+                        width: "32px",
+                        height: "32px",
+                        borderRadius: "50%",
+                        background: "#BAC2CC"
+                      }}
+                    ></div>
+                  )
+                }
                 alt={trader.status}
               />
             </TokenIcon>

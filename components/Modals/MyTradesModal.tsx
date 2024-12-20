@@ -106,18 +106,25 @@ const MyTradesModal = ({
 
   const handleShare = async () => {
     try {
-      if (navigator.canShare && navigator.canShare({ files: [] })) {
+      // Fetch the image as a Blob
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+
+      // Convert Blob to File
+      const file = new File([blob], "pnl-image.jpg", { type: blob.type });
+
+      // Check if the device can share the file
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: "My Trading PNL!",
-          text: "Here is my PNL from trading. Check it out!",
-          url: imageUrl
+          title: "Check out this PNL!",
+          text: "Here's my PNL from trading. Check it out!",
+          files: [file] // Share the image file
         });
-        onClose();
       } else {
         toast.error("Sharing is not supported on your device.");
       }
     } catch (error) {
-      console.error("Error sharing:", error);
+      console.error("Error sharing the image:", error);
     }
   };
   return (
@@ -158,6 +165,7 @@ const MyTradesModal = ({
         <YellowButton
           onClick={() => {
             handleShare();
+            onClose();
           }}
         >
           Share
