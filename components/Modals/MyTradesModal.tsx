@@ -2,7 +2,7 @@ import React from "react";
 
 import { YellowButton } from "../common/common-styles";
 import styled from "styled-components";
-import { GoDownload } from "react-icons/go";
+import toast from "react-hot-toast";
 
 const MyTradesModalWrapper = styled("div")(({}) => ({
   position: "fixed",
@@ -62,40 +62,70 @@ const ImageContainter = styled("div")(({}) => ({
   }
 }));
 
-const SocialContainer = styled("div")(({}) => ({
-  position: "fixed",
-  background: "#29363D",
-  borderRadius: "16px",
-  top: "90%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: "100%",
-  maxWidth: "360px",
-  display: "flex",
-  gap: "16px",
-  zIndex: 1000,
-  padding: "20px 30px",
-  "& img": {
-    width: "100%",
-    height: "100%",
-    objectFit: "contain",
-    borderRadius: "16px"
-  }
-}));
+// const SocialContainer = styled("div")(({}) => ({
+//   position: "fixed",
+//   background: "#29363D",
+//   borderRadius: "16px",
+//   top: "90%",
+//   left: "50%",
+//   transform: "translate(-50%, -50%)",
+//   width: "100%",
+//   maxWidth: "360px",
+//   display: "flex",
+//   gap: "16px",
+//   zIndex: 1000,
+//   padding: "20px 30px",
+//   "& img": {
+//     width: "100%",
+//     height: "100%",
+//     objectFit: "contain",
+//     borderRadius: "16px"
+//   }
+// }));
 
-const MyTradesModal = ({ onClose }: { onClose: () => void }) => {
-  const [openSocial, setOpenSocial] = React.useState(false);
+const MyTradesModal = ({
+  onClose,
+  imageUrl
+}: {
+  imageUrl: string;
+  onClose: () => void;
+}) => {
+  // const [openSocial, setOpenSocial] = React.useState(false);
 
-  const handleOpenSocials = () => {
-    setOpenSocial(!openSocial);
-  };
+  // const handleOpenSocials = () => {
+  //   setOpenSocial(!openSocial);
+  // };
 
-  const handleDownload = () => {
-    const imageUrl = "/mytrades/pnl.png"; // Replace with your dynamic image URL if needed
-    const link = document.createElement("a");
-    link.href = imageUrl;
-    link.download = "pnl.png";
-    link.click();
+  // const handleDownload = () => {
+  //   const imageDonload = imageUrl; // Replace with your dynamic image URL if needed
+  //   const link = document.createElement("a");
+  //   link.href = imageDonload;
+  //   link.download = "pnl.png";
+  //   link.click();
+  // };
+
+  const handleShare = async () => {
+    try {
+      // Fetch the image as a Blob
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+
+      // Convert Blob to File
+      const file = new File([blob], "pnl-image.jpg", { type: blob.type });
+
+      // Check if the device can share the file
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: "Check out this PNL!",
+          text: "Here's my PNL from trading. Check it out!",
+          files: [file] // Share the image file
+        });
+      } else {
+        toast.error("Sharing is not supported on your device.");
+      }
+    } catch (error) {
+      console.error("Error sharing the image:", error);
+    }
   };
   return (
     <>
@@ -105,7 +135,7 @@ const MyTradesModal = ({ onClose }: { onClose: () => void }) => {
         <SharePnlWrapper>
           <span className="title">Share PNL</span>
           <ImageContainter>
-            <img src="/mytrades/pnl.png" alt="share-pnl" />
+            <img src={imageUrl} alt="share-pnl" />
           </ImageContainter>
           <div
             style={{
@@ -134,33 +164,25 @@ const MyTradesModal = ({ onClose }: { onClose: () => void }) => {
         </SharePnlWrapper>
         <YellowButton
           onClick={() => {
-            handleOpenSocials();
+            handleShare();
+            onClose();
           }}
         >
           Share
         </YellowButton>
-        {openSocial && (
+        {/* {openSocial && (
           <SocialContainer>
             <div
               onClick={() => {
                 handleOpenSocials();
-                handleDownload();
+                handleShare();
                 onClose();
               }}
             >
               <GoDownload size={24} />
             </div>
-            {/* <div
-              onClick={() => {
-                handleOpenSocials();
-                handleDownload();
-                onClose();
-              }}
-            >
-              Share
-            </div> */}
           </SocialContainer>
-        )}
+        )} */}
       </MyTradesModalContainer>
     </>
   );

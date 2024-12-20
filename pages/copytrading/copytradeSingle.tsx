@@ -605,6 +605,7 @@ const CopyTradeSingle = () => {
               }}
             >
               <YellowButton
+                onClick={() => handlecloseModal()}
                 style={{
                   background: "#D6FC3E26",
                   color: "#D6FC3E"
