@@ -106,7 +106,18 @@ const MyTradeDetails = () => {
           >
             <TokenIcon>
               <img
-                src={trader.trade.tokenImage || "/mytrades/icon.svg"}
+                src={
+                  trader.trade.tokenImage || (
+                    <div
+                      style={{
+                        width: "32px",
+                        height: "32px",
+                        borderRadius: "50%",
+                        background: "#BAC2CC"
+                      }}
+                    ></div>
+                  )
+                }
                 alt={trader.status}
               />
             </TokenIcon>
@@ -264,7 +275,12 @@ const MyTradeDetails = () => {
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
-        {showModal && <MyTradesModal onClose={handlesCloseModal} />}
+        {showModal && (
+          <MyTradesModal
+            onClose={handlesCloseModal}
+            imageUrl={trader.copyTrades[0]?.image}
+          />
+        )}
       </MyTradeDetailsFlexColumn>
     </Layout>
   );
