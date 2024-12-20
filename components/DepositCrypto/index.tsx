@@ -16,13 +16,9 @@ import {
 import CryptoSelector from '../CryptoSelector';
 
 const DepositUSDT: React.FC = () => {
-  const [currentCrypto, setCurrentCrypto] = useState('USDT');
-  const [currentNetwork, setCurrentNetwork] = useState('Polygon');
   const [address] = useState('0x256d...d7s87');
 
   const handleSelect = (crypto: string, network: string) => {
-    setCurrentCrypto(crypto);
-    setCurrentNetwork(network);
     console.log(`Selected ${crypto} on ${network}`);
   };
 
@@ -33,7 +29,7 @@ const DepositUSDT: React.FC = () => {
   return (
     <PageContainer>
       <Title>Deposit USDT</Title>
-      
+     
       <SelectorWrapper>
         <CryptoSelector
           selectedCrypto="USDT"
@@ -41,11 +37,10 @@ const DepositUSDT: React.FC = () => {
           onSelect={handleSelect}
         />
       </SelectorWrapper>
-
       <QRCodeWrapper>
         <QRBorder>
-          <QRCode 
-            src="/qr-code.png" 
+          <QRCode
+            src="/qr-code.png"
             alt="QR Code for USDT deposit"
           />
           <AddressBar>
@@ -55,7 +50,6 @@ const DepositUSDT: React.FC = () => {
             </CopyButton>
           </AddressBar>
         </QRBorder>
-
         <Warning>
           Only send the crypto via the BSC network to avoid permanent loss
         </Warning>
