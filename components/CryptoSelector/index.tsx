@@ -1,6 +1,4 @@
-// components/CryptoSelector/index.tsx
 import React, { useState } from 'react';
-import { SiTether } from 'react-icons/si';
 import { HiChevronDown } from 'react-icons/hi2';
 import {
   SelectorButton,
@@ -11,7 +9,8 @@ import {
   NetworkName,
   DropdownContainer,
   DropdownOption,
-  SelectWrapper
+  SelectWrapper,
+  NetworkOption
 } from './styles';
 
 interface Network {
@@ -21,7 +20,7 @@ interface Network {
 
 interface CryptoOption {
   name: string;
-  icon: React.ReactNode;
+  iconPath: string;
   networks: Network[];
 }
 
@@ -34,14 +33,13 @@ interface CryptoSelectorProps {
 const cryptoOptions: CryptoOption[] = [
   {
     name: 'USDT',
-    icon: <SiTether size={20} color="#FFFFFF" />,
+    iconPath: '/usdt.svg',
     networks: [
       { name: 'Polygon', id: 'polygon' },
       { name: 'BSC', id: 'bsc' },
       { name: 'Ethereum', id: 'eth' }
     ]
   }
-  // Add more crypto options here
 ];
 
 const CryptoSelector: React.FC<CryptoSelectorProps> = ({
@@ -50,36 +48,42 @@ const CryptoSelector: React.FC<CryptoSelectorProps> = ({
   onSelect
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [currentCrypto, setCurrentCrypto] = useState(selectedCrypto);
+  const [currentNetwork, setCurrentNetwork] = useState(selectedNetwork);
 
   const handleSelect = (crypto: string, network: string) => {
+    setCurrentCrypto(crypto);
+    setCurrentNetwork(network);
     onSelect(crypto, network);
     setIsOpen(false);
   };
 
-  const selectedOption = cryptoOptions.find(option => option.name === selectedCrypto);
+  const selectedOption = cryptoOptions.find(option => option.name === currentCrypto);
 
   return (
     <SelectWrapper>
       <SelectorButton onClick={() => setIsOpen(!isOpen)}>
         <CoinInfo>
-          <CoinIcon>
-            {selectedOption?.icon}
+          <CoinIcon className="small">
+            <img
+              src={selectedOption?.iconPath}
+              alt={`${selectedOption?.name} icon`}
+            />
           </CoinIcon>
-          <CoinName>{selectedCrypto}</CoinName>
+          <CoinName>{currentCrypto}</CoinName>
         </CoinInfo>
         <NetworkInfo>
-          <NetworkName>{selectedNetwork}</NetworkName>
-          <HiChevronDown 
-            size={20} 
-            style={{ 
+          <NetworkName>{currentNetwork}</NetworkName>
+          <HiChevronDown
+            size={20}
+            style={{
               color: 'rgba(255,255,255,0.6)',
               transform: isOpen ? 'rotate(180deg)' : 'none',
               transition: 'transform 0.2s ease'
-            }} 
+            }}
           />
         </NetworkInfo>
       </SelectorButton>
-
       <DropdownContainer isOpen={isOpen}>
         {cryptoOptions.map(crypto => (
           crypto.networks.map(network => (
@@ -88,12 +92,20 @@ const CryptoSelector: React.FC<CryptoSelectorProps> = ({
               onClick={() => handleSelect(crypto.name, network.name)}
             >
               <CoinInfo>
-                <CoinIcon>
-                  {crypto.icon}
+                <CoinIcon className="small">
+                  <img
+                    src={crypto.iconPath}
+                    alt={`${crypto.name} icon`}
+                  />
                 </CoinIcon>
                 <CoinName>{crypto.name}</CoinName>
               </CoinInfo>
-              <NetworkName>{network.name}</NetworkName>
+              <NetworkOption>
+                {currentCrypto === crypto.name && currentNetwork === network.name && (
+                  <img src="/checkmark.png" alt="selected" />
+                )}
+                <NetworkName>{network.name}</NetworkName>
+              </NetworkOption>
             </DropdownOption>
           ))
         ))}

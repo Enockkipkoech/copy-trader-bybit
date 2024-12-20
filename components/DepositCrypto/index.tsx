@@ -16,7 +16,15 @@ import {
 import CryptoSelector from '../CryptoSelector';
 
 const DepositUSDT: React.FC = () => {
+  const [currentCrypto, setCurrentCrypto] = useState('USDT');
+  const [currentNetwork, setCurrentNetwork] = useState('Polygon');
   const [address] = useState('0x256d...d7s87');
+
+  const handleSelect = (crypto: string, network: string) => {
+    setCurrentCrypto(crypto);
+    setCurrentNetwork(network);
+    console.log(`Selected ${crypto} on ${network}`);
+  };
 
   const handleCopyAddress = () => {
     navigator.clipboard.writeText(address);
@@ -30,9 +38,7 @@ const DepositUSDT: React.FC = () => {
         <CryptoSelector
           selectedCrypto="USDT"
           selectedNetwork="Polygon"
-          onSelect={(crypto, network) => {
-            console.log(`Selected ${crypto} on ${network}`);
-          }}
+          onSelect={handleSelect}
         />
       </SelectorWrapper>
 

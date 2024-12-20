@@ -26,7 +26,10 @@ export const Title = styled.h1`
 
 export const SelectorWrapper = styled.div`
   width: 100%;
-  padding: 0 16px;
+  // padding: 0 16px;
+  background: #222E34;
+  border-radius:10px;
+
 `;
 
 export const QRCodeWrapper = styled.div`
@@ -34,6 +37,7 @@ export const QRCodeWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
+  
 `;
 
 export const QRBorder = styled.div`
