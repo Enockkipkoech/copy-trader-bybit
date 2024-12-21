@@ -84,7 +84,7 @@ export const FIAT_TRANSACTION_QUERY = gql`
       phone
       createdAt
       updatedAt
-      transactionInfo 
+      transactionInfo
     }
   }
 `;
@@ -125,7 +125,7 @@ export const FIAT_WALLET_SEND_MONEY = gql`
 `;
 
 export const COPY_THE_TRADER_MUTATION = gql`
-  mutation ($data: CopyTradeWhereInput!) {
+  mutation($data: CopyTradeWhereInput!) {
     copyTheTrader(data: $data) {
       message
       # copyTrade {
@@ -163,7 +163,7 @@ export const COPY_THE_TRADER_MUTATION = gql`
 `;
 
 export const SHILLER_QUERY = gql`
-  query ShillerQuery($take: Int, $skip: Int, $where: ShillWhereOrderByInput) {
+  query Shillers($take: Int, $skip: Int, $where: ShillWhereOrderByInput) {
     shillers(take: $take, skip: $skip, where: $where) {
       id
       name
@@ -171,12 +171,15 @@ export const SHILLER_QUERY = gql`
       pnlLoss
       pnlWin
       avgProfit
-      avgLoss
       maxProfit
-      maxLoss
       gross
       winCount
+      avgLoss
       lossCount
+      photo
+      maxLoss
+      lossRate
+      winLossRatio
       winRate
       winPercentage
       avgVolume

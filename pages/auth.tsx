@@ -32,13 +32,15 @@ const Auth = () => {
   const [authVerifyOtp, { loading: authVerifyOtpLoading }] =
     useMutation(AUTH_VERIFY_QUERY);
 
+  //
+
   // Ensure user is redirected if already logged in
   useEffect(() => {
     const token = Cookies.get("token") || localStorage.getItem("token");
 
     // Only navigate if the user is authenticated and hasn't already been redirected
     if (token && !authUserLoading) {
-      router.push("/home");
+      router.push("/copytrading");
     }
   }, [router, authUserLoading]); // Ensure this effect only runs when the router or loading state changes
 

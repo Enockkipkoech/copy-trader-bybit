@@ -27,8 +27,7 @@ const LoaderContainer = styled.div`
 const Spinner = styled(RiLoader4Fill)<{ color?: string }>`
   font-size: 30px;
   animation: ${spin} 1s linear infinite;
-  color: ${(props) =>
-    props.color || "#000"}; /* Default color is black */
+  color: ${(props) => props.color || "#000"}; /* Default color is black */
 `;
 
 interface LoaderProps {
@@ -44,10 +43,8 @@ const Loader: React.FC<LoaderProps> = ({ loaderMsg, color }) => {
   return (
     <LoaderContainer>
       <Spinner color={color} />
-      {loaderMsg && (
-        <p style={{ color: color ? color : "#000" }}>
-          {loaderMsg}
-        </p>
+      {loaderMsg && loaderMsg.trim() !== "" && (
+        <p style={{ color: color ? color : "#000" }}>{loaderMsg}</p>
       )}
     </LoaderContainer>
   );
