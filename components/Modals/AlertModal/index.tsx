@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { AlertModalWrapper } from "./alertmodal-styles";
 import { YellowButton } from "@/components/common/common-styles";
 import Loader from "@/components/common/Loader";
