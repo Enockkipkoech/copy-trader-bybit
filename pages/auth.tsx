@@ -32,6 +32,8 @@ const Auth = () => {
   const [authVerifyOtp, { loading: authVerifyOtpLoading }] =
     useMutation(AUTH_VERIFY_QUERY);
 
+  //
+
   // Ensure user is redirected if already logged in
   useEffect(() => {
     const token = Cookies.get("token") || localStorage.getItem("token");
