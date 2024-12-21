@@ -63,7 +63,7 @@ const AlertModal = ({
   isloading,
   loaderMessage,
   imageSrc,
-}: AlertModalProps): JSX.Element => {
+}: AlertModalProps) => {
   return (
     <AlertModalWrapper
       role="dialog"
