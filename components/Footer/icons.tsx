@@ -17,34 +17,34 @@ export const MyTradesIcon: React.FC<IconsTypes> = ({ fillColor }) => {
             id="Vector"
             d="M2.875 21.0833H20.125"
             stroke={fillColor ? fillColor : "#BAC2CC"}
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <g id="Group">
             <path
               id="Vector_2"
               d="M5.36664 8.03084H3.83333C3.30625 8.03084 2.875 8.46209 2.875 8.98917V17.25C2.875 17.7771 3.30625 18.2083 3.83333 18.2083H5.36664C5.89373 18.2083 6.32498 17.7771 6.32498 17.25V8.98917C6.32498 8.46209 5.89373 8.03084 5.36664 8.03084Z"
               stroke={fillColor ? fillColor : "#BAC2CC"}
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_3"
               d="M12.2665 4.97375H10.7332C10.2062 4.97375 9.7749 5.405 9.7749 5.93209V17.25C9.7749 17.7771 10.2062 18.2083 10.7332 18.2083H12.2665C12.7936 18.2083 13.2249 17.7771 13.2249 17.25V5.93209C13.2249 5.405 12.7936 4.97375 12.2665 4.97375Z"
               stroke={fillColor ? fillColor : "#BAC2CC"}
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               id="Vector_4"
               d="M19.1667 1.91667H17.6334C17.1063 1.91667 16.675 2.34792 16.675 2.87501V17.25C16.675 17.7771 17.1063 18.2083 17.6334 18.2083H19.1667C19.6938 18.2083 20.125 17.7771 20.125 17.25V2.87501C20.125 2.34792 19.6938 1.91667 19.1667 1.91667Z"
               stroke={fillColor ? fillColor : "#BAC2CC"}
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </g>
         </g>
