@@ -1,8 +1,80 @@
 import Layout from "@/components/Layout";
-import React from "react";
+
+import { useRouter } from "next/router";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 
+// type CryptoWalletItem = {
+//   address: string;
+//   symbol: string;
+//   decimals: number;
+//   balance: string;
+//   amountInUsd: string;
+//   info: {
+//     name: string;
+//     symbol: string;
+//     circulating_supply: number;
+//     total_supply: number;
+//     max_supply: number;
+//     cmc_rank: number;
+//     price: number;
+//     volume_24h: number;
+//     market_cap: number;
+//     percent_change_1h: number;
+//     percent_change_24h: number;
+//     percent_change_7d: number;
+//     percent_change_30d: number;
+//   };
+// };
+
+// type CryptoWalletQueryData = {
+//   myCryptoWallet: CryptoWalletItem[];
+// };
+
 const CopyTradereceipt = () => {
+  const [timeRemaining, setTimeRemaining] = useState(0);
+  const [showRedButton, setShowRedButton] = useState(false);
+
+  const router = useRouter();
+  const { selectLock } = router.query;
+
+  // const { data: wallet } = useQuery<CryptoWalletQueryData>(CRYPTO_WALLET);
+
+  const lockPeriodInDays =
+    typeof selectLock === "string" ? parseInt(selectLock) : 0;
+  const lockPeriodInSeconds = lockPeriodInDays * 24 * 60 * 60;
+
+  useEffect(() => {
+    const storedTimeRemaining = localStorage.getItem("countdownTime");
+
+    if (storedTimeRemaining) {
+      setTimeRemaining(parseInt(storedTimeRemaining, 10));
+    } else {
+      setTimeRemaining(lockPeriodInSeconds);
+      localStorage.setItem("countdownTime", lockPeriodInSeconds.toString());
+    }
+
+    if (timeRemaining > 0) {
+      const timer = setInterval(() => {
+        setTimeRemaining((prevTime) => {
+          if (prevTime <= 0) {
+            clearInterval(timer);
+            setShowRedButton(showRedButton);
+            localStorage.removeItem("countdownTime");
+            return 0;
+          }
+          const newTime = prevTime - 1;
+          localStorage.setItem("countdownTime", newTime.toString());
+          return newTime;
+        });
+      }, 1000);
+
+      return () => clearInterval(timer);
+    } else {
+      setShowRedButton(false);
+    }
+  }, [timeRemaining, lockPeriodInSeconds]);
+
   return (
     <Layout>
       <div
