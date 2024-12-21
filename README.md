@@ -14,14 +14,14 @@
 
 Explicitly run the following comands to check for linting errors and warnings
 
-    ```bash
-    npm run lint  ||  yarn lint
-    ```
+```bash
+npm run lint  ||  yarn lint
+```
 
-    or 
+   or
 
-    ```bash
-    npm run build  ||  yarn build
-    ```
+```bash
+npm run build  ||  yarn build
+```
 
-
+````
