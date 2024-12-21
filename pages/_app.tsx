@@ -5,9 +5,10 @@ import { ReactElement, ReactNode, useEffect, useState } from "react";
 import ThemeProvider from "../components/ThemeProvider";
 import { Toaster } from "react-hot-toast";
 import { ApolloWrapper } from "@/apollo/ApolloWrapper";
-import { FavoritesTradersProvider } from "@/context/addTradeToFav";
 import { AuthProvider } from "@/context/auth-provider-and-protected-route/Authprovider";
 import ProtectedRoute from "@/context/auth-provider-and-protected-route/ProtectedRoute";
+import { FavoritesTradersProvider } from "@/context/AddTradeToFav";
+import ProfileUpdateAlertProvider from "@/context/ProfileUpdateAlertProvider";
 
 // Types for page and layout props
 export type NextPageWithLayout<P = object, IP = P> = NextPage<P, IP> & {
@@ -50,8 +51,10 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
         <ProtectedRoute>
           <FavoritesTradersProvider>
             <ThemeProvider>
-              {getLayout(<Component {...pageProps} />)}
-              <Toaster />
+              <ProfileUpdateAlertProvider>
+                {getLayout(<Component {...pageProps} />)}
+                <Toaster />
+              </ProfileUpdateAlertProvider>
             </ThemeProvider>
           </FavoritesTradersProvider>
         </ProtectedRoute>
