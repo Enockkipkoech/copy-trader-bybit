@@ -1,16 +1,16 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // import { useRouter } from "next/router";
 import Image from "next/image";
 // import setting from "../../public/home/setting.svg";
 import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
-import { AvatarGenerator } from "random-avatar-generator";
 import { YellowButton } from "@/components/common/common-styles";
-
 import { PageContainer } from "@/components/Wallet/styles";
 import Layout from "@/components/Layout";
 import { useRouter } from "next/router";
+import Cookies from "js-cookie";
+
 import {
   CarouselCustomDotsContainer,
   HomeContainer,
@@ -21,33 +21,63 @@ import {
   ProfileCard,
   ProSubTitle
 } from "@/components/copytrading/styles";
-
-const generator = new AvatarGenerator();
+import { IShiller } from "@/queries/copy-trade";
+import { SHILLER_QUERY } from "@/queries/payment";
+import { useQuery } from "@apollo/client";
+import { formattedNumber } from "@/utils/formatNumber";
 
 const Copytrade = () => {
-  //   const [avatar, setAvatar] = useState<string>(
-  //     generator.generateRandomAvatar()
-  //   );
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
   //   const [likedTraders, setLikedTraders] = useState(() => {
   //     const savedLikes = localStorage.getItem("likedTraders");
   //     return savedLikes ? JSON.parse(savedLikes) : {};
   //   });
+  // const [selectedTrader, setSelectedTrader] = useState<IShiller | null>(null);
+  const [traderToCopy, setTraderToCopy] = useState<IShiller | null>(null);
 
-  const traders = [
-    { id: 1, name: "Hillary", winrate: "90.11%", leverage: 3, duration: 14 },
-    { id: 2, name: "Ken", winrate: "90%", leverage: 3, duration: 14 },
-    { id: 3, name: "Samu", winrate: "90%", leverage: 3, duration: 14 },
-    { id: 4, name: "Owen", winrate: "90%", leverage: 3, duration: 14 }
-  ];
-  // const router = useRouter();
+  const user_id = Cookies.get("token");
+  const {
+    loading: tradesLoading,
+    error: tradesError,
+    data: tradesData,
+    refetch: refetchTrades
+  } = useQuery<{ shillers: IShiller[] }>(SHILLER_QUERY, {
+    variables: {}
+  });
+
+  console.log("traderToCopy", traderToCopy);
+  useEffect(() => {
+    if (tradesLoading) {
+      console.log("Loading trades...");
+    } else if (tradesError) {
+      console.error("Error fetching trades:", tradesError);
+    } else if (tradesData) {
+      console.log("Fetched trades data:", tradesData.shillers);
+    }
+  }, [tradesLoading, tradesError, tradesData, refetchTrades, traderToCopy]);
+
   const onDotClick = useCallback((index: number) => {
     if (carouselRef.current) {
       carouselRef.current.slideTo(index);
     }
   }, []);
   const router = useRouter();
+
+  const handleCopyClick = (trader: IShiller) => {
+    if (!user_id) {
+      setTraderToCopy(trader);
+      return;
+    }
+
+    router.push({
+      pathname: "/copytrading/copytradeSingle",
+      query: {
+        trader: JSON.stringify(trader),
+        maxDrawdown30days: trader.maxDrawdown30days
+      }
+    });
+  };
 
   //   useEffect(() => {
   //     // Save the likedTraders state to localStorage whenever it changes
@@ -116,7 +146,7 @@ const Copytrade = () => {
           </div> */}
             <CarouselContainer>
               <AliceCarousel
-                items={traders.map((trader) => (
+                items={tradesData?.shillers?.map((trader: IShiller) => (
                   <TradersContiner key={trader.id}>
                     <TopCard>
                       <div
@@ -128,7 +158,7 @@ const Copytrade = () => {
                       >
                         <ProfileCard>
                           <img
-                            src={generator.generateRandomAvatar()}
+                            src={trader.photo}
                             alt="Random Avatar"
                             style={{
                               width: "52px",
@@ -159,7 +189,6 @@ const Copytrade = () => {
                         </div>
                       </div>
                       <div
-                        // onClick={() => toggleLike(trader.id)}
                         style={{
                           display: "flex",
                           padding: "12px",
@@ -244,8 +273,8 @@ const Copytrade = () => {
                             style={{
                               fontWeight: 400,
                               fontSize: "12px",
-                              color: "#BAC2CC"
-                              // fontFamily: "DM Sans",
+                              color: "#BAC2CC",
+                              fontFamily: "DM Sans"
                             }}
                           >
                             Win rate
@@ -258,7 +287,10 @@ const Copytrade = () => {
                               lineHeight: "35px"
                             }}
                           >
-                            {trader.winrate}
+                            {formattedNumber(
+                              Number(trader.winPercentage! || 0)
+                            )}
+                            %
                           </span>
                         </div>
                         <div>
@@ -289,8 +321,8 @@ const Copytrade = () => {
                             style={{
                               fontWeight: 400,
                               fontSize: "12px",
-                              color: "#BAC2CC"
-                              // fontFamily: "DM Sans",
+                              color: "#BAC2CC",
+                              fontFamily: "DM Sans"
                             }}
                           >
                             Net Copy Amnt
@@ -303,7 +335,8 @@ const Copytrade = () => {
                               lineHeight: "20.83px"
                             }}
                           >
-                            43,000.55
+                            $&nbsp;
+                            {formattedNumber(Number(trader.avgVolume! || 0))}
                           </span>
                         </div>
                         <div
@@ -410,7 +443,7 @@ const Copytrade = () => {
                               width={10}
                               alt="clock"
                             />
-                            {trader.duration} days
+                            3 days
                           </div>
 
                           <div
@@ -419,7 +452,7 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              //   fontFamily: "DM Sans",
+                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center"
                             }}
@@ -459,7 +492,7 @@ const Copytrade = () => {
                     </div>
                     <YellowButton
                       onClick={() => {
-                        router.push("/copytrading/copytradeSingle");
+                        handleCopyClick(trader);
                       }}
                     >
                       Copy
@@ -479,13 +512,15 @@ const Copytrade = () => {
                 disableButtonsControls
                 mouseTracking
                 onSlideChanged={(event) => {
-                  const correctIndex = event.item % traders.length;
+                  const correctIndex = tradesData?.shillers
+                    ? event.item % tradesData.shillers.length
+                    : 0;
                   setActiveIndex(correctIndex);
                 }}
                 ref={carouselRef}
               />
               <CarouselCustomDots
-                itemsCount={traders.length}
+                itemsCount={tradesData?.shillers?.length || 0}
                 onDotClick={onDotClick}
                 activeIndex={activeIndex}
               />
