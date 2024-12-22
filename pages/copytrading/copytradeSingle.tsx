@@ -10,6 +10,7 @@ import {
 } from "@/components/copytrading/styles";
 
 import Layout from "@/components/Layout";
+import AlertModal from "@/components/Modals/AlertModal";
 import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
 import { useMutation } from "@apollo/client";
 import Image from "next/image";
@@ -32,6 +33,7 @@ const CopyTradeSingle = () => {
   const [selectLeverage, setSelectLeverage] = useState("1");
   const [showBlur, setShowBlur] = useState(false);
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
+  const [openSummaryModal, setOpenSummaryModal] = useState(false);
   const [selectLock, setSelectLock] = useState("2");
   const [isTraderCopied, setIsTraderCopied] = useState(false);
   const [redirectToReceiptTrade, setRedirectToReceiptTrade] = useState(false);
@@ -82,11 +84,11 @@ const CopyTradeSingle = () => {
     router.push(`/copytrading/copytrade-receipt${queryString}`);
   };
   const handleOpenModal = () => {
-    setOpenSuccessModal(true);
+    setOpenSummaryModal(true);
     setShowBlur(true);
   };
   const handlecloseModal = () => {
-    setOpenSuccessModal(false);
+    setOpenSummaryModal(false);
     setShowBlur(false);
   };
   const handleConfirmCopyTrade = async () => {
@@ -97,6 +99,7 @@ const CopyTradeSingle = () => {
       return;
     }
     setShowBlur(true);
+    setOpenSummaryModal(true);
     setOpenSuccessModal(true);
 
     try {
@@ -112,14 +115,14 @@ const CopyTradeSingle = () => {
           }
         }
       });
-
+      setOpenSuccessModal(true);
       // Show success toast
       toast.success(
         response.data.copyTheTrader?.message || "Successfully copied the trader"
       );
-      setIsTraderCopied(true);
-      setOpenSuccessModal(false);
-      setRedirectToReceiptTrade(true);
+      setIsTraderCopied(isTraderCopied);
+      setOpenSummaryModal(true);
+      setRedirectToReceiptTrade(redirectToReceiptTrade);
       redirectToCopyTradeReceiptPage();
     } catch (error) {
       console.log("Error: ", error);
@@ -131,7 +134,8 @@ const CopyTradeSingle = () => {
     } finally {
       setIsClicked(false);
       handlecloseModal();
-      // setLoading(false);
+      setOpenSuccessModal(false);
+      setSelectLock("2");
     }
   };
 
@@ -169,23 +173,15 @@ const CopyTradeSingle = () => {
                 }}
               >
                 <ProfileCard>
-                  <div
+                  <img
+                    src={traderData.photo}
+                    alt={traderData.name}
                     style={{
                       width: "52px",
                       height: "52px",
-                      borderRadius: "50%",
-                      background: "#BAC2CC"
+                      borderRadius: "50%"
                     }}
-                  ></div>
-                  {/* <img
-                  src={"/home/random-avatar.png"}
-                  alt="Random Avatar"
-                  style={{
-                    width: "52px",
-                    height: "52px",
-                    borderRadius: "50%"
-                  }}
-                /> */}
+                  />
                 </ProfileCard>
                 <div
                   style={{
@@ -194,7 +190,7 @@ const CopyTradeSingle = () => {
                     gap: "5px"
                   }}
                 >
-                  <ProSubTitle>GVR</ProSubTitle>
+                  <ProSubTitle>{traderData.name}</ProSubTitle>
                   <span
                     style={{
                       color: "#BAC2CC",
@@ -484,7 +480,7 @@ const CopyTradeSingle = () => {
         </CopyTradingContainer>
       </div>
       {/* success modal */}
-      {openSuccessModal && (
+      {openSummaryModal && (
         <div
           style={{
             position: "fixed",
@@ -688,6 +684,19 @@ const CopyTradeSingle = () => {
               </YellowButton>
             </div>
           </div>
+          {/* success modal */}
+          {openSuccessModal && (
+            <AlertModal
+              imageSrc="/success.png"
+              message="Your copy trade has been placed successfully"
+              buttontext="Close"
+              header=""
+              onClose={() => setOpenSuccessModal(false)}
+              onConfirm={() => setOpenSuccessModal(false)}
+              isloading={false}
+              loaderMessage=""
+            />
+          )}
         </div>
       )}
     </Layout>

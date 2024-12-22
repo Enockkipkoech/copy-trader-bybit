@@ -4,41 +4,24 @@ import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 
-// type CryptoWalletItem = {
-//   address: string;
-//   symbol: string;
-//   decimals: number;
-//   balance: string;
-//   amountInUsd: string;
-//   info: {
-//     name: string;
-//     symbol: string;
-//     circulating_supply: number;
-//     total_supply: number;
-//     max_supply: number;
-//     cmc_rank: number;
-//     price: number;
-//     volume_24h: number;
-//     market_cap: number;
-//     percent_change_1h: number;
-//     percent_change_24h: number;
-//     percent_change_7d: number;
-//     percent_change_30d: number;
-//   };
-// };
+// Import avatar images
+// import Avatar1 from "../../public/Avatar.svg";
 
-// type CryptoWalletQueryData = {
-//   myCryptoWallet: CryptoWalletItem[];
-// };
+// import Avatar2 from "../../public/Avatar2.svg";
+// import Avatar3 from "../../public/Avatar3.svg";
+// import Avatar4 from "../../public/Avatar4.svg";
+// import Avatar5 from "../../public/Avatar6.svg";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 const CopyTradereceipt = () => {
   const [timeRemaining, setTimeRemaining] = useState(0);
   const [showRedButton, setShowRedButton] = useState(false);
 
   const router = useRouter();
-  const { selectLock } = router.query;
+  const { user } = useAuth();
+  console.log("user", user);
 
-  // const { data: wallet } = useQuery<CryptoWalletQueryData>(CRYPTO_WALLET);
+  const { selectLock, amount, selectLeverage } = router.query;
 
   const lockPeriodInDays =
     typeof selectLock === "string" ? parseInt(selectLock) : 0;
@@ -75,6 +58,30 @@ const CopyTradereceipt = () => {
     }
   }, [timeRemaining, lockPeriodInSeconds]);
 
+  // Map user photo value to the correct avatar
+  // const getAvatarImage = (val: number) => {
+  //   switch (val) {
+  //     case 1:
+  //       return Avatar1;
+  //     case 2:
+  //       return Avatar2;
+  //     case 3:
+  //       return Avatar3;
+  //     case 4:
+  //       return Avatar4;
+  //     case 5:
+  //       return Avatar5;
+  //     default:
+  //       return Avatar1;
+  //   }
+  // };
+
+  // Determine the profile image source
+  // const imageSrc =
+  //   user?.photo && !user.photo.includes("avatar")
+  //     ? getAvatarImage(Number(user.photo))
+  //     : Avatar1;
+
   return (
     <Layout>
       <div
@@ -103,7 +110,7 @@ const CopyTradereceipt = () => {
               }}
             >
               <img
-                src="/avatar.png"
+                src="/Avatar2.svg"
                 alt="copytrade-receipt"
                 style={{ width: "44px", height: "44px", left: "-1px" }}
               />
@@ -116,7 +123,7 @@ const CopyTradereceipt = () => {
                     color: "#FFFFFF"
                   }}
                 >
-                  James Juma
+                  {user?.firstName} {user?.lastName}
                 </span>
                 <span
                   style={{
@@ -127,7 +134,7 @@ const CopyTradereceipt = () => {
                     textAlign: "start"
                   }}
                 >
-                  @degen1
+                  {user?.username}
                 </span>
               </ItemsColumn>
             </div>
@@ -162,7 +169,7 @@ const CopyTradereceipt = () => {
           </ItemsFlex>
           <ValuesContainer>
             <ItemsColumn>
-              <span className="value">$300.00</span>
+              <span className="value">{amount} USD</span>
               <span className="label">Amount utilized</span>
             </ItemsColumn>
             <ItemsColumn
@@ -170,7 +177,7 @@ const CopyTradereceipt = () => {
                 alignItems: "flex-end"
               }}
             >
-              <span className="increment">+$20.45</span>
+              <span className="increment">37 USD</span>
               <span
                 style={{
                   fontFamily: "DM Sans",
@@ -223,7 +230,7 @@ const CopyTradereceipt = () => {
           </ValuesContainer>
           <ValuesContainer>
             <ItemsColumn>
-              <span className="value">14</span>
+              <span className="value">{selectLock}</span>
               <span className="label">Lock days</span>
             </ItemsColumn>
             <ItemsColumn
@@ -231,7 +238,7 @@ const CopyTradereceipt = () => {
                 alignItems: "flex-end"
               }}
             >
-              <span className="value">3x</span>
+              <span className="value">{selectLeverage}x</span>
               <span className="label">Leverage</span>
             </ItemsColumn>
           </ValuesContainer>
