@@ -10,7 +10,12 @@ import {
 } from "@/components/copytrading/styles";
 
 import Layout from "@/components/Layout";
+import AlertModal from "@/components/Modals/AlertModal";
+import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
+import { useMutation } from "@apollo/client";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/router";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import styled from "styled-components";
@@ -28,6 +33,22 @@ const CopyTradeSingle = () => {
   const [selectLeverage, setSelectLeverage] = useState("1");
   const [showBlur, setShowBlur] = useState(false);
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
+  const [openSummaryModal, setOpenSummaryModal] = useState(false);
+  const [selectLock, setSelectLock] = useState("2");
+  const [isTraderCopied, setIsTraderCopied] = useState(false);
+  const [redirectToReceiptTrade, setRedirectToReceiptTrade] = useState(false);
+  // const [type, setType] = useState("crypto");
+
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const trader = searchParams.get("trader");
+  const traderData = trader ? JSON.parse(trader) : null;
+
+  console.log("traderDAta: ", traderData);
+
+  const [copyTheTrader, { error: copyTheTraderError }] = useMutation(
+    COPY_THE_TRADER_MUTATION
+  );
 
   const getInputBorderColor = () => {
     const value: number = parseFloat(amount);
@@ -46,11 +67,31 @@ const CopyTradeSingle = () => {
   const isFormValid = () => {
     const amountValue = parseFloat(amount);
     return (
-      selectLeverage && amountValue > 0 && termsChecked && copyTradingChecked
+      selectLeverage &&
+      amountValue > 0 &&
+      termsChecked &&
+      selectLock &&
+      copyTradingChecked
     );
   };
 
-  const handleConfirmDisclaimer = async () => {
+  const redirectToCopyTradeReceiptPage = () => {
+    const queryString = `?trader=${encodeURIComponent(
+      JSON.stringify(traderData)
+    )}&amount=${encodeURIComponent(amount)}&selectLeverage=${encodeURIComponent(
+      selectLeverage
+    )}&selectLock=${encodeURIComponent(selectLock)}`;
+    router.push(`/copytrading/copytrade-receipt${queryString}`);
+  };
+  const handleOpenModal = () => {
+    setOpenSummaryModal(true);
+    setShowBlur(true);
+  };
+  const handlecloseModal = () => {
+    setOpenSummaryModal(false);
+    setShowBlur(false);
+  };
+  const handleConfirmCopyTrade = async () => {
     setIsClicked(isClicked);
     if (!isFormValid()) {
       toast.error("Please fill all fields correctly.");
@@ -58,12 +99,44 @@ const CopyTradeSingle = () => {
       return;
     }
     setShowBlur(true);
+    setOpenSummaryModal(true);
     setOpenSuccessModal(true);
-  };
 
-  const handlecloseModal = () => {
-    setOpenSuccessModal(false);
-    setShowBlur(false);
+    try {
+      const response = await copyTheTrader({
+        variables: {
+          data: {
+            traderId: traderData.id,
+            leverage: selectLeverage,
+            token: `0x55d398326f99059fF775485246999027B3197955`, // BUSDT
+            period: selectLock,
+            amount: amount,
+            copyType: "crypto"
+          }
+        }
+      });
+      setOpenSuccessModal(true);
+      // Show success toast
+      toast.success(
+        response.data.copyTheTrader?.message || "Successfully copied the trader"
+      );
+      setIsTraderCopied(isTraderCopied);
+      setOpenSummaryModal(true);
+      setRedirectToReceiptTrade(redirectToReceiptTrade);
+      redirectToCopyTradeReceiptPage();
+    } catch (error) {
+      console.log("Error: ", error);
+      toast.error(
+        copyTheTraderError?.message ||
+          "Insufficient balance. Please try again later"
+      );
+      router.back();
+    } finally {
+      setIsClicked(false);
+      handlecloseModal();
+      setOpenSuccessModal(false);
+      setSelectLock("2");
+    }
   };
 
   return (
@@ -100,23 +173,15 @@ const CopyTradeSingle = () => {
                 }}
               >
                 <ProfileCard>
-                  <div
+                  <img
+                    src={traderData.photo}
+                    alt={traderData.name}
                     style={{
                       width: "52px",
                       height: "52px",
-                      borderRadius: "50%",
-                      background: "#BAC2CC"
+                      borderRadius: "50%"
                     }}
-                  ></div>
-                  {/* <img
-                  src={"/home/random-avatar.png"}
-                  alt="Random Avatar"
-                  style={{
-                    width: "52px",
-                    height: "52px",
-                    borderRadius: "50%"
-                  }}
-                /> */}
+                  />
                 </ProfileCard>
                 <div
                   style={{
@@ -125,7 +190,7 @@ const CopyTradeSingle = () => {
                     gap: "5px"
                   }}
                 >
-                  <ProSubTitle>GVR</ProSubTitle>
+                  <ProSubTitle>{traderData.name}</ProSubTitle>
                   <span
                     style={{
                       color: "#BAC2CC",
@@ -407,7 +472,7 @@ const CopyTradeSingle = () => {
 
             <YellowButton
               disabled={!isFormValid()}
-              onClick={handleConfirmDisclaimer}
+              onClick={() => handleOpenModal()}
             >
               Confirm
             </YellowButton>
@@ -415,7 +480,7 @@ const CopyTradeSingle = () => {
         </CopyTradingContainer>
       </div>
       {/* success modal */}
-      {openSuccessModal && (
+      {openSummaryModal && (
         <div
           style={{
             position: "fixed",
@@ -481,7 +546,7 @@ const CopyTradeSingle = () => {
                     lineHeight: "20.83px"
                   }}
                 >
-                  43,000.55
+                  {amount}
                 </span>
                 <span
                   style={{
@@ -551,7 +616,7 @@ const CopyTradeSingle = () => {
                     lineHeight: "20.83px"
                   }}
                 >
-                  14
+                  {selectLock}
                 </span>
                 <span
                   style={{
@@ -580,7 +645,7 @@ const CopyTradeSingle = () => {
                     lineHeight: "20.83px"
                   }}
                 >
-                  4x
+                  {selectLeverage}x
                 </span>
                 <span
                   style={{
@@ -614,11 +679,24 @@ const CopyTradeSingle = () => {
               >
                 Cancel
               </YellowButton>
-              <YellowButton onClick={() => handlecloseModal()}>
+              <YellowButton onClick={() => handleConfirmCopyTrade()}>
                 Complete
               </YellowButton>
             </div>
           </div>
+          {/* success modal */}
+          {openSuccessModal && (
+            <AlertModal
+              imageSrc="/success.png"
+              message="Your copy trade has been placed successfully"
+              buttontext="Close"
+              header=""
+              onClose={() => setOpenSuccessModal(false)}
+              onConfirm={() => setOpenSuccessModal(false)}
+              isloading={false}
+              loaderMessage=""
+            />
+          )}
         </div>
       )}
     </Layout>
