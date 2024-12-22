@@ -98,8 +98,8 @@ const Auth = () => {
     }
   };
 
-  const handleVerifyOtp = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleVerifyOtp = async (e?: React.FormEvent<HTMLFormElement>) => {
+    e?.preventDefault();
     try {
       if (OtpValue.length !== 6) {
         toast.error("OTP must be 6 digits");
@@ -125,13 +125,22 @@ const Auth = () => {
         // Delay navigation to allow token persistence
         setTimeout(() => {
           router.push("/copytrading");
-        }, 2000);
+        }, 1000);
       } else {
-        toast.error(data.authVerify.message || "Invalid OTP");
+        toast.error(
+          data.authVerify.message ||
+            "An error occurred during verification, please try again"
+        );
       }
-    } catch (error) {
-      toast.error("An error occurred during verification.");
-      console.error("Verify Error:", error);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        toast.error(
+          error.message ||
+            "An error occurred during verification, please try again"
+        );
+      } else {
+        console.error("Verify Error:", error);
+      }
     }
   };
 
@@ -162,6 +171,14 @@ const Auth = () => {
       setResendTimer(null); // Reset state when countdown ends
     }
   }, [resendTimer]);
+
+  //track if otpvalue is 6 digits and verify automatically
+  useEffect(() => {
+    if (OtpValue.length === 6) {
+      handleVerifyOtp();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [OtpValue]);
 
   return (
     <AuthWrapper>

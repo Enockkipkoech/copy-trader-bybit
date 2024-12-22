@@ -61,7 +61,7 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
     fontWeight: fontWeight ? fontWeight : 600,
     fontSize: fontSize ? fontSize : "16px",
     fontFamily: "Inter",
-    transition: "all 0.1s ease-in-out",
+    transition: "backgroundColor 0.3s ease-in-out color 0.2s ease-in-out",
     "@media (min-width: 600px)": {
       cursor: "pointer",
     },
@@ -70,6 +70,7 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
     },
     "&:active": {
       backgroundColor: "rgba(214, 252, 62, 0.9)",
+      color: "#00000099",
     },
     "&:disabled": {
       cursor: "not-allowed",
