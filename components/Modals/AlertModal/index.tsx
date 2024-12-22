@@ -51,7 +51,7 @@ interface AlertModalProps {
  * It handles loading state and can be used to prompt users to take an action (e.g., updating their profile).
  *
  * @param {AlertModalProps} props - The props for the AlertModal component.
- * @returns {JSX.Element} The rendered AlertModal component.
+ * @returns The rendered AlertModal component.
  */
 
 const AlertModal = ({
