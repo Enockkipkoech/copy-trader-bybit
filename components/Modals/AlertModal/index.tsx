@@ -3,6 +3,7 @@ import { AlertModalWrapper } from "./alertmodal-styles";
 import { YellowButton } from "@/components/common/common-styles";
 import Loader from "@/components/common/Loader";
 import { IoCloseSharp } from "react-icons/io5";
+import { Fade } from "react-awesome-reveal";
 
 interface AlertModalProps {
   /**
@@ -44,6 +45,16 @@ interface AlertModalProps {
    * An optional image URL to display in the modal.
    */
   imageSrc?: string;
+
+  /**
+   * An optional flag to apply a fade effect to the modal. Defaults to false.
+   */
+  applyFade?: boolean;
+
+  /**
+   * Delay in milliseconds for the fade effect. Defaults to 0.
+   */
+  fadeDelay?: number;
 }
 
 /**
@@ -63,7 +74,32 @@ const AlertModal = ({
   isloading,
   loaderMessage,
   imageSrc,
+  applyFade = false,
+  fadeDelay = 0,
 }: AlertModalProps) => {
+  const renderModalContent = () => (
+    <div className="inner_modal">
+      <button className="cancel_btn" onClick={onClose} aria-label="Close modal">
+        <IoCloseSharp />
+      </button>
+      {imageSrc && <img src={imageSrc} alt="Alert" />}
+      <article>
+        <h2 id="alert-modal-header">{header}</h2>
+        <p id="alert-modal-message">{message}</p>
+      </article>
+      <YellowButton
+        onClick={onConfirm}
+        $sx={{
+          width: "95%",
+          marginTop: "20px",
+          height: "45px",
+        }}
+      >
+        {isloading ? <Loader loaderMsg={loaderMessage} /> : buttontext}
+      </YellowButton>
+    </div>
+  );
+
   return (
     <AlertModalWrapper
       role="dialog"
@@ -71,30 +107,13 @@ const AlertModal = ({
       aria-describedby="alert-modal-message"
       aria-modal="true"
     >
-      <div className="inner_modal">
-        <button
-          className="cancel_btn"
-          onClick={onClose}
-          aria-label="Close modal"
-        >
-          <IoCloseSharp />
-        </button>
-        {imageSrc && <img src={imageSrc} alt="Alert" />}
-        <article>
-          <h2 id="alert-modal-header">{header}</h2>
-          <p id="alert-modal-message">{message}</p>
-        </article>
-        <YellowButton
-          onClick={onConfirm}
-          $sx={{
-            width: "95%",
-            marginTop: "20px",
-            height: "45px",
-          }}
-        >
-          {isloading ? <Loader loaderMsg={loaderMessage} /> : buttontext}
-        </YellowButton>
-      </div>
+      {applyFade ? (
+        <Fade delay={fadeDelay} direction="up">
+          {renderModalContent()}
+        </Fade>
+      ) : (
+        renderModalContent()
+      )}
     </AlertModalWrapper>
   );
 };
