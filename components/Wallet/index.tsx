@@ -1,20 +1,24 @@
 import { useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-import { 
-  ActionButton, 
-  ActionButtons, 
-  ActionLabel, 
-  BalanceAmount, 
-  BalanceChange, 
-  BalanceLabel, 
-  BalanceSection, 
-  IconCircle, 
-  PageContainer, 
-  PercentageWrapper, 
-  WalletContainer 
-} from './styles';
-import { HiArrowDownRight, HiArrowsUpDown, HiArrowUpRight } from "react-icons/hi2";
+import {
+  ActionButton,
+  ActionButtons,
+  ActionLabel,
+  BalanceAmount,
+  BalanceChange,
+  BalanceLabel,
+  BalanceSection,
+  IconCircle,
+  PageContainer,
+  PercentageWrapper,
+  WalletContainer,
+} from "./styles";
+import {
+  HiArrowDownRight,
+  HiArrowsUpDown,
+  HiArrowUpRight,
+} from "react-icons/hi2";
 import ReferRewards from "../ReferRewards/ReferRewards";
 import Transactions from "../Transactions";
 import DepositModal from "../Modals/DepositModal";
@@ -46,41 +50,43 @@ const Wallet = () => {
               {Math.abs(percentageChange)}%
             </PercentageWrapper>
             <span className="text">
-              {isPositive ? 'up' : 'down'} this month
+              {isPositive ? "up" : "down"} this month
             </span>
           </BalanceChange>
-          <ActionButtons>
-            <ActionButton onClick={handleDeposit}>
-              <IconCircle>
-                <HiPlus size={24} />
-              </IconCircle>
-              <ActionLabel>Deposit</ActionLabel>
-            </ActionButton>
-            <ActionButton>
-              <IconCircle>
-                <HiMinus size={24} />
-              </IconCircle>
-              <ActionLabel>Withdraw</ActionLabel>
-            </ActionButton>
-            <ActionButton>
-              <IconCircle>
-                <HiArrowsUpDown size={24} />
-              </IconCircle>
-              <ActionLabel>Swap</ActionLabel>
-            </ActionButton>
-            <ActionButton>
-              <IconCircle>
-                <HiArrowsUpDown size={24} />
-              </IconCircle>
-              <ActionLabel>More</ActionLabel>
-            </ActionButton>
-          </ActionButtons>
         </BalanceSection>
-        <ReferRewards/>
+
+        <ActionButtons>
+          <ActionButton onClick={handleDeposit}>
+            <IconCircle>
+              <HiPlus size={24} />
+            </IconCircle>
+            <ActionLabel>Deposit</ActionLabel>
+          </ActionButton>
+          <ActionButton>
+            <IconCircle>
+              <HiMinus size={24} />
+            </IconCircle>
+            <ActionLabel>Withdraw</ActionLabel>
+          </ActionButton>
+          <ActionButton>
+            <IconCircle>
+              <HiArrowsUpDown size={24} />
+            </IconCircle>
+            <ActionLabel>Swap</ActionLabel>
+          </ActionButton>
+          <ActionButton>
+            <IconCircle>
+              <HiArrowsUpDown size={24} />
+            </IconCircle>
+            <ActionLabel>More</ActionLabel>
+          </ActionButton>
+        </ActionButtons>
+
+        <ReferRewards />
         <Transactions />
-        <DepositModal 
-          isOpen={isDepositModalOpen} 
-          onClose={() => setIsDepositModalOpen(false)} 
+        <DepositModal
+          isOpen={isDepositModalOpen}
+          onClose={() => setIsDepositModalOpen(false)}
         />
       </WalletContainer>
     </PageContainer>

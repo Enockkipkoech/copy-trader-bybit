@@ -2,37 +2,20 @@
 import styled from "styled-components";
 
 export const PageContainer = styled.div`
-  // min-height: 100dvh;
+  position: relative;
   width: 100%;
   background: #1b262c;
   display: flex;
   justify-content: center;
   align-items: center;
-
-  // @supports not (height: 100dvh) {
-  //   min-height: 100vh;
-  // }
 `;
 
 export const WalletContainer = styled.div`
   width: 100%;
-  // height: 100dvh;
   background: #1b262c;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap:20px;
-
-  // @supports not (height: 100dvh) {
-  //   height: 100vh;
-  // }
-
-  @media (min-width: 481px) {
-    height: 100%;
-    max-height: 844px; // Common mobile height
-    border-radius: 20px;
-    // box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-  }
 `;
 
 export const HeaderContainer = styled.div`
@@ -64,10 +47,9 @@ export const HeaderRight = styled.div`
 `;
 
 export const BalanceSection = styled.div`
+  display: flex;
+  flex-direction: column;
   text-align: center;
-  margin-top: 60px;
-  margin-bottom: 60px;
-
 `;
 
 export const BalanceLabel = styled.div`
@@ -77,17 +59,15 @@ export const BalanceLabel = styled.div`
   gap: 8px;
   color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
-  font-weight:400;
+  font-weight: 400;
   margin-bottom: 8px;
   font-family: Inter;
-
 `;
 
 export const BalanceAmount = styled.div`
   font-size: 40px;
   font-weight: 600;
   color: #ffffff;
-  margin-bottom: 48px;
   line-height:52px
   font-family: Inter;
 
@@ -98,14 +78,12 @@ export const BalanceChange = styled.div`
   align-items: center;
   justify-content: center;
   gap: 4px;
-  margin-top: -40px;
-  margin-bottom: 40px;
   font-family: Inter;
   font-size: 16px;
   font-weight: 500;
 
   .percentage {
-    color:  #02C173;
+    color: #02c173;
     display: flex;
     align-items: center;
     gap: 2px;
@@ -115,16 +93,14 @@ export const BalanceChange = styled.div`
 
   .text {
     font-family: DM Sans;
-font-size: 16px;
-font-weight: 400;
-line-height: 20.83px;
-letter-spacing: 0.01em;
-text-align: center;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-color: rgba(255, 255, 255, 0.6);
-
-
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20.83px;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: rgba(255, 255, 255, 0.6);
   }
 `;
 
@@ -132,14 +108,19 @@ export const PercentageWrapper = styled.span<{ isPositive: boolean }>`
   display: flex;
   align-items: center;
   gap: 2px;
-  color: ${props => props.isPositive ? '#00B087' : '#FF6B6B'};
+  color: ${(props) => (props.isPositive ? "#00B087" : "#FF6B6B")};
 `;
 
 export const ActionButtons = styled.div`
+  position: sticky;
+  top: -20px;
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
-  padding: 0 24px;
-  margin-top: 40px;
+  padding: 24px;
+  margin: 10px 0 20px 0;
+  z-index: 10;
+  background: ${(props) => props.theme.colors.background};
 `;
 
 export const ActionButton = styled.button`
@@ -150,7 +131,10 @@ export const ActionButton = styled.button`
   background: none;
   border: none;
   color: #ffffff;
-  cursor: pointer;
+  border-radius: 16px;
+  @media (min-width: 600px) {
+    cursor: pointer;
+  }
 `;
 
 export const IconCircle = styled.div`
@@ -165,12 +149,11 @@ export const IconCircle = styled.div`
 `;
 
 export const ActionLabel = styled.span`
- font-family: Poppins;
-font-size: 14px;
-font-weight: 400;
-line-height: 21px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-
+  font-family: Poppins;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
 `;
