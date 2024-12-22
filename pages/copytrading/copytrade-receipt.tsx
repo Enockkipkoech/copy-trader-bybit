@@ -19,7 +19,6 @@ const CopyTradereceipt = () => {
 
   const router = useRouter();
   const { user } = useAuth();
-  console.log("user", user);
 
   const { selectLock, amount, selectLeverage } = router.query;
 
