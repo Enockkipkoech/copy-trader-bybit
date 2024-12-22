@@ -86,10 +86,10 @@ const Auth = () => {
 
       if (data.authUser.status === "success") {
         setIsOtpSend(true);
-        toast.success("OTP sent successfully");
+        toast.success(data.authUser.msg || "OTP sent successfully");
         setResendTimer(60);
       } else {
-        toast.error(data.authUser.message || "Failed to send OTP");
+        toast.error(data.authUser.msg || "Failed to send OTP");
       }
       return data;
     } catch (error) {
@@ -125,10 +125,10 @@ const Auth = () => {
         // Delay navigation to allow token persistence
         setTimeout(() => {
           router.push("/copytrading");
-        }, 1000);
+        }, 2000);
       } else {
         toast.error(
-          data.authVerify.message ||
+          data.authVerify.msg ||
             "An error occurred during verification, please try again"
         );
       }
@@ -151,7 +151,7 @@ const Auth = () => {
       const data = await handleAuth(e);
       console.log("resend data", data);
       if (data.authUser.status !== "success") {
-        toast.error(data.authUser.message || "Failed to send OTP");
+        toast.error(data.authUser.msg || "Failed to send OTP");
       }
     } catch (error) {
       console.error("an error occurred, please try again", error);
@@ -172,7 +172,7 @@ const Auth = () => {
     }
   }, [resendTimer]);
 
-  //track if otpvalue is 6 digits and verify automatically
+  // track if otpvalue is 6 digits and verify automatically
   useEffect(() => {
     if (OtpValue.length === 6) {
       handleVerifyOtp();
@@ -228,6 +228,18 @@ const Auth = () => {
                       inputRefs.current[index] = el;
                     }}
                     onWheel={(e) => (e.target as HTMLInputElement).blur()}
+                    onClick={() => {
+                      const inputElement = document.querySelector(
+                        "input"
+                      ) as HTMLInputElement;
+                      if (inputElement) {
+                        inputElement.focus(); // Focus on the input
+                        inputElement.scrollIntoView({
+                          behavior: "smooth", // Scroll smoothly to the input
+                          block: "center", // Center the input in the viewport
+                        });
+                      }
+                    }}
                   />
                 ))}
               </OtpInputBox>
@@ -271,6 +283,18 @@ const Auth = () => {
                 placeholder="Email/Phone Number"
                 aria-label="Enter email or phone number"
                 required
+                onClick={() => {
+                  const inputElement = document.querySelector(
+                    "input"
+                  ) as HTMLInputElement;
+                  if (inputElement) {
+                    inputElement.focus(); // Focus on the input
+                    inputElement.scrollIntoView({
+                      behavior: "smooth", // Scroll smoothly to the input
+                      block: "center", // Center the input in the viewport
+                    });
+                  }
+                }}
               />
             </InputBox>
             <YellowButton $sx={{ width: "100%" }} type="submit">
