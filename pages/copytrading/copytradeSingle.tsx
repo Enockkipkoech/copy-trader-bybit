@@ -23,6 +23,13 @@ import styled from "styled-components";
 interface DialogOverlayProps {
   open: boolean;
 }
+const cryptoData = [
+  { code: "BTC", label: "BTC", imageSrc: "/btc.png" },
+  { code: "ETH", label: "ETH", imageSrc: "/eth.png" },
+  { code: "USDT", label: "USDT", imageSrc: "/usdt.svg" },
+  { code: "BNB", label: "BNB", imageSrc: "/bnb.svg" },
+  { code: "USDC", label: "USDC", imageSrc: "/usdc.webp" }
+];
 
 const CopyTradeSingle = () => {
   const [amount, setAmount] = useState("");
@@ -37,6 +44,13 @@ const CopyTradeSingle = () => {
   const [selectLock, setSelectLock] = useState("2");
   const [isTraderCopied, setIsTraderCopied] = useState(false);
   const [redirectToReceiptTrade, setRedirectToReceiptTrade] = useState(false);
+  const [selectedAsset, setSelectedAsset] = useState(cryptoData[0]);
+
+  const handleAssetChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const selectedCode = e.target.value;
+    const asset = cryptoData.find((crypto) => crypto.code === selectedCode);
+    setSelectedAsset(asset!);
+  };
   // const [type, setType] = useState("crypto");
 
   const router = useRouter();
@@ -71,7 +85,8 @@ const CopyTradeSingle = () => {
       amountValue > 0 &&
       termsChecked &&
       selectLock &&
-      copyTradingChecked
+      copyTradingChecked &&
+      selectedAsset
     );
   };
 
@@ -80,7 +95,8 @@ const CopyTradeSingle = () => {
       JSON.stringify(traderData)
     )}&amount=${encodeURIComponent(amount)}&selectLeverage=${encodeURIComponent(
       selectLeverage
-    )}&selectLock=${encodeURIComponent(selectLock)}`;
+    )}&selectLock=${encodeURIComponent(selectLock)},
+    &selectedAsset=${encodeURIComponent(JSON.stringify(selectedAsset))}`;
     router.push(`/copytrading/copytrade-receipt${queryString}`);
   };
   const handleOpenModal = () => {
@@ -242,41 +258,49 @@ const CopyTradeSingle = () => {
               >
                 Asset
               </label>
-              <select
-                id="assets"
+
+              <div
                 style={{
+                  position: "relative",
                   width: "100%",
-                  fontSize: "12px",
-                  borderRadius: "10px",
-                  border: "none",
                   background: "#28363D",
-                  padding: "12px",
-                  marginTop: "2px",
-                  color: "#8B9199",
-                  lineHeight: "14px",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                  appearance: "none",
-                  paddingRight: "30px",
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
-                  backgroundRepeat: "no-repeat",
-                  backgroundPosition: "right 8px top 50%",
-                  backgroundColor: "#28363D",
+                  borderRadius: "10px",
+                  padding: "10px",
                   fontFamily: "DM Sans",
-                  outline: "none",
+                  color: "#8B9199",
+                  height: "52px",
+                  gap: "10px"
                 }}
               >
-                <option value="1" id="options">
-                  BTC
-                </option>
-                <option value="2" id="options">
-                  ETH
-                </option>
-                <option value="3" id="options">
-                  USDT
-                </option>
-              </select>
+                <select
+                  value={selectedAsset.code}
+                  onChange={handleAssetChange}
+                  style={{
+                    width: "100%",
+                    fontSize: "12px",
+                    borderRadius: "10px",
+                    border: "none",
+                    background: "#28363D",
+                    color: "#8B9199",
+                    outline: "none",
+                    appearance: "none",
+                    padding: "10px",
+                    backgroundImage: `url(${selectedAsset.imageSrc}), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`,
+                    backgroundSize: "20px 20px, 40px 40px",
+                    backgroundRepeat: "no-repeat, no-repeat",
+                    backgroundPosition: "10px center, right 8px center",
+                    paddingLeft: "40px",
+                    cursor: "pointer",
+                    fontFamily: "DM Sans"
+                  }}
+                >
+                  {cryptoData.map((crypto) => (
+                    <option key={crypto.code} value={crypto.code}>
+                      {crypto.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </CopyTradingFlexColumn>
             <CopyTradingFlexColumn>
               <label
@@ -318,6 +342,7 @@ const CopyTradeSingle = () => {
                   backgroundColor: "#28363D",
                   fontFamily: "DM Sans",
                   outline: "none",
+                  height: "52px"
                 }}
               >
                 <option value="1" id="options">
