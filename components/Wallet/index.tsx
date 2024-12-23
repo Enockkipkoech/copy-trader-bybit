@@ -22,8 +22,10 @@ import {
 import ReferRewards from "../ReferRewards/ReferRewards";
 import Transactions from "../Transactions";
 import DepositModal from "../Modals/DepositModal";
+import { useRouter } from "next/router";
 
 const Wallet = () => {
+  const router = useRouter();
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
   const percentageChange = 11.3;
   const isPositive = percentageChange >= 0;
@@ -68,7 +70,7 @@ const Wallet = () => {
             </IconCircle>
             <ActionLabel>Withdraw</ActionLabel>
           </ActionButton>
-          <ActionButton>
+          <ActionButton onClick={() => router.push("/swap")}>
             <IconCircle>
               <HiArrowsUpDown size={24} />
             </IconCircle>

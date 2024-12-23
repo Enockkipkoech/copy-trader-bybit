@@ -28,7 +28,7 @@ const cryptoData = [
   { code: "ETH", label: "ETH", imageSrc: "/eth.png" },
   { code: "USDT", label: "USDT", imageSrc: "/usdt.svg" },
   { code: "BNB", label: "BNB", imageSrc: "/bnb.svg" },
-  { code: "USDC", label: "USDC", imageSrc: "/usdc.webp" }
+  { code: "USDC", label: "USDC", imageSrc: "/usdc.webp" },
 ];
 
 const CopyTradeSingle = () => {
@@ -269,7 +269,7 @@ const CopyTradeSingle = () => {
                   fontFamily: "DM Sans",
                   color: "#8B9199",
                   height: "52px",
-                  gap: "10px"
+                  gap: "10px",
                 }}
               >
                 <select
@@ -291,7 +291,7 @@ const CopyTradeSingle = () => {
                     backgroundPosition: "10px center, right 8px center",
                     paddingLeft: "40px",
                     cursor: "pointer",
-                    fontFamily: "DM Sans"
+                    fontFamily: "DM Sans",
                   }}
                 >
                   {cryptoData.map((crypto) => (
@@ -342,7 +342,7 @@ const CopyTradeSingle = () => {
                   backgroundColor: "#28363D",
                   fontFamily: "DM Sans",
                   outline: "none",
-                  height: "52px"
+                  height: "52px",
                 }}
               >
                 <option value="1" id="options">

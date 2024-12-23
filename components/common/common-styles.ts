@@ -25,17 +25,38 @@ export const IconButtons = styled("button")<ButtonProps>(({ theme, $sx }) => {
     color: theme.colors.text,
     border: "none",
     transition: "all 0.3s ease-in-out",
-    "&:hover": {
+    position: "relative",
+
+    "&:before": {
+      content: '""',
+      position: "absolute",
+      left: "50%",
+      top: "50%",
+      width: "100%",
+      height: "100%",
+      borderRadius: "inherit",
       backgroundColor: "rgba(255, 255, 255, 0.1)",
+      transform: "translate(-50%, -50%) scale(0)",
+      transition: "transform 1s ease, opacity 1s ease",
+      opacity: "0",
     },
+
     "&:active": {
-      backgroundColor: "rgba(255, 255, 255, 0.08)",
+      "&:before": {
+        transform: "translate(-50%, -50%) scale(1)",
+        opacity: "1",
+        transition: "transform 0.1s ease, opacity 0.1s ease",
+      },
       svg: {
-        transform: "scale(0.9)",
+        transform: "scale(0.95)",
       },
     },
+
     "@media (min-width: 600px)": {
       cursor: "pointer",
+      "&:hover": {
+        backgroundColor: "rgba(255, 255, 255, 0.15)",
+      },
     },
   };
 });
@@ -61,17 +82,42 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
     fontWeight: fontWeight ? fontWeight : 600,
     fontSize: fontSize ? fontSize : "16px",
     fontFamily: "Inter",
-    transition: "backgroundColor 0.3s ease-in-out color 0.2s ease-in-out",
+    // transition: "backgroundColor 0.3s ease-in-out color 0.2s ease-in-out",
+    position: "relative",
+
+    "&:before": {
+      content: '""',
+      position: "absolute",
+      left: "50%",
+      top: "50%",
+      width: "101%", // Start big so it grows to full size
+      height: "101%",
+      borderRadius: "inherit",
+      backgroundColor: "rgba(0, 0, 0, 0.5)",
+      transform: "translate(-50%, -50%) scale(0.99)",
+      transition: "transform 1s ease, opacity 1s ease",
+      opacity: "0",
+      overflow: "hidden",
+    },
+
+    "&:active": {
+      "&:before": {
+        transform: "translate(-50%, -50%) scale(1.01)",
+        opacity: "0.5",
+        transition: "transform 0.1s ease, opacity 0.1s ease",
+      },
+      svg: {
+        transform: "scale(0.95)",
+      },
+    },
+
     "@media (min-width: 600px)": {
       cursor: "pointer",
     },
     "&:hover": {
       backgroundColor: "#D6FC3E",
     },
-    "&:active": {
-      backgroundColor: "rgba(214, 252, 62, 0.9)",
-      color: "#00000099",
-    },
+
     "&:disabled": {
       cursor: "not-allowed",
     },

@@ -132,12 +132,34 @@ export const ActionButton = styled.button`
   border: none;
   color: #ffffff;
   border-radius: 16px;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120%;
+    height: 120%;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.02);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0;
+  }
+
+  &:active:before {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+
   @media (min-width: 600px) {
     cursor: pointer;
   }
 `;
 
-export const IconCircle = styled.div`
+export const IconCircle = styled.div<{ $active: boolean }>`
   width: 45px;
   height: 45px;
   border-radius: 50%;
