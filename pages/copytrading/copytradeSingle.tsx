@@ -6,7 +6,7 @@ import {
   ProfileCard,
   ProSubTitle,
   TopCard,
-  TradersContiner,
+  TradersContiner
 } from "@/components/copytrading/styles";
 
 import Layout from "@/components/Layout";
@@ -95,7 +95,7 @@ const CopyTradeSingle = () => {
       JSON.stringify(traderData)
     )}&amount=${encodeURIComponent(amount)}&selectLeverage=${encodeURIComponent(
       selectLeverage
-    )}&selectLock=${encodeURIComponent(selectLock)},
+    )}&selectLock=${encodeURIComponent(selectLock)}
     &selectedAsset=${encodeURIComponent(JSON.stringify(selectedAsset))}`;
     router.push(`/copytrading/copytrade-receipt${queryString}`);
   };
@@ -127,30 +127,31 @@ const CopyTradeSingle = () => {
             token: `0x55d398326f99059fF775485246999027B3197955`, // BUSDT
             period: selectLock,
             amount: amount,
-            copyType: "crypto",
-          },
-        },
+            copyType: "crypto"
+          }
+        }
       });
-      setOpenSuccessModal(true);
       // Show success toast
       toast.success(
         response.data.copyTheTrader?.message || "Successfully copied the trader"
       );
       setIsTraderCopied(isTraderCopied);
       setOpenSummaryModal(true);
+      setOpenSuccessModal(true);
       setRedirectToReceiptTrade(redirectToReceiptTrade);
       redirectToCopyTradeReceiptPage();
     } catch (error) {
       console.log("Error: ", error);
       toast.error(
         copyTheTraderError?.message ||
-          "Insufficient balance. Please try again later"
+          "Insufficient balance in your account. Please top update and try again later"
       );
-      router.back();
+      setOpenSuccessModal(false);
+      router.push("/wallet");
     } finally {
       setIsClicked(false);
       handlecloseModal();
-      setOpenSuccessModal(false);
+      // setOpenSuccessModal(false);
       setSelectLock("2");
     }
   };
@@ -161,7 +162,7 @@ const CopyTradeSingle = () => {
         style={{
           display: "flex",
           alignItems: "center",
-          width: "100%",
+          width: "100%"
         }}
       >
         <CopyTradingContainer style={{ marginTop: "3rem" }}>
@@ -175,7 +176,7 @@ const CopyTradeSingle = () => {
                 height: "100%",
                 backgroundColor: "rgba(0, 0, 0, 0.5)",
                 backdropFilter: "blur(8px)",
-                zIndex: 1000,
+                zIndex: 1000
               }}
             />
           )}
@@ -185,7 +186,7 @@ const CopyTradeSingle = () => {
                 style={{
                   display: "flex",
                   gap: "10px",
-                  alignItems: "center",
+                  alignItems: "center"
                 }}
               >
                 <ProfileCard>
@@ -195,7 +196,7 @@ const CopyTradeSingle = () => {
                     style={{
                       width: "52px",
                       height: "52px",
-                      borderRadius: "50%",
+                      borderRadius: "50%"
                     }}
                   />
                 </ProfileCard>
@@ -203,7 +204,7 @@ const CopyTradeSingle = () => {
                   style={{
                     display: "flex",
                     flexDirection: "column",
-                    gap: "5px",
+                    gap: "5px"
                   }}
                 >
                   <ProSubTitle>{traderData.name}</ProSubTitle>
@@ -213,7 +214,7 @@ const CopyTradeSingle = () => {
                       //   fontFamily: "DM Sans",
                       fontSize: "12px",
                       fontWeight: 400,
-                      lineHeight: "17.4px",
+                      lineHeight: "17.4px"
                     }}
                   >
                     Top trader
@@ -232,7 +233,7 @@ const CopyTradeSingle = () => {
                   width: "48px",
                   height: "48px",
                   cursor: "pointer",
-                  position: "relative",
+                  position: "relative"
                 }}
               >
                 <Image
@@ -253,7 +254,7 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   lineHeight: "16px",
                   fontWeight: "400",
-                  fontFamily: "DM Sans",
+                  fontFamily: "DM Sans"
                 }}
               >
                 Asset
@@ -312,7 +313,7 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   lineHeight: "16px",
                   fontWeight: "400",
-                  fontFamily: "DM Sans",
+                  fontFamily: "DM Sans"
                 }}
               >
                 Leverage
@@ -333,14 +334,17 @@ const CopyTradeSingle = () => {
                   lineHeight: "14px",
                   display: "flex",
                   justifyContent: "center",
-                  alignItems: "flex-start",
+                  alignItems: "center",
                   appearance: "none",
                   paddingRight: "30px",
                   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
                   backgroundRepeat: "no-repeat",
-                  backgroundPosition: "right 8px top 50%",
+                  backgroundPosition: "right 18px top 50%",
                   backgroundColor: "#28363D",
                   fontFamily: "DM Sans",
+                  backgroundSize: " 40px 40px",
+                  cursor: "pointer",
+
                   outline: "none",
                   height: "52px",
                 }}
@@ -367,14 +371,14 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   lineHeight: "21px",
                   fontWeight: "400",
-                  fontFamily: "DM Sans",
+                  fontFamily: "DM Sans"
                 }}
               >
                 <div
                   style={{
                     width: "100%",
                     display: "flex",
-                    justifyContent: "space-between",
+                    justifyContent: "space-between"
                   }}
                 >
                   <span>Amount</span>
@@ -389,7 +393,7 @@ const CopyTradeSingle = () => {
                 placeholder="0.00"
                 style={{
                   fontSize: "12px",
-                  borderRadius: "4px",
+                  borderRadius: "10px",
                   border: `1px solid ${getInputBorderColor()}`,
                   outline: "none",
                   padding: "12px",
@@ -402,6 +406,7 @@ const CopyTradeSingle = () => {
                   alignItems: "flex-start",
                   width: "100%",
                   fontFamily: "DM Sans",
+                  height: "52px"
                 }}
               />
             </CopyTradingFlexColumn>
@@ -419,7 +424,7 @@ const CopyTradeSingle = () => {
                   style={{
                     fontSize: "12px",
                     color: "#575B66",
-                    fontFamily: "DM Sans",
+                    fontFamily: "DM Sans"
                   }}
                 >
                   I agree to the DollarsApp profit sharing of 10%
@@ -430,7 +435,7 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "10px",
-                  marginTop: "16px",
+                  marginTop: "16px"
                 }}
               >
                 <CheckBoxContainer
@@ -442,7 +447,7 @@ const CopyTradeSingle = () => {
                   style={{
                     fontSize: "12px",
                     color: "#575B66",
-                    fontFamily: "DM Sans",
+                    fontFamily: "DM Sans"
                   }}
                 >
                   I have read and agree to the DollarsApp &nbsp;
@@ -451,7 +456,7 @@ const CopyTradeSingle = () => {
                     style={{
                       color: "#1E90FF",
                       fontSize: "12px",
-                      cursor: "pointer",
+                      cursor: "pointer"
                     }}
                   >
                     Terms
@@ -518,7 +523,7 @@ const CopyTradeSingle = () => {
             backgroundColor: "#222E34",
             borderRadius: "16px",
             boxShadow: "0 4px 8px rgba(0, 0, 0, 0.3)",
-            zIndex: 1300,
+            zIndex: 1300
           }}
         >
           <div
@@ -529,7 +534,7 @@ const CopyTradeSingle = () => {
               justifyContent: "flex-start",
               alignItems: "flex-start",
               flexDirection: "column",
-              gap: "16px",
+              gap: "16px"
             }}
           >
             <span
@@ -538,7 +543,7 @@ const CopyTradeSingle = () => {
                 color: "#BAC2CC",
                 fontWeight: 700,
                 lineHeight: "21px",
-                fontFamily: "DM Sans",
+                fontFamily: "DM Sans"
               }}
             >
               Summary
@@ -552,7 +557,7 @@ const CopyTradeSingle = () => {
                 alignItems: "center",
                 top: "10px",
                 padding: "10px 10px",
-                gap: "1.5rem",
+                gap: "1.5rem"
               }}
             >
               <div
@@ -560,7 +565,7 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-start",
-                  gap: "10px",
+                  gap: "10px"
                 }}
               >
                 <span
@@ -568,7 +573,7 @@ const CopyTradeSingle = () => {
                     fontWeight: 700,
                     fontSize: "16px",
                     color: "#FFFFFF",
-                    lineHeight: "20.83px",
+                    lineHeight: "20.83px"
                   }}
                 >
                   {amount}
@@ -578,7 +583,7 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
+                    fontFamily: "DM Sans"
                   }}
                 >
                   Amount utilized
@@ -589,7 +594,7 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-end",
-                  gap: "8px",
+                  gap: "8px"
                 }}
               >
                 <span
@@ -597,7 +602,7 @@ const CopyTradeSingle = () => {
                     fontWeight: 700,
                     fontSize: "16px",
                     color: "#FFFFFF",
-                    lineHeight: "20.83px",
+                    lineHeight: "20.83px"
                   }}
                 >
                   10%
@@ -606,7 +611,7 @@ const CopyTradeSingle = () => {
                   style={{
                     fontWeight: 400,
                     fontSize: "12px",
-                    color: "#BAC2CC",
+                    color: "#BAC2CC"
                     // fontFamily: "DM Sans",
                   }}
                 >
@@ -622,7 +627,7 @@ const CopyTradeSingle = () => {
                 alignItems: "center",
                 top: "10px",
                 padding: "10px 10px",
-                gap: "1.5rem",
+                gap: "1.5rem"
               }}
             >
               <div
@@ -630,7 +635,7 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-start",
-                  gap: "8px",
+                  gap: "8px"
                 }}
               >
                 <span
@@ -638,7 +643,7 @@ const CopyTradeSingle = () => {
                     fontWeight: 700,
                     fontSize: "16px",
                     color: "#FFFFFF",
-                    lineHeight: "20.83px",
+                    lineHeight: "20.83px"
                   }}
                 >
                   {selectLock}
@@ -648,7 +653,7 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
+                    fontFamily: "DM Sans"
                   }}
                 >
                   Lock Days
@@ -659,7 +664,7 @@ const CopyTradeSingle = () => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-end",
-                  gap: "10px",
+                  gap: "10px"
                 }}
               >
                 <span
@@ -667,7 +672,7 @@ const CopyTradeSingle = () => {
                     fontWeight: 700,
                     fontSize: "16px",
                     color: "#FFFFFF",
-                    lineHeight: "20.83px",
+                    lineHeight: "20.83px"
                   }}
                 >
                   {selectLeverage}x
@@ -676,7 +681,7 @@ const CopyTradeSingle = () => {
                   style={{
                     fontWeight: 400,
                     fontSize: "12px",
-                    color: "#BAC2CC",
+                    color: "#BAC2CC"
                     // fontFamily: "DM Sans",
                   }}
                 >
@@ -691,14 +696,14 @@ const CopyTradeSingle = () => {
                 width: "100%",
                 alignItems: "center",
                 top: "10px",
-                gap: "1.5rem",
+                gap: "1.5rem"
               }}
             >
               <YellowButton
                 onClick={() => handlecloseModal()}
                 style={{
                   background: "#D6FC3E26",
-                  color: "#D6FC3E",
+                  color: "#D6FC3E"
                   //   hover
                 }}
               >
