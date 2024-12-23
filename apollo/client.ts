@@ -2,7 +2,7 @@ import {
   ApolloClient,
   ApolloLink,
   HttpLink,
-  InMemoryCache
+  InMemoryCache,
 } from "@apollo/client";
 import { useMemo } from "react";
 
@@ -13,15 +13,15 @@ export const createApolloClient = (token: string) => {
   const authLink = new ApolloLink((operation, forward) => {
     operation.setContext({
       headers: {
-        authorization: token ? `Bearer ${token}` : ""
-      }
+        authorization: token ? `Bearer ${token}` : "",
+      },
     });
     return forward(operation);
   });
 
   return new ApolloClient({
     link: authLink.concat(httpLink),
-    cache: new InMemoryCache()
+    cache: new InMemoryCache(),
   });
 };
 

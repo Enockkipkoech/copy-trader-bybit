@@ -190,21 +190,6 @@ export const DropdownItem = styled.button`
   }
 `;
 
-export const TokenAmount = styled.input`
-  background: none;
-  border: none;
-  color: white;
-  font-size: 18px;
-  font-weight: 500;
-  text-align: right;
-  width: 100px;
-  outline: none;
-
-  &::-webkit-inner-spin-button,
-  &::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-  }
-`;
 
 export const TokenInfo = styled.div`
   display: flex;
@@ -292,4 +277,29 @@ export const BalanceText = styled(SwapText)`
   display: flex;
   align-items: center;
   gap: 4px;
+`;
+
+export const ErrorMessage = styled.div`
+  color: #ef454a;
+  text-align: center;
+  margin: 10px 0;
+  font-size: 14px;
+`;
+
+export const TokenAmount = styled.input`
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  font-weight: 500;
+  text-align: right;
+  outline: none;
+  color: #ffffff;
+  padding: 4px 8px;
+  opacity: ${props => props.disabled ? "0.5" : "1"};
+`;
+
+export const TokenUsdValue = styled.span`
+  color: #6c757d;
+  font-size: 14px;
 `;
