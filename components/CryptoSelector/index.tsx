@@ -13,8 +13,10 @@ import {
   NetworkOption
 } from './styles';
 
+type NetworkType = 'Polygon' | 'BSC' | 'Ethereum';
+
 interface Network {
-  name: string;
+  name: NetworkType;
   id: string;
 }
 
@@ -26,8 +28,8 @@ interface CryptoOption {
 
 interface CryptoSelectorProps {
   selectedCrypto?: string;
-  selectedNetwork?: string;
-  onSelect: (crypto: string, network: string) => void;
+  selectedNetwork?: NetworkType;
+  onSelect: (crypto: string, network: NetworkType) => void;
 }
 
 const cryptoOptions: CryptoOption[] = [
@@ -49,9 +51,9 @@ const CryptoSelector: React.FC<CryptoSelectorProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [currentCrypto, setCurrentCrypto] = useState(selectedCrypto);
-  const [currentNetwork, setCurrentNetwork] = useState(selectedNetwork);
+  const [currentNetwork, setCurrentNetwork] = useState<NetworkType>(selectedNetwork);
 
-  const handleSelect = (crypto: string, network: string) => {
+  const handleSelect = (crypto: string, network: NetworkType) => {
     setCurrentCrypto(crypto);
     setCurrentNetwork(network);
     onSelect(crypto, network);

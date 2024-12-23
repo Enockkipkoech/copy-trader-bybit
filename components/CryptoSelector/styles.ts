@@ -75,7 +75,7 @@ export const DropdownContainer = styled.div<{ isOpen: boolean }>`
   left: 0;
   right: 0;
   background: rgba(27, 38, 44, 0.95);
-  border-radius: 16px;
+  // border-radius: 16px;
   overflow: hidden;
   display: ${({ isOpen }) => (isOpen ? 'block' : 'none')};
 `;
