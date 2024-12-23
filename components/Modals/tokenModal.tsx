@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import styled from 'styled-components';
-import { IoClose, IoSearchOutline } from 'react-icons/io5';
+import React, { useState, useEffect } from "react";
+import styled from "styled-components";
+import { IoClose, IoSearchOutline } from "react-icons/io5";
 
 const ModalOverlay = styled.div`
   position: fixed;
@@ -36,6 +36,7 @@ const ModalTitle = styled.h2`
   font-weight: 600;
   margin: 0;
   color: #fff;
+  font-family: "DM Sans", sans-serif;
 `;
 
 const CloseButton = styled.button`
@@ -47,7 +48,8 @@ const CloseButton = styled.button`
   display: flex;
   align-items: center;
   padding: 4px;
-  
+  transition: opacity 0.2s;
+
   &:hover {
     opacity: 0.8;
   }
@@ -74,11 +76,13 @@ const SearchInput = styled.input`
   border-radius: 12px;
   color: white;
   font-size: 16px;
-  
+  font-family: "DM Sans", sans-serif;
+  transition: background-color 0.2s;
+
   &::placeholder {
     color: #6c757d;
   }
-  
+
   &:focus {
     outline: none;
     background-color: #353a44;
@@ -89,31 +93,48 @@ const QuickTokens = styled.div`
   display: flex;
   gap: 8px;
   margin-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #2c3038;
+    border-radius: 2px;
+  }
 `;
 
-const QuickToken = styled.button`
+const QuickToken = styled.button<{ selected?: boolean }>`
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background-color: #2c3038;
+  background-color: ${(props) => (props.selected ? "#353a44" : "#2c3038")};
   border: none;
   border-radius: 12px;
   color: white;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
-  
+  font-family: "DM Sans", sans-serif;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+
   &:hover {
     background-color: #353a44;
   }
-`;
 
-const TokenListTitle = styled.div`
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  color: #fff;
+  img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
 `;
 
 const TokenList = styled.div`
@@ -122,29 +143,32 @@ const TokenList = styled.div`
   gap: 4px;
   max-height: 300px;
   overflow-y: auto;
-  
+  padding-right: 4px;
+
   &::-webkit-scrollbar {
-    width: 6px;
+    width: 4px;
   }
-  
+
   &::-webkit-scrollbar-track {
     background: transparent;
   }
-  
+
   &::-webkit-scrollbar-thumb {
     background: #2c3038;
-    border-radius: 3px;
+    border-radius: 2px;
   }
 `;
 
-const TokenItem = styled.div`
+const TokenItem = styled.div<{ selected?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px;
   border-radius: 12px;
   cursor: pointer;
-  
+  transition: background-color 0.2s;
+  background-color: ${(props) => (props.selected ? "#353a44" : "transparent")};
+
   &:hover {
     background-color: #2c3038;
   }
@@ -156,35 +180,66 @@ const TokenInfo = styled.div`
   gap: 12px;
 `;
 
-const TokenIcon = styled.img`
+const TokenImage = styled.img`
   width: 32px;
   height: 32px;
   border-radius: 50%;
+  opacity: 1;
+  transition: opacity 0.2s;
+
+  &[data-loading="true"] {
+    opacity: 0.5;
+  }
 `;
 
-const TokenSymbol = styled.span`
+const TokenDetails = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+`;
+
+const TokenSymbol = styled.div`
   font-weight: 500;
   font-size: 16px;
+  color: white;
+  font-family: "DM Sans", sans-serif;
+`;
+
+const TokenName = styled.div`
+  color: #6c757d;
+  font-size: 12px;
+  font-family: "DM Sans", sans-serif;
+`;
+
+const TokenValues = styled.div`
+  text-align: right;
+  font-family: "DM Sans", sans-serif;
 `;
 
 const TokenBalance = styled.div`
-  text-align: right;
-`;
-
-const TokenAmount = styled.div`
   font-weight: 500;
   font-size: 16px;
+  color: white;
 `;
 
-const TokenValue = styled.div`
+const TokenPrice = styled.div`
   color: #6c757d;
   font-size: 14px;
+`;
+
+const EmptyState = styled.div`
+  text-align: center;
+  padding: 20px;
+  color: #6c757d;
+  font-family: "DM Sans", sans-serif;
 `;
 
 interface Token {
   symbol: string;
   name: string;
   icon: string;
+  balance?: string;
+  amountInUsd?: string;
 }
 
 interface TokenModalProps {
@@ -192,69 +247,163 @@ interface TokenModalProps {
   onClose: () => void;
   tokens: Token[];
   onSelect: (token: Token) => void;
+  selectedToken?: Token;
 }
 
-const TokenModal: React.FC<TokenModalProps> = ({ isOpen, onClose, tokens, onSelect }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  
+const DEFAULT_TOKENS = ["USDT", "USDC", "BNB"];
+
+export const TokenModal: React.FC<TokenModalProps> = ({
+  isOpen,
+  onClose,
+  tokens,
+  onSelect,
+  selectedToken,
+}) => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredTokens, setFilteredTokens] = useState<Token[]>(tokens);
+
+  useEffect(() => {
+    const filtered = tokens.filter(
+      (token) =>
+        token.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        token.symbol?.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    const sorted = [...filtered].sort((a, b) => {
+      if (a.symbol === selectedToken?.symbol) return -1;
+      if (b.symbol === selectedToken?.symbol) return 1;
+      if (
+        DEFAULT_TOKENS.includes(a.symbol) &&
+        !DEFAULT_TOKENS.includes(b.symbol)
+      )
+        return -1;
+      if (
+        !DEFAULT_TOKENS.includes(a.symbol) &&
+        DEFAULT_TOKENS.includes(b.symbol)
+      )
+        return 1;
+      return Number(b.amountInUsd || 0) - Number(a.amountInUsd || 0);
+    });
+
+    setFilteredTokens(sorted);
+  }, [searchQuery, tokens, selectedToken]);
+
   if (!isOpen) return null;
-  
-  const quickTokens = ['USDT', 'TRX', 'UNI'];
-  
-  const filteredTokens = tokens.filter(token =>
-    token.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    token.symbol.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-  
+
+  const handleImageError = (
+    event: React.SyntheticEvent<HTMLImageElement, Event>
+  ) => {
+    const img = event.target as HTMLImageElement;
+    const symbol = img.alt.toLowerCase();
+    img.src = `/tokens/${symbol}.svg`;
+    img.setAttribute("data-loading", "false");
+  };
+
+  const formatBalance = (value?: string) => {
+    if (!value) return "0";
+    const num = parseFloat(value);
+    return num.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 6,
+    });
+  };
+
+  const formatUsd = (value?: string) => {
+    if (!value) return "$0.00";
+    const num = parseFloat(value);
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(num);
+  };
+
+  const handleOverlayClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   return (
-    <ModalOverlay onClick={onClose}>
-      <ModalContainer onClick={e => e.stopPropagation()}>
+    <ModalOverlay onClick={handleOverlayClick}>
+      <ModalContainer>
         <ModalHeader>
           <ModalTitle>Select Token</ModalTitle>
           <CloseButton onClick={onClose}>
             <IoClose />
           </CloseButton>
         </ModalHeader>
-        
+
         <SearchContainer>
           <SearchIcon>
             <IoSearchOutline size={20} />
           </SearchIcon>
           <SearchInput
-            placeholder="Search token name"
+            placeholder="Search by name or symbol"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            autoFocus
           />
         </SearchContainer>
-        
+
         <QuickTokens>
-          {quickTokens.map(symbol => {
-            const token = tokens.find(t => t.symbol === symbol);
+          {DEFAULT_TOKENS.map((symbol) => {
+            const token = tokens.find((t) => t.symbol === symbol);
             if (!token) return null;
             return (
-              <QuickToken key={symbol} onClick={() => onSelect(token)}>
-                <TokenIcon src={token.icon} alt={symbol} />
+              <QuickToken
+                key={symbol}
+                onClick={() => onSelect(token)}
+                selected={selectedToken?.symbol === symbol}
+              >
+                <TokenImage
+                  src={token.icon}
+                  alt={symbol}
+                  data-loading="true"
+                  onLoad={(e) =>
+                    e.currentTarget.setAttribute("data-loading", "false")
+                  }
+                  onError={handleImageError}
+                />
                 {symbol}
               </QuickToken>
             );
           })}
         </QuickTokens>
-        
-        <TokenListTitle>Token Name</TokenListTitle>
-        
+
         <TokenList>
-          {filteredTokens.map(token => (
-            <TokenItem key={token.symbol} onClick={() => onSelect(token)}>
-              <TokenInfo>
-                <TokenIcon src={token.icon} alt={token.symbol} />
-                <TokenSymbol>{token.symbol}</TokenSymbol>
-              </TokenInfo>
-              <TokenBalance>
-                <TokenAmount>1,001.26</TokenAmount>
-                <TokenValue>$234.89</TokenValue>
-              </TokenBalance>
-            </TokenItem>
-          ))}
+          {filteredTokens.length > 0 ? (
+            filteredTokens.map((token) => (
+              <TokenItem
+                key={token.symbol}
+                onClick={() => onSelect(token)}
+                selected={selectedToken?.symbol === token.symbol}
+              >
+                <TokenInfo>
+                  <TokenImage
+                    src={token.icon}
+                    alt={token.symbol}
+                    data-loading="true"
+                    onLoad={(e) =>
+                      e.currentTarget.setAttribute("data-loading", "false")
+                    }
+                    onError={handleImageError}
+                  />
+                  <TokenDetails>
+                    <TokenSymbol>{token.symbol}</TokenSymbol>
+                    <TokenName>{token.name}</TokenName>
+                  </TokenDetails>
+                </TokenInfo>
+                <TokenValues>
+                  <TokenBalance>{formatBalance(token.balance)}</TokenBalance>
+                  <TokenPrice>{formatUsd(token.amountInUsd)}</TokenPrice>
+                </TokenValues>
+              </TokenItem>
+            ))
+          ) : (
+            <EmptyState>No tokens found</EmptyState>
+          )}
         </TokenList>
       </ModalContainer>
     </ModalOverlay>
