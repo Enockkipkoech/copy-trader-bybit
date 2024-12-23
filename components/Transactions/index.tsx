@@ -2,53 +2,54 @@
 import React from "react";
 import { HiArrowUpRight, HiArrowDownRight } from "react-icons/hi2";
 import * as S from "./styles";
+import { useQuery } from "@apollo/client";
+import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+import { formattedDateTime } from "@/utils/formatTimeStamp";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 
 interface Transaction {
   id: string;
   type: string;
-  date: string;
-  amount: string;
-  fiatAmount: string;
-  isPositive: boolean;
+  createdAt: string;
+  value: string;
 }
 
-const transactions: Transaction[] = [
-  {
-    id: "1",
-    type: "Received",
-    date: "Sept 13, 2024",
-    amount: "+0.25BNB",
-    fiatAmount: "$121.22",
-    isPositive: true,
-  },
-  {
-    id: "2",
-    type: "Sent",
-    date: "Oct 1, 2024",
-    amount: "-0.03BNB",
-    fiatAmount: "$121.22",
-    isPositive: false,
-  },
-  {
-    id: "3",
-    type: "Received",
-    date: "Oct 24, 2024",
-    amount: "+0.04BNB",
-    fiatAmount: "$121.22",
-    isPositive: true,
-  },
-];
-
 const Transactions = () => {
+  const { data: currentUserData } = useQuery(GET_CURRENT_USER_QUERY);
+
+  const userId = currentUserData?.currentUser?.id || null;
+
+  const { data: transactionsData, refetch: refetchTransactions } = useQuery(
+    CRYPTO_TRANSACTIONS_QUERY,
+    {
+      variables: {
+        where: {
+          userId: userId || null,
+        },
+      },
+    }
+  );
+  const transactions = transactionsData?.cryptoTransactions || [];
+  console.log("data", transactions);
+
+  //refetchTransactions every 60 seconds
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      refetchTransactions();
+    }, 60000);
+    return () => clearInterval(interval);
+  }, [refetchTransactions]);
+
   return (
     <S.TransactionsContainer>
       <S.Title>Transactions</S.Title>
       <S.TransactionsList>
-        {transactions.map((transaction, index) => (
+        {transactions.map((transaction: Transaction, index: number) => (
           <S.TransactionItem key={index}>
             <S.LeftSection>
-              <S.IconWrapper isPositive={transaction.isPositive}>
-                {transaction.isPositive ? (
+              <S.IconWrapper isPositive={transaction.type === "Deposit"}>
+                {transaction.type === "Deposit" ? (
                   <HiArrowDownRight size={20} strokeWidth={2} />
                 ) : (
                   <HiArrowUpRight size={20} strokeWidth={2} />
@@ -56,14 +57,19 @@ const Transactions = () => {
               </S.IconWrapper>
               <S.TransactionInfo>
                 <S.TransactionType>{transaction.type}</S.TransactionType>
-                <S.TransactionDate>{transaction.date}</S.TransactionDate>
+                <S.TransactionDate>
+                  {formattedDateTime(transaction.createdAt, "24-hour")}
+                </S.TransactionDate>
               </S.TransactionInfo>
             </S.LeftSection>
             <S.RightSection>
-              <S.CryptoAmount isPositive={transaction.isPositive}>
-                {transaction.amount}
+              <S.CryptoAmount isPositive={transaction.type === "Deposit"}>
+                {transaction.type === "Deposit" ? "+$" : "-$"}
+                {FormatWithSubscriptZeros({
+                  value: parseFloat(transaction.value),
+                })}
               </S.CryptoAmount>
-              <S.FiatAmount>{transaction.fiatAmount}</S.FiatAmount>
+              {/* <S.FiatAmount>{transaction.fiatAmount}</S.FiatAmount> */}
             </S.RightSection>
           </S.TransactionItem>
         ))}
