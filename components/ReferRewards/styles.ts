@@ -13,10 +13,10 @@ export const Container = styled.div`
   align-items: center;
   max-width: 600px;
   width: 100%;
-  max-height: 134px;
+  min-height: 134px;
   height: 100%;
   overflow: hidden; // This ensures the glow stays within
-  isolation: isolate;
+  // isolation: isolate;
 
   &::before {
     content: '';
