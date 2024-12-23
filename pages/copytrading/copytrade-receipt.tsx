@@ -19,7 +19,6 @@ const CopyTradereceipt = () => {
 
   const router = useRouter();
   const { user } = useAuth();
-  console.log("user", user);
 
   const { selectLock, amount, selectLeverage } = router.query;
 
@@ -56,7 +55,7 @@ const CopyTradereceipt = () => {
     } else {
       setShowRedButton(false);
     }
-  }, [timeRemaining, lockPeriodInSeconds]);
+  }, [timeRemaining, lockPeriodInSeconds, showRedButton]);
 
   // Map user photo value to the correct avatar
   // const getAvatarImage = (val: number) => {
