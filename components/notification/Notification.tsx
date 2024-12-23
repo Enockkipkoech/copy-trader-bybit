@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useEffect } from "react";
 import {
   CustomButton,
   NotificationContainer,
@@ -8,82 +8,75 @@ import {
   NotificationItemContainer,
   NotificationCard,
   NotificationCardTitleWrapper,
+  NotificationNotFoundText,
 } from "./NotificationStyle";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import IndividualNotification from "./IndividualNotification";
-
-const data = [
-  {
-    title: "Today",
-    notification: [
-      {
-        title: "New Order",
-        subtitle: "Your trade was placed successful.",
-        desc: "Your trade was placed successfully. Please click this link to confirm the transaction on BNB scan.",
-        time: "12:25 am",
-        isRead: false,
-      },
-      {
-        title: "Transfer",
-        subtitle: "Transfer of 0.034BNB has been initiated",
-        desc: "Transfer of 0.034BNB has been initiated. Please click this link to confirm the transaction on BNB scan.",
-        time: "2:30 pm",
-        isRead: true,
-      },
-    ],
-  },
-  {
-    title: "Yesterday",
-    notification: [
-      {
-        title: "New Order",
-        subtitle: "Your trade was placed successful.",
-        desc: "Your trade was placed successfully. Please click this link to confirm the transaction on BNB scan.",
-        time: "12:25 am",
-        isRead: false,
-      },
-      {
-        title: "Transfer",
-        subtitle: "Transfer of 0.034BNB has been initiated",
-        time: "2:30 pm",
-        desc: "Transfer of 0.034BNB has been initiated. Please click this link to confirm the transaction on BNB scan.",
-        isRead: true,
-      },
-    ],
-  },
-  {
-    title: "27 Nov 2024",
-    notification: [
-      {
-        title: "Deposit",
-        subtitle: "Deposit of 0.034BNB has been initiated",
-        time: "12:25 am",
-        desc: "Deposit of 0.034BNB has been initiated. Please click this link to confirm the transaction on BNB scan.",
-        isRead: false,
-      },
-      {
-        title: "Transfer",
-        subtitle: "Transfer of 0.034BNB has been initiated",
-        time: "2:30 pm",
-        desc: "Transfer of 0.034BNB has been initiated. Please click this link to confirm the transaction on BNB scan.",
-        isRead: true,
-      },
-    ],
-  },
-];
+import { useMutation, useQuery } from "@apollo/client";
+import {
+  GET_My_NOTIFICATION,
+  UPDATE_MY_NOTIFICATIONS_STATUS,
+} from "@/queries/notification";
+import { groupNotificationsByDay } from "@/utils/notificationFormatter";
 
 const Notification = () => {
   const router = useRouter();
   const [selectedTab, setSelectedTab] = React.useState(0);
   const [isExpandPage, setIsExpandPage] = React.useState(false);
   const [selectedNotification, setSelectedNotification] = React.useState({
+    id: "",
     title: "",
     body: "",
     time: "",
   });
 
-  //TODO: Implement the integration of the notification data
+  const {
+    // loading: loadingNotification,
+    data: notificationData,
+    error: notificationError,
+    refetch: refetchNotification,
+  } = useQuery(GET_My_NOTIFICATION, {
+    variables: {
+      orderBy: { createdAt: "desc" },
+      where: { type: "InApp" },
+    },
+    fetchPolicy: "network-only",
+    pollInterval: 60000,
+    notifyOnNetworkStatusChange: true,
+  });
+
+  const [formattedNotifications, setFormattedNotifications] =
+    React.useState<any>([]);
+
+  useEffect(() => {
+    if (notificationData) {
+      setFormattedNotifications(
+        groupNotificationsByDay(
+          notificationData.myNotifications,
+          selectedTab == 1 ? "Read" : selectedTab == 2 ? "Unread" : "All"
+        )
+      );
+    }
+  }, [notificationData, selectedTab]);
+
+  //update notification status and mark all as read
+  const [updateNotificationStatus] = useMutation(
+    UPDATE_MY_NOTIFICATIONS_STATUS,
+    {
+      onCompleted: () => {
+        refetchNotification();
+      },
+    }
+  );
+
+  const handleNotificationUpdate = useCallback(() => {
+    updateNotificationStatus({
+      variables: {
+        status: "Read",
+      },
+    });
+  }, [updateNotificationStatus]);
 
   return (
     <NotificationContainer>
@@ -123,40 +116,57 @@ const Notification = () => {
               Unread
             </TabBtnStyle>
           </TabWrapper>
-          <NotificationHeaderWrapper>
-            <p>All Notifications</p>
-            <CustomButton onClick={() => router.back()}>
-              Mark all as read
-            </CustomButton>
-          </NotificationHeaderWrapper>
-          {data.map((item, index) => (
+
+          {selectedTab == 0 && (
+            <NotificationHeaderWrapper>
+              <p>All Notifications</p>
+              <CustomButton onClick={handleNotificationUpdate}>
+                Mark all as read
+              </CustomButton>
+            </NotificationHeaderWrapper>
+          )}
+
+          {formattedNotifications.map((item, index: number) => (
             <NotificationItemContainer key={index}>
-              <h4>{item.title}</h4>
-              {item.notification.map((notification, index) => (
+              <h4>{item.dayName}</h4>
+              {item.notifications.map((notification: any, index: number) => (
                 <NotificationCard
                   key={index}
                   onClick={() => {
                     setSelectedNotification({
-                      title: notification.title,
-                      body: notification.desc,
-                      time: notification.time,
+                      id: notification.id,
+                      title: notification.category,
+                      body: notification.body.message,
+                      time: notification.formattedTime,
                     });
                     setIsExpandPage(true);
                   }}
                 >
-                  <NotificationCardTitleWrapper $isRead={notification.isRead}>
-                    <h5>{notification.title}</h5>
-                    <p>{notification.time}</p>
+                  <NotificationCardTitleWrapper
+                    $isRead={notification.status === "Read"}
+                  >
+                    <h5>{notification.category}</h5>
+                    <p>{notification.formattedTime}</p>
                   </NotificationCardTitleWrapper>
-                  <p>{notification.subtitle}</p>
+                  <p>{notification.body.message}</p>
                 </NotificationCard>
               ))}
             </NotificationItemContainer>
           ))}
         </>
       )}
+
+      {(notificationError ||
+        !formattedNotifications ||
+        formattedNotifications.length == 0) && (
+        <NotificationNotFoundText>
+          No Notification Available
+        </NotificationNotFoundText>
+      )}
+
       {isExpandPage && (
         <IndividualNotification
+          id={selectedNotification.id}
           title={selectedNotification.title}
           body={selectedNotification.body}
           time={selectedNotification.time}
