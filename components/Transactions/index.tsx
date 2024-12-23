@@ -7,7 +7,7 @@ import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
-import { Fade, Zoom, Reveal } from "react-awesome-reveal";
+import { Fade } from "react-awesome-reveal";
 
 interface Transaction {
   id: string;
@@ -46,7 +46,7 @@ const Transactions = () => {
       <S.Title>Transactions </S.Title>
       <S.TransactionsList>
         {transactions.length >= 0 ? (
-          <Fade cascade duration={3} style={{ zIndex: 1 }} >
+          <Fade cascade duration={3} style={{ zIndex: 1 }}>
             {transactions.map((transaction: Transaction, index: number) => (
               <S.TransactionItem key={index}>
                 <S.LeftSection>
