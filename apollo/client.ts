@@ -7,7 +7,7 @@ import {
 import { useMemo } from "react";
 
 // const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
-const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
+const httpLink = new HttpLink({ uri: "https://api.dollarsapp.ai/graphql" });
 
 export const createApolloClient = (token: string) => {
   const authLink = new ApolloLink((operation, forward) => {
