@@ -7,6 +7,7 @@ import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
+import { Fade, Zoom, Reveal } from "react-awesome-reveal";
 
 interface Transaction {
   id: string;
@@ -31,7 +32,6 @@ const Transactions = () => {
     }
   );
   const transactions = transactionsData?.cryptoTransactions || [];
-  console.log("data", transactions);
 
   //refetchTransactions every 60 seconds
   React.useEffect(() => {
@@ -43,36 +43,48 @@ const Transactions = () => {
 
   return (
     <S.TransactionsContainer>
-      <S.Title>Transactions</S.Title>
+      <S.Title>Transactions </S.Title>
       <S.TransactionsList>
-        {transactions.map((transaction: Transaction, index: number) => (
-          <S.TransactionItem key={index}>
+        {transactions.length >= 0 ? (
+          <Fade cascade duration={3} style={{ zIndex: 1 }} >
+            {transactions.map((transaction: Transaction, index: number) => (
+              <S.TransactionItem key={index}>
+                <S.LeftSection>
+                  <S.IconWrapper isPositive={transaction.type === "Deposit"}>
+                    {transaction.type === "Deposit" ? (
+                      <HiArrowDownRight size={20} strokeWidth={2} />
+                    ) : (
+                      <HiArrowUpRight size={20} strokeWidth={2} />
+                    )}
+                  </S.IconWrapper>
+                  <S.TransactionInfo>
+                    <S.TransactionType>{transaction.type}</S.TransactionType>
+                    <S.TransactionDate>
+                      {formattedDateTime(transaction.createdAt, "24-hour")}
+                    </S.TransactionDate>
+                  </S.TransactionInfo>
+                </S.LeftSection>
+                <S.RightSection>
+                  <S.CryptoAmount isPositive={transaction.type === "Deposit"}>
+                    {transaction.type === "Deposit" ? "+$" : "-$"}
+                    {FormatWithSubscriptZeros({
+                      value: parseFloat(transaction.value),
+                    })}
+                  </S.CryptoAmount>
+                  {/* <S.FiatAmount>{transaction.fiatAmount}</S.FiatAmount> */}
+                </S.RightSection>
+              </S.TransactionItem>
+            ))}
+          </Fade>
+        ) : (
+          <S.TransactionItem>
             <S.LeftSection>
-              <S.IconWrapper isPositive={transaction.type === "Deposit"}>
-                {transaction.type === "Deposit" ? (
-                  <HiArrowDownRight size={20} strokeWidth={2} />
-                ) : (
-                  <HiArrowUpRight size={20} strokeWidth={2} />
-                )}
-              </S.IconWrapper>
               <S.TransactionInfo>
-                <S.TransactionType>{transaction.type}</S.TransactionType>
-                <S.TransactionDate>
-                  {formattedDateTime(transaction.createdAt, "24-hour")}
-                </S.TransactionDate>
+                <S.TransactionType>No transactions yet</S.TransactionType>
               </S.TransactionInfo>
             </S.LeftSection>
-            <S.RightSection>
-              <S.CryptoAmount isPositive={transaction.type === "Deposit"}>
-                {transaction.type === "Deposit" ? "+$" : "-$"}
-                {FormatWithSubscriptZeros({
-                  value: parseFloat(transaction.value),
-                })}
-              </S.CryptoAmount>
-              {/* <S.FiatAmount>{transaction.fiatAmount}</S.FiatAmount> */}
-            </S.RightSection>
           </S.TransactionItem>
-        ))}
+        )}
       </S.TransactionsList>
     </S.TransactionsContainer>
   );

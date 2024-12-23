@@ -16,6 +16,7 @@ export const Title = styled.h2`
   font-size: 14px;
   font-weight: 700;
   line-height: 18.2px;
+  z-index: 2;
 `;
 
 export const TransactionsList = styled.div`
