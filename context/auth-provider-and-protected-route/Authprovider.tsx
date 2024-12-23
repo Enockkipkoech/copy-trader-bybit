@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
@@ -7,6 +7,7 @@ import { User } from "@/types/auth";
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
+  previousPath: React.RefObject<string | null>;
 }
 
 // Define the AuthContext
@@ -31,6 +32,21 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
 
+  const previousPath = useRef<string | null>(null);
+
+  // Track route changes
+  useEffect(() => {
+    const handleRouteChange = () => {
+      previousPath.current = router.asPath; // Update with the current path before changing
+    };
+
+    router.events.on("routeChangeStart", handleRouteChange);
+
+    return () => {
+      router.events.off("routeChangeStart", handleRouteChange);
+    };
+  }, [router]);
+
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { loading, data, refetch } = useQuery(GET_CURRENT_USER_QUERY);
 
@@ -54,7 +70,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, [refetch]);
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, previousPath }}>
       {children}
     </AuthContext.Provider>
   );

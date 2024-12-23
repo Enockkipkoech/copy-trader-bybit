@@ -75,7 +75,6 @@ const ClosedTrades = () => {
       (a: TradeInformation, b: TradeInformation) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
-  console.log("copytrades", userId);
   useEffect(() => {
     const intervalId = setInterval(() => {
       refetchclosedSalesData();
