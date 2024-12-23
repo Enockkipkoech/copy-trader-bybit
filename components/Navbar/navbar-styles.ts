@@ -22,3 +22,19 @@ export const NavbarWrapper = styled("header")(({ theme }) => ({
     gap: "5px",
   },
 }));
+
+export const NotificationBadge = styled.span`
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;

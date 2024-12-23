@@ -66,9 +66,15 @@ export const NotificationCard = styled.div`
   padding: 10px 0;
   gap: 10px;
   cursor: pointer;
+
   p {
     font-size: 14px;
     color: #8b9199;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 `;
 
@@ -111,4 +117,11 @@ export const SingleNotificationContainer = styled.div`
     color: #8b9199;
     font-size: 14px;
   }
+`;
+
+export const NotificationNotFoundText = styled.p`
+  color: #8b9199;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 20px;
 `;
