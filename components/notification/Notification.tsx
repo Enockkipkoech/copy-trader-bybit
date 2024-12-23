@@ -19,6 +19,10 @@ import {
   UPDATE_MY_NOTIFICATIONS_STATUS,
 } from "@/queries/notification";
 import { groupNotificationsByDay } from "@/utils/notificationFormatter";
+import {
+  ExtendedNotification,
+  GroupedNotification,
+} from "@/types/notification";
 
 const Notification = () => {
   const router = useRouter();
@@ -46,8 +50,9 @@ const Notification = () => {
     notifyOnNetworkStatusChange: true,
   });
 
-  const [formattedNotifications, setFormattedNotifications] =
-    React.useState<any>([]);
+  const [formattedNotifications, setFormattedNotifications] = React.useState<
+    GroupedNotification[]
+  >([]);
 
   useEffect(() => {
     if (notificationData) {
@@ -126,33 +131,37 @@ const Notification = () => {
             </NotificationHeaderWrapper>
           )}
 
-          {formattedNotifications.map((item, index: number) => (
-            <NotificationItemContainer key={index}>
-              <h4>{item.dayName}</h4>
-              {item.notifications.map((notification: any, index: number) => (
-                <NotificationCard
-                  key={index}
-                  onClick={() => {
-                    setSelectedNotification({
-                      id: notification.id,
-                      title: notification.category,
-                      body: notification.body.message,
-                      time: notification.formattedTime,
-                    });
-                    setIsExpandPage(true);
-                  }}
-                >
-                  <NotificationCardTitleWrapper
-                    $isRead={notification.status === "Read"}
-                  >
-                    <h5>{notification.category}</h5>
-                    <p>{notification.formattedTime}</p>
-                  </NotificationCardTitleWrapper>
-                  <p>{notification.body.message}</p>
-                </NotificationCard>
-              ))}
-            </NotificationItemContainer>
-          ))}
+          {formattedNotifications.map(
+            (item: GroupedNotification, index: number) => (
+              <NotificationItemContainer key={index}>
+                <h4>{item.dayName}</h4>
+                {item.notifications.map(
+                  (notification: ExtendedNotification, index: number) => (
+                    <NotificationCard
+                      key={index}
+                      onClick={() => {
+                        setSelectedNotification({
+                          id: notification.id,
+                          title: notification.category,
+                          body: notification.body.message,
+                          time: notification.formattedTime,
+                        });
+                        setIsExpandPage(true);
+                      }}
+                    >
+                      <NotificationCardTitleWrapper
+                        $isRead={notification.status === "Read"}
+                      >
+                        <h5>{notification.category}</h5>
+                        <p>{notification.formattedTime}</p>
+                      </NotificationCardTitleWrapper>
+                      <p>{notification.body.message}</p>
+                    </NotificationCard>
+                  )
+                )}
+              </NotificationItemContainer>
+            )
+          )}
         </>
       )}
 
