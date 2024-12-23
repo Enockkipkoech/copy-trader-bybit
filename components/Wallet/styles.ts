@@ -159,7 +159,7 @@ export const ActionButton = styled.button`
   }
 `;
 
-export const IconCircle = styled.div<{ $active: boolean }>`
+export const IconCircle = styled.div`
   width: 45px;
   height: 45px;
   border-radius: 50%;
