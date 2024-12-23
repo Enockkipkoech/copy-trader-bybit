@@ -116,6 +116,8 @@ const CopyTradeSingle = () => {
     }
     setShowBlur(true);
     setOpenSummaryModal(true);
+    setOpenSuccessModal(true);
+
     try {
       const response = await copyTheTrader({
         variables: {
@@ -129,27 +131,27 @@ const CopyTradeSingle = () => {
           }
         }
       });
-      setOpenSuccessModal(true);
       // Show success toast
       toast.success(
         response.data.copyTheTrader?.message || "Successfully copied the trader"
       );
       setIsTraderCopied(isTraderCopied);
       setOpenSummaryModal(true);
+      setOpenSuccessModal(true);
       setRedirectToReceiptTrade(redirectToReceiptTrade);
       redirectToCopyTradeReceiptPage();
     } catch (error) {
       console.log("Error: ", error);
       toast.error(
         copyTheTraderError?.message ||
-          "Insufficient balance. Please try again later"
+          "Insufficient balance in your account. Please top update and try again later"
       );
       setOpenSuccessModal(false);
-      router.back();
+      router.push("/wallet");
     } finally {
       setIsClicked(false);
       handlecloseModal();
-      setOpenSuccessModal(false);
+      // setOpenSuccessModal(false);
       setSelectLock("2");
     }
   };
