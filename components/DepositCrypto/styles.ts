@@ -1,24 +1,19 @@
 import styled from "styled-components";
 
 export const PageContainer = styled.div`
- // min-height: 100dvh;
   width: 100%;
   background: #1b262c;
   display: flex;
-   flex-direction: column;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-
-  // @supports not (height: 100dvh) {
-  //   min-height: 100vh;
-  // }
 `;
-
 
 export const Title = styled.h1`
   color: #FFFFFF;
   font-size: 32px;
   font-weight: 600;
+  margin-top:52px;
   margin-bottom: 32px;
   font-family: 'Inter', sans-serif;
   text-align: center;
@@ -26,10 +21,8 @@ export const Title = styled.h1`
 
 export const SelectorWrapper = styled.div`
   width: 100%;
-  // padding: 0 16px;
   background: #222E34;
-  border-radius:10px;
-
+  border-radius: 10px;
 `;
 
 export const QRCodeWrapper = styled.div`
@@ -37,21 +30,32 @@ export const QRCodeWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  
 `;
 
 export const QRBorder = styled.div`
   background: #FFFFFF;
   border-radius: 24px;
-  padding: 30px;
+  padding: 8px 8px 20px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  max-height:311px;
+  max-width:250px;
+  height:100%;
+  width:100%;
 `;
 
-export const QRCode = styled.img`
-  width: 240px;
-  height: 240px;
+export const QRCodeContainer = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ 
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
 `;
 
 export const AddressBar = styled.div`
@@ -61,9 +65,9 @@ export const AddressBar = styled.div`
   gap: 8px;
   background: #F8F8F8;
   border-radius: 100px;
-  padding: 10px 20px;
-  margin-top: 20px;
-  width: 240px;
+  padding: 10px;
+  width: 200px;
+  border: 1px solid rgba(0, 0, 0, 1)
 `;
 
 export const Address = styled.span`
@@ -83,12 +87,13 @@ export const CopyButton = styled.button`
 `;
 
 export const Warning = styled.p`
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
+  color: rgba(164, 168, 171, 1);
+  font-size: 12px;
   text-align: center;
   margin-top: 24px;
   font-family: 'Inter', sans-serif;
-  line-height: 1.5;
+  font-weight:500;
+  line-height: 22px;
   padding: 0 24px;
   max-width: 300px;
 `;

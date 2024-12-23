@@ -15,9 +15,22 @@ const ProfileUpdateAlertContext = createContext({
 const ProfileUpdateAlertProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [isModalOpen, setModalOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, previousPath } = useAuth();
   const router = useRouter();
+  const [isModalOpen, setModalOpen] = useState(false);
+  const [isDelayComplete, setIsDelayComplete] = useState(false); // State to track if delay is complete
+
+  // Track route changes for delay logic
+  useEffect(() => {
+    if (previousPath.current === "/auth" && router.asPath === "/copytrading") {
+      setTimeout(() => {
+        setIsDelayComplete(true); // Set delay as complete
+      }, 20000); // 20-second delay
+    }
+
+    // Update previousPath on route change
+    previousPath.current = router.asPath;
+  }, [router.asPath, previousPath]); // Track only router.asPath
 
   useEffect(() => {
     const checkSession = () => {
@@ -29,7 +42,8 @@ const ProfileUpdateAlertProvider: React.FC<{ children: React.ReactNode }> = ({
         shouldShowModal &&
         !isModalShown &&
         !isExcludedRoute &&
-        isCookieExpired("profileUpdate")
+        isCookieExpired("profileUpdate") &&
+        isDelayComplete // Only show the modal if the delay is complete
       ) {
         setModalOpen(true); // Show modal
         sessionStorage.setItem("modalShown", "true"); // Mark modal as shown
@@ -46,14 +60,14 @@ const ProfileUpdateAlertProvider: React.FC<{ children: React.ReactNode }> = ({
     }, 10000); // Check every 10 seconds
 
     return () => clearInterval(intervalId);
-  }, [user, router.pathname]);
+  }, [user, router.pathname, isDelayComplete]); // Dependencies adjusted (added isDelayComplete)
 
   const closeModal = () => {
     const expirationTime = 1; // Cookie expiration time in days
     const expirationDate = new Date(
-      Date.now() + expirationTime * 24 * 60 * 60 * 1000
+      Date.now() + expirationTime * 24 * 60 * 60 * 1000 // Expiry in 1 day
     ).toISOString(); // Expiry in 1 day
-    setCookie("profileUpdate", expirationDate, expirationTime); // Reset cookie
+    setCookie("profileUpdate", expirationDate, expirationTime); // Set cookie for 1 day
     setModalOpen(false); // Close modal
   };
 
@@ -73,6 +87,7 @@ const ProfileUpdateAlertProvider: React.FC<{ children: React.ReactNode }> = ({
           onConfirm={handleConfirm}
           onClose={closeModal}
           buttontext="Visit profile"
+          applyFade={true}
         />
       )}
       {children}

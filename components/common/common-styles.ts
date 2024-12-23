@@ -61,7 +61,7 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
     fontWeight: fontWeight ? fontWeight : 600,
     fontSize: fontSize ? fontSize : "16px",
     fontFamily: "Inter",
-    transition: "all 0.1s ease-in-out",
+    transition: "backgroundColor 0.3s ease-in-out color 0.2s ease-in-out",
     "@media (min-width: 600px)": {
       cursor: "pointer",
     },
@@ -70,6 +70,10 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
     },
     "&:active": {
       backgroundColor: "rgba(214, 252, 62, 0.9)",
+      color: "#00000099",
+    },
+    "&:disabled": {
+      cursor: "not-allowed",
     },
   };
 });
@@ -88,7 +92,7 @@ interface InputProps {
  */
 
 export const InputBox = styled("div")<InputProps>(({ $sx, $isInputValid }) => {
-  const { width, height, borderRadius, backgroundColor } = $sx || {};
+  const { width, height, borderRadius, backgroundColor, fontSize } = $sx || {};
   return {
     ...$sx,
     display: "flex",
@@ -120,7 +124,7 @@ export const InputBox = styled("div")<InputProps>(({ $sx, $isInputValid }) => {
       height: "100%",
       backgroundColor: "transparent",
       color: "#fff",
-      fontSize: "16px",
+      fontSize: fontSize ? fontSize : "16px",
     },
     svg: {
       width: "24px",

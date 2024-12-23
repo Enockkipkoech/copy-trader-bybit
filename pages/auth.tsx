@@ -86,10 +86,10 @@ const Auth = () => {
 
       if (data.authUser.status === "success") {
         setIsOtpSend(true);
-        toast.success("OTP sent successfully");
+        toast.success(data.authUser.msg || "OTP sent successfully");
         setResendTimer(60);
       } else {
-        toast.error(data.authUser.message || "Failed to send OTP");
+        toast.error(data.authUser.msg || "Failed to send OTP");
       }
       return data;
     } catch (error) {
@@ -98,8 +98,8 @@ const Auth = () => {
     }
   };
 
-  const handleVerifyOtp = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleVerifyOtp = async (e?: React.FormEvent<HTMLFormElement>) => {
+    e?.preventDefault();
     try {
       if (OtpValue.length !== 6) {
         toast.error("OTP must be 6 digits");
@@ -127,11 +127,20 @@ const Auth = () => {
           router.push("/copytrading");
         }, 2000);
       } else {
-        toast.error(data.authVerify.message || "Invalid OTP");
+        toast.error(
+          data.authVerify.msg ||
+            "An error occurred during verification, please try again"
+        );
       }
-    } catch (error) {
-      toast.error("An error occurred during verification.");
-      console.error("Verify Error:", error);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        toast.error(
+          error.message ||
+            "An error occurred during verification, please try again"
+        );
+      } else {
+        console.error("Verify Error:", error);
+      }
     }
   };
 
@@ -142,7 +151,7 @@ const Auth = () => {
       const data = await handleAuth(e);
       console.log("resend data", data);
       if (data.authUser.status !== "success") {
-        toast.error(data.authUser.message || "Failed to send OTP");
+        toast.error(data.authUser.msg || "Failed to send OTP");
       }
     } catch (error) {
       console.error("an error occurred, please try again", error);
@@ -162,6 +171,14 @@ const Auth = () => {
       setResendTimer(null); // Reset state when countdown ends
     }
   }, [resendTimer]);
+
+  // track if otpvalue is 6 digits and verify automatically
+  useEffect(() => {
+    if (OtpValue.length === 6) {
+      handleVerifyOtp();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [OtpValue]);
 
   return (
     <AuthWrapper>
@@ -211,6 +228,18 @@ const Auth = () => {
                       inputRefs.current[index] = el;
                     }}
                     onWheel={(e) => (e.target as HTMLInputElement).blur()}
+                    onClick={() => {
+                      const inputElement = document.querySelector(
+                        "input"
+                      ) as HTMLInputElement;
+                      if (inputElement) {
+                        inputElement.focus(); // Focus on the input
+                        inputElement.scrollIntoView({
+                          behavior: "smooth", // Scroll smoothly to the input
+                          block: "center", // Center the input in the viewport
+                        });
+                      }
+                    }}
                   />
                 ))}
               </OtpInputBox>
@@ -254,6 +283,18 @@ const Auth = () => {
                 placeholder="Email/Phone Number"
                 aria-label="Enter email or phone number"
                 required
+                onClick={() => {
+                  const inputElement = document.querySelector(
+                    "input"
+                  ) as HTMLInputElement;
+                  if (inputElement) {
+                    inputElement.focus(); // Focus on the input
+                    inputElement.scrollIntoView({
+                      behavior: "smooth", // Scroll smoothly to the input
+                      block: "center", // Center the input in the viewport
+                    });
+                  }
+                }}
               />
             </InputBox>
             <YellowButton $sx={{ width: "100%" }} type="submit">
