@@ -44,41 +44,77 @@ interface Token {
   icon: string;
   balance?: string;
   amountInUsd?: string;
-  address?: string;
+  address: string;
 }
 
-const SUPPORTED_TOKENS = {
+interface WalletToken {
+  symbol: string;
+  balance: string;
+  amountInUsd: string;
+  info?: {
+    price?: number;
+    name?: string;
+  };
+}
+
+interface SwapTransactionResponse {
+  hash: string;
+  tokenAddress: string | null;
+  type: string;
+  id: string;
+  userId: string;
+  blockNumber: string;
+  timeStamp: string;
+  from: string;
+  to: string;
+  value: number;
+  gas: string;
+  gasPrice: string;
+  txreceipt_status: string;
+  methodId: string | null;
+  status: string;
+  confirmations: number | null;
+  fee: string | null;
+  transactionIndex: number | null;
+  gasUsed: string | null;
+  errorMessage: string | null;
+  tokenSymbol: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const SUPPORTED_TOKENS: { [key: string]: Token } = {
   USDC: {
     symbol: "USDC",
     name: "USD Coin",
     icon: "/usdc.webp",
-    address: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    address: "",
   },
   USDT: {
     symbol: "USDT",
     name: "Tether USD",
     icon: "/usdt.svg",
-    address: "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    address: "",
   },
   ETH: {
     symbol: "ETH",
     name: "Ethereum",
     icon: "/eth.svg",
-    address: "0x0000000000000000000000000000000000000000",
+    address: "",
   },
   BNB: {
     symbol: "BNB",
     name: "Binance Coin",
     icon: "/bnb.svg",
-    address: "0x0000000000000000000000000000000000000000",
+    address: "",
   },
   BTC: {
     symbol: "BTC",
     name: "Bitcoin",
     icon: "/btc.png",
-    address: "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    address: "",
   },
-} as const;
+};
 
 const SwapComponent = () => {
   const router = useRouter();
@@ -105,29 +141,52 @@ const SwapComponent = () => {
     },
   });
 
-  const [createSwapTransaction] = useMutation(CREATE_SWAP_CRYPTO_TRANSACTION, {
+  const [createSwapTransaction] = useMutation<
+    { createSwapCryptoTransaction: SwapTransactionResponse },
+    { data: { amountIn: string; tokenIn: string; tokenOut: string } }
+  >(CREATE_SWAP_CRYPTO_TRANSACTION, {
     onError: (error) => {
       console.error("Swap error:", error);
-      setError(error.message || "Transaction failed. Please try again.");
+      setError(error.message || "Transaction failed");
       setIsLoading(false);
-      toast.error(error.message || "Transaction failed. Please try again.");
+      toast.error(error.message || "Transaction failed");
     },
-    onCompleted: () => {
-      toast.success("Swap completed successfully");
-      refetchWallet();
+    onCompleted: (data) => {
+      const transaction = data?.createSwapCryptoTransaction;
+      if (transaction?.status === "Completed") {
+        toast.success(
+          `Successfully swapped ${fromAmount} ${fromToken.symbol} to ${toToken.symbol}`
+        );
+        refetchWallet();
+        resetForm();
+      } else if (transaction?.errorMessage) {
+        setError(transaction.errorMessage);
+        toast.error(transaction.errorMessage);
+      }
       setIsLoading(false);
-      resetForm();
     },
   });
+
+  const getTokenPrice = (symbol: string): number => {
+    const token = walletData?.myCryptoWallet?.find(
+      (t: WalletToken) => t.symbol === symbol
+    );
+    return token?.info?.price || 0;
+  };
+
+  const getExchangeRate = (fromSymbol: string, toSymbol: string): number => {
+    const fromPrice = getTokenPrice(fromSymbol);
+    const toPrice = getTokenPrice(toSymbol);
+    return fromPrice && toPrice ? fromPrice / toPrice : 0;
+  };
 
   const availableTokens = useMemo(() => {
     if (!walletData?.myCryptoWallet) return Object.values(SUPPORTED_TOKENS);
 
     return Object.values(SUPPORTED_TOKENS).map((token) => {
       const walletToken = walletData.myCryptoWallet.find(
-        (wt: { symbol: string }) => wt.symbol === token.symbol
+        (wt: WalletToken) => wt.symbol === token.symbol
       );
-
       return {
         ...token,
         balance: walletToken?.balance || "0",
@@ -150,47 +209,31 @@ const SwapComponent = () => {
     }
   }, [availableTokens, fromToken.symbol, toToken.symbol]);
 
+  const calculateEstimatedOutput = (amount: string): string => {
+    if (!amount || isNaN(parseFloat(amount))) return "";
+    const rate = getExchangeRate(fromToken.symbol, toToken.symbol);
+    return rate ? (parseFloat(amount) * rate).toFixed(6) : "0";
+  };
+
   const handleFromAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       const numValue = parseFloat(value);
       const availableBalance = parseFloat(fromToken.balance || "0");
 
-      if (value === "" || !isNaN(numValue)) {
-        if (numValue > availableBalance) {
-          setError(`Insufficient ${fromToken.symbol} balance`);
-        } else {
-          setError(null);
-        }
+      setError(null);
+      if (value === "" || isNaN(numValue)) {
+        setFromAmount("");
+        setToAmount("");
+      } else if (numValue > availableBalance) {
+        setError(`Insufficient ${fromToken.symbol} balance`);
         setFromAmount(value);
-        updateToAmount(value);
+        setToAmount(calculateEstimatedOutput(value));
+      } else {
+        setFromAmount(value);
+        setToAmount(calculateEstimatedOutput(value));
       }
     }
-  };
-
-  const calculateEstimatedOutput = (amount: string, from: Token, to: Token) => {
-    if (!amount || isNaN(parseFloat(amount))) return "";
-    const rate = getExchangeRate(from.symbol, to.symbol);
-    return (parseFloat(amount) * rate).toFixed(6);
-  };
-
-  const updateToAmount = (value: string) => {
-    if (!value || isNaN(parseFloat(value))) {
-      setToAmount("");
-      return;
-    }
-    const estimatedOutput = calculateEstimatedOutput(value, fromToken, toToken);
-    setToAmount(estimatedOutput);
-  };
-
-  const getExchangeRate = (fromSymbol: string, toSymbol: string): number => {
-    const rates: Record<string, Record<string, number>> = {
-      USDC: { USDT: 0.999, ETH: 0.000425, BTC: 0.000023 },
-      USDT: { USDC: 1.001, ETH: 0.000426, BTC: 0.000023 },
-      ETH: { USDC: 2352.94, USDT: 2352.94, BTC: 0.054 },
-      BTC: { USDC: 43478.26, USDT: 43478.26, ETH: 18.52 },
-    };
-    return rates[fromSymbol]?.[toSymbol] || 1;
   };
 
   const handleSwapTokens = () => {
@@ -204,7 +247,7 @@ const SwapComponent = () => {
   const handleMaxClick = () => {
     if (fromToken.balance) {
       setFromAmount(fromToken.balance);
-      updateToAmount(fromToken.balance);
+      setToAmount(calculateEstimatedOutput(fromToken.balance));
       setError(null);
     }
   };
@@ -237,15 +280,13 @@ const SwapComponent = () => {
         variables: {
           data: {
             amountIn: fromAmount,
-            tokenIn: fromToken.address,
-            tokenOut: toToken.address,
+            tokenIn: fromToken.symbol,
+            tokenOut: toToken.symbol,
           },
         },
       });
-    } catch (err) {
-      console.error("Swap execution error:", err);
-      setError("Failed to execute swap. Please try again.");
-      setIsLoading(false);
+    } catch (error) {
+      console.error("Swap execution error:", error);
     }
   };
 
@@ -255,7 +296,7 @@ const SwapComponent = () => {
     }
     setFromToken(token);
     setIsFromModalOpen(false);
-    updateToAmount(fromAmount);
+    setToAmount(calculateEstimatedOutput(fromAmount));
   };
 
   const handleToTokenSelect = (token: Token) => {
@@ -264,7 +305,7 @@ const SwapComponent = () => {
     }
     setToToken(token);
     setIsToModalOpen(false);
-    updateToAmount(fromAmount);
+    setToAmount(calculateEstimatedOutput(fromAmount));
   };
 
   return (
@@ -290,7 +331,8 @@ const SwapComponent = () => {
               <SwapGridText>
                 <SwapText>From</SwapText>
                 <BalanceText>
-                  Available: {fromToken.balance || "0"} {fromToken.symbol}
+                  Available: {parseFloat(fromToken.balance || "0").toFixed(4)}{" "}
+                  {fromToken.symbol}
                   <MaxButtonStyled onClick={handleMaxClick}>
                     MAX
                   </MaxButtonStyled>
@@ -328,7 +370,7 @@ const SwapComponent = () => {
               </TokenInfo>
             </SwapBox>
 
-            <SwapButton onClick={handleSwapTokens}>
+            <SwapButton onClick={handleSwapTokens} disabled={isLoading}>
               <TfiExchangeVertical size={18} />
             </SwapButton>
 
@@ -370,8 +412,8 @@ const SwapComponent = () => {
           </BoxGrid>
 
           <ExchangeRate>
-            1 {fromToken.symbol} ={" "}
-            {calculateEstimatedOutput("1", fromToken, toToken)} {toToken.symbol}
+            1 {fromToken.symbol} = {calculateEstimatedOutput("1")}{" "}
+            {toToken.symbol}
           </ExchangeRate>
 
           {error && <ErrorMessage>{error}</ErrorMessage>}

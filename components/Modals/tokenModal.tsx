@@ -235,6 +235,7 @@ const EmptyState = styled.div`
 `;
 
 interface Token {
+  address: string;
   symbol: string;
   name: string;
   icon: string;
