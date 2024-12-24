@@ -47,6 +47,16 @@ interface Token {
   address?: string;
 }
 
+interface WalletToken {
+  symbol: string;
+  balance: string;
+  amountInUsd: string;
+  info?: {
+    price?: number;
+    name?: string;
+  };
+}
+
 const SUPPORTED_TOKENS = {
   USDC: {
     symbol: "USDC",
@@ -91,10 +101,7 @@ const SwapComponent = () => {
   const [isFromModalOpen, setIsFromModalOpen] = useState(false);
   const [isToModalOpen, setIsToModalOpen] = useState(false);
 
-  const {
-    data: walletData,
-    refetch: refetchWallet,
-  } = useQuery(CRYPTO_WALLET, {
+  const { data: walletData, refetch: refetchWallet } = useQuery(CRYPTO_WALLET, {
     fetchPolicy: "network-only",
     onError: (error) => {
       console.error("Wallet fetch error:", error);
@@ -117,12 +124,30 @@ const SwapComponent = () => {
     },
   });
 
+  const getTokenPrice = (symbol: string): number => {
+    if (!walletData?.myCryptoWallet) return 0;
+
+    const token = walletData.myCryptoWallet.find(
+      (t: WalletToken) => t.symbol === symbol
+    );
+
+    return token?.info?.price || 0;
+  };
+
+  const getExchangeRate = (fromSymbol: string, toSymbol: string): number => {
+    const fromPrice = getTokenPrice(fromSymbol);
+    const toPrice = getTokenPrice(toSymbol);
+
+    if (!fromPrice || !toPrice) return 0;
+    return fromPrice / toPrice;
+  };
+
   const availableTokens = useMemo(() => {
     if (!walletData?.myCryptoWallet) return Object.values(SUPPORTED_TOKENS);
 
     return Object.values(SUPPORTED_TOKENS).map((token) => {
       const walletToken = walletData.myCryptoWallet.find(
-        (wt: { symbol: string; }) => wt.symbol === token.symbol
+        (wt: WalletToken) => wt.symbol === token.symbol
       );
 
       return {
@@ -147,6 +172,13 @@ const SwapComponent = () => {
     }
   }, [availableTokens, fromToken.symbol, toToken.symbol]);
 
+  const calculateEstimatedOutput = (amount: string, from: Token, to: Token) => {
+    if (!amount || isNaN(parseFloat(amount))) return "";
+    const rate = getExchangeRate(from.symbol, to.symbol);
+    if (rate === 0) return "0";
+    return (parseFloat(amount) * rate).toFixed(6);
+  };
+
   const handleFromAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
@@ -165,12 +197,6 @@ const SwapComponent = () => {
     }
   };
 
-  const calculateEstimatedOutput = (amount: string, from: Token, to: Token) => {
-    if (!amount || isNaN(parseFloat(amount))) return "";
-    const rate = getExchangeRate(from.symbol, to.symbol);
-    return (parseFloat(amount) * rate).toFixed(6);
-  };
-
   const updateToAmount = (value: string) => {
     if (!value || isNaN(parseFloat(value))) {
       setToAmount("");
@@ -178,16 +204,6 @@ const SwapComponent = () => {
     }
     const estimatedOutput = calculateEstimatedOutput(value, fromToken, toToken);
     setToAmount(estimatedOutput);
-  };
-
-  const getExchangeRate = (fromSymbol: string, toSymbol: string): number => {
-    const rates: Record<string, Record<string, number>> = {
-      USDC: { USDT: 0.999, ETH: 0.000425, BTC: 0.000023 },
-      USDT: { USDC: 1.001, ETH: 0.000426, BTC: 0.000023 },
-      ETH: { USDC: 2352.94, USDT: 2352.94, BTC: 0.054 },
-      BTC: { USDC: 43478.26, USDT: 43478.26, ETH: 18.52 },
-    };
-    return rates[fromSymbol]?.[toSymbol] || 1;
   };
 
   const handleSwapTokens = () => {
