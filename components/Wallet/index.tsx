@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
+import { RiMore2Fill } from "react-icons/ri";
+
 import {
   ActionButton,
   ActionButtons,
@@ -11,6 +13,7 @@ import {
   BalanceSection,
   IconCircle,
   PageContainer,
+  TabBar,
   // PercentageWrapper,
   WalletContainer,
 } from "./styles";
@@ -26,17 +29,18 @@ import { useRouter } from "next/router";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useQuery } from "@apollo/client";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
+import CryptoAssets from "./CryptoAssets";
+import { Iwallet } from "@/types/wallet";
 
 const Wallet = () => {
   const router = useRouter();
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
-  const [tokens, setTokens] = useState([]);
+  const [Assets, setAssets] = useState([]);
   const [balance, setBalance] = useState(0);
+  const [activeTab, setActiveTab] = useState("transactions");
 
   // const percentageChange = 11.3;
   // const isPositive = percentageChange >= 0;
-
-  console.log("tokens", tokens);
 
   const handleDeposit = () => {
     setIsDepositModalOpen(true);
@@ -44,14 +48,11 @@ const Wallet = () => {
 
   const { data: wallet, refetch: refetchWallet } = useQuery(CRYPTO_WALLET);
 
-  console.log("wallet", wallet);
-
   useEffect(() => {
     let balance = 0;
     if (wallet) {
-      setTokens(wallet.myCryptoWallet);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      wallet.myCryptoWallet.map((item: any) => {
+      setAssets(wallet.myCryptoWallet);
+      wallet.myCryptoWallet.map((item: Iwallet) => {
         {
           balance += Number(item.amountInUsd);
         }
@@ -60,11 +61,11 @@ const Wallet = () => {
     }
   }, [wallet]);
 
-  //refetchWallet every 60 seconds
+  //refetchWallet every 30 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       refetchWallet();
-    }, 60000);
+    }, 30000);
     return () => clearInterval(interval);
   }, [refetchWallet]);
 
@@ -117,14 +118,29 @@ const Wallet = () => {
           </ActionButton>
           <ActionButton>
             <IconCircle>
-              <HiArrowsUpDown size={24} />
+              <RiMore2Fill size={24} />
             </IconCircle>
             <ActionLabel>More</ActionLabel>
           </ActionButton>
         </ActionButtons>
 
         <ReferRewards />
-        <Transactions />
+
+        <TabBar>
+          {["Transactions", "Assets"].map((tab) => (
+            <button
+              key={tab.toLowerCase()}
+              className={activeTab === tab.toLowerCase() ? "active" : ""}
+              onClick={() => setActiveTab(tab.toLowerCase())}
+            >
+              {tab}
+            </button>
+          ))}
+        </TabBar>
+
+        {/* Tab Content */}
+        {activeTab === "transactions" && <Transactions />}
+        {activeTab === "assets" && <CryptoAssets assets={Assets} />}
         <DepositModal
           isOpen={isDepositModalOpen}
           onClose={() => setIsDepositModalOpen(false)}

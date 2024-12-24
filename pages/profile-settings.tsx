@@ -1,12 +1,12 @@
 import React from "react";
 import Settings from "../components/Profile/Settings";
-import LayoutWithoutNavbar from "@/components/LayoutWithoutNavbar";
+import Layout from "@/components/Layout";
 
 const ProfileSettings = () => {
   return (
-    <LayoutWithoutNavbar>
+    <Layout>
       <Settings />
-    </LayoutWithoutNavbar>
+    </Layout>
   );
 };
 

@@ -1,8 +1,11 @@
+import Layout from "@/components/Layout";
 import Information from "@/components/Profile/Information";
 
 const ProfileInformation = () => {
   return (
-    <Information />
+    <Layout>
+      <Information />
+    </Layout>
   );
 };
 

@@ -1,7 +1,7 @@
 // components/DepositCrypto/DepositUSDT/index.tsx
-import React, { useState } from 'react';
-import { IoCopyOutline } from 'react-icons/io5';
-import { QRCodeSVG } from 'qrcode.react';
+import React, { useEffect, useState } from "react";
+import { IoCopyOutline } from "react-icons/io5";
+import { QRCodeSVG } from "qrcode.react";
 import {
   PageContainer,
   Title,
@@ -13,10 +13,15 @@ import {
   CopyButton,
   Warning,
   QRCodeContainer,
-} from './styles';
-import CryptoSelector from '../CryptoSelector';
+} from "./styles";
+import CryptoSelector from "../CryptoSelector";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
+import toast from "react-hot-toast";
+import { IoIosShareAlt } from "react-icons/io";
+import { MdErrorOutline } from "react-icons/md";
+import { Zoom } from "react-awesome-reveal";
 
-type NetworkType = 'Polygon' | 'BSC' | 'Ethereum';
+type NetworkType = "Polygon" | "BSC" | "Ethereum";
 
 interface WalletAddresses {
   [key: string]: string;
@@ -32,34 +37,73 @@ interface NetworkIcons {
   Ethereum: string;
 }
 
+//dummy wallet addresses
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const WALLET_ADDRESSES: WalletAddresses = {
-  'Polygon': '0x256d8f7a1b3d9e23f2c782eb7f1f782e7d7s87',
-  'BSC': '0x4a89d2b8c76e4f796e3f06f8983f3c2881d7r92',
-  'Ethereum': '0x9c45e7b2f8d4a6b9c1d2e3f4a5b6c7d8e9f0a1'
+  Polygon: "0x256d8f7a1b3d9e23f2c782eb7f1f782e7d7s87",
+  BSC: "0x4a89d2b8c76e4f796e3f06f8983f3c2881d7r92",
+  Ethereum: "0x9c45e7b2f8d4a6b9c1d2e3f4a5b6c7d8e9f0a1",
 };
 
+//dummy network icons
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const NETWORK_ICONS: NetworkIcons = {
-  'Polygon': '/polygon-icon.svg',
-  'BSC': '/bnb.svg',
-  'Ethereum': '/eth.svg'
+  BSC: "/bnb.svg",
+  Polygon: "/polygon-icon.svg",
+  Ethereum: "/eth.svg",
 };
 
 const DepositUSDT: React.FC = () => {
-  const [selectedNetwork, setSelectedNetwork] = useState<NetworkType>('Polygon');
-  const currentAddress = WALLET_ADDRESSES[selectedNetwork];
+  const { user } = useAuth();
+  const [selectedNetwork, setSelectedNetwork] = useState<NetworkType>("BSC");
+  const [selectedCrypto, setSelectedCrypto] = useState<string>("USDT");
+  // const currentAddress = WALLET_ADDRESSES[selectedNetwork];
+  const [currentAddress, setCurrentAddress] = useState<string>("");
+  const [canShare, setCanShare] = useState(true);
+
+  useEffect(() => {
+    if (user) {
+      setCurrentAddress(user.pkAddress);
+    }
+  }, [user]);
 
   const handleSelect = (crypto: string, network: NetworkType) => {
     setSelectedNetwork(network);
+    setSelectedCrypto(crypto);
   };
 
   const handleCopyAddress = () => {
-    navigator.clipboard.writeText(currentAddress);
+    try {
+      navigator.clipboard.writeText(currentAddress);
+      toast.success("Address copied to clipboard");
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to copy address");
+    }
   };
+
+  const handleShareAddress = async () => {
+    if (navigator.canShare && navigator.canShare({ text: currentAddress })) {
+      try {
+        await navigator.share({
+          text: `${currentAddress}`,
+        });
+      } catch (error) {
+        console.error("Error sharing Address", error);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!navigator.canShare) {
+      setCanShare(false);
+    }
+  }, []);
 
   return (
     <PageContainer>
-      <Title>Deposit USDT</Title>
-     
+      <Title>Deposit crypto</Title>
+
       <SelectorWrapper>
         <CryptoSelector
           selectedCrypto="USDT"
@@ -69,33 +113,47 @@ const DepositUSDT: React.FC = () => {
       </SelectorWrapper>
 
       <QRCodeWrapper>
-        <QRBorder>
-          <QRCodeContainer>
-            <QRCodeSVG
-              value={currentAddress}
-              size={240}
-              level="H"
-              includeMargin={true}
-              bgColor="#FFFFFF"
-              fgColor="#000000"
-              imageSettings={{
-                src: NETWORK_ICONS[selectedNetwork],
-                height: 40,
-                width: 40,
-                excavate: true,
-              }}
-            />
-          </QRCodeContainer>
-          <AddressBar>
-            <Address>{`${currentAddress.slice(0, 6)}...${currentAddress.slice(-4)}`}</Address>
-            <CopyButton onClick={handleCopyAddress}>
-              <IoCopyOutline size={18} />
-            </CopyButton>
-          </AddressBar>
-        </QRBorder>
-        <Warning>
-          Only send the crypto via the {selectedNetwork} network to avoid permanent loss
-        </Warning>
+        <Zoom triggerOnce style={{ zIndex: 1 }} cascade>
+          <QRBorder>
+            <QRCodeContainer>
+              <QRCodeSVG
+                value={currentAddress}
+                size={240}
+                level="H"
+                marginSize={4}
+                bgColor="#FFFFFF"
+                fgColor="#000000"
+                imageSettings={{
+                  src: `/currency/${selectedCrypto.toUpperCase()}.svg`,
+                  height: 40,
+                  width: 40,
+                  excavate: true,
+                }}
+              />
+            </QRCodeContainer>
+            <AddressBar>
+              <Address>{`${currentAddress.slice(0, 6)}...${currentAddress.slice(
+                -4
+              )}`}</Address>
+              <CopyButton onClick={handleCopyAddress}>
+                <IoCopyOutline size={18} />
+              </CopyButton>
+
+              {canShare && (
+                <CopyButton onAbort={handleShareAddress}>
+                  <IoIosShareAlt size={18} />
+                </CopyButton>
+              )}
+            </AddressBar>
+          </QRBorder>
+          <Warning>
+            <MdErrorOutline size={20} color={"yellow"} />
+            <p>
+              Only send {selectedCrypto} via the {selectedNetwork} network to
+              avoid permanent loss
+            </p>
+          </Warning>
+        </Zoom>
       </QRCodeWrapper>
     </PageContainer>
   );

@@ -148,6 +148,8 @@ const Auth = () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleResend = async (e: any) => {
     try {
+      //reset otp value
+      setOtpValue("");
       const data = await handleAuth(e);
       console.log("resend data", data);
       if (data.authUser.status !== "success") {
@@ -246,6 +248,7 @@ const Auth = () => {
               <YellowButton
                 $sx={{ width: "100%", marginTop: "24px" }}
                 type="submit"
+                disabled={OtpValue.length !== 6 || authVerifyOtpLoading}
               >
                 {authVerifyOtpLoading ? (
                   <Loader loaderMsg="verifying..." />

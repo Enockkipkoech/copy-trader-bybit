@@ -1,14 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
-import { GoArrowLeft } from "react-icons/go";
 import { FiEdit2 } from "react-icons/fi";
 import { useRouter } from "next/router";
-import { useMutation, useQuery } from "@apollo/client";
+import { useMutation } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY, UPDATE_USER_QUERY } from "@/queries/auth";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import styled from "styled-components";
 import {
-  ProfieContainer,
+  // ProfieContainer,
   ProfileWrapper,
   ProfileHeader,
   HeaderGrid,
@@ -23,6 +22,8 @@ import {
   SaveButton,
   IconButton3,
 } from "./styles";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
+import { Fade } from "react-awesome-reveal";
 
 const AVATARS = [
   "/Avatar.svg",
@@ -56,7 +57,7 @@ const AvatarOption = styled.div`
   transition: all 0.2s ease;
   border-radius: 50%;
   padding: 4px;
-  
+
   &:hover {
     transform: scale(1.1);
     background: #f5f5f5;
@@ -75,11 +76,11 @@ const AvatarWrapper = styled.div`
   overflow: hidden;
   cursor: pointer;
   transition: border-color 0.2s ease;
-  
+
   &:hover {
     border-color: #007bff;
   }
-  
+
   &:hover::after {
     content: "Change Avatar";
     position: absolute;
@@ -123,6 +124,7 @@ const getValidImageUrl = (url: string | null | undefined): string => {
 };
 
 const Edit = () => {
+  const { user } = useAuth();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -130,20 +132,19 @@ const Edit = () => {
   const avatarPopoverRef = useRef<HTMLDivElement>(null);
   const avatarWrapperRef = useRef<HTMLDivElement>(null);
 
-  const { data: userData, loading: userLoading } = useQuery(GET_CURRENT_USER_QUERY, {
-    fetchPolicy: "network-only",
-  });
-
-  const [updateProfile, { loading: updateLoading }] = useMutation(UPDATE_USER_QUERY, {
-    onCompleted: () => {
-      toast.success("Profile updated successfully!");
-      router.push("/profile-information");
-    },
-    onError: (error) => {
-      toast.error(error.message || "Failed to update profile");
-      setIsSubmitting(false);
-    },
-  });
+  const [updateProfile, { loading: updateLoading }] = useMutation(
+    UPDATE_USER_QUERY,
+    {
+      onCompleted: () => {
+        toast.success("Profile updated successfully!");
+        router.push("/profile-information");
+      },
+      onError: (error) => {
+        toast.error(error.message || "Failed to update profile");
+        setIsSubmitting(false);
+      },
+    }
+  );
 
   const [isEditing, setIsEditing] = useState<EditingState>({
     firstName: false,
@@ -162,18 +163,30 @@ const Edit = () => {
     photo: "",
   });
 
+  //check and compare the initial form data with the user data
+  const [initialFormData, setInitialFormData] = useState<FormData>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    username: "",
+    photo: "",
+  });
+
   useEffect(() => {
-    if (userData?.currentUser) {
-      setFormData({
-        firstName: userData.currentUser.firstName || "",
-        lastName: userData.currentUser.lastName || "",
-        email: userData.currentUser.email || "",
-        phone: userData.currentUser.phone || "",
-        username: userData.currentUser.username || "",
-        photo: userData.currentUser.photo || "",
-      });
+    if (user) {
+      const initialData = {
+        firstName: user?.firstName || "",
+        lastName: user?.lastName || "",
+        email: user?.email || "",
+        phone: user?.phone || "",
+        username: user?.username || "",
+        photo: user?.photo || "",
+      };
+      setFormData(initialData);
+      setInitialFormData(initialData);
     }
-  }, [userData]);
+  }, [user]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -187,11 +200,14 @@ const Edit = () => {
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleChange = (field: keyof Omit<FormData, 'photo'>, value: string) => {
+  const handleChange = (
+    field: keyof Omit<FormData, "photo">,
+    value: string
+  ) => {
     setFormData((prev) => ({
       ...prev,
       [field]: value,
@@ -216,6 +232,18 @@ const Edit = () => {
 
   const handleSave = async () => {
     if (isSubmitting || updateLoading) return;
+
+    // Check if anything has changed before submitting
+    const isChanged = Object.keys(formData).some(
+      (key) =>
+        formData[key as keyof FormData] !==
+        initialFormData[key as keyof FormData]
+    );
+
+    if (!isChanged) {
+      toast.error("No changes detected, try updating some fields");
+      return;
+    }
 
     try {
       setIsSubmitting(true);
@@ -245,75 +273,56 @@ const Edit = () => {
     setImageError(true);
   };
 
-  if (userLoading) {
-    return <div>Loading...</div>;
-  }
-
-  const profileImageSrc = imageError || !formData.photo
-    ? DEFAULT_AVATAR
-    : getValidImageUrl(formData.photo);
+  const profileImageSrc =
+    imageError || !formData.photo
+      ? DEFAULT_AVATAR
+      : getValidImageUrl(formData.photo);
 
   return (
-    <ProfieContainer>
-      <ProfileWrapper>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            width: "100%",
-            padding: "0 10px",
-            position: "relative",
-          }}
-        >
-          <IconButton3 onClick={() => router.back()}>
-            <GoArrowLeft size={22} />
-          </IconButton3>
-        </div>
+    <ProfileWrapper>
+      <ProfileHeader>
+        <HeaderGrid>
+          <div style={{ position: "relative" }}>
+            <AvatarWrapper
+              ref={avatarWrapperRef}
+              onClick={() => setShowAvatarSelector(!showAvatarSelector)}
+            >
+              <Image
+                src={profileImageSrc}
+                alt="Profile Image"
+                layout="fill"
+                objectFit="cover"
+                onError={handleImageError}
+                priority
+              />
+            </AvatarWrapper>
+            {showAvatarSelector && (
+              <AvatarPopover ref={avatarPopoverRef}>
+                {AVATARS.map((avatar, index) => (
+                  <AvatarOption
+                    key={index}
+                    onClick={() => handleAvatarSelect(avatar)}
+                  >
+                    <Image
+                      src={avatar}
+                      alt={`Avatar ${index + 1}`}
+                      width={50}
+                      height={50}
+                      objectFit="cover"
+                    />
+                  </AvatarOption>
+                ))}
+              </AvatarPopover>
+            )}
+          </div>
+          <ProfileName>{`${formData.firstName} ${formData.lastName}`}</ProfileName>
+          <ProfileName2>{formData.username}</ProfileName2>
+        </HeaderGrid>
+      </ProfileHeader>
 
-        <ProfileHeader>
-          <HeaderGrid>
-            <div style={{ position: 'relative' }}>
-              <AvatarWrapper 
-                ref={avatarWrapperRef}
-                onClick={() => setShowAvatarSelector(!showAvatarSelector)}
-              >
-                <Image
-                  src={profileImageSrc}
-                  alt="Profile Image"
-                  layout="fill"
-                  objectFit="cover"
-                  onError={handleImageError}
-                  priority
-                />
-              </AvatarWrapper>
-              {showAvatarSelector && (
-                <AvatarPopover ref={avatarPopoverRef}>
-                  {AVATARS.map((avatar, index) => (
-                    <AvatarOption 
-                      key={index} 
-                      onClick={() => handleAvatarSelect(avatar)}
-                    >
-                      <Image
-                        src={avatar}
-                        alt={`Avatar ${index + 1}`}
-                        width={50}
-                        height={50}
-                        objectFit="cover"
-                      />
-                    </AvatarOption>
-                  ))}
-                </AvatarPopover>
-              )}
-            </div>
-            <ProfileName>{`${formData.firstName} ${formData.lastName}`}</ProfileName>
-            <ProfileName2>{formData.username}</ProfileName2>
-          </HeaderGrid>
-        </ProfileHeader>
-
-        <Grid2>
-          <GridHeader>Edit Personal Info</GridHeader>
-
+      <Grid2>
+        <GridHeader>Edit Personal Info</GridHeader>
+        <Fade style={{ width: "100%" }} triggerOnce cascade duration={500}>
           <GridTab>
             <GridTabItem2>
               <GridTitle2>First Name</GridTitle2>
@@ -455,13 +464,14 @@ const Edit = () => {
             style={{
               cursor: isSubmitting || updateLoading ? "not-allowed" : "pointer",
               opacity: isSubmitting || updateLoading ? 0.7 : 1,
+              width: "100%",
             }}
           >
             {isSubmitting || updateLoading ? "Saving..." : "Save"}
           </SaveButton>
-        </Grid2>
-      </ProfileWrapper>
-    </ProfieContainer>
+        </Fade>
+      </Grid2>
+    </ProfileWrapper>
   );
 };
 

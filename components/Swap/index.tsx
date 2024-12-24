@@ -91,10 +91,13 @@ const SwapComponent = () => {
   const [isFromModalOpen, setIsFromModalOpen] = useState(false);
   const [isToModalOpen, setIsToModalOpen] = useState(false);
 
-  const {
-    data: walletData,
-    refetch: refetchWallet,
-  } = useQuery(CRYPTO_WALLET, {
+  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      router.back();
+    }
+  };
+
+  const { data: walletData, refetch: refetchWallet } = useQuery(CRYPTO_WALLET, {
     fetchPolicy: "network-only",
     onError: (error) => {
       console.error("Wallet fetch error:", error);
@@ -122,7 +125,7 @@ const SwapComponent = () => {
 
     return Object.values(SUPPORTED_TOKENS).map((token) => {
       const walletToken = walletData.myCryptoWallet.find(
-        (wt: { symbol: string; }) => wt.symbol === token.symbol
+        (wt: { symbol: string }) => wt.symbol === token.symbol
       );
 
       return {
@@ -265,7 +268,7 @@ const SwapComponent = () => {
   };
 
   return (
-    <SwapContainer>
+    <SwapContainer onClick={handleOverlayClick}>
       <SwapWrapper>
         <SwapCard>
           <TabsContainer>

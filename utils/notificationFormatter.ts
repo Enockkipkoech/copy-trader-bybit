@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ExtendedNotification, Notification } from "@/types/notification";
 
 export function groupNotificationsByDay(
