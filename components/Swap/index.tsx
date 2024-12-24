@@ -127,6 +127,12 @@ const SwapComponent = () => {
   const [isFromModalOpen, setIsFromModalOpen] = useState(false);
   const [isToModalOpen, setIsToModalOpen] = useState(false);
 
+  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      router.back();
+    }
+  };
+
   const { data: walletData, refetch: refetchWallet } = useQuery(CRYPTO_WALLET, {
     fetchPolicy: "network-only",
     onError: (error) => {
@@ -148,7 +154,9 @@ const SwapComponent = () => {
     onCompleted: (data) => {
       const transaction = data?.createSwapCryptoTransaction;
       if (transaction?.status === "Completed") {
-        toast.success(`Successfully swapped ${fromAmount} ${fromToken.symbol} to ${toToken.symbol}`);
+        toast.success(
+          `Successfully swapped ${fromAmount} ${fromToken.symbol} to ${toToken.symbol}`
+        );
         refetchWallet();
         resetForm();
       } else if (transaction?.errorMessage) {
@@ -301,7 +309,7 @@ const SwapComponent = () => {
   };
 
   return (
-    <SwapContainer>
+    <SwapContainer onClick={handleOverlayClick}>
       <SwapWrapper>
         <SwapCard>
           <TabsContainer>
@@ -323,7 +331,8 @@ const SwapComponent = () => {
               <SwapGridText>
                 <SwapText>From</SwapText>
                 <BalanceText>
-                  Available: {parseFloat(fromToken.balance || "0").toFixed(4)} {fromToken.symbol}
+                  Available: {parseFloat(fromToken.balance || "0").toFixed(4)}{" "}
+                  {fromToken.symbol}
                   <MaxButtonStyled onClick={handleMaxClick}>
                     MAX
                   </MaxButtonStyled>
@@ -361,10 +370,7 @@ const SwapComponent = () => {
               </TokenInfo>
             </SwapBox>
 
-            <SwapButton 
-              onClick={handleSwapTokens}
-              disabled={isLoading}
-            >
+            <SwapButton onClick={handleSwapTokens} disabled={isLoading}>
               <TfiExchangeVertical size={18} />
             </SwapButton>
 
@@ -406,7 +412,8 @@ const SwapComponent = () => {
           </BoxGrid>
 
           <ExchangeRate>
-            1 {fromToken.symbol} = {calculateEstimatedOutput("1")} {toToken.symbol}
+            1 {fromToken.symbol} = {calculateEstimatedOutput("1")}{" "}
+            {toToken.symbol}
           </ExchangeRate>
 
           {error && <ErrorMessage>{error}</ErrorMessage>}

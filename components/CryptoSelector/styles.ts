@@ -42,8 +42,8 @@ export const CoinIcon = styled.div`
   }
 
   &.small img {
-    width: 28px;
-    height: 28px;
+    width: 25px;
+    height: 25px;
   }
 `;
 

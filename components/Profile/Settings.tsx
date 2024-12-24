@@ -6,7 +6,7 @@ import {
   GridTabItem,
   GridTitle,
   HeaderGrid,
-  IconButton2,
+  // IconButton2,
   ProfieContainer,
   ProfileHeader,
   ProfileImage,
@@ -14,12 +14,9 @@ import {
   ProfileName2,
   ProfileWrapper,
 } from "./styles";
-import { GoArrowLeft } from "react-icons/go";
-import { useRouter } from "next/router";
 import CustomSwitch from "../common/CustomSwitch";
 
 const Settings = () => {
-  const router = useRouter();
   const [isSmsChecked, setIsSmsChecked] = React.useState(true);
   const [isEmailChecked, setIsEmailChecked] = React.useState(true);
 
@@ -38,20 +35,6 @@ const Settings = () => {
   return (
     <ProfieContainer>
       <ProfileWrapper>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            width: "100%",
-            padding: "0 10px",
-            position: "relative",
-          }}
-        >
-          <IconButton2 onClick={() => router.back()}>
-            <GoArrowLeft size={22} />
-          </IconButton2>
-        </div>
         <ProfileHeader>
           <HeaderGrid>
             <ProfileImage src="/avatar.png" alt="Profile Image" />

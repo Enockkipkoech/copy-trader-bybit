@@ -4,9 +4,9 @@ import Swap from "../components/Swap";
 import Layout from "../components/Layout";
 
 export default function SwapPage() {
-    return(
-      <Layout>
+  return (
+    <Layout>
       <Swap />
-      </Layout>
-    ); 
-  }
+    </Layout>
+  );
+}
