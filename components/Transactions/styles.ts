@@ -1,25 +1,22 @@
 // components/Transactions/styles.ts
-import styled from 'styled-components';
+import styled from "styled-components";
 
-export const TransactionsContainer = styled.div`
-
-`;
+export const TransactionsContainer = styled.div``;
 
 export const Title = styled.h2`
-width: 88px;
-height: 18px;
-gap: 0px;
-opacity: 0px;
-margin-bottom: 10px;
-  color: #FFFFFF;
+  position: sticky;
+  top: 108px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background: ${(props) => props.theme.colors.background};
+  color: #ffffff;
   font-family: DM Sans;
-font-size: 14px;
-font-weight: 700;
-line-height: 18.2px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18.2px;
+  z-index: 2;
 `;
 
 export const TransactionsList = styled.div`
@@ -29,8 +26,8 @@ export const TransactionsList = styled.div`
 `;
 
 export const TransactionItem = styled.div`
-  background: #29363D;
-  width:100%;
+  background: #29363d;
+  width: 100%;
   border-radius: 10px;
   padding: 16px;
   display: flex;
@@ -48,11 +45,12 @@ export const IconWrapper = styled.div<{ isPositive: boolean }>`
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: ${props => props.isPositive ? 'rgba(0, 210, 91, 0.15)' : 'rgba(252, 66, 74, 0.15)'};
+  background: ${(props) =>
+    props.isPositive ? "rgba(0, 210, 91, 0.15)" : "rgba(252, 66, 74, 0.15)"};
   display: flex;
   align-items: center;
   justify-content: center;
-  color: ${props => props.isPositive ? '#02C173' : '#FC424A'};
+  color: ${(props) => (props.isPositive ? "#02C173" : "#FC424A")};
 `;
 
 export const TransactionInfo = styled.div`
@@ -62,24 +60,22 @@ export const TransactionInfo = styled.div`
 `;
 
 export const TransactionType = styled.span`
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 400;
   font-family: DM Sans;
-line-height: 20.8px;
-
+  line-height: 20.8px;
 `;
 
 export const TransactionDate = styled.span`
   color: rgba(255, 255, 255, 0.6);
-font-family: DM Sans;
-font-size: 12px;
-font-weight: 400;
-line-height: 15.6px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-
+  font-family: DM Sans;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.6px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
 `;
 
 export const RightSection = styled.div`
@@ -90,25 +86,23 @@ export const RightSection = styled.div`
 `;
 
 export const CryptoAmount = styled.span<{ isPositive: boolean }>`
-  color: ${props => props.isPositive ? '#02C173' : '#FC424A'};
+  color: ${(props) => (props.isPositive ? "#02C173" : "#FC424A")};
   font-family: DM Sans;
-font-size: 16px;
-font-weight: 400;
-line-height: 20.8px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20.8px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
 `;
 
 export const FiatAmount = styled.span`
   color: rgba(255, 255, 255, 0.5);
   font-family: DM Sans;
-font-size: 12px;
-font-weight: 400;
-line-height: 15.6px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.6px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
 `;

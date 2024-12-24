@@ -3,7 +3,7 @@ import styled from "styled-components";
 
 export const SwipeButtonContainer = styled.div`
   display: flex;
-  margin: 40px auto 100px auto;
+  margin: 40px auto auto auto;
   width: calc(100% - 48px);
   max-width: 400px;
   overflow: hidden;
