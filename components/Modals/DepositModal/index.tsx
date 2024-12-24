@@ -1,8 +1,14 @@
-import React, { useState } from 'react';
-import { HiChevronRight } from 'react-icons/hi2';
-import { ModalContent, ModalOverlay, OptionButton, OptionText, SelectText } from './styles';
-import MpesaDepositModal from '../MpesaDepositModal';
-import { useRouter } from 'next/navigation';
+import React, { useState } from "react";
+import { HiChevronRight } from "react-icons/hi2";
+import {
+  ModalContent,
+  ModalOverlay,
+  OptionButton,
+  OptionText,
+  SelectText,
+} from "./styles";
+import MpesaDepositModal from "../MpesaDepositModal";
+import { useRouter } from "next/navigation";
 
 interface DepositModalProps {
   isOpen: boolean;
@@ -27,35 +33,34 @@ const DepositModal: React.FC<DepositModalProps> = ({ isOpen, onClose }) => {
     setIsMpesaModalOpen(false);
   };
 
-
   const handleCryptoClick = () => {
     onClose();
-    router.push('/cryptodeposit');
+    router.push("/cryptodeposit");
   };
 
   return (
     <>
-    <ModalOverlay isOpen={isOpen} onClick={handleOverlayClick}>
-      <ModalContent>
-        <OptionButton onClick={handleMpesaClick}>
-          <OptionText>Deposit via MPESA</OptionText>
-          <SelectText>
-            Select <HiChevronRight size={16} strokeWidth={2} />
-          </SelectText>
-        </OptionButton>
-        <OptionButton onClick={handleCryptoClick}>
-          <OptionText>Deposit via Crypto</OptionText>
-          <SelectText>
-            Select <HiChevronRight size={16} strokeWidth={2} />
-          </SelectText>
-        </OptionButton>
-      </ModalContent>
-    </ModalOverlay>
-    <MpesaDepositModal 
-    isOpen={isMpesaModalOpen} 
-    onClose={handleMpesaModalClose}
-  />
-  </>
+      <ModalOverlay isOpen={isOpen} onClick={handleOverlayClick}>
+        <ModalContent>
+          <OptionButton onClick={handleMpesaClick}>
+            <OptionText>Deposit via MPESA</OptionText>
+            <SelectText>
+              Select <HiChevronRight size={16} strokeWidth={2} />
+            </SelectText>
+          </OptionButton>
+          <OptionButton onClick={handleCryptoClick}>
+            <OptionText>Deposit via Crypto</OptionText>
+            <SelectText>
+              Select <HiChevronRight size={16} strokeWidth={2} />
+            </SelectText>
+          </OptionButton>
+        </ModalContent>
+      </ModalOverlay>
+      <MpesaDepositModal
+        isOpen={isMpesaModalOpen}
+        onClose={handleMpesaModalClose}
+      />
+    </>
   );
 };
 

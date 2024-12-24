@@ -179,3 +179,38 @@ export const ActionLabel = styled.span`
   text-underline-position: from-font;
   text-decoration-skip-ink: none;
 `;
+
+export const TabBar = styled("div")(({ theme }) => ({
+  position: "sticky",
+  top:"110px",
+  zIndex: 10,
+  background: theme.colors.background,
+  height: "50px",
+  display: "flex",
+  gap: "10px",
+  margin: "20px 0 8px 0",
+  width: "100%",
+  button: {
+    padding: "0",
+    border: "none",
+    fontFamily: "DM Sans",
+    fontSize: "16px",
+    fontWeight: 500,
+    cursor: "pointer",
+    color: `${theme.colors.text}99`,
+    backgroundColor: "transparent",
+    "&:hover": {
+      backgroundColor: "transparent",
+    },
+    "&:focus": {
+      outline: "none",
+      color: theme.colors.text,
+    },
+    "&:active": {
+      transform: "scale(1.01)",
+    },
+    "&.active": {
+      color: theme.colors.text,
+    },
+  },
+}));

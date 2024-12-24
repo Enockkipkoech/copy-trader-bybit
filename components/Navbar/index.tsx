@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { NavbarWrapper, NotificationBadge } from "./navbar-styles";
 import { IoChevronBackOutline, IoNotificationsOutline } from "react-icons/io5";
 import { HiOutlineUser } from "react-icons/hi";
@@ -8,23 +8,14 @@ import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovide
 import { GET_My_NOTIFICATION } from "@/queries/notification";
 import { useQuery } from "@apollo/client";
 import { Notification } from "@/types/notification";
+import { FiEdit2 } from "react-icons/fi";
 
 const Navbar = () => {
   const { previousPath } = useAuth();
   const router = useRouter();
+  const [unReadCount, setUReadCount] = useState(0);
 
-  //router.back() will take the user to the previous page
-  //but disable it if previous is auth page
-  const handleBack = () => {
-    if (previousPath.current === "/auth") {
-      router.push("/");
-    } else {
-      router.back();
-    }
-  };
-
-  console.log("previousPath", previousPath.current);
-  //fetch and count unread notifications
+  // Fetch and count unread notifications
   const { data: notificationData } = useQuery(GET_My_NOTIFICATION, {
     variables: {
       orderBy: { createdAt: "desc" },
@@ -34,23 +25,37 @@ const Navbar = () => {
     pollInterval: 60000,
     notifyOnNetworkStatusChange: true,
   });
-  const [unReadCount, setUReadCount] = React.useState(0);
 
   useEffect(() => {
     if (notificationData) {
-      const unReadNotifications = notificationData?.myNotifications.filter(
+      const unreadNotifications = notificationData?.myNotifications.filter(
         (notification: Notification) => notification.status !== "Read"
       );
-      setUReadCount(unReadNotifications.length);
+      setUReadCount(unreadNotifications.length);
     }
   }, [notificationData]);
 
-  return (
-    <NavbarWrapper>
-      <IconButtons className="back_button" onClick={handleBack} role="button">
-        <IoChevronBackOutline size={22} />
-      </IconButtons>
-      <div className="right_side">
+  // Handle back navigation, avoid going back to the auth page
+  const handleBack = () => {
+    if (previousPath.current === "/auth") {
+      router.push("/");
+    } else {
+      router.back();
+    }
+  };
+
+  // Conditional rendering based on current path
+  const renderNotificationAndProfile = () => {
+    if (
+      router.asPath === "/profile" ||
+      router.asPath === "/profile-edit" ||
+      router.asPath === "/profile-settings"
+    ) {
+      return null;
+    }
+
+    return (
+      <>
         <IconButtons
           onClick={() => router.push("/notifications")}
           style={{ position: "relative" }}
@@ -65,6 +70,23 @@ const Navbar = () => {
         <IconButtons onClick={() => router.push("/profile")}>
           <HiOutlineUser size={22} />
         </IconButtons>
+      </>
+    );
+  };
+
+  return (
+    <NavbarWrapper>
+      <IconButtons className="back_button" onClick={handleBack} role="button">
+        <IoChevronBackOutline size={22} />
+      </IconButtons>
+      <div className="right_side">
+        {router.asPath === "/profile-information" ? (
+          <IconButtons onClick={() => router.push("/profile-edit")}>
+            <FiEdit2 size={20} />
+          </IconButtons>
+        ) : (
+          renderNotificationAndProfile()
+        )}
       </div>
     </NavbarWrapper>
   );

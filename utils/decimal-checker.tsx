@@ -39,10 +39,24 @@ function formatValue(value: number) {
 
 // Reusable component to display the formatted value
 interface FormattedValueProps {
+  /**
+   * The numeric value to be formatted and displayed.
+   */
   value: number;
 }
 
+/**
+ * React component to display a formatted value with subscript zeros.
+ * Uses `dangerouslySetInnerHTML` to inject the subscript HTML for leading zeros.
+ * @param  value  - The numeric value to be formatted and displayed.
+ * @returns A JSX element displaying the formatted value.
+ */
 const FormatWithSubscriptZeros: React.FC<FormattedValueProps> = ({ value }) => {
+  //throw error if value if not defined
+  if (value === undefined) {
+    throw new Error("Value is not defined");
+  }
+
   const formattedValue = formatValue(Number(value));
 
   return <span dangerouslySetInnerHTML={{ __html: String(formattedValue) }} />;
