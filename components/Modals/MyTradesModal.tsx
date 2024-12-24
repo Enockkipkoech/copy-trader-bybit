@@ -113,7 +113,7 @@ const MyTradesModal = ({
       // Convert Blob to File
       const file = new File([blob], "pnl-image.jpg", { type: blob.type });
 
-      // Check if the device can share the file
+      // Check if sharing is supported
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           title: "Check out this PNL!",
@@ -124,7 +124,11 @@ const MyTradesModal = ({
         toast.error("Sharing is not supported on your device.");
       }
     } catch (error) {
+      toast.error("An error occurred while sharing the image.");
       console.error("Error sharing the image:", error);
+    } finally {
+      // Close the modal regardless of success or failure
+      onClose();
     }
   };
   return (
@@ -165,7 +169,6 @@ const MyTradesModal = ({
         <YellowButton
           onClick={() => {
             handleShare();
-            onClose();
           }}
         >
           Share

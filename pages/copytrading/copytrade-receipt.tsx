@@ -178,44 +178,6 @@ const CopyTradereceipt = () => {
                 alignItems: "flex-end"
               }}
             >
-              <span className="increment">37 USD</span>
-              <span
-                style={{
-                  fontFamily: "DM Sans",
-                  fontSize: "12px",
-                  fontWeight: 400,
-                  color: "#FFFFFF"
-                }}
-              >
-                Unrealized Profit/Loss
-              </span>
-            </ItemsColumn>
-          </ValuesContainer>
-          <ValuesContainer>
-            <ItemsColumn>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px"
-                }}
-              >
-                <img
-                  src="/btc.png"
-                  alt="copytrade-receipt"
-                  style={{ width: "22px", height: "22px", left: "-1px" }}
-                />
-                <ItemsColumn style={{ gap: "5px" }}>
-                  <span className="value">BTC</span>
-                </ItemsColumn>
-              </div>
-              <span className="label">Asset</span>
-            </ItemsColumn>
-            <ItemsColumn
-              style={{
-                alignItems: "flex-end"
-              }}
-            >
               <span className="amount">1</span>
               <span
                 style={{
@@ -234,10 +196,6 @@ const CopyTradereceipt = () => {
               <span className="value">{selectLock}</span>
               <span className="label">Lock days</span>
             </ItemsColumn>
-            {/* <ItemsColumn>
-              <span className="value">{selectLock}</span>
-              <span className="label">Vol.</span>
-            </ItemsColumn> */}
             <ItemsColumn
               style={{
                 alignItems: "flex-end"
