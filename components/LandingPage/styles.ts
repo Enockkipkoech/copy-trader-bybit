@@ -59,6 +59,14 @@ export const CardImage = styled.div`
     background-position: center;
     z-index: 1;
   }
+
+  @media (max-height: 800px) {
+    height: 380px;
+
+    &::before {
+      top: -80px;
+    }
+  }
 `;
 
 export const TextSection = styled.div`
