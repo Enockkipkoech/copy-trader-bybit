@@ -1,12 +1,14 @@
 {
-  "name": "Dollar App",
-  "short_name": "DollarApp",
-  "description": "Make Money Copying Experts",
-  "start_url": "/",
+  "name": "Dollars App",
+  "short_name": "Dollars App",
+  "description": "Make money copying the experts",
   "display": "standalone",
-  "background_color": "#1B262C",
   "theme_color": "#D6FC3E",
-  "orientation": "portrait",
+  "background_color": "#1B262C",
+  "lang": "en-US",
+  "start_url": "/",
+  "scope": "/",
+
   "icons": [
     {
       "src": "/PWA/icon-48x48.png",
