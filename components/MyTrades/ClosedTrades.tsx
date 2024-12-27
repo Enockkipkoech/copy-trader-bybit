@@ -244,6 +244,7 @@ const ClosedTrades = () => {
                         : "#E73F3F",
                   }}
                 >
+                  {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
                   {(trader.copyTrades[0]?.closedPnl || 0).toFixed(4)}
                 </span>
                 <span

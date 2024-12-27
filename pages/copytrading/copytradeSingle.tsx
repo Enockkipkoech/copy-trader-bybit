@@ -24,11 +24,11 @@ interface DialogOverlayProps {
   open: boolean;
 }
 const cryptoData = [
+  { code: "USDT", label: "USDT", imageSrc: "/usdt.svg" },
   { code: "BTC", label: "BTC", imageSrc: "/btc.png" },
   { code: "ETH", label: "ETH", imageSrc: "/eth.png" },
-  { code: "USDT", label: "USDT", imageSrc: "/usdt.svg" },
   { code: "BNB", label: "BNB", imageSrc: "/bnb.svg" },
-  { code: "USDC", label: "USDC", imageSrc: "/usdc.webp" },
+  { code: "USDC", label: "USDC", imageSrc: "/usdc.webp" }
 ];
 
 const CopyTradeSingle = () => {
@@ -270,7 +270,7 @@ const CopyTradeSingle = () => {
                   fontFamily: "DM Sans",
                   color: "#8B9199",
                   height: "52px",
-                  gap: "10px",
+                  gap: "10px"
                 }}
               >
                 <select
@@ -292,7 +292,7 @@ const CopyTradeSingle = () => {
                     backgroundPosition: "10px center, right 8px center",
                     paddingLeft: "40px",
                     cursor: "pointer",
-                    fontFamily: "DM Sans",
+                    fontFamily: "DM Sans"
                   }}
                 >
                   {cryptoData.map((crypto) => (
@@ -346,7 +346,7 @@ const CopyTradeSingle = () => {
                   cursor: "pointer",
 
                   outline: "none",
-                  height: "52px",
+                  height: "52px"
                 }}
               >
                 <option value="1" id="options">
@@ -746,6 +746,7 @@ const DialogOverlay = styled.div<DialogOverlayProps>`
   justify-content: center;
   align-items: center;
   overflow-y: auto;
+  z-index: 1000;
 `;
 const DialogContainer = styled.div`
   background: white;
