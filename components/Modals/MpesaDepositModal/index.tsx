@@ -1,70 +1,143 @@
-import React, { useState } from 'react';
-import { 
-  ModalContent, 
-  ModalOverlay, 
-  FormGroup, 
-  Label, 
-  Input, 
-  ContinueButton 
-} from './styles';
+import React, { useState } from "react";
+import { ModalContent, ModalOverlay, FormGroup, Label, Input } from "./styles";
+import { useMutation } from "@apollo/client";
+import { MpesaDepositMutation } from "@/queries/mpesa-txns";
+import toast from "react-hot-toast";
+import Loader from "@/components/common/Loader";
+import { YellowButton } from "@/components/common/common-styles";
 
 interface MpesaDepositModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({ isOpen, onClose }) => {
-  const [formData, setFormData] = useState({
-    phoneNumber: '',
-    amount: ''
-  });
+const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
+  const [mpesaDeposit, { loading }] = useMutation(MpesaDepositMutation);
+  const [isPhoneValid, setIsPhoneValid] = useState(true);
+  const [isAmountValid, setIsAmountValid] = useState(true);
+  const [formData, setFormData] = useState({ phone: "", amount: "" });
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
+      //reset form data
+      setFormData({ phone: "", amount: "" });
       onClose();
     }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: name === "amount" ? formatAmount(value) : value,
     }));
+    if (name === "phone") setIsPhoneValid(true);
+    if (name === "amount") setIsAmountValid(true);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Format amount input with commas for display purposes
+  const formatAmount = (value: string) => {
+    // Remove non-numeric characters and return as a formatted string
+    const formattedValue = value.replace(/\D/g, "");
+    return Number(formattedValue).toLocaleString();
+  };
+
+  const validateForm = () => {
+    // Validate phone number
+    const phonePattern = /^(?:\+254|254|0)?[7-9][0-9]{8}$/;
+    const isPhoneValid = phonePattern.test(formData.phone);
+    setIsPhoneValid(isPhoneValid);
+    if (!isPhoneValid) return "Please enter a valid phone number";
+
+    // Validate amount
+    const amount = Number(formData.amount.replace(/,/g, "")); // Remove commas for validation
+    const isAmountValid = !isNaN(amount) && amount >= 1 && amount <= 50000;
+    setIsAmountValid(isAmountValid);
+    if (!isAmountValid) return "Please enter a valid amount (1-50,000 KES)";
+
+    // Ensure no empty fields
+    if (!formData.phone || !formData.amount) return "Please fill in all fields";
+    return null;
+  };
+
+  const handleMpesaDeposit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Submit form data:', formData);
+
+    const validationError = validateForm();
+    if (validationError) {
+      toast.error(validationError);
+      return;
+    }
+
+    try {
+      const { data } = await mpesaDeposit({
+        variables: {
+          data: {
+            phone: formData.phone,
+            amount: formData.amount.replace(/,/g, ""), // Remove commas for submission
+          },
+        },
+      });
+
+      if (data.mpesaDeposit.success) {
+        setFormData({ phone: "", amount: "" });
+        toast.success(
+          data.mpesaDeposit.message || "Mpesa deposit initiated successfully",
+          { duration: 5000 }
+        );
+      } else {
+        toast.error(
+          data.mpesaDeposit.message ||
+            "An error occurred. Please try again later"
+        );
+      }
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "An error occurred. Please try again later"
+      );
+    }
   };
 
   return (
     <ModalOverlay isOpen={isOpen} onClick={handleOverlayClick}>
       <ModalContent>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleMpesaDeposit}>
           <FormGroup>
             <Label>Phone Number</Label>
             <Input
               type="text"
-              name="phoneNumber"
-              value={formData.phoneNumber}
+              name="phone"
+              value={formData.phone}
               onChange={handleInputChange}
-              placeholder="James Juma"
+              placeholder="Enter phone number"
+              disabled={loading}
+              $isInputValid={isPhoneValid}
+              required
             />
           </FormGroup>
+
           <FormGroup>
             <Label>Amount (KES)</Label>
             <Input
-              type="number"
+              type="text"
               name="amount"
               value={formData.amount}
               onChange={handleInputChange}
-              placeholder="3400.00"
+              placeholder="Enter amount"
+              disabled={loading}
+              $isInputValid={isAmountValid}
+              required
             />
           </FormGroup>
-          <ContinueButton type="submit">
-            Continue
-          </ContinueButton>
+
+          <YellowButton type="submit" disabled={loading}>
+            {loading ? <Loader loaderMsg="loading..." /> : "Continue"}
+          </YellowButton>
         </form>
       </ModalContent>
     </ModalOverlay>
