@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useQuery } from "@apollo/client";
 import toast from "react-hot-toast";
 import { SWAP_TRANSACTION_HISTORY } from "@/queries/crypto-history";
+import { CRYPTO_WALLET } from "@/queries/explore";
 
 import {
   Amount,
@@ -33,8 +34,9 @@ interface Transaction {
 
 const SwapHistory = () => {
   const [tokenPairMap, setTokenPairMap] = useState<Record<string, string>>({});
+  const [tokenPrices, setTokenPrices] = useState<Record<string, number>>({});
 
-  const { loading, error, data } = useQuery(SWAP_TRANSACTION_HISTORY, {
+  const { loading: historyLoading, error: historyError, data: historyData } = useQuery(SWAP_TRANSACTION_HISTORY, {
     variables: {
       where: {
         type: "Exchange"
@@ -44,10 +46,30 @@ const SwapHistory = () => {
     pollInterval: 10000
   });
 
+  const { loading: walletLoading, error: walletError, data: walletData } = useQuery(CRYPTO_WALLET, {
+    fetchPolicy: "network-only",
+    onError: (error) => {
+      console.error("Wallet fetch error:", error);
+      toast.error("Failed to fetch wallet data");
+    },
+  });
+
   useEffect(() => {
-    if (data?.cryptoTransactions) {
+    if (walletData?.myCryptoWallet) {
+      const prices: Record<string, number> = {};
+      walletData.myCryptoWallet.forEach((token: { symbol: string; info?: { price?: number } }) => {
+        if (token.info?.price) {
+          prices[token.symbol] = token.info.price;
+        }
+      });
+      setTokenPrices(prices);
+    }
+  }, [walletData]);
+
+  useEffect(() => {
+    if (historyData?.cryptoTransactions) {
       const newTokenPairMap: Record<string, string> = {};
-      const transactions = [...data.cryptoTransactions].sort((a, b) => 
+      const transactions = [...historyData.cryptoTransactions].sort((a, b) => 
         new Date(a.timeStamp).getTime() - new Date(b.timeStamp).getTime()
       );
 
@@ -61,7 +83,13 @@ const SwapHistory = () => {
 
       setTokenPairMap(newTokenPairMap);
     }
-  }, [data]);
+  }, [historyData]);
+
+  const getExchangeRate = (fromSymbol: string, toSymbol: string): number => {
+    const fromPrice = tokenPrices[fromSymbol] || 0;
+    const toPrice = tokenPrices[toSymbol] || 0;
+    return fromPrice && toPrice ? fromPrice / toPrice : 0;
+  };
 
   const formatUSDValue = (value: string): string => {
     const numValue = parseFloat(value);
@@ -75,15 +103,12 @@ const SwapHistory = () => {
 
   const formatCryptoAmount = (amount: string): string => {
     const numAmount = parseFloat(amount);
-    return numAmount.toFixed(2);
+    return numAmount.toFixed(3);
   };
 
   const getSwapPair = (transaction: Transaction) => {
     const { tokenSymbol, methodId } = transaction;
-    
     const pairedToken = tokenPairMap[tokenSymbol];
-    
-  
     const isTokenIn = methodId?.toLowerCase().includes('in') || false;
     
     return {
@@ -94,14 +119,28 @@ const SwapHistory = () => {
 
   const processTransaction = (transaction: Transaction) => {
     const { fromToken, toToken } = getSwapPair(transaction);
-    
     const fromAmount = formatCryptoAmount(transaction.value);
-    const fromValue = formatUSDValue(transaction.value);
+    
+    const fromTokenPrice = tokenPrices[fromToken] || 0;
+    const fromValueInUSD = parseFloat(transaction.value) * fromTokenPrice;
+    const fromValue = formatUSDValue(String(fromValueInUSD));
 
-   
-    const exchangeRate = 0.97; // TODO: Fetch exchange rate from API
-    const toAmount = (parseFloat(transaction.value) * exchangeRate).toFixed(2);
-    const toValue = formatUSDValue(String(parseFloat(transaction.value) * exchangeRate));
+    const exchangeRate = getExchangeRate(fromToken, toToken);
+    const toAmount = (parseFloat(transaction.value) * exchangeRate).toFixed(3);
+    
+    const toTokenPrice = tokenPrices[toToken] || 0;
+    const toValueInUSD = parseFloat(toAmount) * toTokenPrice;
+    const toValue = formatUSDValue(String(toValueInUSD));
+
+    const date = new Date(transaction.timeStamp);
+    const formattedTime = date.toLocaleString('en-US', {
+      month: 'numeric',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: true
+    });
 
     return {
       fromAmount,
@@ -110,11 +149,13 @@ const SwapHistory = () => {
       toAmount,
       toToken,
       toValue,
-      timestamp: transaction.timeStamp
+      timestamp: transaction.timeStamp,
+      exchangeRate,
+      formattedTime
     };
   };
 
-  if (loading) {
+  if (historyLoading || walletLoading) {
     return (
       <Container>
         <LoaderWrapper>
@@ -124,13 +165,13 @@ const SwapHistory = () => {
     );
   }
 
-  if (error) {
+  if (historyError || walletError) {
     toast.error("Failed to load transaction history");
-    console.error("Transaction history error:", error);
+    console.error("Transaction history error:", historyError || walletError);
     return null;
   }
 
-  const transactions: Transaction[] = data?.cryptoTransactions || [];
+  const transactions: Transaction[] = historyData?.cryptoTransactions || [];
 
   return (
     <Container>
@@ -146,7 +187,8 @@ const SwapHistory = () => {
             fromValue,
             toAmount,
             toToken,
-            toValue
+            toValue,
+            formattedTime
           } = processTransaction(transaction);
 
           return (
@@ -184,6 +226,9 @@ const SwapHistory = () => {
                   </div>
                 </SwapSection>
               </SwapContent>
+              <div style={{ fontSize: "12px", color: "#666", marginTop: "8px", fontStyle: "italic" }}>
+                {formattedTime}
+              </div>
             </SwapItem>
           );
         })}
