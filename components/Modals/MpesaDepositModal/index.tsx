@@ -136,7 +136,7 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
           </FormGroup>
 
           <YellowButton type="submit" disabled={loading}>
-            {loading ? <Loader loaderMsg="" /> : "Continue"}
+            {loading ? <Loader loaderMsg="loading..." /> : "Continue"}
           </YellowButton>
         </form>
       </ModalContent>
