@@ -103,3 +103,59 @@ export const Value = styled.p`
   line-height: normal;
   opacity: 0.6;
 `;
+
+interface TransactionStatusProps {
+  $status: 'success' | 'failed' | 'pending';
+}
+
+export const TransactionStatus = styled.span<TransactionStatusProps>`
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  text-transform: capitalize;
+  display: inline-flex;
+  align-items: center;
+`;
+
+export const LoaderWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: #666666;
+`;
+
+export const TransactionHash = styled.a`
+  font-size: 12px;
+  color: #1A73E8;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+export const EmptyState = styled.div`
+  text-align: center;
+  padding: 40px;
+  color: #666666;
+  font-size: 14px;
+`;
+
+export const DateText = styled.div`
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #666;
+`;
+
+export const StatusContainer = styled.div`
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+`;

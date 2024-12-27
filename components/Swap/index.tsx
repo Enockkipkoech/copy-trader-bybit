@@ -57,6 +57,11 @@ interface WalletToken {
   };
 }
 
+interface SwapError extends Error {
+  code?: string;
+  data?: unknown;
+}
+
 interface SwapTransactionResponse {
   hash: string;
   tokenAddress: string | null;
@@ -151,20 +156,25 @@ const SwapComponent = () => {
       setIsLoading(false);
       toast.error(error.message || "Transaction failed");
     },
-    onCompleted: (data) => {
+    onCompleted: async (data) => {
       const transaction = data?.createSwapCryptoTransaction;
       if (transaction?.status === "Completed") {
         toast.success(
           `Successfully swapped ${fromAmount} ${fromToken.symbol} to ${toToken.symbol}`
         );
-        refetchWallet();
+        await refetchWallet();
         resetForm();
+
+        setTimeout(() => {
+          router.push("/swap-history");
+        }, 1000);
       } else if (transaction?.errorMessage) {
         setError(transaction.errorMessage);
         toast.error(transaction.errorMessage);
       }
       setIsLoading(false);
     },
+    refetchQueries: ["CryptoTransactions"],
   });
 
   const getTokenPrice = (symbol: string): number => {
@@ -263,18 +273,18 @@ const SwapComponent = () => {
       setError("Please enter a valid amount");
       return;
     }
-
+  
     const numAmount = parseFloat(fromAmount);
     const availableBalance = parseFloat(fromToken.balance || "0");
-
+  
     if (numAmount > availableBalance) {
       setError(`Insufficient ${fromToken.symbol} balance`);
       return;
     }
-
+  
     setIsLoading(true);
     setError(null);
-
+  
     try {
       await createSwapTransaction({
         variables: {
@@ -286,10 +296,13 @@ const SwapComponent = () => {
         },
       });
     } catch (error) {
-      console.error("Swap execution error:", error);
+      const swapError = error as SwapError;
+      console.error("Swap execution error:", swapError);
+      setError(swapError.message || "Failed to execute swap");
+      setIsLoading(false);
+      toast.error(swapError.message || "Failed to execute swap");
     }
   };
-
   const handleFromTokenSelect = (token: Token) => {
     if (token.symbol === toToken.symbol) {
       setToToken(fromToken);
