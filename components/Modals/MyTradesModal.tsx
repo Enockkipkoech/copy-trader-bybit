@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback } from "react";
 
 import { YellowButton } from "../common/common-styles";
 import styled from "styled-components";
@@ -104,29 +104,44 @@ const MyTradesModal = ({
   //   link.click();
   // };
 
-  const handleShare = async () => {
+  const handleShare = useCallback(async () => {
     try {
-      // Fetch the image as a Blob
       const response = await fetch(imageUrl);
-      const blob = await response.blob();
 
-      // Convert Blob to File
+      if (!response.ok) {
+        throw new Error("Failed to fetch the image.");
+      }
+
+      const blob = await response.blob();
       const file = new File([blob], "pnl-image.jpg", { type: blob.type });
 
-      // Check if the device can share the file
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           title: "Check out this PNL!",
           text: "Here's my PNL from trading. Check it out!",
-          files: [file] // Share the image file
+          files: [file]
         });
+        toast.success("Image shared successfully!");
       } else {
-        toast.error("Sharing is not supported on your device.");
+        // Fallback: Download the file
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "pnl-image.jpg";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        toast(
+          "Sharing is not supported on your device. Image downloaded instead."
+        );
       }
     } catch (error) {
+      toast.error("An error occurred while sharing the image.");
       console.error("Error sharing the image:", error);
+    } finally {
+      onClose();
     }
-  };
+  }, [imageUrl, onClose]);
   return (
     <>
       <MyTradesModalWrapper />
@@ -165,7 +180,6 @@ const MyTradesModal = ({
         <YellowButton
           onClick={() => {
             handleShare();
-            onClose();
           }}
         >
           Share
