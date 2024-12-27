@@ -12,6 +12,7 @@ import {
 import Layout from "@/components/Layout";
 import AlertModal from "@/components/Modals/AlertModal";
 import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useMutation } from "@apollo/client";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -69,6 +70,10 @@ const CopyTradeSingle = () => {
     if (amount === "") return "transparent";
     else return isNaN(value) || value > 0 ? "yellow" : "transparent";
   };
+
+  const volume = parseFloat(
+    (parseFloat(amount) * parseFloat(selectLeverage)).toString()
+  );
 
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
@@ -663,6 +668,38 @@ const CopyTradeSingle = () => {
                 style={{
                   display: "flex",
                   flexDirection: "column",
+                  alignItems: "center",
+                  gap: "10px"
+                }}
+              >
+                <span
+                  style={{
+                    fontWeight: 700,
+                    fontSize: "16px",
+                    color: "#FFFFFF",
+                    lineHeight: "20.83px"
+                  }}
+                >
+                  $
+                  {FormatWithSubscriptZeros({
+                    value: volume
+                  })}
+                </span>
+                <span
+                  style={{
+                    fontWeight: 400,
+                    fontSize: "12px",
+                    color: "#BAC2CC",
+                    fontFamily: "DM Sans"
+                  }}
+                >
+                  Vol
+                </span>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
                   alignItems: "flex-end",
                   gap: "10px"
                 }}
@@ -681,8 +718,8 @@ const CopyTradeSingle = () => {
                   style={{
                     fontWeight: 400,
                     fontSize: "12px",
-                    color: "#BAC2CC"
-                    // fontFamily: "DM Sans",
+                    color: "#BAC2CC",
+                    fontFamily: "DM Sans"
                   }}
                 >
                   Leverage
