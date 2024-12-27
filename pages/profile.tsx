@@ -1,12 +1,12 @@
 //page for the profile of the user
 
-import LayoutWithoutNavbar from "@/components/LayoutWithoutNavbar";
 import Profile from "../components/Profile";
+import Layout from "@/components/Layout";
 
 export default function ProfilePage() {
   return (
-    <LayoutWithoutNavbar>
+    <Layout>
       <Profile />
-    </LayoutWithoutNavbar>
+    </Layout>
   );
 }

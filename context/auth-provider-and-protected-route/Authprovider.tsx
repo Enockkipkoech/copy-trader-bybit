@@ -53,6 +53,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   useEffect(() => {
     if (data) {
       setUser(data.currentUser);
+      console.log("data", data);
       setIsAuthenticated(true);
     } else {
       setUser(null);
