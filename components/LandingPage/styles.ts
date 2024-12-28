@@ -43,17 +43,17 @@ export const Ring2 = styled.img`
 
 export const CardImage = styled.div`
   width: 100%;
-  height: 500px;
+  height: 400px;
   position: relative;
 
   &::before {
     content: "";
     position: absolute;
-    top: 0px;
+    top: 0;
     left: 0;
     width: 100%;
-    height: 600px;
-    background-image: url("/radial-gradient.png");
+    height: 400px;
+    background-image: url("/lading_img.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -63,17 +63,34 @@ export const CardImage = styled.div`
   @media (max-height: 800px) {
     height: 380px;
 
-    &::before {
+    /* &::before {
       top: -80px;
-    }
+    } */
   }
 `;
 
 export const TextSection = styled.div`
   margin-top: 40px;
   padding: 0 24px;
+  text-align: center;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    width: 230px;
+    height: 200px;
+    background: radial-gradient(
+      circle at center,
+      rgba(214, 252, 62, 0.2) 0%,
+      rgba(214, 252, 62, 0.1) 30%,
+      rgba(214, 252, 62, 0) 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
 `;
-
 export const Title = styled.h1`
   color: #ffffff;
   font-family: "Inter", sans-serif;
@@ -109,4 +126,34 @@ export const Subtitle = styled.p`
   font-family: "Inter", sans-serif;
   margin-top: 24px;
   // max-width: 380px;
+`;
+
+export const StyleLearnMoreLinkWrapper = styled.div`
+  text-align: center;
+  line-height: 15.62px;
+  margin-top: 10px;
+  a {
+    color: "#BAC2CC";
+    font-family: "DM Sans";
+    font-size: 12px;
+    font-weight: 400;
+    text-align: center;
+    width: 100%;
+    text-decoration: underline;
+  }
+`;
+
+export const IntroBottomLinkContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 20px;
+  p,
+  a {
+    color: "#BAC2CC";
+    font-family: "DM Sans";
+    font-size: 10px;
+    font-weight: 400;
+    text-align: center;
+  }
 `;
