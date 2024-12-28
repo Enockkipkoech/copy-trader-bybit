@@ -4,7 +4,6 @@ export const SwapContainer = styled.div`
   position: relative;
   display: flex;
   align-items: center;
-  // justify-content: center;
   width: 100%;
   height: 100%;
   background: #1b262c;
