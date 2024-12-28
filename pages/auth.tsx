@@ -3,12 +3,12 @@ import {
   AuthWrapper,
   OtpInputBox,
   OtpWrapper,
-  TypoGetStarted,
+  TypoGetStarted
 } from "@/components/Auth/auth-styles";
 import {
   IconButtons,
   InputBox,
-  YellowButton,
+  YellowButton
 } from "@/components/common/common-styles";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { MdOutlineEmail } from "react-icons/md";
@@ -75,13 +75,13 @@ const Auth = () => {
     e.preventDefault();
     try {
       const pattern =
-        /^(?:\+254|254|0)?[7-9][0-9]{8}$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
+        /^(?:\+254|254|0)?[17][0-9]{8}$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
       const valid = pattern.test(emailPhoneValue);
       setIsValid(valid);
       if (!valid) return;
 
       const { data } = await authUser({
-        variables: { data: { phone: emailPhoneValue } },
+        variables: { data: { phone: emailPhoneValue } }
       });
 
       if (data.authUser.status === "success") {
@@ -110,9 +110,9 @@ const Auth = () => {
         variables: {
           where: {
             token: OtpValue,
-            phone: emailPhoneValue,
-          },
-        },
+            phone: emailPhoneValue
+          }
+        }
       });
 
       if (data.authVerify.status === "success") {
@@ -203,7 +203,7 @@ const Auth = () => {
           flexDirection: "column",
           alignItems: "center",
           width: "100%",
-          margin: "auto",
+          margin: "auto"
         }}
       >
         <TypoGetStarted>Let’s Get Started</TypoGetStarted>
@@ -238,7 +238,7 @@ const Auth = () => {
                         inputElement.focus(); // Focus on the input
                         inputElement.scrollIntoView({
                           behavior: "smooth", // Scroll smoothly to the input
-                          block: "center", // Center the input in the viewport
+                          block: "center" // Center the input in the viewport
                         });
                       }
                     }}
@@ -294,7 +294,7 @@ const Auth = () => {
                     inputElement.focus(); // Focus on the input
                     inputElement.scrollIntoView({
                       behavior: "smooth", // Scroll smoothly to the input
-                      block: "center", // Center the input in the viewport
+                      block: "center" // Center the input in the viewport
                     });
                   }
                 }}
