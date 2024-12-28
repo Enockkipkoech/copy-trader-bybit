@@ -7,6 +7,7 @@ import {
   MyTradeDetailsFlex
 } from "@/components/MyTrades/styles";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
@@ -128,12 +129,12 @@ const MyTradeDetails = () => {
               width: "47px",
               height: "23px",
               background:
-                trader.status === "closed"
+                trader.side === "Buy"
                   ? "rgba(40, 164, 112, 0.15)"
                   : "rgba(252, 66, 74, 0.15)",
               padding: "5px 12px",
               borderRadius: "6px",
-              color: trader.status === "closed" ? "#28A470" : "#FC424A",
+              color: trader.side === "Buy" ? "#28A470" : "#FC424A",
               fontWeight: 500,
               fontSize: "11px",
               display: "flex",
@@ -142,7 +143,7 @@ const MyTradeDetails = () => {
               cursor: "pointer"
             }}
           >
-            {trader.status}
+            {trader.side}
           </div>
         </div>
         <MyTradeDetailsContainer>
@@ -210,9 +211,13 @@ const MyTradeDetails = () => {
                       : "#E73F3F"
                 }}
               >
-                {(trader.copyTrades[0]?.closedPnl || 0).toFixed(5)}
+                {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
+                {/* {(trader.copyTrades[0]?.closedPnl || 0).toFixed(6)} */}
+                {FormatWithSubscriptZeros({
+                  value: parseFloat(trader.copyTrades[0]?.closedPnl || 0)
+                })}
               </span>
-              <div
+              {/* <div
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -229,15 +234,15 @@ const MyTradeDetails = () => {
                 }}
               >
                 +9.34%
-              </div>
+              </div> */}
             </div>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
         <MyTradeDetailsContainer style={{ gap: "6px" }}>
-          <MyTradeDetailsFlex>
+          {/* <MyTradeDetailsFlex>
             <span className="title">Fees</span>
             <span className="value">$0.8</span>
-          </MyTradeDetailsFlex>
+          </MyTradeDetailsFlex> */}
           <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
             <span className="value">
