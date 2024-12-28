@@ -11,7 +11,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const { isAuthenticated } = useAuth();
   // console.log(isAuthenticated, user);
   const router = useRouter();
-  const excludedRoutes = ["/", "/auth"]; // Routes that don't need protection
+  const excludedRoutes = ["/", "/auth", "/learn-more"]; // Routes that don't need protection
 
   useEffect(() => {
     const token = Cookies.get("token") || localStorage.getItem("token");
