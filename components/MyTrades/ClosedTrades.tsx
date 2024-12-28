@@ -1,12 +1,13 @@
 import React, { useEffect } from "react";
 import {
   MyTradeContainer,
-  TokenIcon,
+  TokenIcon
 } from "../common/MyTradesContainer/styles";
 import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 
 interface CopyTrade {
   id: string;
@@ -41,6 +42,7 @@ interface TradeInformation {
   createdAt: string;
   updatedAt: string;
   bybitOrderId: string;
+  side: string;
 }
 const ClosedTrades = () => {
   const router = useRouter();
@@ -49,11 +51,11 @@ const ClosedTrades = () => {
 
   const {
     data: closedSalesData,
-    refetch: refetchclosedSalesData,
+    refetch: refetchclosedSalesData
     // loading: loadingclosedSalesData
     // error: closedSalesDataErrors
   } = useQuery(COPYTRADESINFO_QUERY, {
-    variables: {},
+    variables: {}
   });
 
   const userId = currentUserData?.currentUser?.id || null;
@@ -89,7 +91,7 @@ const ClosedTrades = () => {
         display: "flex",
         gap: "10px",
         flexDirection: "column",
-        width: "100%",
+        width: "100%"
       }}
     >
       {filteredTrades.length > 0 ? (
@@ -100,7 +102,7 @@ const ClosedTrades = () => {
             onClick={() =>
               router.push({
                 pathname: "/my-trades/mytradesdetails",
-                query: { bybitOrderId: trader.bybitOrderId },
+                query: { bybitOrderId: trader.bybitOrderId }
               })
             }
           >
@@ -111,14 +113,14 @@ const ClosedTrades = () => {
                 justifyContent: "center",
                 alignItems: "flex-start",
                 height: "100%",
-                gap: "20px",
+                gap: "20px"
               }}
             >
               <div
                 style={{
                   display: "flex",
                   gap: "10px",
-                  alignItems: "center",
+                  alignItems: "center"
                 }}
               >
                 <TokenIcon>
@@ -132,7 +134,7 @@ const ClosedTrades = () => {
                   display: "flex",
                   gap: "7px",
                   alignItems: "center",
-                  justifyContent: "center",
+                  justifyContent: "center"
                 }}
               >
                 <span className="amount">
@@ -144,7 +146,7 @@ const ClosedTrades = () => {
                     display: "flex",
                     alignItems: "center",
                     gap: "6px",
-                    justifyContent: "center",
+                    justifyContent: "center"
                   }}
                 >
                   <div
@@ -157,7 +159,7 @@ const ClosedTrades = () => {
                       background: "#303F47",
                       color: "rgba(255, 255, 255, 0.7)",
                       fontWeight: 400,
-                      fontSize: "12px",
+                      fontSize: "12px"
                     }}
                   >
                     Leverage
@@ -175,13 +177,13 @@ const ClosedTrades = () => {
                 justifyContent: "space-between",
                 //   gap: "3px",
                 alignItems: "flex-end",
-                height: "100%",
+                height: "100%"
               }}
             >
               <div
                 style={{
                   display: "flex",
-                  gap: "15px",
+                  gap: "15px"
                 }}
               >
                 <div
@@ -199,7 +201,7 @@ const ClosedTrades = () => {
                     overflow: "hidden",
                     fontSize: "11px",
                     color: "#A7ABAD",
-                    fontWeight: 700,
+                    fontWeight: 700
                   }}
                 >
                   {trader.copyTrades[0]?.shiller?.name}
@@ -209,21 +211,21 @@ const ClosedTrades = () => {
                     width: "47px",
                     height: "23px",
                     background:
-                      trader.status === "closed"
+                      trader.side === "closed"
                         ? "rgba(40, 164, 112, 0.15)"
                         : "rgba(252, 66, 74, 0.15)",
                     padding: "5px 12px",
                     borderRadius: "6px",
-                    color: trader.status === "closed" ? "#28A470" : "#FC424A",
+                    color: trader.side === "Buy" ? "#28A470" : "#FC424A",
                     fontWeight: 500,
                     fontSize: "11px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    cursor: "pointer",
+                    cursor: "pointer"
                   }}
                 >
-                  {trader.status}
+                  {trader.side}
                 </div>
               </div>
 
@@ -232,7 +234,7 @@ const ClosedTrades = () => {
                   gap: "3px",
                   display: "flex",
                   flexDirection: "column",
-                  alignItems: "flex-end",
+                  alignItems: "flex-end"
                 }}
               >
                 <span
@@ -241,21 +243,23 @@ const ClosedTrades = () => {
                     color:
                       trader.copyTrades[0]?.closedPnl > 0.0
                         ? "#28A745"
-                        : "#E73F3F",
+                        : "#E73F3F"
                   }}
                 >
                   {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
-                  {(trader.copyTrades[0]?.closedPnl || 0).toFixed(4)}
+                  {FormatWithSubscriptZeros({
+                    value: trader.copyTrades[0]?.closedPnl || 0
+                  })}
                 </span>
-                <span
+                {/* <span
                   className="percentage-change"
                   style={{
                     // color: trade.percentage > 0.0 ? "#28A745" : "#E73F3F"
-                    color: "#28A745",
+                    color: "#28A745"
                   }}
                 >
                   2%
-                </span>
+                </span> */}
               </div>
             </div>
           </MyTradeContainer>
@@ -268,7 +272,7 @@ const ClosedTrades = () => {
             justifyContent: "center",
             alignItems: "center",
             alignContent: "center",
-            width: "100%",
+            width: "100%"
           }}
         >
           <span
@@ -276,7 +280,7 @@ const ClosedTrades = () => {
               color: "#575B66",
               fontWeight: 400,
               fontSize: "13px",
-              fontFamily: "DM Sans",
+              fontFamily: "DM Sans"
             }}
           >
             No closed trades found.
