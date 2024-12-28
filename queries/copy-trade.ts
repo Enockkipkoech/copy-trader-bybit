@@ -303,6 +303,7 @@ export const COPYTRADESINFO_QUERY = gql`
       avgEntryPrice
       status
       bybitOrderId
+      side
       copyTrades {
         id
         status
