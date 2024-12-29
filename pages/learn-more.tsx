@@ -9,7 +9,7 @@ const dataList = [
   {
     title: "Step 1: Choose Your Trading Hero",
     des: "Browse the Dollars App trader leaderboard to find top-performing traders.",
-    img: "/wallet.png",
+    img: "/select_trader.png",
     points: [
       "Review their trading records, win rates, and risk levels.",
       "Use performance data to pick a trader whose strategy aligns with your risk appetite and financial objectives.",
@@ -18,7 +18,7 @@ const dataList = [
   {
     title: "Step 2: Set Your Trading Preferences",
     des: "Customize your copy trading settings to suit your needs.",
-    img: "/wallet.png",
+    img: "/trade_summery.png",
     points: [
       "Customize risk settings based on your goals.",
       "Choose the leverage amount you’re comfortable with & allocate funds.",
@@ -34,28 +34,19 @@ const dataList = [
     ],
   },
   {
-    title: "Step 4: Set Trade Duration",
-    des: "",
-    img: "/wallet.png",
-    points: [
-      "Set the duration for which you want to copy the trader—short-term for quick results or long-term for steady growth.",
-      "Review and confirm your settings to ensure everything aligns with your trading objectives.",
-    ],
-  },
-  {
-    title: "Step 5: Start Copy Trading!",
+    title: "Step 4: Start Copy Trading!",
     des: "You’re now ready to start!",
-    img: "/wallet.png",
+    img: "/copy_trading.png",
     points: [
-      "Confirm settings & click “Start Copying.",
+      "Confirm settings & click “Start Copying”.",
       "Dollars App will immediately begin mirroring your chosen trader’s strategies in real-time.",
       "Track your trades on the My trades tab, which shows open positions, risk exposure, and overall performance.",
     ],
   },
   {
-    title: "Step 6: Stay in the Loop",
+    title: "Step 5: Stay in the Loop",
     des: "Track your trades with ease:",
-    img: "/wallet.png",
+    img: "/my_trade.png",
     points: [
       "Get instant notifications when your copy trading session starts and ends.",
       "Monitor live updates, including profits and trader performance, in the app’s My Trades tab.",
