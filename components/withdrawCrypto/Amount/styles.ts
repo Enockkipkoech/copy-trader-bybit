@@ -1,0 +1,199 @@
+import styled from 'styled-components';
+
+export const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+    height: 100vh;
+`;
+
+export const Title = styled.h1`
+  color: #FFFFFF;
+  font-family: Inter;
+font-size: 20px;
+font-weight: 700;
+line-height: 26px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+display: flex;
+justify-content: center;
+margin-top: 52px;
+  margin-bottom: 32px;
+
+`;
+
+
+
+export const InputGroup = styled.div`
+  margin-bottom: 24px;
+`;
+
+export const Label = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  
+  span:first-child {
+    font-family: DM Sans;
+font-size: 12px;
+font-weight: 400;
+line-height: 15.62px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+color: #BAC2CC;
+
+  }
+  
+  span:last-child {
+    font-family: DM Sans;
+font-size: 12px;
+font-weight: 400;
+line-height: 15.62px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+color: #BAC2CC;
+  }
+`;
+
+export const InputWrapper = styled.div`
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+`;
+
+export const Input = styled.input`
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  width: 100%;
+  outline: none;
+  
+  &::placeholder {
+    font-family: DM Sans;
+font-size: 12px;
+font-weight: 400;
+line-height: 24px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+color: #BAC2CC;
+
+  }
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  
+  &[type='number'] {
+    -moz-appearance: textfield;
+  }
+`;
+
+export const Currency = styled.span`
+  
+  font-family: DM Sans;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18.2px;
+  text-align: center;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  color: #FFFFFF80;
+  border-radius:5px;
+  padding:0px 5px;
+  background: #2A3840;
+
+`;
+
+export const FeeItem = styled.div`
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  
+  span:first-child {
+  font-family: DM Sans;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.62px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  color: #BAC2CC;
+
+  }
+  
+  span:last-child {
+    font-family: DM Sans;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.62px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  color: #BAC2CC;
+
+  }
+`;
+
+export const BottomContainer = styled.div`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  // background: #1c2127;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const ContinueButton = styled.button`
+  width: 100%;
+  max-width: 343px; 
+  padding: 16px;
+  background: #D6FC3E;
+  border: none;
+  border-radius: 12px;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.408px;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-bottom: 70px;
+  
+  &:hover {
+    opacity: 0.9;
+  }
+`;
+
+export const ErrorMessage = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(255, 59, 48, 0.1);
+  border-radius: 8px;
+  margin-top: 16px;
+  
+  svg {
+    color: #F83F5B;
+
+  }
+  
+  span {
+    color: #F83F5B;
+    font-size: 14px;
+  }
+`;

@@ -45,7 +45,7 @@ const Wallet = () => {
   const handleDeposit = () => {
     setIsDepositModalOpen(true);
   };
-
+ 
   const { data: wallet, refetch: refetchWallet } = useQuery(CRYPTO_WALLET);
 
   useEffect(() => {
@@ -82,19 +82,7 @@ const Wallet = () => {
               value: balance,
             })}
           </BalanceAmount>
-          {/* <BalanceChange>
-            <PercentageWrapper isPositive={isPositive}>
-              {isPositive ? (
-                <HiArrowUpRight size={14} strokeWidth={2.5} />
-              ) : (
-                <HiArrowDownRight size={14} strokeWidth={2.5} />
-              )}
-              {Math.abs(percentageChange)}%
-            </PercentageWrapper>
-            <span className="text">
-              {isPositive ? "up" : "down"} this month
-            </span>
-          </BalanceChange> */}
+         
         </BalanceSection>
 
         <ActionButtons>
@@ -104,11 +92,11 @@ const Wallet = () => {
             </IconCircle>
             <ActionLabel>Deposit</ActionLabel>
           </ActionButton>
-          <ActionButton>
+          <ActionButton onClick={() => router.push("/cryptowithdraw")}>
             <IconCircle>
               <HiMinus size={24} />
             </IconCircle>
-            <ActionLabel>Withdraw</ActionLabel>
+            <ActionLabel >Withdraw</ActionLabel>
           </ActionButton>
           <ActionButton onClick={() => router.push("/swap")}>
             <IconCircle>

@@ -6,6 +6,7 @@ import {
 } from "@apollo/client";
 import { useMemo } from "react";
 
+// const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
 const httpLink = new HttpLink({ uri: "https://api.dollarsapp.ai/graphql" });
 
 export const createApolloClient = (token: string) => {
