@@ -351,11 +351,11 @@ const Copytrade = () => {
                             style={{
                               fontWeight: 400,
                               fontSize: "12px",
-                              color: "#BAC2CC"
-                              // fontFamily: "DM Sans",
+                              color: "#BAC2CC",
+                              fontFamily: "DM Sans"
                             }}
                           >
-                            Leverage
+                            Win Count
                           </span>
                           <span
                             style={{
@@ -365,7 +365,7 @@ const Copytrade = () => {
                               lineHeight: "20.83px"
                             }}
                           >
-                            4
+                            {trader.winCount! || 0}
                           </span>
                         </div>
                       </div>
