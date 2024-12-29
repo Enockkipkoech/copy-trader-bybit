@@ -92,13 +92,13 @@ const Profile = () => {
               </GridTabItem>
               <GoChevronRight fill="#A4A8AB" size={18} />
             </GridTab>
-            <GridTab onClick={() => router.push("/profile-settings")}>
+            {/* <GridTab onClick={() => router.push("/profile-settings")}>
               <GridTabItem>
                 <GridImage src="/settings.png" alt="Settings Icon" />
                 <GridTitle>Settings</GridTitle>
               </GridTabItem>
               <GoChevronRight fill="#A4A8AB" size={18} />
-            </GridTab>
+            </GridTab> */}
             <GridTab onClick={() => setShowLogoutModal(true)}>
               <GridTabItem>
                 <GridImage src="/logout.png" alt="Logout Icon" />
