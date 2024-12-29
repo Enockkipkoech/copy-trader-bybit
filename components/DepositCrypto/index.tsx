@@ -88,7 +88,7 @@ const DepositUSDT: React.FC = () => {
       const qrDataURL = qrCanvasRef.current.toDataURL("image/png");
       try {
         const shareData: ShareData = {
-          title: "Deposit Address",
+          title: "Deposit Address ",
           text: `${currentAddress}`,
           files: [
             new File([await (await fetch(qrDataURL)).blob()], "qr-code.png", {
