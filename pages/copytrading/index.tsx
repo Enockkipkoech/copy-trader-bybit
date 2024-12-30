@@ -46,7 +46,6 @@ const Copytrade = () => {
     variables: {}
   });
 
-  console.log("traderToCopy", traderToCopy);
   useEffect(() => {
     if (tradesLoading) {
       console.log("Loading trades...");
@@ -63,6 +62,39 @@ const Copytrade = () => {
     }
   }, []);
   const router = useRouter();
+
+  const traderInfo = [
+    {
+      text1: "Greetings Champion! 🏆",
+      text2:
+        " I’m all about steady gains and smart risk management. With me, it’s about consistent growth and minimum losses. "
+    },
+    {
+      text1: "Hey Buddy! 🤗",
+      text2:
+        "My goal is simple: 3% profit per day. I stick to disciplined strategies that deliver consistent results. "
+    },
+    {
+      text1: "Hello Partner!🤝",
+      text2:
+        "With precise technical analysis and high-accuracy predictions, I help you navigate the markets like a pro. "
+    },
+    {
+      text1: "Welcome Aboard!🌟",
+      text2:
+        "I thrive in volatile markets. If you’re ready to ride the waves of the market, let’s make it happen together!"
+    },
+    {
+      text1: "Hello Legend! 👑",
+      text2:
+        "I hunt for opportunities in the markets and deliver consistent short-term results. Join me, and let’s trade like wolves! "
+    },
+    {
+      text1: "Let's Crush It!🔥",
+      text2:
+        "I spot opportunities where others don’t.  If you’re ready for smart strategies, you’re in the right place!"
+    }
+  ];
 
   const handleCopyClick = (trader: IShiller) => {
     if (!user_id) {
@@ -146,7 +178,7 @@ const Copytrade = () => {
           </div> */}
             <CarouselContainer>
               <AliceCarousel
-                items={tradesData?.shillers?.map((trader: IShiller) => (
+                items={tradesData?.shillers?.map((trader: IShiller, index) => (
                   <TradersContiner key={trader.id}>
                     <TopCard>
                       <div
@@ -225,21 +257,31 @@ const Copytrade = () => {
                         />
                       </div>
                     </TopCard>
-                    <span
+                    <div
                       style={{
                         color: "#BAC2CC",
-                        // fontFamily: "DM Sans",
+                        fontFamily: "DM Sans",
                         fontWeight: 400,
-                        fontSize: "14px",
-                        display: "flex",
-                        width: "80%",
-                        lineHeight: "20px"
+                        fontSize: "13px",
+                        // display: "flex",
+                        width: "100%",
+                        lineHeight: "20px",
+                        display: "inline-block"
                       }}
                     >
-                      Hey buddy!
-                      <br /> I’m a professional trader. Follow and do what I do
-                      to make money.
-                    </span>
+                      <span>
+                        {" "}
+                        {traderInfo.length < index
+                          ? traderInfo[index - 1].text1
+                          : traderInfo[index].text1}
+                      </span>
+                      <br />
+                      <span>
+                        {traderInfo.length < index
+                          ? traderInfo[index - 1].text2
+                          : traderInfo[index].text2}
+                      </span>
+                    </div>
                     <div
                       style={{
                         display: "flex",

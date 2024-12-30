@@ -57,8 +57,6 @@ const CopyTradereceipt = () => {
     }
   }, [timeRemaining, lockPeriodInSeconds, showRedButton]);
 
-  console.log("setLock", user);
-
   // Map user photo value to the correct avatar
   // const getAvatarImage = (val: number) => {
   //   switch (val) {

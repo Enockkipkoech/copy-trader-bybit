@@ -17,7 +17,6 @@ export const SWAP_TRANSACTION_HISTORY = gql`
       methodId
       status
       type
-      transferMethod
       confirmations
       fee
       transactionIndex

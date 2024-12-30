@@ -138,7 +138,7 @@ const ClosedTrades = () => {
                 }}
               >
                 <span className="amount">
-                  {(trader.copyTrades[0]?.amount || 0).toFixed(2)}
+                  {(trader.copyTrades[0]?.amount).toFixed(4)}
                   USDT
                 </span>
                 <div
@@ -165,7 +165,7 @@ const ClosedTrades = () => {
                     Leverage
                   </div>
                   <span className="leverage">
-                    X {trader.copyTrades[0]?.amount}
+                    X {trader.copyTrades[0]?.leverage}
                   </span>
                 </div>
               </div>
@@ -211,7 +211,7 @@ const ClosedTrades = () => {
                     width: "47px",
                     height: "23px",
                     background:
-                      trader.side === "closed"
+                      trader.side === "Buy"
                         ? "rgba(40, 164, 112, 0.15)"
                         : "rgba(252, 66, 74, 0.15)",
                     padding: "5px 12px",
