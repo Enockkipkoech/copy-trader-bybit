@@ -247,9 +247,12 @@ const ClosedTrades = () => {
                   }}
                 >
                   {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
-                  {FormatWithSubscriptZeros({
+                  {/* {FormatWithSubscriptZeros({
                     value: trader.copyTrades[0]?.closedPnl || 0
-                  })}
+                  })} */}
+                  <FormatWithSubscriptZeros
+                    value={trader.copyTrades[0]?.closedPnl || 0}
+                  />
                 </span>
                 {/* <span
                   className="percentage-change"
