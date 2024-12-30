@@ -36,7 +36,7 @@ const CardComponent = ({
             ))}
           </ul>
         </SubTextWrapper>
-        <button onClick={() => router.push("/")}>Quit</button>
+        <button onClick={() => router.push("/")}>skip</button>
       </BottomItemContainer>
     </CardMainContainer>
   );
