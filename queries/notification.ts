@@ -24,3 +24,14 @@ export const UPDATE_MY_NOTIFICATIONS_STATUS = gql`
     }
   }
 `;
+
+export const UPDATE_MY_NOTIFICATIONS_READ_STATUS = gql`
+  mutation UpdateNotification(
+    $notificationId: String!
+    $status: NotificationStatus!
+  ) {
+    updateNotification(notificationId: $notificationId, status: $status) {
+      body
+    }
+  }
+`;
