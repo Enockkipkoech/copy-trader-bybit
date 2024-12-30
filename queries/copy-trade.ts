@@ -121,7 +121,7 @@ export interface IShiller {
 }
 
 export const COPY_TRADE_GROUP_QUERY = gql`
-  query(
+  query (
     $where: TradeGroupWhereInput
     $orderBy: TradeGroupOrderByInput
     $take: Int
@@ -326,6 +326,42 @@ export const COPYTRADESINFO_QUERY = gql`
       updatedAt
       stopLoss
       takeProfit
+    }
+  }
+`;
+
+//my copytrades with KlineData
+export const MyCopyTrades_With_KlineData = gql`
+  query MyCopyTrades($where: CopyStatusInput) {
+    myCopyTrades(where: $where) {
+      id
+      shillId
+      shiller {
+        name
+        photo
+        id
+      }
+
+      TradeInformation {
+        side
+        stopLoss
+        takeProfit
+        avgEntryPrice
+        avgExitPrice
+        id
+        trade {
+          klineData {
+            closePrice
+            highPrice
+            lowPrice
+            openPrice
+            startTime
+            symbol
+            createdAt
+          }
+        }
+      }
+      status
     }
   }
 `;

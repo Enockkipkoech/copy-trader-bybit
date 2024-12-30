@@ -1,98 +1,229 @@
-import React, { useMemo, useState } from 'react';
-import { BottomContainer, Container, ContinueButton, Currency, ErrorMessage, FeeItem, Input, InputGroup, InputWrapper, Label, Title } from './styles';
-import { useRouter } from 'next/router';
+import React, { useEffect, useState } from "react";
+import {
+  //   BottomContainer,
+  Container,
+  //   ContinueButton,
+  Currency,
+  ErrorMessage,
+  //   FeeItem,
+  Input,
+  InputGroup,
+  //   InputWrapper,
+  Label,
+  Title,
+} from "./styles";
+import { useRouter } from "next/router";
+import { isAddress } from "ethers";
+import { InputBox, YellowButton } from "@/components/common/common-styles";
+import { MdOutlineContentPasteGo } from "react-icons/md";
+import { CRYPTO_WALLET, WITHDRAW_CRYPTO } from "@/queries/explore";
+import { useMutation, useQuery } from "@apollo/client";
+import { Iwallet } from "@/types/wallet";
+import toast from "react-hot-toast";
+import Loader from "@/components/common/Loader";
 
-
-
-interface FeeInfo {
-    networkFee: number;
-    withdrawalFee: number;
-}
+// interface FeeInfo {
+//   networkFee: number;
+//   withdrawalFee: number;
+// }
 
 const Amount: React.FC = () => {
-    const router = useRouter();
+  const router = useRouter();
 
-    const [address, setAddress] = useState('');
-    const [amount, setAmount] = useState('');
-    const [showError, setShowError] = useState(false);
+  const [withdrawalAddress, setWithdrawalAddress] = useState("");
+  const [amount, setAmount] = useState("");
+  const [showError, setShowError] = useState(false);
 
-    const fees: FeeInfo = useMemo(() => ({
-        networkFee: amount ? parseFloat(amount) * 0.01 : 0,
-        withdrawalFee: 0.05
-    }), [amount]);
-    
+  const [sendTokens, { loading: isLoading }] = useMutation(WITHDRAW_CRYPTO);
 
-    const handleContinue = () => {
+  const isWalletAddressValid =
+    withdrawalAddress?.trim() === "" || isAddress(withdrawalAddress);
 
-        const numAmount = parseFloat(amount);
-        if (!amount || numAmount < 35) {
-            setShowError(true);
-            return;
-        }
-        setShowError(false);
-        router.push(`/withdraw/${router.query.symbol}/track`);
+  //   const fees: FeeInfo = useMemo(
+  //     () => ({
+  //       networkFee: amount ? parseFloat(amount) * 0.01 : 0,
+  //       withdrawalFee: 0.05,
+  //     }),
+  //     [amount]
+  //   );
 
-    };
+  //paste wallet address from clipboard
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setWithdrawalAddress(text);
+    } catch (error) {
+      console.error("Failed to paste content: ", error);
+    }
+  };
 
-    
-    return (
+  //get all wallet assets info
+  const { data: balanceData, refetch: refetchBalance } =
+    useQuery(CRYPTO_WALLET);
 
-        <Container>
-            <Title>Withdraw USDT</Title>
-            <InputGroup>
-                <Label>
-                    <span>Enter Address</span>
-                </Label>
-                <InputWrapper>
-                    <Input
-                        type="text"
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                        placeholder="0xg4tey244"
-                    />
-                </InputWrapper>
-            </InputGroup>
+  //refetch wallet balance every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchBalance();
+    }, 10000); //refetch every 10 sec
+    return () => clearInterval(interval);
+  }, [refetchBalance]);
 
-            <InputGroup>
-                <Label>
-                    <span>Enter Amount</span>
-                    <span>Min. 35 USDT</span>
-                </Label>
-                <InputWrapper>
-                    <Input
-                        type="number"
-                        value={amount}
-                        onChange={(e) => setAmount(e.target.value)}
-                        placeholder="40.00"
-                    />
-                    <Currency>USDT</Currency>
-                </InputWrapper>
-            </InputGroup>
+  //get balance of selected asset
+  const selectedAssetData = balanceData?.myCryptoWallet?.find(
+    (asset: Iwallet) => asset.symbol === router.query.symbol
+  );
 
-            <FeeItem>
-                <span>Network Fees</span>
-                <span>{fees.networkFee.toFixed(2)} USDT</span>
-            </FeeItem>
+  //onclick max button set max value of selected asset
+  const handleMax = () => {
+    setAmount(selectedAssetData?.balance);
+  };
 
-            <FeeItem>
-                <span>Withdrawal Fees</span>
-                <span>{fees.withdrawalFee.toFixed(2)} USDT</span>
-            </FeeItem>
-            {showError && (
-                <ErrorMessage>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM11 15H9V13H11V15ZM11 11H9V5H11V11Z" 
-                              fill="#FF3B30"/>
-                    </svg>
-                    <span>Insufficient Funds</span>
-                </ErrorMessage>
-            )}
-            <BottomContainer>
-                <ContinueButton onClick={handleContinue}>
-                    Withdraw
-                </ContinueButton>
-            </BottomContainer>
-        </Container>
-    );
+  //   console.log(selectedAssetData.address);
+
+  const handleContinue = async () => {
+    // const numAmount = parseFloat(amount);
+
+    // setShowError(false);
+    // router.push(`/withdraw/${router.query.symbol}/track`);
+    try {
+      if (!amount || !withdrawalAddress) {
+        toast.error("Please fill all fields");
+        return;
+      }
+
+      if (selectedAssetData?.balance < parseFloat(amount)) {
+        setShowError(true);
+        return;
+      }
+
+      if (!isWalletAddressValid) {
+        toast.error("Invalid Wallet Address");
+        return;
+      }
+
+      const body = {
+        amount: amount.toString(),
+        to: withdrawalAddress,
+        token: selectedAssetData.address,
+      };
+
+      const { data } = await sendTokens({
+        variables: {
+          data: body,
+        },
+      });
+      if (data && data.withdrawCrypto) {
+        console.log("Send result:", data.withdrawCrypto);
+        toast.success("Tokens sent successfully");
+      } else {
+        console.error("No data returned from the send token mutation.");
+        toast.error("Error sending tokens");
+      }
+      // router.push(`/withdraw/${router.query.symbol}/track`);
+      setTimeout(() => {
+        // router.push(`/withdraw/${router.query.symbol}/track`);
+        router.push(`/wallet`);
+      }, 1000); // Delay in milliseconds (2 seconds)
+    } catch (error) {
+      if (error instanceof Error) {
+        toast.error(error.message || "An error occurred, please try again");
+      } else {
+        console.error("Verify Error:", error);
+      }
+    }
+  };
+
+  return (
+    <Container>
+      <Title>Withdraw&nbsp;{router.query.symbol}</Title>
+      <InputGroup>
+        <Label>
+          <span
+            style={{
+              color: isWalletAddressValid ? "" : "red",
+            }}
+          >
+            {isWalletAddressValid ? "Enter Address" : "Invalid Wallet Address"}
+          </span>
+        </Label>
+        <InputBox $isInputValid={isWalletAddressValid}>
+          <Input
+            type="text"
+            value={withdrawalAddress}
+            onChange={(e) => setWithdrawalAddress(e.target.value)}
+            placeholder="Enter withdrawal address"
+            aria-label="Enter Withdrawal address"
+            required
+          />
+          <MdOutlineContentPasteGo
+            className="icon"
+            size={20}
+            title="paste address"
+            onClick={handlePaste}
+          />
+        </InputBox>
+      </InputGroup>
+
+      <InputGroup>
+        <Label>
+          <span>Enter Amount</span>
+          {/* <span>Min. 35 USDT</span> */}
+        </Label>
+        <InputBox $isInputValid={true}>
+          <Input
+            type="number"
+            value={amount}
+            onChange={(e) => {
+              setAmount(e.target.value);
+              setShowError(false);
+            }}
+            placeholder="Enter amount to withdraw"
+            aria-label="Enter amount to withdraw"
+            onWheel={(e) => e.currentTarget.blur()}
+            min={0}
+            required
+          />
+          <Currency
+            style={{
+              background: "none",
+              color: "#D6FC3E",
+              userSelect: "none",
+              cursor: "pointer",
+            }}
+            onClick={handleMax}
+          >
+            Max
+          </Currency>
+        </InputBox>
+      </InputGroup>
+
+      {/* <FeeItem>
+        <span>Network Fees</span>
+        <span>{fees.networkFee.toFixed(2)} USDT</span>
+      </FeeItem> */}
+
+      {/* <FeeItem>
+        <span>Withdrawal Fees</span>
+        <span>{fees.withdrawalFee.toFixed(2)} USDT</span>
+      </FeeItem> */}
+      {showError && (
+        <ErrorMessage>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM11 15H9V13H11V15ZM11 11H9V5H11V11Z"
+              fill="#FF3B30"
+            />
+          </svg>
+          <span>Insufficient Funds</span>
+        </ErrorMessage>
+      )}
+      {/* <BottomContainer> */}
+      <YellowButton onClick={handleContinue}>
+        {isLoading ? <Loader loaderMsg="withdrawing..." /> : "Withdraw"}
+      </YellowButton>
+      {/* </BottomContainer> */}
+    </Container>
+  );
 };
 export default Amount;

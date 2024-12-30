@@ -15,11 +15,11 @@ import {
   PageContainer,
   TabBar,
   // PercentageWrapper,
-  WalletContainer,
+  WalletContainer
 } from "./styles";
 import {
   // HiArrowDownRight,
-  HiArrowsUpDown,
+  HiArrowsUpDown
   // HiArrowUpRight,
 } from "react-icons/hi2";
 import ReferRewards from "../ReferRewards/ReferRewards";
@@ -35,7 +35,7 @@ import { Iwallet } from "@/types/wallet";
 const Wallet = () => {
   const router = useRouter();
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
-  const [Assets, setAssets] = useState([]);
+  const [assets, setAssets] = useState<Iwallet[]>([]);
   const [balance, setBalance] = useState(0);
   const [activeTab, setActiveTab] = useState("transactions");
 
@@ -45,17 +45,21 @@ const Wallet = () => {
   const handleDeposit = () => {
     setIsDepositModalOpen(true);
   };
- 
+
   const { data: wallet, refetch: refetchWallet } = useQuery(CRYPTO_WALLET);
 
   useEffect(() => {
     let balance = 0;
     if (wallet) {
-      setAssets(wallet.myCryptoWallet);
+      // sort by asset balances
+      const sortedAssets = [...wallet.myCryptoWallet].sort(
+        (a: Iwallet, b: Iwallet) =>
+          parseFloat(b.balance) - parseFloat(a.balance)
+      );
+      setAssets(sortedAssets);
+
       wallet.myCryptoWallet.map((item: Iwallet) => {
-        {
-          balance += Number(item.amountInUsd);
-        }
+        balance += Number(item.amountInUsd);
       });
       setBalance(balance);
     }
@@ -78,11 +82,11 @@ const Wallet = () => {
           </BalanceLabel>
           <BalanceAmount>
             $
-            {FormatWithSubscriptZeros({
-              value: balance,
-            })}
+            {/* {FormatWithSubscriptZeros({
+              value: balance
+            })} */}
+            <FormatWithSubscriptZeros value={balance} />
           </BalanceAmount>
-         
         </BalanceSection>
 
         <ActionButtons>
@@ -96,7 +100,7 @@ const Wallet = () => {
             <IconCircle>
               <HiMinus size={24} />
             </IconCircle>
-            <ActionLabel >Withdraw</ActionLabel>
+            <ActionLabel>Withdraw</ActionLabel>
           </ActionButton>
           <ActionButton onClick={() => router.push("/swap")}>
             <IconCircle>
@@ -128,7 +132,7 @@ const Wallet = () => {
 
         {/* Tab Content */}
         {activeTab === "transactions" && <Transactions />}
-        {activeTab === "assets" && <CryptoAssets assets={Assets} />}
+        {activeTab === "assets" && <CryptoAssets assets={assets} />}
         <DepositModal
           isOpen={isDepositModalOpen}
           onClose={() => setIsDepositModalOpen(false)}

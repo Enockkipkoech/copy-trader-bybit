@@ -1,7 +1,7 @@
 // components/DepositCrypto/DepositUSDT/index.tsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
-import { QRCodeSVG } from "qrcode.react";
+import { QRCodeCanvas } from "qrcode.react";
 import {
   PageContainer,
   Title,
@@ -60,6 +60,7 @@ const DepositUSDT: React.FC = () => {
   // const currentAddress = WALLET_ADDRESSES[selectedNetwork];
   const [currentAddress, setCurrentAddress] = useState<string>("");
   const [canShare, setCanShare] = useState(true);
+  const qrCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (user) {
@@ -83,13 +84,30 @@ const DepositUSDT: React.FC = () => {
   };
 
   const handleShareAddress = async () => {
-    if (navigator.canShare && navigator.canShare({ text: currentAddress })) {
+    if (qrCanvasRef.current) {
+      const qrDataURL = qrCanvasRef.current.toDataURL("image/png");
       try {
-        await navigator.share({
+        const shareData: ShareData = {
+          title: "Deposit Address",
           text: `${currentAddress}`,
-        });
+          files: [
+            new File(
+              [await (await fetch(qrDataURL)).blob()],
+              `${currentAddress}.png`,
+              {
+                type: "image/png",
+              }
+            ),
+          ],
+        };
+
+        if (navigator.canShare && navigator.canShare(shareData)) {
+          await navigator.share(shareData);
+        } else {
+          toast.error("Sharing is not supported on this device.");
+        }
       } catch (error) {
-        console.error("Error sharing Address", error);
+        console.error("Error sharing Address or QR Code", error);
       }
     }
   };
@@ -116,9 +134,10 @@ const DepositUSDT: React.FC = () => {
         <Zoom triggerOnce style={{ zIndex: 1 }} cascade>
           <QRBorder>
             <QRCodeContainer>
-              <QRCodeSVG
+              <QRCodeCanvas
+                ref={qrCanvasRef}
                 value={currentAddress}
-                size={240}
+                size={235}
                 level="H"
                 marginSize={4}
                 bgColor="#FFFFFF"
@@ -140,7 +159,7 @@ const DepositUSDT: React.FC = () => {
               </CopyButton>
 
               {canShare && (
-                <CopyButton onAbort={handleShareAddress}>
+                <CopyButton onClick={handleShareAddress}>
                   <IoIosShareAlt size={18} />
                 </CopyButton>
               )}
