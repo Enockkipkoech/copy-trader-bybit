@@ -5,7 +5,7 @@ export const SwapContainer = styled.div`
   display: flex;
   align-items: center;
   width: 100%;
-  height: 100%;
+  // height: 100%;
   background: #1b262c;
 `;
 

@@ -20,7 +20,7 @@ const Transactions = () => {
     {
       variables: {
         where: {
-          userId,
+          userId: userId,
         },
       },
     }

@@ -180,5 +180,14 @@ export const InputBox = styled("div")<InputProps>(({ $sx, $isInputValid }) => {
       width: "24px",
       height: "24px",
     },
+
+    ".icon": {
+      cursor: "pointer",
+      "&:active": {
+        padding: "2px",
+        transform: "scale(0.95)",
+        background: "rgba(0, 0, 0, 0.2)",
+      },
+    },
   };
 });

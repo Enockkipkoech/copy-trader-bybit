@@ -1,83 +1,73 @@
-import React from "react";
-import { useRouter } from 'next/router';
-import { PageContainer} from "../DepositCrypto/styles";
-import {  Amount, CoinIcon,  CoinInfo,  Item, Text, Title, Wrapper } from "./styles";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/router";
+import { PageContainer } from "../DepositCrypto/styles";
+import {
+  Amount,
+  CoinIcon,
+  CoinInfo,
+  Item,
+  Text,
+  Title,
+  Wrapper,
+} from "./styles";
 import { MdChevronRight } from "react-icons/md";
-
-
-export interface CryptoAsset {
-    id: string;
-    symbol: string;
-    icon: string;
-    balance: number;
-}
-
-
-export const cryptoAssets: CryptoAsset[] = [
-    {
-        id: 'usdt',
-        symbol: 'USDT',
-        icon: '/usdt.svg',
-        balance: 24.98
-    },
-    {
-        id: 'btc',
-        symbol: 'BTC',
-        icon: '/btc.png',
-        balance: 0.0234
-    },
-    {
-        id: 'eth',
-        symbol: 'ETH',
-        icon: '/eth.svg',
-        balance: 1.45
-    },
-    {
-        id: 'bnb',
-        symbol: 'BNB',
-        icon: '/bnb.svg',
-        balance: 3.56
-    }
-];
-
+import { CRYPTO_WALLET } from "@/queries/explore";
+import { useQuery } from "@apollo/client";
+import { Iwallet } from "@/types/wallet";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 
 const WithdrawCrypto: React.FC = () => {
+  const router = useRouter();
 
-    const router = useRouter();
-   
-    const handleAssetSelect = (assetId: string) => {
-        router.push(`/withdraw/${assetId.toUpperCase()}/USDT`);
-    };
+  //local states
+  const [assets, setAssets] = useState<Iwallet[]>([]);
 
-    return (
-        <PageContainer>
-            <Title>Select Asset to Withdraw</Title>
-            <Wrapper>
-                {cryptoAssets.map((asset) => (
-                    <Item 
-                        key={asset.id}
-                        onClick={() => handleAssetSelect(asset.id)}
-                    >
-                        <CoinInfo>
-                            <CoinIcon className="small">
-                                <img 
-                                    src={asset.icon} 
-                                    alt={asset.symbol}
-                                />
-                            </CoinIcon>
-                            <Text>{asset.symbol}</Text>
-                            <Amount>
-                                {asset.balance.toLocaleString(undefined, {
-                                    minimumFractionDigits: 2,
-                                    maximumFractionDigits: 8
-                                })}
-                            </Amount>
-                            <MdChevronRight size={24} color="#6F767E" />
-                        </CoinInfo>
-                    </Item>
-                ))}
-            </Wrapper>
-        </PageContainer>
-    );
+  const handleAssetSelect = (assetId: string) => {
+    router.push(`/withdraw/${assetId.toUpperCase()}/network`);
+  };
+
+  const { data: wallet, refetch: refetchWallet } = useQuery(CRYPTO_WALLET);
+
+  useEffect(() => {
+    if (wallet) {
+      // sort by asset balances
+      const sortedAssets = [...wallet.myCryptoWallet].sort(
+        (a: Iwallet, b: Iwallet) =>
+          parseFloat(b.balance) - parseFloat(a.balance)
+      );
+      setAssets(sortedAssets);
+    }
+  }, [wallet]);
+
+  //refetchWallet every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchWallet();
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [refetchWallet]);
+
+  return (
+    <PageContainer>
+      <Title>Select Asset to Withdraw</Title>
+      <Wrapper>
+        {assets.map((asset, index) => (
+          <Item key={index} onClick={() => handleAssetSelect(asset.symbol)}>
+            <CoinInfo>
+              <CoinIcon className="small">
+                <img src={`/currency/${asset.symbol}.svg`} alt="crypto" />{" "}
+              </CoinIcon>
+              <Text>{asset.info.name}</Text>
+              <Amount>
+                {FormatWithSubscriptZeros({ value: parseFloat(asset.balance) })}
+                &nbsp;{asset.symbol}
+              </Amount>
+              <MdChevronRight size={24} color="#6F767E" />
+            </CoinInfo>
+          </Item>
+        ))}
+      </Wrapper>
+    </PageContainer>
+  );
 };
 export default WithdrawCrypto;

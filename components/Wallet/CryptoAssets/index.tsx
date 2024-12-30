@@ -36,8 +36,8 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets }) => {
                 <AssetStyles.TransactionType>
                   {asset.symbol}
                 </AssetStyles.TransactionType>
-                <AssetStyles.TransactionDate>
-                  {FormatWithSubscriptZeros({ value: asset.info.price })}
+                <AssetStyles.TransactionDate style={{ gap: "1px" }}>
+                  ${FormatWithSubscriptZeros({ value: asset.info.price })}
                   {Hr24Change({ value: asset.info.percent_change_24h })}
                 </AssetStyles.TransactionDate>
               </AssetStyles.TransactionInfo>

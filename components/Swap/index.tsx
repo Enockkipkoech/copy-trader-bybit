@@ -273,18 +273,18 @@ const SwapComponent = () => {
       setError("Please enter a valid amount");
       return;
     }
-  
+
     const numAmount = parseFloat(fromAmount);
     const availableBalance = parseFloat(fromToken.balance || "0");
-  
+
     if (numAmount > availableBalance) {
       setError(`Insufficient ${fromToken.symbol} balance`);
       return;
     }
-  
+
     setIsLoading(true);
     setError(null);
-  
+
     try {
       await createSwapTransaction({
         variables: {

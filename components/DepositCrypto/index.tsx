@@ -1,7 +1,7 @@
 // components/DepositCrypto/DepositUSDT/index.tsx
 import React, { useEffect, useRef, useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
-import { QRCodeSVG, QRCodeCanvas } from "qrcode.react";
+import { QRCodeCanvas } from "qrcode.react";
 import {
   PageContainer,
   Title,
@@ -88,16 +88,20 @@ const DepositUSDT: React.FC = () => {
       const qrDataURL = qrCanvasRef.current.toDataURL("image/png");
       try {
         const shareData: ShareData = {
-          title: "Deposit Address ",
+          title: "Deposit Address",
           text: `${currentAddress}`,
           files: [
-            new File([await (await fetch(qrDataURL)).blob()], "qr-code.png", {
-              type: "image/png",
-            }),
+            new File(
+              [await (await fetch(qrDataURL)).blob()],
+              `${currentAddress}.png`,
+              {
+                type: "image/png",
+              }
+            ),
           ],
         };
 
-        if (navigator.canShare(shareData)) {
+        if (navigator.canShare && navigator.canShare(shareData)) {
           await navigator.share(shareData);
         } else {
           toast.error("Sharing is not supported on this device.");
