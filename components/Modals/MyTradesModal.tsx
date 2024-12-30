@@ -113,14 +113,16 @@ const MyTradesModal = ({
       }
 
       const blob = await response.blob();
-      const file = new File([blob], "pnl-image.jpg", { type: blob.type });
+      const file = new File([blob], "pnl-image.jpg", { type: "image/jpg" });
 
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: "Check out this PNL!",
-          text: "Here's my PNL from trading. Check it out!",
-          files: [file]
-        });
+      const sharedData = {
+        title: "Check out this PNL!",
+        text: "Here's my PNL from trading. Check it out!",
+        files: [file]
+      };
+
+      if (navigator.canShare && navigator.canShare(sharedData)) {
+        await navigator.share(sharedData);
         toast.success("Image shared successfully!");
       } else {
         // Fallback: Download the file
