@@ -1,8 +1,9 @@
-import React, { useCallback } from "react";
+import React, { useState } from "react";
+import { ShareSocial } from "react-share-social";
 
 import { YellowButton } from "../common/common-styles";
 import styled from "styled-components";
-import toast from "react-hot-toast";
+// import toast from "react-hot-toast";
 
 const MyTradesModalWrapper = styled("div")(({}) => ({
   position: "fixed",
@@ -62,26 +63,26 @@ const ImageContainter = styled("div")(({}) => ({
   }
 }));
 
-// const SocialContainer = styled("div")(({}) => ({
-//   position: "fixed",
-//   background: "#29363D",
-//   borderRadius: "16px",
-//   top: "90%",
-//   left: "50%",
-//   transform: "translate(-50%, -50%)",
-//   width: "100%",
-//   maxWidth: "360px",
-//   display: "flex",
-//   gap: "16px",
-//   zIndex: 1000,
-//   padding: "20px 30px",
-//   "& img": {
-//     width: "100%",
-//     height: "100%",
-//     objectFit: "contain",
-//     borderRadius: "16px"
-//   }
-// }));
+const SocialContainer = styled("div")(({}) => ({
+  position: "fixed",
+  background: "#29363D",
+  borderRadius: "16px",
+  top: "90%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: "100%",
+  maxWidth: "360px",
+  display: "flex",
+  gap: "16px",
+  zIndex: 1000,
+  padding: "20px 30px",
+  "& img": {
+    width: "100%",
+    height: "100%",
+    objectFit: "contain",
+    borderRadius: "16px"
+  }
+}));
 
 const MyTradesModal = ({
   onClose,
@@ -90,60 +91,57 @@ const MyTradesModal = ({
   imageUrl: string;
   onClose: () => void;
 }) => {
-  // const [openSocial, setOpenSocial] = React.useState(false);
+  const [openSocial, setOpenSocial] = useState(false);
 
-  // const handleOpenSocials = () => {
-  //   setOpenSocial(!openSocial);
-  // };
+  const handleOpenSocials = () => {
+    setOpenSocial(!openSocial);
+  };
 
-  // const handleDownload = () => {
-  //   const imageDonload = imageUrl; // Replace with your dynamic image URL if needed
-  //   const link = document.createElement("a");
-  //   link.href = imageDonload;
-  //   link.download = "pnl.png";
-  //   link.click();
-  // };
+  // const handleShare = useCallback(async () => {
+  //   try {
+  //     toast(imageUrl);
+  //     const response = await fetch(imageUrl);
 
-  const handleShare = useCallback(async () => {
-    try {
-      const response = await fetch(imageUrl);
+  //     if (!response.ok) {
+  //       throw new Error("Failed to fetch the image.");
+  //     }
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch the image.");
-      }
+  //     const blob = await response.blob();
+  //     const file = new File([blob], "pnl-image.jpg", { type: "image/jpg" });
 
-      const blob = await response.blob();
-      const file = new File([blob], "pnl-image.jpg", { type: "image/jpg" });
+  //     const sharedData = {
+  //       title: "Check out this PNL!",
+  //       text: "Here's my PNL from trading. Check it out!",
+  //       files: [file]
+  //     };
 
-      const sharedData = {
-        title: "Check out this PNL!",
-        text: "Here's my PNL from trading. Check it out!",
-        files: [file]
-      };
+  //     if (navigator.canShare && navigator.canShare(sharedData)) {
+  //       try {
+  //         await navigator.share(sharedData);
+  //       } catch (error) {
+  //         console.error("Error sharing the image:", error);
+  //       }
 
-      if (navigator.canShare && navigator.canShare(sharedData)) {
-        await navigator.share(sharedData);
-        toast.success("Image shared successfully!");
-      } else {
-        // Fallback: Download the file
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = "pnl-image.jpg";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+  //       toast.success("Image shared successfully!");
+  //     } else {
+  //       const link = document.createElement("a");
+  //       link.href = URL.createObjectURL(blob);
+  //       link.download = "pnl-image.jpg";
+  //       document.body.appendChild(link);
+  //       link.click();
+  //       document.body.removeChild(link);
 
-        toast(
-          "Sharing is not supported on your device. Image downloaded instead."
-        );
-      }
-    } catch (error) {
-      toast.error("An error occurred while sharing the image.");
-      console.error("Error sharing the image:", error);
-    } finally {
-      onClose();
-    }
-  }, [imageUrl, onClose]);
+  //       toast(
+  //         "Sharing is not supported on your device. Image downloaded instead."
+  //       );
+  //     }
+  //   } catch (error) {
+  //     toast.error("An error occurred while sharing the image.");
+  //     console.error("Error sharing the image:", error);
+  //   } finally {
+  //     onClose();
+  //   }
+  // }, [imageUrl, onClose]);
   return (
     <>
       <MyTradesModalWrapper />
@@ -180,27 +178,80 @@ const MyTradesModal = ({
         </SharePnlWrapper>
         <YellowButton
           onClick={() => {
-            handleShare();
+            handleOpenSocials();
           }}
         >
           Share
         </YellowButton>
-        {/* {openSocial && (
-          <SocialContainer>
+        {openSocial && (
+          <>
             <div
-              onClick={() => {
-                handleOpenSocials();
-                handleShare();
-                onClose();
+              style={{
+                position: "fixed",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                backgroundColor: "rgba(0, 0, 0, 0.5)",
+                backdropFilter: "blur(8px)",
+                zIndex: 1000
               }}
-            >
-              <GoDownload size={24} />
-            </div>
-          </SocialContainer>
-        )} */}
+            />
+            <SocialContainer>
+              <div
+                onClick={() => {
+                  handleOpenSocials();
+                  onClose();
+                }}
+              >
+                <ShareSocial
+                  title="Share"
+                  url={imageUrl}
+                  socialTypes={[
+                    "facebook",
+                    "twitter",
+                    "whatsapp",
+                    "telegram",
+                    "reddit",
+                    "email"
+                  ]}
+                  style={style}
+                />
+              </div>
+            </SocialContainer>
+          </>
+        )}
       </MyTradesModalContainer>
     </>
   );
 };
 
 export default MyTradesModal;
+const style = {
+  root: {
+    position: "fixed",
+    background: "#222E34",
+    borderRadius: "16px",
+    top: "90%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+    width: "100%",
+    maxWidth: "360px",
+    display: "flex",
+    flexDirection: "column",
+    // gap: "16px",
+    zIndex: 1000,
+    padding: "20px 30px",
+    color: "#BAC2CC"
+  },
+  copyContainer: {
+    background: " #28363D",
+    color: "#D6FC3E"
+  },
+
+  title: {
+    color: "#BAC2CC",
+    fontStyle: "normal",
+    fontFamily: "DM Sans"
+  }
+};

@@ -46,7 +46,6 @@ const Copytrade = () => {
     variables: {}
   });
 
-  console.log("traderToCopy", traderToCopy);
   useEffect(() => {
     if (tradesLoading) {
       console.log("Loading trades...");
