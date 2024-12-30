@@ -246,37 +246,37 @@ const MyTradeDetails = () => {
           <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
             <span className="value">
-              $
-              {typeof trader.trade?.entryPrice === "number"
-                ? trader.trade?.entryPrice.toFixed(5)
-                : "-"}
+              ${" "}
+              {FormatWithSubscriptZeros({
+                value: trader.trade?.entryPrice
+              })}
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Exit Price</span>
             <span className="value">
               $
-              {typeof trader.avgExitPrice === "number"
-                ? trader.avgExitPrice.toFixed(4)
-                : "-"}
+              {FormatWithSubscriptZeros({
+                value: trader.avgExitPrice
+              })}
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Take Profit</span>
             <span className="value">
               $
-              {typeof trader.takeProfit === "number"
-                ? trader.takeProfit.toFixed(5)
-                : "-"}
+              {FormatWithSubscriptZeros({
+                value: trader.takeProfit
+              })}
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Stop Loss</span>
             <span className="value">
-              ${" "}
-              {typeof trader.stopLoss === "number"
-                ? trader.stopLoss.toFixed(5)
-                : "-"}
+              $
+              {FormatWithSubscriptZeros({
+                value: trader.stopLoss
+              })}
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>

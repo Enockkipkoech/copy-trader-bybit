@@ -147,7 +147,6 @@ const MyTradesModal = ({
   return (
     <>
       <MyTradesModalWrapper />
-
       <MyTradesModalContainer>
         <SharePnlWrapper>
           <span className="title">Share PNL</span>
