@@ -199,7 +199,7 @@ const MyTradesModal = ({
                   "twitter",
                   "whatsapp",
                   "telegram",
-                  "instagram",
+                  "reddit",
                   "email"
                 ]}
                 style={style}
