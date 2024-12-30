@@ -18,9 +18,9 @@ export const Container = styled.div`
     width: 400px;
   }
 
-  @media screen and (max-width: 768px) {
+  /* @media screen and (max-width: 768px) {
     padding-bottom: 100px;
-  }
+  } */
 `;
 
 export const Ring1 = styled.img`
@@ -155,5 +155,9 @@ export const IntroBottomLinkContainer = styled.div`
     font-size: 10px;
     font-weight: 400;
     text-align: center;
+  }
+
+  @media screen and (max-width: 768px) {
+    padding-bottom: 100px;
   }
 `;
