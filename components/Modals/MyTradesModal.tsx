@@ -184,28 +184,42 @@ const MyTradesModal = ({
           Share
         </YellowButton>
         {openSocial && (
-          <SocialContainer>
+          <>
             <div
-              onClick={() => {
-                handleOpenSocials();
-                onClose();
+              style={{
+                position: "fixed",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                backgroundColor: "rgba(0, 0, 0, 0.5)",
+                backdropFilter: "blur(8px)",
+                zIndex: 1000
               }}
-            >
-              <ShareSocial
-                title="Share"
-                url={imageUrl}
-                socialTypes={[
-                  "facebook",
-                  "twitter",
-                  "whatsapp",
-                  "telegram",
-                  "reddit",
-                  "email"
-                ]}
-                style={style}
-              />
-            </div>
-          </SocialContainer>
+            />
+            <SocialContainer>
+              <div
+                onClick={() => {
+                  handleOpenSocials();
+                  onClose();
+                }}
+              >
+                <ShareSocial
+                  title="Share"
+                  url={imageUrl}
+                  socialTypes={[
+                    "facebook",
+                    "twitter",
+                    "whatsapp",
+                    "telegram",
+                    "reddit",
+                    "email"
+                  ]}
+                  style={style}
+                />
+              </div>
+            </SocialContainer>
+          </>
         )}
       </MyTradesModalContainer>
     </>

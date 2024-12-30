@@ -57,7 +57,6 @@ const MyTradeDetails = () => {
 
   if (error) return <p>Error: {error.message}</p>;
   const tradeInformation = data?.tradeInformation;
-  console.log("data", tradeInformation);
 
   if (!tradeInformation || tradeInformation.length === 0) {
     return (
@@ -85,7 +84,6 @@ const MyTradeDetails = () => {
     );
   }
   const trader = tradeInformation[0];
-  console.log("trade information", trader);
   return (
     <Layout>
       <MyTradeDetailsFlexColumn>
