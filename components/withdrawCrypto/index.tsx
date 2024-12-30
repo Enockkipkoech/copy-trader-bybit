@@ -8,7 +8,7 @@ import {
   Item,
   Text,
   Title,
-  Wrapper,
+  Wrapper
 } from "./styles";
 import { MdChevronRight } from "react-icons/md";
 import { CRYPTO_WALLET } from "@/queries/explore";
@@ -59,7 +59,8 @@ const WithdrawCrypto: React.FC = () => {
               </CoinIcon>
               <Text>{asset.info.name}</Text>
               <Amount>
-                {FormatWithSubscriptZeros({ value: parseFloat(asset.balance) })}
+                {/* {FormatWithSubscriptZeros({ value: parseFloat(asset.balance) })} */}
+                <FormatWithSubscriptZeros value={parseFloat(asset.balance)} />
                 &nbsp;{asset.symbol}
               </Amount>
               <MdChevronRight size={24} color="#6F767E" />

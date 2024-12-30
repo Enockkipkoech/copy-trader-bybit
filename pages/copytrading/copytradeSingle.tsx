@@ -681,9 +681,10 @@ const CopyTradeSingle = () => {
                   }}
                 >
                   $
-                  {FormatWithSubscriptZeros({
+                  {/* {FormatWithSubscriptZeros({
                     value: volume
-                  })}
+                  })} */}
+                  <FormatWithSubscriptZeros value={volume} />
                 </span>
                 <span
                   style={{

@@ -15,11 +15,11 @@ import {
   PageContainer,
   TabBar,
   // PercentageWrapper,
-  WalletContainer,
+  WalletContainer
 } from "./styles";
 import {
   // HiArrowDownRight,
-  HiArrowsUpDown,
+  HiArrowsUpDown
   // HiArrowUpRight,
 } from "react-icons/hi2";
 import ReferRewards from "../ReferRewards/ReferRewards";
@@ -82,9 +82,10 @@ const Wallet = () => {
           </BalanceLabel>
           <BalanceAmount>
             $
-            {FormatWithSubscriptZeros({
-              value: balance,
-            })}
+            {/* {FormatWithSubscriptZeros({
+              value: balance
+            })} */}
+            <FormatWithSubscriptZeros value={balance} />
           </BalanceAmount>
         </BalanceSection>
 

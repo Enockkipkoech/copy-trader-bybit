@@ -210,9 +210,12 @@ const MyTradeDetails = () => {
               >
                 {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
                 {/* {(trader.copyTrades[0]?.closedPnl || 0).toFixed(6)} */}
-                {FormatWithSubscriptZeros({
+                {/* {FormatWithSubscriptZeros({
                   value: parseFloat(trader.copyTrades[0]?.closedPnl || 0)
-                })}
+                })} */}
+                <FormatWithSubscriptZeros
+                  value={parseFloat(trader.copyTrades[0]?.closedPnl || 0)}
+                />
               </span>
               {/* <div
                 style={{
@@ -244,36 +247,40 @@ const MyTradeDetails = () => {
             <span className="title">Entry price</span>
             <span className="value">
               ${" "}
-              {FormatWithSubscriptZeros({
+              {/* {FormatWithSubscriptZeros({
                 value: trader.trade?.entryPrice
-              })}
+              })} */}
+              <FormatWithSubscriptZeros value={trader.trade?.entryPrice} />
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Exit Price</span>
             <span className="value">
               $
-              {FormatWithSubscriptZeros({
+              {/* {FormatWithSubscriptZeros({
                 value: trader.avgExitPrice
-              })}
+              })} */}
+              <FormatWithSubscriptZeros value={trader.avgExitPrice} />
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Take Profit</span>
             <span className="value">
               $
-              {FormatWithSubscriptZeros({
+              {/* {FormatWithSubscriptZeros({
                 value: trader.takeProfit
-              })}
+              })} */}
+              <FormatWithSubscriptZeros value={trader.takeProfit} />
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Stop Loss</span>
             <span className="value">
               $
-              {FormatWithSubscriptZeros({
+              {/* {FormatWithSubscriptZeros({
                 value: trader.stopLoss
-              })}
+              })} */}
+              <FormatWithSubscriptZeros value={trader.stopLoss} />
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
