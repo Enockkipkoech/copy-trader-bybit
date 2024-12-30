@@ -28,8 +28,8 @@ const LandingPage = () => {
           <span className="experts">Copying Experts</span>
         </Title>
         <Subtitle>
-          You don&apos;t need extensive knowledge - just follow and copy Trading
-          Pros
+          You don&apos;t need extensive knowledge, Just follow and copy our
+          Trading pros
         </Subtitle>
       </TextSection>
       <SwipeButton />
