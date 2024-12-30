@@ -33,6 +33,7 @@ const Notification = () => {
     title: "",
     body: "",
     time: "",
+    status: "",
   });
 
   const {
@@ -90,6 +91,7 @@ const Notification = () => {
         <CustomButton
           onClick={() => {
             if (isExpandPage) {
+              refetchNotification();
               setIsExpandPage(false);
             } else {
               router.back();
@@ -145,6 +147,7 @@ const Notification = () => {
                           title: notification.category,
                           body: notification.body.message,
                           time: notification.formattedTime,
+                          status: notification.status,
                         });
                         setIsExpandPage(true);
                       }}
@@ -179,6 +182,7 @@ const Notification = () => {
           title={selectedNotification.title}
           body={selectedNotification.body}
           time={selectedNotification.time}
+          isRead={selectedNotification.status == "Read"}
         />
       )}
     </NotificationContainer>
