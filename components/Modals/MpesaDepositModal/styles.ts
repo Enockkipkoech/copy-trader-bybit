@@ -14,7 +14,7 @@ export const ModalOverlay = styled.div<{ isOpen: boolean }>`
 
   @media (max-width: 600px) {
     padding: 0 16px;
-    width: 400px;
+    // width: 400px;
   }
 `;
 
