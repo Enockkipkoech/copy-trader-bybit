@@ -139,8 +139,7 @@ const MyTradeDetails = () => {
               fontSize: "11px",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer"
+              justifyContent: "center"
             }}
           >
             {trader.side}
