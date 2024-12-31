@@ -230,18 +230,18 @@ const Auth = () => {
                       inputRefs.current[index] = el;
                     }}
                     onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                    onClick={() => {
-                      const inputElement = document.querySelector(
-                        "input"
-                      ) as HTMLInputElement;
-                      if (inputElement) {
-                        inputElement.focus(); // Focus on the input
-                        inputElement.scrollIntoView({
-                          behavior: "smooth", // Scroll smoothly to the input
-                          block: "center" // Center the input in the viewport
-                        });
-                      }
-                    }}
+                    // onClick={() => {
+                    //   const inputElement = document.querySelector(
+                    //     "input"
+                    //   ) as HTMLInputElement;
+                    //   if (inputElement) {
+                    //     inputElement.focus(); // Focus on the input
+                    //     inputElement.scrollIntoView({
+                    //       behavior: "smooth", // Scroll smoothly to the input
+                    //       block: "center" // Center the input in the viewport
+                    //     });
+                    //   }
+                    // }}
                   />
                 ))}
               </OtpInputBox>

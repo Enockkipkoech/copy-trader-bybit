@@ -1,3 +1,7 @@
+/**
+ * candleStick data also ref as KlineData in bybit
+ */
+
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useRef, useState } from "react";
@@ -7,6 +11,8 @@ import { ICandlestickData, positionSide } from "@/types/chart";
 import { useTheme } from "styled-components";
 import { useQuery } from "@apollo/client";
 import { MyCopyTrades_With_KlineData } from "@/queries/copy-trade";
+import ChartCardSkeleton from "../SkeletonLoader/chartCardSkeleton";
+import NoDataFound from "../NoDataFound";
 
 const OngoingTrades = () => {
   const theme = useTheme();
@@ -22,6 +28,8 @@ const OngoingTrades = () => {
   const [entryPrice, setEntryPrice] = useState(0);
   const [takeProfitPrice, setTakeProfitPrice] = useState(0);
   const [stopLossPrice, setStopLossPrice] = useState(0);
+
+  const [isrefreshing, setIsRefreshing] = useState(false);
 
   const {
     data: CandlestickData,
@@ -40,7 +48,7 @@ const OngoingTrades = () => {
     return () => clearInterval(interval);
   }, [refetch]);
 
-  const allInfor = CandlestickData?.myCopyTrades?.map((item: any) => {
+  const allCopyTradeInfor = CandlestickData?.myCopyTrades?.map((item: any) => {
     return {
       Trader: item.shiller,
       position: item.TradeInformation.side,
@@ -52,7 +60,7 @@ const OngoingTrades = () => {
     };
   });
 
-  console.log("allInfor", allInfor);
+  // console.log("allCopyTradeInfor", allCopyTradeInfor);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -97,9 +105,9 @@ const OngoingTrades = () => {
         }
         priceLineRef.current = candlestickSeriesRef.current.createPriceLine({
           price: entryPrice,
-          color: "green",
+          color: theme.chart.upColor,
           lineWidth: 1,
-          lineStyle: 0,
+          lineStyle: 1,
           axisLabelVisible: true,
           title: `Entry`,
         });
@@ -112,7 +120,7 @@ const OngoingTrades = () => {
         takeProfitLineRef.current =
           candlestickSeriesRef.current.createPriceLine({
             price: takeProfitPrice,
-            color: "red",
+            color: theme.chart.upColor,
             lineWidth: 1,
             lineStyle: 1,
             axisLabelVisible: true,
@@ -127,7 +135,7 @@ const OngoingTrades = () => {
       if (stopLossPrice !== null) {
         stopLossLineRef.current = candlestickSeriesRef.current.createPriceLine({
           price: stopLossPrice,
-          color: "red",
+          color: theme.chart.downColor,
           lineWidth: 1,
           lineStyle: 1,
           axisLabelVisible: true,
@@ -243,8 +251,8 @@ const OngoingTrades = () => {
   useEffect(() => {
     const cleanupChart = initializeChart();
 
-    // Iterate through `allInfor` and set stop-loss and take-profit for each trade
-    allInfor?.forEach((item: any) => {
+    // Iterate through `allCopyTradeInfor` and set stop-loss and take-profit for each trade
+    allCopyTradeInfor?.forEach((item: any) => {
       if (item.candleStick.length > 0) {
         // Set stop-loss and take-profit prices for the current trade
         setStopLossPrice(item.stopLoss);
@@ -259,7 +267,7 @@ const OngoingTrades = () => {
     });
 
     const intervalId = setInterval(() => {
-      allInfor?.forEach((item: any) => {
+      allCopyTradeInfor?.forEach((item: any) => {
         if (item.candleStick.length > 0) {
           // Set stop-loss and take-profit prices for the current trade
           setStopLossPrice(item.stopLoss);
@@ -279,18 +287,34 @@ const OngoingTrades = () => {
       clearInterval(intervalId);
     };
     // eslint-disable-next-line
-  }, [theme, entryPrice, takeProfitPrice, stopLossPrice, allInfor]);
+  }, [theme, entryPrice, takeProfitPrice, stopLossPrice, allCopyTradeInfor]);
 
-  if (
-    !allInfor ||
-    allInfor.every((item: any) => item.candleStick.length === 0)
+  if (loading || isrefreshing) {
+    return <ChartCardSkeleton />;
+  } else if (
+    !allCopyTradeInfor ||
+    allCopyTradeInfor.every((item: any) => item.candleStick.length === 0)
   ) {
-    return <div>No active trades</div>; // Render a message when no active trades
+    return (
+      <NoDataFound
+        description="No active trades"
+        action={async () => {
+          setIsRefreshing(true);
+          const res = await refetch();
+          if (res) {
+            setIsRefreshing(false);
+            console.log(res);
+          }
+        }}
+        actionText="refresh"
+        loading={isrefreshing}
+      />
+    );
   }
 
   return (
     <>
-      {allInfor?.map(
+      {allCopyTradeInfor?.map(
         (item: any, index: number) =>
           item.candleStick.length > 0 && (
             <OngoingTradesContainer key={index}>
@@ -308,7 +332,7 @@ const OngoingTrades = () => {
                   <span>{item.symbol}</span>
                 </label>
                 <label>
-                  <span>pos: {positionSide}</span>
+                  <span>pos: {positionSide === "Buy" ? "long" : "short"}</span>
                 </label>
               </ChartHeader>
 
