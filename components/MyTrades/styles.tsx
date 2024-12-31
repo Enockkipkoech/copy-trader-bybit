@@ -38,7 +38,7 @@ export const OngoingTradesContainer = styled("div")(({ theme }) => ({
       width: "52px",
       height: "52px",
       borderRadius: "50%",
-      backgroundColor: "#fff",
+      backgroundColor: "#fff"
     },
 
     ".name_bio": {
@@ -55,11 +55,11 @@ export const OngoingTradesContainer = styled("div")(({ theme }) => ({
         lineHeight: "20px",
         color: "#fff",
         "@media (min-width: 600px)": {
-          cursor: "pointer",
+          cursor: "pointer"
         },
         "&:active": {
-          transform: "scale(0.98)",
-        },
+          transform: "scale(0.98)"
+        }
       },
 
       ".bio": {
@@ -67,10 +67,10 @@ export const OngoingTradesContainer = styled("div")(({ theme }) => ({
         fontSize: "12px",
         fontWeight: 400,
         lineHeight: "15px",
-        color: "#ffffff99",
-      },
-    },
-  },
+        color: "#ffffff99"
+      }
+    }
+  }
 }));
 export const ChartHeader = styled("div")(({ theme }) => ({
   display: "flex",
@@ -96,8 +96,8 @@ export const ChartHeader = styled("div")(({ theme }) => ({
 
     img: {
       width: "20px",
-      height: "20px",
-    },
+      height: "20px"
+    }
   },
 
   ".label": {
@@ -105,8 +105,8 @@ export const ChartHeader = styled("div")(({ theme }) => ({
     flexDirection: "row",
     padding: "10px 20px",
     borderRadius: "50px",
-    backgroundColor: "#1F2C33",
-  },
+    backgroundColor: "#1F2C33"
+  }
 }));
 
 export const ChartContainer = styled("div")(() => ({
@@ -117,11 +117,11 @@ export const ChartContainer = styled("div")(() => ({
   ".skeleton_loader": {
     width: "100%",
     height: "100%",
-    borderRadius: "10px",
+    borderRadius: "10px"
   },
   ".tv-lightweight-charts": {
-    borderRadius: " 0 0 20px 20px",
-  },
+    borderRadius: " 0 0 20px 20px"
+  }
 }));
 
 export const MyTradeDetailsContainer = styled("div")(({}) => ({
@@ -137,27 +137,27 @@ export const MyTradeDetailsContainer = styled("div")(({}) => ({
     fontSize: "14px",
     fontWeight: 600,
     lineHeight: "18.2px",
-    color: "#FFFFFF",
+    color: "#FFFFFF"
   },
   ".pnl-text": {
     fontSize: "16px",
     fontWeight: 600,
     lineHeight: "20.8px",
-    color: "#FFFFFF",
+    color: "#FFFFFF"
   },
   ".title": {
     fontSize: "14px",
     fontWeight: 600,
     lineHeight: "18.2px",
-    color: "#FFFFFF",
+    color: "#FFFFFF"
   },
   ".value": {
     fontSize: "10px",
     fontWeight: 500,
     lineHeight: "20px",
     color: "#63707D",
-    textAlign: "left",
-  },
+    textAlign: "left"
+  }
 }));
 
 export const MyTradeDetailsFlex = styled("div")(({}) => ({
@@ -165,11 +165,11 @@ export const MyTradeDetailsFlex = styled("div")(({}) => ({
   flexDirection: "row",
   width: "100%",
   justifyContent: "space-between",
-  alignItems: "center",
+  alignItems: "center"
 }));
 export const MyTradeDetailsFlexColumn = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   width: "100%",
-  gap: "10px",
+  gap: "10px"
 }));
