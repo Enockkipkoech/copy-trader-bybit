@@ -125,7 +125,7 @@ const Auth = () => {
         // Delay navigation to allow token persistence
         setTimeout(() => {
           router.push("/copytrading");
-        }, 2000);
+        }, 1000);
       } else {
         toast.error(
           data.authVerify.msg ||
