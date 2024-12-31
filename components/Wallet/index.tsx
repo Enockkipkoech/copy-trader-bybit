@@ -15,11 +15,11 @@ import {
   PageContainer,
   TabBar,
   // PercentageWrapper,
-  WalletContainer
+  WalletContainer,
 } from "./styles";
 import {
   // HiArrowDownRight,
-  HiArrowsUpDown
+  HiArrowsUpDown,
   // HiArrowUpRight,
 } from "react-icons/hi2";
 import ReferRewards from "../ReferRewards/ReferRewards";
@@ -31,6 +31,7 @@ import { useQuery } from "@apollo/client";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import CryptoAssets from "./CryptoAssets";
 import { Iwallet } from "@/types/wallet";
+import { IoMdEyeOff } from "react-icons/io";
 
 const Wallet = () => {
   const router = useRouter();
@@ -38,6 +39,12 @@ const Wallet = () => {
   const [assets, setAssets] = useState<Iwallet[]>([]);
   const [balance, setBalance] = useState(0);
   const [activeTab, setActiveTab] = useState("transactions");
+  const [balanceVisible, setBalanceVisible] = useState(true);
+
+  // Handle balance visibility toggle
+  const handleBalanceVisibility = () => {
+    setBalanceVisible((prev) => !prev);
+  };
 
   // const percentageChange = 11.3;
   // const isPositive = percentageChange >= 0;
@@ -78,10 +85,23 @@ const Wallet = () => {
       <WalletContainer>
         <BalanceSection>
           <BalanceLabel>
-            Total balance <IoEyeOutline size={20} />
+            Total balance
+            <div role="button" onClick={handleBalanceVisibility}>
+              {balanceVisible ? (
+                <IoEyeOutline size={20} />
+              ) : (
+                <IoMdEyeOff size={20} />
+              )}
+            </div>
           </BalanceLabel>
           <BalanceAmount>
-            $<FormatWithSubscriptZeros value={balance} />
+            {balanceVisible ? (
+              <>
+                $<FormatWithSubscriptZeros value={balance} />
+              </>
+            ) : (
+              "**********"
+            )}
           </BalanceAmount>
         </BalanceSection>
 

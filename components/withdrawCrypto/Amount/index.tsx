@@ -5,7 +5,7 @@ import {
   //   ContinueButton,
   Currency,
   ErrorMessage,
-  //   FeeItem,
+  FeeItem,
   Input,
   InputGroup,
   //   InputWrapper,
@@ -21,6 +21,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { Iwallet } from "@/types/wallet";
 import toast from "react-hot-toast";
 import Loader from "@/components/common/Loader";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 
 // interface FeeInfo {
 //   networkFee: number;
@@ -203,10 +204,13 @@ const Amount: React.FC = () => {
         <span>{fees.networkFee.toFixed(2)} USDT</span>
       </FeeItem> */}
 
-      {/* <FeeItem>
+      <FeeItem>
         <span>Withdrawal Fees</span>
-        <span>{fees.withdrawalFee.toFixed(2)} USDT</span>
-      </FeeItem> */}
+        <span>
+          <FormatWithSubscriptZeros value={Number(amount) * 0.001} />
+          &nbsp;{router.query.symbol}
+        </span>
+      </FeeItem>
       {showError && (
         <ErrorMessage>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">

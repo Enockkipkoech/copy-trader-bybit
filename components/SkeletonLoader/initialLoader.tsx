@@ -35,7 +35,7 @@ const MainWrapper = styled("main")(({ theme }) => ({
     position: "absolute",
   },
 
-  ".empty_box": {
+  ".Empty_box": {
     display: "flex",
     flexDirection: "column",
     width: "95%",
@@ -63,7 +63,7 @@ const InitialLoader = () => {
     >
       <MainWrapper>
         <Skeleton className="Navbar" />
-        <Skeleton className="empty_box" />
+        <Skeleton className="Empty_box" />
         <Skeleton className="Footer" />
       </MainWrapper>
     </SkeletonTheme>
