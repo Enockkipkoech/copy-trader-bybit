@@ -30,6 +30,7 @@ const OngoingTrades = () => {
   const [stopLossPrice, setStopLossPrice] = useState(0);
 
   const [isrefreshing, setIsRefreshing] = useState(false);
+  const [clickCount, setClickCount] = useState(0);
 
   const {
     data: CandlestickData,
@@ -47,6 +48,26 @@ const OngoingTrades = () => {
     }, 20000);
     return () => clearInterval(interval);
   }, [refetch]);
+
+  const handleAction = async () => {
+    if (clickCount >= 5) return; // Stop further retries after 5 clicks
+
+    setIsRefreshing(true);
+    setClickCount((prev) => prev + 1); // Increment click count
+
+    try {
+      const res = await refetch(); // Attempt to refresh the data
+      if (res) {
+        console.log("Data refreshed successfully:", res);
+      } else {
+        console.log("No data found.");
+      }
+    } catch (error) {
+      console.error("Refresh failed:", error);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   const allCopyTradeInfor = CandlestickData?.myCopyTrades?.map((item: any) => {
     return {
@@ -298,19 +319,13 @@ const OngoingTrades = () => {
     return (
       <NoDataFound
         description="No active trades"
-        action={async () => {
-          setIsRefreshing(true);
-          const res = await refetch();
-          if (res) {
-            setIsRefreshing(false);
-            console.log(res);
-          }
-        }}
-        actionText="refresh"
+        action={clickCount < 5 ? handleAction : undefined}
+        actionText={clickCount < 5 ? "Refresh" : undefined}
         loading={isrefreshing}
       />
     );
   }
+  console.log("clickCount", clickCount);
 
   return (
     <>

@@ -6,7 +6,7 @@ export const NoDataFoundWrapper = styled("div")(({ theme }) => ({
   justifyContent: "center",
   alignItems: "center",
   width: "100%",
-  minHeight: "300px",
+  minHeight: "200px",
   background: "transparent",
   transition: "all 3s ease-in-out",
 
@@ -26,7 +26,7 @@ export const NoDataFoundWrapper = styled("div")(({ theme }) => ({
   },
   p: {
     fontFamily: "DM Sans",
-    fontSize: "16px",
+    fontSize: "14px",
     color: `${theme.colors.text}50`,
     marginTop: "10px",
   },

@@ -3,12 +3,12 @@ import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { User } from "@/types/auth";
-import InitialLoader from "@/components/SkeletonLoader/initialLoader";
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   previousPath: React.RefObject<string | null>;
+  isLoading: boolean;
 }
 
 // Define the AuthContext
@@ -48,7 +48,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     };
   }, [router]);
 
-  const { loading, data, refetch } = useQuery(GET_CURRENT_USER_QUERY);
+  const {
+    loading: isLoading,
+    data,
+    refetch,
+  } = useQuery(GET_CURRENT_USER_QUERY);
 
   useEffect(() => {
     if (data) {
@@ -70,12 +74,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     return () => clearInterval(interval);
   }, [refetch]);
 
-  if (loading) {
-    return <InitialLoader />;
-  }
-
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, previousPath }}>
+    <AuthContext.Provider
+      value={{ user, isAuthenticated, previousPath, isLoading }}
+    >
       {children}
     </AuthContext.Provider>
   );
