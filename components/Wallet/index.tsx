@@ -81,11 +81,7 @@ const Wallet = () => {
             Total balance <IoEyeOutline size={20} />
           </BalanceLabel>
           <BalanceAmount>
-            $
-            {/* {FormatWithSubscriptZeros({
-              value: balance
-            })} */}
-            <FormatWithSubscriptZeros value={balance} />
+            $<FormatWithSubscriptZeros value={balance} />
           </BalanceAmount>
         </BalanceSection>
 
