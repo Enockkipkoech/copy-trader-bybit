@@ -93,7 +93,7 @@ const ClosedTrades = () => {
   } else if (filteredTrades.length === 0) {
     return (
       <NoDataFound
-        description="No active closed trades"
+        description="No  closed trades available."
         action={async () => {
           setIsRefreshing(true);
           const res = await refetchclosedSalesData();
