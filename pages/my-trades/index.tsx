@@ -19,7 +19,8 @@ const MyTrades = () => {
     position: "sticky",
     top: "-20px",
     gap: "10px",
-    backgroundColor: theme.colors.background
+    backgroundColor: theme.colors.background,
+    zIndex: 2,
   };
 
   const titleStyle: React.CSSProperties = {
@@ -27,7 +28,7 @@ const MyTrades = () => {
     fontWeight: 700,
     color: "#fff",
     textAlign: "left",
-    width: "100%"
+    width: "100%",
   };
 
   const tabsContainerStyle: React.CSSProperties = {
@@ -36,7 +37,7 @@ const MyTrades = () => {
     gap: "1rem",
     alignItems: "flex-start",
     justifyContent: "flex-start",
-    width: "100%"
+    width: "100%",
   };
 
   const tabStyle = (isActive: boolean): React.CSSProperties => ({
@@ -47,13 +48,13 @@ const MyTrades = () => {
     borderRadius: "6px",
     padding: "5px 10px",
     cursor: "pointer",
-    gap: "5px"
+    gap: "5px",
   });
 
   const tabTextStyle = (isActive: boolean): React.CSSProperties => ({
     color: isActive ? "#ffffff" : "#fff",
     fontWeight: 400,
-    fontSize: "12px"
+    fontSize: "12px",
   });
 
   return (

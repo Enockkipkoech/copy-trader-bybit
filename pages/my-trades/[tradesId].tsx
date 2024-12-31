@@ -4,7 +4,7 @@ import MyTradesModal from "@/components/Modals/MyTradesModal";
 import {
   MyTradeDetailsFlexColumn,
   MyTradeDetailsContainer,
-  MyTradeDetailsFlex
+  MyTradeDetailsFlex,
 } from "@/components/MyTrades/styles";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
@@ -20,7 +20,7 @@ const MyTradeDetails = () => {
 
   const { data, loading, error } = useQuery(COPYTRADESINFO_QUERY, {
     variables: { where: { bybitOrderId } },
-    skip: !bybitOrderId
+    skip: !bybitOrderId,
   });
   const handlesCloseModal = () => {
     setShowModal(false);
@@ -39,7 +39,7 @@ const MyTradeDetails = () => {
           justifyContent: "center",
           alignItems: "center",
           alignContent: "center",
-          width: "100%"
+          width: "100%",
         }}
       >
         <span
@@ -47,7 +47,7 @@ const MyTradeDetails = () => {
             color: "#FFFFFF",
             fontWeight: 400,
             fontSize: "13px",
-            fontFamily: "DM Sans"
+            fontFamily: "DM Sans",
           }}
         >
           Loading...
@@ -67,7 +67,7 @@ const MyTradeDetails = () => {
           justifyContent: "center",
           alignItems: "center",
           alignContent: "center",
-          width: "100%"
+          width: "100%",
         }}
       >
         <span
@@ -75,7 +75,7 @@ const MyTradeDetails = () => {
             color: "#575B66",
             fontWeight: 400,
             fontSize: "13px",
-            fontFamily: "DM Sans"
+            fontFamily: "DM Sans",
           }}
         >
           No closed trades details found!.
@@ -93,14 +93,14 @@ const MyTradeDetails = () => {
             alignItems: "center",
             gap: "33px",
             marginTop: "47px",
-            marginBottom: "10px"
+            marginBottom: "10px",
           }}
         >
           <div
             style={{
               display: "flex",
               gap: "10px",
-              alignItems: "center"
+              alignItems: "center",
             }}
           >
             <TokenIcon>
@@ -112,7 +112,7 @@ const MyTradeDetails = () => {
                         width: "32px",
                         height: "32px",
                         borderRadius: "50%",
-                        background: "#BAC2CC"
+                        background: "#BAC2CC",
                       }}
                     ></div>
                   )
@@ -137,7 +137,7 @@ const MyTradeDetails = () => {
               fontSize: "11px",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center"
+              justifyContent: "center",
             }}
           >
             {trader.side}
@@ -150,7 +150,7 @@ const MyTradeDetails = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "18px"
+                gap: "18px",
               }}
             >
               <div
@@ -164,7 +164,7 @@ const MyTradeDetails = () => {
                   overflow: "hidden",
                   fontSize: "11px",
                   color: "#A7ABAD",
-                  fontWeight: 700
+                  fontWeight: 700,
                 }}
               >
                 {trader.copyTrades[0]?.shiller?.name}
@@ -182,7 +182,7 @@ const MyTradeDetails = () => {
                   cursor: "pointer",
                   width: "22px",
                   height: "22px",
-                  justifyContent: "center"
+                  justifyContent: "center",
                 }}
               >
                 <img src="/mytrades/detail.svg" alt="plus" />
@@ -194,7 +194,7 @@ const MyTradeDetails = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "15px"
+                gap: "15px",
               }}
             >
               <span
@@ -205,14 +205,11 @@ const MyTradeDetails = () => {
                   color:
                     trader.copyTrades[0]?.closedPnl > 0.0
                       ? "#28A745"
-                      : "#E73F3F"
+                      : "#E73F3F",
                 }}
               >
                 {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
                 {/* {(trader.copyTrades[0]?.closedPnl || 0).toFixed(6)} */}
-                {/* {FormatWithSubscriptZeros({
-                  value: parseFloat(trader.copyTrades[0]?.closedPnl || 0)
-                })} */}
                 <FormatWithSubscriptZeros
                   value={parseFloat(trader.copyTrades[0]?.closedPnl || 0)}
                 />
@@ -246,41 +243,25 @@ const MyTradeDetails = () => {
           <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
             <span className="value">
-              ${" "}
-              {/* {FormatWithSubscriptZeros({
-                value: trader.trade?.entryPrice
-              })} */}
-              <FormatWithSubscriptZeros value={trader.trade?.entryPrice} />
+              $<FormatWithSubscriptZeros value={trader.trade?.entryPrice} />
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Exit Price</span>
             <span className="value">
-              $
-              {/* {FormatWithSubscriptZeros({
-                value: trader.avgExitPrice
-              })} */}
-              <FormatWithSubscriptZeros value={trader.avgExitPrice} />
+              $<FormatWithSubscriptZeros value={trader.avgExitPrice} />
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Take Profit</span>
             <span className="value">
-              $
-              {/* {FormatWithSubscriptZeros({
-                value: trader.takeProfit
-              })} */}
-              <FormatWithSubscriptZeros value={trader.takeProfit} />
+              $<FormatWithSubscriptZeros value={trader.takeProfit} />
             </span>
           </MyTradeDetailsFlex>
           <MyTradeDetailsFlex>
             <span className="title">Stop Loss</span>
             <span className="value">
-              $
-              {/* {FormatWithSubscriptZeros({
-                value: trader.stopLoss
-              })} */}
-              <FormatWithSubscriptZeros value={trader.stopLoss} />
+              $<FormatWithSubscriptZeros value={trader.stopLoss} />
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>

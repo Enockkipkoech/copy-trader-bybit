@@ -20,9 +20,9 @@ const Transactions = () => {
     {
       variables: {
         where: {
-          userId: userId
-        }
-      }
+          userId: userId,
+        },
+      },
     }
   );
 
@@ -70,9 +70,6 @@ const Transactions = () => {
                 <S.RightSection>
                   <S.CryptoAmount isPositive={transaction.type === "Deposit"}>
                     {transaction.type === "Deposit" ? "+" : "-"}
-                    {/* {FormatWithSubscriptZeros({
-                      value: parseFloat(transaction.value)
-                    })} */}
                     <FormatWithSubscriptZeros
                       value={parseFloat(transaction.value)}
                     />

@@ -17,13 +17,13 @@ export const lightTheme: DefaultTheme = {
   },
   chart: {
     background: "#29363D",
-    upColor: "#00C805",
-    downColor: "#FF0000",
-    wickUpColor: "#00C805",
-    wickDownColor: "#FF0000",
+    upColor: "#00C383",
+    downColor: "#F22D50",
+    wickUpColor: "#00C383",
+    wickDownColor: "#F22D50",
     gridLinesColor: "#323E45",
-    takeProfitColor: "#00C805",
-    stopLossColor: "#FF0000",
+    takeProfitColor: "#00C383",
+    stopLossColor: "#F22D50",
   },
 };
 
@@ -43,12 +43,12 @@ export const darkTheme: DefaultTheme = {
   },
   chart: {
     background: "#29363D",
-    upColor: "#00C805",
-    downColor: "#FF0000",
-    wickUpColor: "#00C805",
-    wickDownColor: "#FF0000",
+    upColor: "#00C383",
+    downColor: "#F22D50",
+    wickUpColor: "#00C383",
+    wickDownColor: "#F22D50",
     gridLinesColor: "#323E45",
-    takeProfitColor: "#00C805",
-    stopLossColor: "#FF0000",
+    takeProfitColor: "#00C383",
+    stopLossColor: "#F22D50",
   },
 };

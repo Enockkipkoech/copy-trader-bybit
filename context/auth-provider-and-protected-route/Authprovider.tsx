@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { User } from "@/types/auth";
+import InitialLoader from "@/components/SkeletonLoader/initialLoader";
 
 interface AuthContextType {
   user: User | null;
@@ -47,7 +48,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     };
   }, [router]);
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { loading, data, refetch } = useQuery(GET_CURRENT_USER_QUERY);
 
   useEffect(() => {
@@ -69,6 +69,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     return () => clearInterval(interval);
   }, [refetch]);
+
+  if (loading) {
+    return <InitialLoader />;
+  }
 
   return (
     <AuthContext.Provider value={{ user, isAuthenticated, previousPath }}>
