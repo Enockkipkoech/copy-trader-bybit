@@ -24,10 +24,11 @@ const OngoingTrades = () => {
   const takeProfitLineRef = useRef<any | null>(null);
   const baselineSeriesRef = useRef<ISeriesApi<"Baseline"> | null>(null);
 
-  const [positionSide, setPositionSide] = useState("Buy");
+  const [positionSide, setPositionSide] = useState<positionSide>("Buy");
   const [entryPrice, setEntryPrice] = useState(0);
   const [takeProfitPrice, setTakeProfitPrice] = useState(0);
   const [stopLossPrice, setStopLossPrice] = useState(0);
+  const [markersSeries, setMarkersSeries] = useState([{}]);
 
   const [isrefreshing, setIsRefreshing] = useState(false);
   const [clickCount, setClickCount] = useState(0);
@@ -58,7 +59,7 @@ const OngoingTrades = () => {
     try {
       const res = await refetch(); // Attempt to refresh the data
       if (res) {
-        console.log("Data refreshed successfully:", res);
+        // console.log("Data refreshed successfully:");
       } else {
         console.log("No data found.");
       }
@@ -78,10 +79,11 @@ const OngoingTrades = () => {
       entryPrice: item.TradeInformation.avgEntryPrice,
       candleStick: item.TradeInformation.trade.klineData,
       symbol: item.TradeInformation.trade.klineData[0]?.symbol,
+      createdAt: item.TradeInformation.trade.klineData[0]?.createdAt,
     };
   });
 
-  // console.log("allCopyTradeInfor", allCopyTradeInfor);
+  console.log("allCopyTradeInfor", allCopyTradeInfor);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -99,7 +101,7 @@ const OngoingTrades = () => {
       // Check for duplicate timestamps
       for (let i = 1; i < transformedData.length; i++) {
         if (transformedData[i].time === transformedData[i - 1].time) {
-          console.error("Duplicate timestamp found", transformedData[i]);
+          // console.error("Duplicate timestamp found", transformedData[i]);
           transformedData.splice(i, 1); // Remove the duplicate
           i--; // Adjust the index
         }
@@ -111,11 +113,14 @@ const OngoingTrades = () => {
       return [];
     }
   };
+  // console.log(markersSeries);
 
   const updateCandlestickData = async (candleStickData: ICandlestickData[]) => {
     const candlestickData = await fetchCandlestickData(candleStickData);
 
     candlestickSeriesRef.current?.setData(candlestickData);
+
+    // candlestickSeriesRef.current?.setMarkers(markersSeries);
 
     if (candlestickSeriesRef.current) {
       candlestickSeriesRef.current.setData(candlestickData);
@@ -281,6 +286,16 @@ const OngoingTrades = () => {
         setEntryPrice(item.entryPrice);
         setPositionSide(item.position);
 
+        // setMarkersSeries([
+        //   {
+        //     time: Math.floor(1735568100000 / 1000) as Time,
+        //     position: "aboveBar",
+        //     color: "#f68410",
+        //     shape: "circle",
+        //     text: "sell",
+        //   },
+        // ]);
+
         // Update the chart data for the current trade
         updateCandlestickData(item.candleStick);
         updateTargetZone();
@@ -295,6 +310,15 @@ const OngoingTrades = () => {
           setTakeProfitPrice(item.takeProfit);
           setEntryPrice(item.entryPrice);
           setPositionSide(item.position);
+          // setMarkersSeries([
+          //   {
+          //     time: 1735568224,
+          //     position: "aboveBar",
+          //     color: "#f68410",
+          //     shape: "circle",
+          //     text: "sell",
+          //   },
+          // ]);
 
           // Update the chart data for the current trade
           updateCandlestickData(item.candleStick);
@@ -325,7 +349,6 @@ const OngoingTrades = () => {
       />
     );
   }
-  console.log("clickCount", clickCount);
 
   return (
     <>
