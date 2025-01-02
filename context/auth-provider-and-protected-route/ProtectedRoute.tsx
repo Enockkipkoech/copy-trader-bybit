@@ -32,7 +32,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
         //timeout out and route to auth
         setTimeout(() => {
-          router.push("/h");
+          router.push("/");
         }, 2000);
       }
     }
