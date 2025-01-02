@@ -12,12 +12,12 @@ interface ProtectedRouteProps {
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const { user, isLoading } = useAuth();
   const router = useRouter();
-  const excludedRoutes = ["/", "/auth", "/learn-more"]; // Routes that don't need protection
+  const excludedRoutes = ["/", "/learn-more"]; // Routes that don't need protection
 
   useEffect(() => {
     const token = Cookies.get("token") || localStorage.getItem("token");
     if (!user && !token && !excludedRoutes.includes(router.pathname)) {
-      router.push("/auth");
+      router.push("/");
     } else if (
       token &&
       !isLoading &&
@@ -32,7 +32,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
         //timeout out and route to auth
         setTimeout(() => {
-          router.push("/auth");
+          router.push("/");
         }, 2000);
       }
     }

@@ -69,7 +69,7 @@ const Profile = () => {
     Cookies.remove("token");
     localStorage.removeItem("token");
     setShowLogoutModal(false);
-    router.push("/auth");
+    router.push("/");
   };
 
   return (
