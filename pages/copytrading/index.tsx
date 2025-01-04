@@ -25,6 +25,7 @@ import { SHILLER_QUERY } from "@/queries/payment";
 import { useQuery } from "@apollo/client";
 import { formattedNumber } from "@/utils/formatNumber";
 import { useFavoriteTraders } from "@/context/AddTradeToFav";
+import CopyTradeSkeleton from "@/components/SkeletonLoader/copyTradeSkeleton";
 
 const Copytrade = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -107,6 +108,13 @@ const Copytrade = () => {
     });
   };
 
+  if (tradesLoading) {
+    return (
+      <div>
+        <CopyTradeSkeleton />
+      </div>
+    );
+  }
   const CarouselCustomDots = ({
     itemsCount,
     activeIndex,
@@ -145,6 +153,7 @@ const Copytrade = () => {
         <HomeContainer>
           <HomeWrapper>
             <h1>Select a Trader</h1>
+            
             <CarouselContainer>
               <AliceCarousel
                 items={tradesData?.shillers?.map((trader: IShiller, index) => (
