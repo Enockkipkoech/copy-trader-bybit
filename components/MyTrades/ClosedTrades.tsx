@@ -88,6 +88,8 @@ const ClosedTrades = () => {
     return () => clearInterval(intervalId);
   }, [refetchclosedSalesData]);
 
+  console.log("filteredTrades", filteredTrades);
+
   if (loadingclosedSalesData || isrefreshing) {
     return <ClosedTradeSkeleton />;
   } else if (filteredTrades.length === 0) {
@@ -99,7 +101,7 @@ const ClosedTrades = () => {
           const res = await refetchclosedSalesData();
           if (res) {
             setIsRefreshing(false);
-            console.log(res);
+            // console.log(res);
           }
         }}
         actionText="refresh"
@@ -273,15 +275,6 @@ const ClosedTrades = () => {
                   value={trader.copyTrades[0]?.closedPnl || 0}
                 />
               </span>
-              {/* <span
-                  className="percentage-change"
-                  style={{
-                    // color: trade.percentage > 0.0 ? "#28A745" : "#E73F3F"
-                    color: "#28A745"
-                  }}
-                >
-                  2%
-                </span> */}
             </div>
           </div>
         </MyTradeContainer>
