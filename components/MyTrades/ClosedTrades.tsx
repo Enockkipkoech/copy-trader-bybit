@@ -88,6 +88,8 @@ const ClosedTrades = () => {
     return () => clearInterval(intervalId);
   }, [refetchclosedSalesData]);
 
+  console.log("filteredTrades", filteredTrades);
+
   if (loadingclosedSalesData || isrefreshing) {
     return <ClosedTradeSkeleton />;
   } else if (filteredTrades.length === 0) {

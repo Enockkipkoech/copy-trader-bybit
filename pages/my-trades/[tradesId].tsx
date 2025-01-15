@@ -4,13 +4,32 @@ import MyTradesModal from "@/components/Modals/MyTradesModal";
 import {
   MyTradeDetailsFlexColumn,
   MyTradeDetailsContainer,
-  MyTradeDetailsFlex,
+  MyTradeDetailsFlex
 } from "@/components/MyTrades/styles";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
+import styled, { keyframes } from "styled-components";
+
+const spin = keyframes`
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+`;
+
+const Spinner = styled.div`
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: ${spin} 1s linear infinite;
+`;
 
 const MyTradeDetails = () => {
   const [showModal, setShowModal] = useState(false);
@@ -20,7 +39,7 @@ const MyTradeDetails = () => {
 
   const { data, loading, error } = useQuery(COPYTRADESINFO_QUERY, {
     variables: { where: { bybitOrderId } },
-    skip: !bybitOrderId,
+    skip: !bybitOrderId
   });
   const handlesCloseModal = () => {
     setShowModal(false);
@@ -34,24 +53,15 @@ const MyTradeDetails = () => {
     return (
       <div
         style={{
-          height: "25vh",
+          height: "55vh",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           alignContent: "center",
-          width: "100%",
+          width: "100%"
         }}
       >
-        <span
-          style={{
-            color: "#FFFFFF",
-            fontWeight: 400,
-            fontSize: "13px",
-            fontFamily: "DM Sans",
-          }}
-        >
-          Loading...
-        </span>
+        <Spinner />
       </div>
     );
 
@@ -67,7 +77,7 @@ const MyTradeDetails = () => {
           justifyContent: "center",
           alignItems: "center",
           alignContent: "center",
-          width: "100%",
+          width: "100%"
         }}
       >
         <span
@@ -75,7 +85,7 @@ const MyTradeDetails = () => {
             color: "#575B66",
             fontWeight: 400,
             fontSize: "13px",
-            fontFamily: "DM Sans",
+            fontFamily: "DM Sans"
           }}
         >
           No closed trades details found!.
@@ -93,14 +103,14 @@ const MyTradeDetails = () => {
             alignItems: "center",
             gap: "33px",
             marginTop: "47px",
-            marginBottom: "10px",
+            marginBottom: "10px"
           }}
         >
           <div
             style={{
               display: "flex",
               gap: "10px",
-              alignItems: "center",
+              alignItems: "center"
             }}
           >
             <TokenIcon>
@@ -112,7 +122,7 @@ const MyTradeDetails = () => {
                         width: "32px",
                         height: "32px",
                         borderRadius: "50%",
-                        background: "#BAC2CC",
+                        background: "#BAC2CC"
                       }}
                     ></div>
                   )
@@ -137,7 +147,7 @@ const MyTradeDetails = () => {
               fontSize: "11px",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
+              justifyContent: "center"
             }}
           >
             {trader.side}
@@ -150,7 +160,7 @@ const MyTradeDetails = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "18px",
+                gap: "18px"
               }}
             >
               <div
@@ -164,7 +174,7 @@ const MyTradeDetails = () => {
                   overflow: "hidden",
                   fontSize: "11px",
                   color: "#A7ABAD",
-                  fontWeight: 700,
+                  fontWeight: 700
                 }}
               >
                 {trader.copyTrades[0]?.shiller?.name}
@@ -182,7 +192,7 @@ const MyTradeDetails = () => {
                   cursor: "pointer",
                   width: "22px",
                   height: "22px",
-                  justifyContent: "center",
+                  justifyContent: "center"
                 }}
               >
                 <img src="/mytrades/detail.svg" alt="plus" />
@@ -194,7 +204,7 @@ const MyTradeDetails = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "15px",
+                gap: "15px"
               }}
             >
               <span
@@ -205,7 +215,7 @@ const MyTradeDetails = () => {
                   color:
                     trader.copyTrades[0]?.closedPnl > 0.0
                       ? "#28A745"
-                      : "#E73F3F",
+                      : "#E73F3F"
                 }}
               >
                 {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
