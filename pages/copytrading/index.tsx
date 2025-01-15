@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-
-// import { useRouter } from "next/router";
 import Image from "next/image";
 // import setting from "../../public/home/setting.svg";
+import { FcLike } from "react-icons/fc";
 import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
 import { YellowButton } from "@/components/common/common-styles";
@@ -25,15 +24,13 @@ import { IShiller } from "@/queries/copy-trade";
 import { SHILLER_QUERY } from "@/queries/payment";
 import { useQuery } from "@apollo/client";
 import { formattedNumber } from "@/utils/formatNumber";
+import { useFavoriteTraders } from "@/context/AddTradeToFav";
+import CopyTradeSkeleton from "@/components/SkeletonLoader/copyTradeSkeleton";
 
 const Copytrade = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
-  //   const [likedTraders, setLikedTraders] = useState(() => {
-  //     const savedLikes = localStorage.getItem("likedTraders");
-  //     return savedLikes ? JSON.parse(savedLikes) : {};
-  //   });
-  // const [selectedTrader, setSelectedTrader] = useState<IShiller | null>(null);
+  const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
   const [traderToCopy, setTraderToCopy] = useState<IShiller | null>(null);
 
   const user_id = Cookies.get("token");
@@ -111,30 +108,13 @@ const Copytrade = () => {
     });
   };
 
-  //   useEffect(() => {
-  //     // Save the likedTraders state to localStorage whenever it changes
-  //     if (typeof window !== "undefined") {
-  //       localStorage.setItem("likedTraders", JSON.stringify(likedTraders));
-  //     }
-  //   }, [likedTraders]);
-
-  //   const toggleLike = (traderId: any) => {
-  //     setLikedTraders((prev: any) => {
-  //       const updatedLikes = { ...prev };
-
-  //       if (updatedLikes[traderId]) {
-  //         delete updatedLikes[traderId];
-  //         toast.success("Trader unliked successfully");
-  //       } else {
-  //         updatedLikes[traderId] = true;
-  //         toast.success("Trader liked successfully");
-  //       }
-
-  //       localStorage.setItem("likedTraders", JSON.stringify(updatedLikes));
-  //       return updatedLikes;
-  //     });
-  //   };
-
+  if (tradesLoading) {
+    return (
+      <div>
+        <CopyTradeSkeleton />
+      </div>
+    );
+  }
   const CarouselCustomDots = ({
     itemsCount,
     activeIndex,
@@ -173,9 +153,7 @@ const Copytrade = () => {
         <HomeContainer>
           <HomeWrapper>
             <h1>Select a Trader</h1>
-            {/* <div className="setting">
-            <Image src={setting} alt="setting" width={26} height={26} />
-          </div> */}
+
             <CarouselContainer>
               <AliceCarousel
                 items={tradesData?.shillers?.map((trader: IShiller, index) => (
@@ -233,8 +211,11 @@ const Copytrade = () => {
                           cursor: "pointer",
                           position: "relative"
                         }}
+                        onClick={() =>
+                          trader.id && toggleFavoriteTrader(trader.id)
+                        }
                       >
-                        {/* {trader.id && likedTraders[trader.id] ? (
+                        {trader.id && favoriteTraders.has(trader.id) ? (
                           <FcLike
                             style={{
                               width: "60px",
@@ -244,17 +225,11 @@ const Copytrade = () => {
                         ) : (
                           <Image
                             src="/home/star.svg"
-                            alt="Liked"
+                            alt="Not Liked"
                             width={24}
                             height={24}
                           />
-                        )} */}
-                        <Image
-                          src="/home/star.svg"
-                          alt="Liked"
-                          width={24}
-                          height={24}
-                        />
+                        )}
                       </div>
                     </TopCard>
                     <div
@@ -263,7 +238,6 @@ const Copytrade = () => {
                         fontFamily: "DM Sans",
                         fontWeight: 400,
                         fontSize: "13px",
-                        // display: "flex",
                         width: "100%",
                         lineHeight: "20px",
                         display: "inline-block"
@@ -288,7 +262,6 @@ const Copytrade = () => {
                         alignItems: "center",
                         flexDirection: "column",
                         justifyContent: "space-between",
-                        // gap: "23px",
                         width: "100%",
                         height: "180px",
                         borderRadius: "17px",
@@ -448,7 +421,7 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              //   fontFamily: "DM Sans",
+                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center"
                             }}
@@ -475,8 +448,8 @@ const Copytrade = () => {
                               borderRadius: "34px",
                               color: "#BAC2CC",
                               fontWeight: 500,
-                              fontSize: "12px"
-                              //   fontFamily: "DM Sans"
+                              fontSize: "12px",
+                              fontFamily: "DM Sans"
                             }}
                           >
                             <Image
@@ -522,7 +495,7 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              //   fontFamily: "DM Sans",
+                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center"
                             }}
