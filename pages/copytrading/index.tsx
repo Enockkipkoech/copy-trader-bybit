@@ -153,7 +153,7 @@ const Copytrade = () => {
         <HomeContainer>
           <HomeWrapper>
             <h1>Select a Trader</h1>
-            
+
             <CarouselContainer>
               <AliceCarousel
                 items={tradesData?.shillers?.map((trader: IShiller, index) => (
