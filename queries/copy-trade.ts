@@ -349,6 +349,7 @@ export const MyCopyTrades_With_KlineData = gql`
         avgEntryPrice
         avgExitPrice
         id
+        createdAt
         trade {
           klineData {
             closePrice
