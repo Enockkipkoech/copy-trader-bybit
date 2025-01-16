@@ -61,7 +61,7 @@ const Wallet = () => {
       // sort by asset balances
       const sortedAssets = [...wallet.myCryptoWallet].sort(
         (a: Iwallet, b: Iwallet) =>
-          parseFloat(b.balance) - parseFloat(a.balance)
+          parseFloat(b.amountInUsd) - parseFloat(a.amountInUsd)
       );
       setAssets(sortedAssets);
 
