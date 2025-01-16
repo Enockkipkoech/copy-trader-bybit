@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 // import setting from "../../public/home/setting.svg";
-import { FcLike } from "react-icons/fc";
+import { IoStar } from "react-icons/io5";
+import { IoIosStarOutline } from "react-icons/io";
 import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
 import { YellowButton } from "@/components/common/common-styles";
@@ -216,18 +217,20 @@ const Copytrade = () => {
                         }
                       >
                         {trader.id && favoriteTraders.has(trader.id) ? (
-                          <FcLike
+                          <IoStar
                             style={{
                               width: "60px",
-                              height: "60px"
+                              height: "60px",
+                              color: "#D6FC3E"
                             }}
                           />
                         ) : (
-                          <Image
-                            src="/home/star.svg"
-                            alt="Not Liked"
-                            width={24}
-                            height={24}
+                          <IoIosStarOutline
+                            style={{
+                              width: "60px",
+                              height: "60px",
+                              color: "#D6FC3E"
+                            }}
                           />
                         )}
                       </div>
