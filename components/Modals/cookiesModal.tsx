@@ -119,7 +119,7 @@ const CookieModal: React.FC<CookieModalProps> = ({ isOpen, onClose }) => {
         <ModalText>
           We only ask for personal information when we truly need it to provide a service to you. 
           We collect it by fair and lawful means, with your knowledge and consent. We also let you know 
-          why we're collecting it and how it will be used.
+          why we&apos;re collecting it and how it will be used.
         </ModalText>
 
         <SectionTitle>2. How we use cookies</SectionTitle>
