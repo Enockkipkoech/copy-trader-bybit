@@ -9,7 +9,6 @@ import { YellowButton } from "@/components/common/common-styles";
 import { PageContainer } from "@/components/Wallet/styles";
 import Layout from "@/components/Layout";
 import { useRouter } from "next/router";
-import Cookies from "js-cookie";
 
 import {
   CarouselCustomDotsContainer,
