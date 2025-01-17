@@ -13,7 +13,13 @@ import { useQuery } from "@apollo/client";
 import { MyCopyTrades_With_KlineData } from "@/queries/copy-trade";
 import ChartCardSkeleton from "../SkeletonLoader/chartCardSkeleton";
 import NoDataFound from "../NoDataFound";
-import { create } from "domain";
+
+interface TradeInfor {
+  entryPrice: number;
+  takeProfitPrice: number;
+  stopLossPrice: number;
+  positionSide: string;
+}
 
 const OngoingTrades = () => {
   const theme = useTheme();
@@ -28,14 +34,8 @@ const OngoingTrades = () => {
   const baselineSeriesRefs = useRef<(ISeriesApi<"Baseline"> | null)[]>([]);
 
   const [tradeCreatedAt, setTradeCreatedAt] = useState("");
-  const [tradeData, setTradeData] = useState<{
-    [key: number]: {
-      entryPrice: number;
-      takeProfitPrice: number;
-      stopLossPrice: number;
-      positionSide: "Buy" | "Sell";
-    };
-  }>({});
+  const [tradeUpdatedAt, setTradeUpdatedAt] = useState("");
+  const [tradeData, setTradeData] = useState<Record<number, TradeInfor>>({});
 
   const [isrefreshing, setIsRefreshing] = useState(false);
   const [clickCount, setClickCount] = useState(0);
@@ -77,8 +77,8 @@ const OngoingTrades = () => {
     }
   };
 
-  const allCopyTradeInfor = CandlestickData?.myCopyTrades?.map((item: any) => {
-    return {
+  const allCopyTradeInfor = useMemo(() => {
+    return CandlestickData?.myCopyTrades?.map((item: any) => ({
       Trader: item.shiller,
       position: item.TradeInformation.side,
       stopLoss: item.TradeInformation.stopLoss,
@@ -87,8 +87,9 @@ const OngoingTrades = () => {
       candleStick: item.TradeInformation.trade.klineData,
       symbol: item.TradeInformation.trade.klineData[0]?.symbol,
       createdAt: item.TradeInformation.createdAt,
-    };
-  });
+      updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+    }));
+  }, [CandlestickData]);
 
   // console.log("allCopyTradeInfor", allCopyTradeInfor);
 
@@ -135,33 +136,36 @@ const OngoingTrades = () => {
       candlestickSeriesRefs.current[index].setData(candlestickData);
 
       if (candlestickData.length > 0) {
-        if (priceLineRefs.current[index]) {
+        if (tradeData[index] && priceLineRefs.current[index]) {
           candlestickSeriesRefs.current[index].removePriceLine(
             priceLineRefs.current[index]
           );
         }
-        priceLineRefs.current[index] = candlestickSeriesRefs.current[
-          index
-        ].createPriceLine({
-          price: (tradeData[index] && tradeData[index].entryPrice!) ?? 0,
-          color: theme.chart.upColor,
-          lineWidth: 1,
-          lineStyle: 1,
-          axisLabelVisible: true,
-          title: `Entry`,
-        });
+
+        if (tradeData[index] && tradeData[index].entryPrice !== null) {
+          priceLineRefs.current[index] = candlestickSeriesRefs.current[
+            index
+          ].createPriceLine({
+            price: tradeData[index].entryPrice!,
+            color: theme.chart.upColor,
+            lineWidth: 1,
+            lineStyle: 1,
+            axisLabelVisible: true,
+            title: `Entry`,
+          });
+        }
       }
 
-      if (tradeData[index] !== null && takeProfitLineRefs.current[index]) {
+      if (tradeData[index] && takeProfitLineRefs.current[index]) {
         candlestickSeriesRefs.current[index].removePriceLine(
           takeProfitLineRefs.current[index]
         );
       }
-      if (tradeData[index] !== null) {
+      if (tradeData[index] && tradeData[index].takeProfitPrice !== null) {
         takeProfitLineRefs.current[index] = candlestickSeriesRefs.current[
           index
         ].createPriceLine({
-          price: (tradeData[index] && tradeData[index]?.takeProfitPrice) ?? 0,
+          price: tradeData[index].takeProfitPrice!,
           color: theme.chart.upColor,
           lineWidth: 1,
           lineStyle: 1,
@@ -170,17 +174,17 @@ const OngoingTrades = () => {
         });
       }
 
-      if (tradeData[index] !== null && stopLossLineRefs.current[index]) {
+      if (tradeData[index] && stopLossLineRefs.current[index]) {
         candlestickSeriesRefs.current[index].removePriceLine(
           stopLossLineRefs.current[index]
         );
       }
 
-      if (tradeData[index] !== null) {
+      if (tradeData[index] && tradeData[index].stopLossPrice !== null) {
         stopLossLineRefs.current[index] = candlestickSeriesRefs.current[
           index
         ].createPriceLine({
-          price: (tradeData[index] && tradeData[index].stopLossPrice) ?? 0,
+          price: tradeData[index].stopLossPrice,
           color: theme.chart.downColor,
           lineWidth: 1,
           lineStyle: 1,
@@ -195,9 +199,10 @@ const OngoingTrades = () => {
     if (!baselineSeriesRefs.current[index]) return;
 
     const baselineData = [];
+    const startTime = Math.floor(new Date(tradeCreatedAt).getTime() / 1000);
 
-    for (let i = 0; i < 10; i++) {
-      const time = (Math.floor(Date.now() / 1000) + i) as Time;
+    for (let i = startTime; i <= Math.floor(Date.now() / 1000); i += 60) {
+      const time = i as Time;
       const value = tradeData[index] && tradeData[index].entryPrice;
       baselineData.push({ time, value });
     }
@@ -298,59 +303,60 @@ const OngoingTrades = () => {
   };
 
   useEffect(() => {
-    const cleanupChart = allCopyTradeInfor?.map((_item: any, index: number) =>
+    if (!allCopyTradeInfor || allCopyTradeInfor.length === 0) return;
+
+    // Initialize charts
+    const cleanupChart = allCopyTradeInfor.map((_item: any, index: number) =>
       initializeChart(index)
     );
 
-    // Iterate through `allCopyTradeInfor` and set stop-loss and take-profit for each trade
-    allCopyTradeInfor?.forEach((item: any, index: number) => {
+    // Prepare and set initial trade data
+    allCopyTradeInfor.forEach((item: any, index: number) => {
       if (item.candleStick.length > 0) {
-        // tradeData
-        // setTradeData((prev) => ({
-        //   ...prev,
-        //   [index]: {
-        //     entryPrice: item.entryPrice,
-        //     takeProfitPrice: item.takeProfit,
-        //     stopLossPrice: item.stopLoss,
-        //     positionSide: item.position,
-        //   },
-        // }));
-
-        // Update the chart data for the current trade
+        const initialTradeData: Record<number, TradeInfor> = {
+          [index]: {
+            entryPrice: item.entryPrice,
+            takeProfitPrice: item.takeProfit,
+            stopLossPrice: item.stopLoss,
+            positionSide: item.position,
+          },
+        };
         updateCandlestickData(item.candleStick, index);
         updateTargetZone(index);
         setTradeCreatedAt(item.createdAt);
+        setTradeUpdatedAt(item.updatedAt);
+        setTradeData(initialTradeData); // Batch update trade data
       }
     });
 
+    // Interval to periodically update trade data
     const intervalId = setInterval(() => {
-      allCopyTradeInfor?.forEach((item: any, index: number) => {
+      allCopyTradeInfor.forEach((item: any, index: number) => {
         if (item.candleStick.length > 0) {
-          //tradeData
-          setTradeData((prev) => ({
-            ...prev,
+          const updatedTradeData: Record<number, TradeInfor> = {
             [index]: {
               entryPrice: item.entryPrice,
               takeProfitPrice: item.takeProfit,
               stopLossPrice: item.stopLoss,
               positionSide: item.position,
             },
-          }));
-
-          // Update the chart data for the current trade
+          };
           updateCandlestickData(item.candleStick, index);
           updateTargetZone(index);
           setTradeCreatedAt(item.createdAt);
+          setTradeData(updatedTradeData); // Batch update trade data
+          setTradeUpdatedAt(item.updatedAt);
         }
       });
-    }, 10000); // Update every 10 seconds
+    }, 10000);
 
+    // Cleanup on unmount
     return () => {
-      cleanupChart?.forEach((cleanup: any) => cleanup?.());
+      cleanupChart.forEach((cleanup: any) => cleanup?.());
       clearInterval(intervalId);
     };
     // eslint-disable-next-line
-  }, [theme, allCopyTradeInfor]);
+  }, [theme, allCopyTradeInfor, tradeCreatedAt, tradeUpdatedAt]);
 
   const memoizedCopyTradeInfor = useMemo(
     () => allCopyTradeInfor,
