@@ -9,7 +9,6 @@ import { YellowButton } from "@/components/common/common-styles";
 import { PageContainer } from "@/components/Wallet/styles";
 import Layout from "@/components/Layout";
 import { useRouter } from "next/router";
-import Cookies from "js-cookie";
 
 import {
   CarouselCustomDotsContainer,
@@ -19,7 +18,7 @@ import {
   TradersContiner,
   TopCard,
   ProfileCard,
-  ProSubTitle
+  ProSubTitle,
 } from "@/components/copytrading/styles";
 import { IShiller } from "@/queries/copy-trade";
 import { SHILLER_QUERY } from "@/queries/payment";
@@ -27,21 +26,23 @@ import { useQuery } from "@apollo/client";
 import { formattedNumber } from "@/utils/formatNumber";
 import { useFavoriteTraders } from "@/context/AddTradeToFav";
 import CopyTradeSkeleton from "@/components/SkeletonLoader/copyTradeSkeleton";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 const Copytrade = () => {
+  const { user } = useAuth();
+
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
   const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
   const [traderToCopy, setTraderToCopy] = useState<IShiller | null>(null);
 
-  const user_id = Cookies.get("token");
   const {
     loading: tradesLoading,
     error: tradesError,
     data: tradesData,
-    refetch: refetchTrades
+    refetch: refetchTrades,
   } = useQuery<{ shillers: IShiller[] }>(SHILLER_QUERY, {
-    variables: {}
+    variables: {},
   });
 
   useEffect(() => {
@@ -65,37 +66,37 @@ const Copytrade = () => {
     {
       text1: "Greetings Champion! 🏆",
       text2:
-        " I’m all about steady gains and smart risk management. With me, it’s about consistent growth and minimum losses. "
+        " I’m all about steady gains and smart risk management. With me, it’s about consistent growth and minimum losses. ",
     },
     {
       text1: "Hey Buddy! 🤗",
       text2:
-        "My goal is simple: 3% profit per day. I stick to disciplined strategies that deliver consistent results. "
+        "My goal is simple: 3% profit per day. I stick to disciplined strategies that deliver consistent results. ",
     },
     {
       text1: "Hello Partner!🤝",
       text2:
-        "With precise technical analysis and high-accuracy predictions, I help you navigate the markets like a pro. "
+        "With precise technical analysis and high-accuracy predictions, I help you navigate the markets like a pro. ",
     },
     {
       text1: "Welcome Aboard!🌟",
       text2:
-        "I thrive in volatile markets. If you’re ready to ride the waves of the market, let’s make it happen together!"
+        "I thrive in volatile markets. If you’re ready to ride the waves of the market, let’s make it happen together!",
     },
     {
       text1: "Hello Legend! 👑",
       text2:
-        "I hunt for opportunities in the markets and deliver consistent short-term results. Join me, and let’s trade like wolves! "
+        "I hunt for opportunities in the markets and deliver consistent short-term results. Join me, and let’s trade like wolves! ",
     },
     {
       text1: "Let's Crush It!🔥",
       text2:
-        "I spot opportunities where others don’t.  If you’re ready for smart strategies, you’re in the right place!"
-    }
+        "I spot opportunities where others don’t.  If you’re ready for smart strategies, you’re in the right place!",
+    },
   ];
 
   const handleCopyClick = (trader: IShiller) => {
-    if (!user_id) {
+    if (!user) {
       setTraderToCopy(trader);
       return;
     }
@@ -104,8 +105,8 @@ const Copytrade = () => {
       pathname: "/copytrading/copytradeSingle",
       query: {
         trader: JSON.stringify(trader),
-        maxDrawdown30days: trader.maxDrawdown30days
-      }
+        maxDrawdown30days: trader.maxDrawdown30days,
+      },
     });
   };
 
@@ -119,7 +120,7 @@ const Copytrade = () => {
   const CarouselCustomDots = ({
     itemsCount,
     activeIndex,
-    onDotClick
+    onDotClick,
   }: {
     itemsCount: number;
     activeIndex: number;
@@ -164,7 +165,7 @@ const Copytrade = () => {
                         style={{
                           display: "flex",
                           gap: "10px",
-                          alignItems: "center"
+                          alignItems: "center",
                         }}
                       >
                         <ProfileCard>
@@ -174,7 +175,7 @@ const Copytrade = () => {
                             style={{
                               width: "52px",
                               height: "52px",
-                              borderRadius: "50%"
+                              borderRadius: "50%",
                             }}
                           />
                         </ProfileCard>
@@ -182,7 +183,7 @@ const Copytrade = () => {
                           style={{
                             display: "flex",
                             flexDirection: "column",
-                            gap: "5px"
+                            gap: "5px",
                           }}
                         >
                           <ProSubTitle>{trader.name}</ProSubTitle>
@@ -192,7 +193,7 @@ const Copytrade = () => {
                               //   fontFamily: "DM Sans",
                               fontSize: "12px",
                               fontWeight: 400,
-                              lineHeight: "17.4px"
+                              lineHeight: "17.4px",
                             }}
                           >
                             Top trader
@@ -210,7 +211,7 @@ const Copytrade = () => {
                           width: "48px",
                           height: "48px",
                           cursor: "pointer",
-                          position: "relative"
+                          position: "relative",
                         }}
                         onClick={() =>
                           trader.id && toggleFavoriteTrader(trader.id)
@@ -221,7 +222,7 @@ const Copytrade = () => {
                             style={{
                               width: "60px",
                               height: "60px",
-                              color: "#D6FC3E"
+                              color: "#D6FC3E",
                             }}
                           />
                         ) : (
@@ -229,7 +230,7 @@ const Copytrade = () => {
                             style={{
                               width: "60px",
                               height: "60px",
-                              color: "#D6FC3E"
+                              color: "#D6FC3E",
                             }}
                           />
                         )}
@@ -243,7 +244,7 @@ const Copytrade = () => {
                         fontSize: "13px",
                         width: "100%",
                         lineHeight: "20px",
-                        display: "inline-block"
+                        display: "inline-block",
                       }}
                     >
                       <span>
@@ -269,14 +270,14 @@ const Copytrade = () => {
                         height: "180px",
                         borderRadius: "17px",
                         background: "#28363D",
-                        padding: "23px 28px 23px 27px"
+                        padding: "23px 28px 23px 27px",
                       }}
                     >
                       <div
                         style={{
                           display: "flex",
                           justifyContent: "space-between",
-                          width: "100%"
+                          width: "100%",
                         }}
                       >
                         <div
@@ -284,7 +285,7 @@ const Copytrade = () => {
                             display: "flex",
                             flexDirection: "column",
                             alignItems: "flex-start",
-                            gap: "4px"
+                            gap: "4px",
                           }}
                         >
                           <span
@@ -292,7 +293,7 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans"
+                              fontFamily: "DM Sans",
                             }}
                           >
                             Win rate
@@ -302,7 +303,7 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "28px",
                               color: "#28A470",
-                              lineHeight: "35px"
+                              lineHeight: "35px",
                             }}
                           >
                             {formattedNumber(
@@ -324,7 +325,7 @@ const Copytrade = () => {
                         style={{
                           display: "flex",
                           justifyContent: "space-between",
-                          width: "100%"
+                          width: "100%",
                         }}
                       >
                         <div
@@ -332,7 +333,7 @@ const Copytrade = () => {
                             display: "flex",
                             flexDirection: "column",
                             alignItems: "flex-start",
-                            gap: "4px"
+                            gap: "4px",
                           }}
                         >
                           <span
@@ -340,7 +341,7 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans"
+                              fontFamily: "DM Sans",
                             }}
                           >
                             Net Copy Amnt
@@ -350,7 +351,7 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "16px",
                               color: "#FFFFFF",
-                              lineHeight: "20.83px"
+                              lineHeight: "20.83px",
                             }}
                           >
                             $&nbsp;
@@ -362,7 +363,7 @@ const Copytrade = () => {
                             display: "flex",
                             flexDirection: "column",
                             alignItems: "flex-end",
-                            gap: "4px"
+                            gap: "4px",
                           }}
                         >
                           <span
@@ -370,7 +371,7 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans"
+                              fontFamily: "DM Sans",
                             }}
                           >
                             Win Count
@@ -380,7 +381,7 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "16px",
                               color: "#FFFFFF",
-                              lineHeight: "20.83px"
+                              lineHeight: "20.83px",
                             }}
                           >
                             {trader.winCount! || 0}
@@ -393,7 +394,7 @@ const Copytrade = () => {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        width: "100%"
+                        width: "100%",
                       }}
                     >
                       <div
@@ -401,7 +402,7 @@ const Copytrade = () => {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "space-between",
-                          width: "90%"
+                          width: "90%",
                         }}
                       >
                         <div
@@ -409,7 +410,7 @@ const Copytrade = () => {
                             display: "flex",
                             flexDirection: "column",
                             gap: "1px",
-                            alignItems: "center"
+                            alignItems: "center",
                           }}
                         >
                           <Image
@@ -426,7 +427,7 @@ const Copytrade = () => {
                               color: "#FFFFFF",
                               fontFamily: "DM Sans",
                               alignItems: "center",
-                              textAlign: "center"
+                              textAlign: "center",
                             }}
                           >
                             Risk Level
@@ -438,7 +439,7 @@ const Copytrade = () => {
                             flexDirection: "column",
                             width: "100px",
                             alignItems: "center",
-                            gap: "3px"
+                            gap: "3px",
                           }}
                         >
                           <div
@@ -452,7 +453,7 @@ const Copytrade = () => {
                               color: "#BAC2CC",
                               fontWeight: 500,
                               fontSize: "12px",
-                              fontFamily: "DM Sans"
+                              fontFamily: "DM Sans",
                             }}
                           >
                             <Image
@@ -472,7 +473,7 @@ const Copytrade = () => {
                               color: "#FFFFFF",
                               fontFamily: "DM Sans",
                               alignItems: "center",
-                              textAlign: "center"
+                              textAlign: "center",
                             }}
                           >
                             Duration
@@ -483,7 +484,7 @@ const Copytrade = () => {
                             display: "flex",
                             flexDirection: "column",
                             width: "100px",
-                            alignItems: "center"
+                            alignItems: "center",
                           }}
                         >
                           <Image
@@ -500,7 +501,7 @@ const Copytrade = () => {
                               color: "#FFFFFF",
                               fontFamily: "DM Sans",
                               alignItems: "center",
-                              textAlign: "center"
+                              textAlign: "center",
                             }}
                           >
                             Pairs
@@ -521,7 +522,7 @@ const Copytrade = () => {
                   0: { items: 1 },
                   300: { items: 1 },
                   375: { items: 1 },
-                  400: { items: 1 }
+                  400: { items: 1 },
                 }}
                 disableDotsControls
                 infinite
