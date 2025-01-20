@@ -47,7 +47,7 @@ const SwipeButton = memo(() => {
       if (isAuthenticated) {
         router.push("/copytrading");
       } else {
-        router.push("/");
+        router.push("/auth");
       }
     } else {
       setPosition(0);
