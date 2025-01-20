@@ -24,7 +24,7 @@ const Information = () => {
   const [imageError, setImageError] = useState(false);
 
   if (!user) {
-    router.push("/");
+    router.push("/auth");
   }
 
   const getDisplayName = () => {
