@@ -3,7 +3,7 @@ import SwipeButton from "../SwipeButton";
 import {
   CardImage,
   Container,
-  IntroBottomLinkContainer,
+  // IntroBottomLinkContainer,
   MoneyText,
   StyleLearnMoreLinkWrapper,
   Subtitle,
@@ -11,15 +11,15 @@ import {
   Title,
   Underline,
 } from "./styles";
-import CookieModal from "../Modals/cookiesModal";
-import PrivacyModal from "../Modals/privacyModal";
-import TermsModal from "../Modals/termsModal";
-import { useState } from "react";
+// import CookieModal from "../Modals/cookiesModal";
+// import PrivacyModal from "../Modals/privacyModal";
+// import TermsModal from "../Modals/termsModal";
+// import { useState } from "react";
 
 const LandingPage = () => {
-  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
-  const [isCookieOpen, setIsCookieOpen] = useState(false);
-  const [isTokenModalOpen, setIsTokenModalOpen] = useState(false);
+  // const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+  // const [isCookieOpen, setIsCookieOpen] = useState(false);
+  // const [isTokenModalOpen, setIsTokenModalOpen] = useState(false);
 
   return (
     <>
@@ -45,7 +45,7 @@ const LandingPage = () => {
         <StyleLearnMoreLinkWrapper>
           <Link href={"/learn-more"}> Learn More about Dollars App</Link>
         </StyleLearnMoreLinkWrapper>
-        <IntroBottomLinkContainer>
+        {/* <IntroBottomLinkContainer>
           <p>© 2024 Dollar App</p>
           <button
             onClick={() => setIsPrivacyModalOpen(true)}
@@ -101,9 +101,9 @@ const LandingPage = () => {
           >
             Terms
           </button>
-        </IntroBottomLinkContainer>
+        </IntroBottomLinkContainer> */}
       </Container>
-      <PrivacyModal
+      {/* <PrivacyModal
         isOpen={isPrivacyModalOpen}
         onClose={() => setIsPrivacyModalOpen(false)}
       />
@@ -114,7 +114,7 @@ const LandingPage = () => {
       <TermsModal
         isOpen={isTokenModalOpen}
         onClose={() => setIsTokenModalOpen(false)}
-      />
+      /> */}
     </>
   );
 };
