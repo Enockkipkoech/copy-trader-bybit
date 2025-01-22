@@ -100,7 +100,7 @@ export const SwapBox = styled.div`
   padding: 16px;
   display: flex;
   flex-direction: column;
-  background: #131a1f;
+  background: #28363D;
   border-radius: 10px;
   gap: 8px;
 `;
@@ -208,7 +208,7 @@ export const SwapButton = styled.button`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: #fff;
+  color: #FFFFFF;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -247,7 +247,6 @@ export const ConnectButton = styled.button`
   font-size: 14px;
   cursor: pointer;
   transition: opacity 0.2s;
-
   &:hover {
     opacity: 0.9;
   }
