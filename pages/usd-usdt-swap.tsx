@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import React, { useState } from "react";
 import styled from "styled-components";
 import { TfiExchangeVertical } from "react-icons/tfi";
+import BuySellModal from "@/components/Modals/BuySellModal";
 
 interface Token {
   symbol: string;
@@ -36,6 +37,7 @@ const exchangeRate = 1.06; // Example exchange rate for 1:1 conversion.
 const UsdUsdtSwap = () => {
   const [isSwapped, setIsSwapped] = useState(false);
   const [fromAmount, setFromAmount] = useState("");
+  const [openModal, setOpenModal] = useState(false);
 
   const handleSwap = () => {
     setIsSwapped(!isSwapped);
@@ -43,6 +45,14 @@ const UsdUsdtSwap = () => {
 
   const handleFromAmountChange = (value: string) => {
     setFromAmount(value);
+    
+  };
+
+  const handleOpenModal = () => {
+    setOpenModal(true);
+  };
+  const handlecloseModal = () => {
+    setOpenModal(false);
   };
 
   const fromToken = isSwapped ? Tokens[0] : Tokens[1];
@@ -120,9 +130,24 @@ const UsdUsdtSwap = () => {
             </div>
           </div>
           <div className="X">1 USDT = {exchangeRate} USD</div>
-          <YellowButton>{side}</YellowButton>
+          <YellowButton onClick={() => handleOpenModal()}>{side}</YellowButton>
+          {openModal && (
+        <BuySellModal
+          onClose={handlecloseModal}
+          onConfirm={handleOpenModal}
+          amountFrom={fromAmount}
+          amountTo={toAmount}
+          fee={0.001}
+          rate={exchangeRate}
+          tokenFrom={fromToken.symbol}
+          tokenTo={toToken.symbol}
+          imgSrcFrom={fromToken.image}
+          imgSrcTo={toToken.image}
+        />
+      )}
         </div>
       </SwapWrapper>
+     
     </Layout>
   );
 };

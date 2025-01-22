@@ -349,7 +349,6 @@ const CopyTradeSingle = () => {
                   fontFamily: "DM Sans",
                   backgroundSize: " 40px 40px",
                   cursor: "pointer",
-
                   outline: "none",
                   height: "52px",
                 }}
@@ -464,7 +463,7 @@ const CopyTradeSingle = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Terms
+                    Terms of use
                   </span>
                 </div>
               </div>
