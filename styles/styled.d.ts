@@ -12,6 +12,7 @@ declare module "styled-components" {
       secondary: string;
       fadedBackground: string;
       secondaryBackground: string;
+      modalBackground: string;
     };
     typography: {
       fontFamily: string;
