@@ -1,5 +1,8 @@
 import React from "react";
 import styled from "styled-components";
+import { YellowButton } from "../common/common-styles";
+import { TokenIcon } from "../common/MyTradesContainer/styles";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 
 const BuySellWrapper = styled("div")(({}) => ({
   position: "fixed",
@@ -34,10 +37,10 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
   background: theme.colors.modalBackground,
   borderRadius: "16px",
   flexDirection: "column",
-  padding: "16px 17px",
+  padding: "16px 10px",
   gap: "8px",
   ".title": {
-    fontSize: "14px",
+    fontSize: "16px",
     fontWeight: 700,
     lineHeight: "normal",
     color: "#BAC2CC",
@@ -50,7 +53,7 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     justifyContent: "space-between",
     width: "100%",
     alignItems: "center",
-    padding: "10px 10px",
+    padding: "5px 10px",
   },
   ".sub-title": {
     fontSize: "10px",
@@ -67,14 +70,160 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     color: "#BAC2CC",
     fontFamily: "DM Sans",
   },
+  ".rate": {
+    fontSize: "14px",
+    fontWeight: 500,
+    lineHeight: "normal",
+    color: "#FFF",
+    fontFamily: "Inter",
+  },
+  ".flex-column": {
+    display: "flex",
+    flexDirection: "column",
+    gap: "7px",
+  },
+  ".currency": {
+    fontSize: "12x",
+    fontWeight: 400,
+    lineHeight: "normal",
+    color: "rgba(255, 255, 255, 0.50)",
+    fontFamily: "Inter",
+  },
 }));
 
-const BuySellModal = () => {
+interface BuySellModalProps {
+  fee: number;
+  rate: string;
+  onConfirm: () => void;
+  onClose: () => void;
+  // isloading?: boolean;
+  imgSrcFrom?: string;
+  imgSrcTo?: string;
+  tokenTo: string;
+  tokenFrom: string;
+  amountFrom: number;
+  amountTo: number;
+}
+
+const BuySellModal = ({
+  fee,
+  rate,
+  onConfirm,
+  onClose,
+  imgSrcFrom,
+  imgSrcTo,
+  tokenTo,
+  tokenFrom,
+  amountFrom,
+  amountTo,
+}: BuySellModalProps) => {
   return (
     <>
       <BuySellWrapper />
       <BuySellModalContainer>
-        <ContainerWrapper></ContainerWrapper>
+        <ContainerWrapper>
+          <span className="title">Confirm Order</span>
+          <div className="items-flex">
+            <span className="sub-title">From</span>
+            <span
+              className="sub-title"
+              style={{
+                textAlign: "end",
+              }}
+            >
+              To
+            </span>
+          </div>
+          <div className="items-flex">
+            <div className="flex-column">
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "center",
+                }}
+              >
+                <TokenIcon>
+                  <img src={imgSrcFrom} alt="token" />
+                </TokenIcon>
+                <span className="token">{tokenFrom}</span>
+              </div>
+              <span className="currency">
+                $
+                <FormatWithSubscriptZeros value={amountFrom || 0} />
+              </span>
+            </div>
+            <div className="flex-column">
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "center",
+                }}
+              >
+                <TokenIcon>
+                  <img src={imgSrcTo} alt="token" />
+                </TokenIcon>
+                <span className="token">{tokenTo}</span>
+              </div>
+              <span
+                className="currency"
+                style={{
+                  textAlign: "end",
+                }}
+              >
+                <FormatWithSubscriptZeros value={amountTo || 0} />
+              </span>
+            </div>
+          </div>
+
+          <div className="items-flex">
+            <span className="sub-title">Rate</span>
+            <span
+              className="rate"
+              style={{
+                textAlign: "end",
+                width: "100%",
+              }}
+            >
+              {rate}
+            </span>
+          </div>
+          <div className="items-flex">
+            <span className="sub-title">Fee</span>
+            <span
+              className="rate"
+              style={{
+                textAlign: "end",
+                width: "100%",
+              }}
+            >
+             <FormatWithSubscriptZeros value={fee || 0} /> USD
+            </span>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              width: "100%",
+              alignItems: "center",
+              top: "10px",
+              gap: "1.5rem",
+            }}
+          >
+            <YellowButton
+              onClick={onClose}
+              style={{
+                background: "#D6FC3E26",
+                color: "#D6FC3E",
+                //   hover
+              }}
+            >
+              Cancel
+            </YellowButton>
+            <YellowButton onClick={onConfirm}>Confirm</YellowButton>
+          </div>
+        </ContainerWrapper>
       </BuySellModalContainer>
     </>
   );
