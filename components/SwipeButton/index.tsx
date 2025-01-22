@@ -8,7 +8,7 @@ import {
   SwipeIcon,
   RightArrows,
   Arrow,
-  SwipeText
+  SwipeText,
 } from "./styles";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
