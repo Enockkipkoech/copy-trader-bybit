@@ -1,7 +1,8 @@
 import { Container } from "@/components/LandingPage/styles";
 import CardComponent from "@/components/LearnMore/CardComponent";
 import { CarouselWrapper } from "@/components/LearnMore/CardComponentStyle";
-import React from "react";
+import { useRouter } from "next/router";
+import React, { useRef } from "react";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
 
@@ -56,13 +57,27 @@ const dataList = [
 ];
 
 const LearnMore = () => {
+  const router = useRouter();
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const carouselRef = useRef<AliceCarousel | null>(null);
+
+  const changeIndex = (index: number) => {
+    if (index >= dataList.length) {
+      return router.push("/");
+    }
+    setCurrentIndex(index);
+    carouselRef.current?.slideTo(index);
+  };
   return (
     <Container>
       <CarouselWrapper>
         <AliceCarousel
-          autoPlay
-          autoPlayInterval={3000}
-          infinite
+          ref={carouselRef}
+          // autoPlay
+          // autoPlayInterval={3000}
+          // infinite
+          activeIndex={currentIndex}
+          onSlideChanged={(e) => changeIndex(e.item)}
           mouseTracking
           disableButtonsControls
           responsive={{
@@ -88,6 +103,7 @@ const LearnMore = () => {
               des={item.des}
               img={item.img}
               points={item.points}
+              onSkipClick={() => changeIndex(currentIndex + 1)}
             />
           ))}
         />
