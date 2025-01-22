@@ -89,9 +89,7 @@ const UsdUsdtSwap = () => {
                   type="text"
                   value={fromAmount}
                   placeholder="0.00"
-                  onChange={(e) =>
-                    handleFromAmountChange(e.target.value)
-                  }
+                  onChange={(e) => handleFromAmountChange(e.target.value)}
                   className="input"
                 />
               </div>
@@ -249,9 +247,24 @@ const SwapWrapper = styled("div")(() => ({
       textAlign: "right",
     },
 
-    ".x": {
+    "&.x": {
       fontSize: "14px",
       color: "#fff",
+    },
+
+    ".max": {
+      fontSize: "14px",
+      color: "#fff",
+      background: "#364852",
+      padding: "5px",
+      borderRadius: "5px",
+      cursor: "pointer",
+      "&:hover": {
+        background: "#36485299",
+      },
+      "&:active": {
+        background: "#2D3B42",
+      },
     },
   },
 }));
