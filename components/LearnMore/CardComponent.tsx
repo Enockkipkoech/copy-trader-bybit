@@ -13,11 +13,13 @@ const CardComponent = ({
   des,
   img,
   points,
+  onSkipClick,
 }: {
   title: string;
   des: string;
   img: string;
   points: string[];
+  onSkipClick: () => void;
 }) => {
   const router = useRouter();
   return (
@@ -36,7 +38,7 @@ const CardComponent = ({
             ))}
           </ul>
         </SubTextWrapper>
-        <button onClick={() => router.push("/")}>skip</button>
+        <button onClick={onSkipClick}>skip</button>
       </BottomItemContainer>
     </CardMainContainer>
   );
