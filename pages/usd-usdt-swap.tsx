@@ -90,7 +90,7 @@ const UsdUsdtSwap = () => {
                   value={fromAmount}
                   placeholder="0.00"
                   onChange={(e) =>
-                    handleFromAmountChange(Number(e.target.value))
+                    handleFromAmountChange(e.target.value)
                   }
                   className="input"
                 />
