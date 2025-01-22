@@ -4,6 +4,10 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import { TfiExchangeVertical } from "react-icons/tfi";
 import BuySellModal from "@/components/Modals/BuySellModal";
+import { useMutation } from "@apollo/client";
+import { BUY_SELL_QUERY } from "@/queries/buy-sell";
+import toast from "react-hot-toast";
+import { useRouter } from "next/router";
 
 interface Token {
   symbol: string;
@@ -11,6 +15,22 @@ interface Token {
   image: string;
   balance: number;
   style?: React.CSSProperties;
+}
+
+interface BuySellResponse {
+  amount: string;
+  fee: string;
+  invoiceNumber: string;
+  price: string;
+  quantity: string;
+  token: string | null;
+  totalQuantity: string;
+}
+
+interface BuySellInput {
+  amount: string;
+  token: string;
+  type: string;
 }
 
 const Tokens: Token[] = [
@@ -32,36 +52,76 @@ const Tokens: Token[] = [
   },
 ];
 
-const exchangeRate = 1.06; // Example exchange rate for 1:1 conversion.
+const exchangeRate = 1.06;
 
 const UsdUsdtSwap = () => {
+  const router = useRouter();
   const [isSwapped, setIsSwapped] = useState(false);
   const [fromAmount, setFromAmount] = useState("");
   const [openModal, setOpenModal] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const [executeBuySell, { loading }] = useMutation<
+    { BuySell: BuySellResponse },
+    { data: BuySellInput }
+  >(BUY_SELL_QUERY, {
+    onCompleted: () => {
+      toast.success(`Successfully ${isSwapped ? 'sold' : 'bought'} ${fromAmount} USDT`);
+      handlecloseModal();
+      setFromAmount("");
+      router.push("/transactions");
+    },
+    onError: (error) => {
+      setError(error.message);
+      toast.error(error.message || "Transaction failed");
+    },
+  });
 
   const handleSwap = () => {
     setIsSwapped(!isSwapped);
+    setError(null);
   };
 
-  const handleFromAmountChange = (value: string) => {
-    setFromAmount(value);
-    
+  const handleFromAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (value === "" || /^\d*\.?\d*$/.test(value)) {
+      setFromAmount(value);
+      setError(null);
+    }
   };
 
   const handleOpenModal = () => {
+    if (!fromAmount || parseFloat(fromAmount) <= 0) {
+      setError("Please enter a valid amount");
+      return;
+    }
     setOpenModal(true);
   };
+
   const handlecloseModal = () => {
     setOpenModal(false);
   };
 
+  const handleConfirm = async () => {
+    const side = isSwapped ? "SELL" : "BUY";
+    try {
+      await executeBuySell({
+        variables: {
+          data: {
+            amount: fromAmount,
+            token: "0x55d398326f99059ff775485246999027b3197955",
+            type: side
+          },
+        },
+      });
+    } catch (err) {
+      console.error("Transaction error:", err);
+    }
+  };
+
   const fromToken = isSwapped ? Tokens[0] : Tokens[1];
   const toToken = isSwapped ? Tokens[1] : Tokens[0];
-
-  // Calculate `toAmount` based on `fromAmount` and `exchangeRate`
   const toAmount = (Number(fromAmount) * exchangeRate).toFixed(4);
-
-  // Side : Buy or Sell
   const side = isSwapped ? "Sell" : "Buy";
 
   return (
@@ -69,24 +129,17 @@ const UsdUsdtSwap = () => {
       <SwapWrapper>
         <div className="innerContainer">
           <h1>{side} USDT</h1>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "10px",
-              justifyContent: "center",
-              alignItems: "center",
-              position: "relative",
-            }}
-          >
+          <div style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            justifyContent: "center",
+            alignItems: "center",
+            position: "relative",
+          }}>
             <div className="item">
               <p>{isSwapped ? "To" : "From"}</p>
-              <div
-                className="flex-row"
-                style={{
-                  justifyContent: "space-between",
-                }}
-              >
+              <div className="flex-row" style={{ justifyContent: "space-between" }}>
                 <div className="flex-row">
                   <img
                     src={fromToken.image}
@@ -99,23 +152,21 @@ const UsdUsdtSwap = () => {
                   type="text"
                   value={fromAmount}
                   placeholder="0.00"
-                  onChange={(e) => handleFromAmountChange(e.target.value)}
+                  onChange={handleFromAmountChange}
                   className="input"
+                  disabled={loading}
                 />
               </div>
               <span>{fromToken.name}</span>
             </div>
+
             <div className="switcher" onClick={handleSwap}>
               <TfiExchangeVertical size={16} color="#fff" />
             </div>
+
             <div className="item">
               <p>{isSwapped ? "From" : "To"}</p>
-              <div
-                className="flex-row"
-                style={{
-                  justifyContent: "space-between",
-                }}
-              >
+              <div className="flex-row" style={{ justifyContent: "space-between" }}>
                 <div className="flex-row">
                   <img
                     src={toToken.image}
@@ -129,25 +180,34 @@ const UsdUsdtSwap = () => {
               <span>{toToken.name}</span>
             </div>
           </div>
+
           <div className="X">1 USDT = {exchangeRate} USD</div>
-          <YellowButton onClick={() => handleOpenModal()}>{side}</YellowButton>
+          
+          {error && <div className="error">{error}</div>}
+          
+          <YellowButton 
+            onClick={handleOpenModal} 
+            disabled={loading || !!error || !fromAmount}
+          >
+            {loading ? "Processing..." : error ? error : side}
+          </YellowButton>
+
           {openModal && (
-        <BuySellModal
-          onClose={handlecloseModal}
-          onConfirm={handleOpenModal}
-          amountFrom={fromAmount}
-          amountTo={toAmount}
-          fee={0.001}
-          rate={exchangeRate}
-          tokenFrom={fromToken.symbol}
-          tokenTo={toToken.symbol}
-          imgSrcFrom={fromToken.image}
-          imgSrcTo={toToken.image}
-        />
-      )}
+            <BuySellModal
+              onClose={handlecloseModal}
+              onConfirm={handleConfirm}
+              amountFrom={fromAmount}
+              amountTo={toAmount}
+              fee={0.001}
+              rate={exchangeRate}
+              tokenFrom={fromToken.symbol}
+              tokenTo={toToken.symbol}
+              imgSrcFrom={fromToken.image}
+              imgSrcTo={toToken.image}
+            />
+          )}
         </div>
       </SwapWrapper>
-     
     </Layout>
   );
 };
@@ -173,6 +233,13 @@ const SwapWrapper = styled("div")(() => ({
     color: "#707A83",
     fontSize: "12px",
     fontWeight: "400",
+  },
+
+  ".error": {
+    color: "#ff4d4f",
+    fontSize: "14px",
+    marginTop: "10px",
+    textAlign: "center",
   },
 
   ".innerContainer": {
@@ -219,6 +286,7 @@ const SwapWrapper = styled("div")(() => ({
       background: "#2D3B42",
     },
   },
+
   ".flex-row": {
     display: "flex",
     flexDirection: "row",
@@ -245,6 +313,12 @@ const SwapWrapper = styled("div")(() => ({
     WebkitAppearance: "none",
     MozAppearance: "textfield",
     padding: "5px",
+
+    "&:disabled": {
+      opacity: 0.5,
+      cursor: "not-allowed",
+    },
+
     "&::-webkit-outer-spin-button": {
       WebkitAppearance: "none",
       margin: 0,
