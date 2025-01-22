@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-import { RiMore2Fill } from "react-icons/ri";
+// import { RiMore2Fill } from "react-icons/ri";
+import { TbRefresh } from "react-icons/tb";
 
 import {
   ActionButton,
@@ -124,11 +125,11 @@ const Wallet = () => {
             </IconCircle>
             <ActionLabel>Swap</ActionLabel>
           </ActionButton>
-          <ActionButton>
+          <ActionButton onClick={() => router.push("/usd-usdt-swap")}>
             <IconCircle>
-              <RiMore2Fill size={24} />
+              <TbRefresh size={24} />
             </IconCircle>
-            <ActionLabel>More</ActionLabel>
+            <ActionLabel>Buy/Sell</ActionLabel>
           </ActionButton>
         </ActionButtons>
 
@@ -146,7 +147,6 @@ const Wallet = () => {
           ))}
         </TabBar>
 
-        {/* Tab Content */}
         {activeTab === "transactions" && <Transactions />}
         {activeTab === "assets" && <CryptoAssets assets={assets} />}
         <DepositModal
