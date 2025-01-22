@@ -62,7 +62,6 @@ const LearnMore = () => {
   const carouselRef = useRef<AliceCarousel | null>(null);
 
   const changeIndex = (index: number) => {
-    console.log(index);
     if (index >= dataList.length) {
       return router.push("/");
     }
