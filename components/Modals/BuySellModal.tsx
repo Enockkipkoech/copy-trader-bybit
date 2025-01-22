@@ -10,7 +10,7 @@ const BuySellWrapper = styled("div")(({}) => ({
   left: 0,
   right: 0,
   bottom: 0,
-  backgroundColor: "rgba(0, 0, 0, 0.5)",
+  backgroundColor: "rgba(27, 38, 44, 0.98)",
   zIndex: 999,
 }));
 
@@ -93,7 +93,7 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
 
 interface BuySellModalProps {
   fee: number;
-  rate: string;
+  rate: number;
   onConfirm: () => void;
   onClose: () => void;
   // isloading?: boolean;
@@ -101,8 +101,8 @@ interface BuySellModalProps {
   imgSrcTo?: string;
   tokenTo: string;
   tokenFrom: string;
-  amountFrom: number;
-  amountTo: number;
+  amountFrom: string;
+  amountTo: string;
 }
 
 const BuySellModal = ({
@@ -150,7 +150,8 @@ const BuySellModal = ({
               </div>
               <span className="currency">
                 $
-                <FormatWithSubscriptZeros value={amountFrom || 0} />
+                {/* <FormatWithSubscriptZeros value={amountFrom || 0} /> */}
+                {amountFrom}
               </span>
             </div>
             <div className="flex-column">
@@ -172,7 +173,8 @@ const BuySellModal = ({
                   textAlign: "end",
                 }}
               >
-                <FormatWithSubscriptZeros value={amountTo || 0} />
+                {/* <FormatWithSubscriptZeros value={amountTo || 0} /> */}
+                {amountTo}
               </span>
             </div>
           </div>
