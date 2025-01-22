@@ -10,6 +10,7 @@ import { AuthProvider } from "@/context/auth-provider-and-protected-route/Authpr
 import ProtectedRoute from "@/context/auth-provider-and-protected-route/ProtectedRoute";
 import { FavoritesTradersProvider } from "@/context/AddTradeToFav";
 import ProfileUpdateAlertProvider from "@/context/ProfileUpdateAlertProvider";
+import MetadataProvider from "@/context/useMetadata";
 
 // Types for page and layout props
 export type NextPageWithLayout<P = object, IP = P> = NextPage<P, IP> & {
@@ -49,19 +50,21 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
    */
 
   return (
-    <ThemeProvider>
-      <ApolloWrapper>
-        <AuthProvider>
-          <ProtectedRoute>
-            <FavoritesTradersProvider>
-              <ProfileUpdateAlertProvider>
-                {getLayout(<Component {...pageProps} />)}
-                <Toaster />
-              </ProfileUpdateAlertProvider>
-            </FavoritesTradersProvider>
-          </ProtectedRoute>
-        </AuthProvider>
-      </ApolloWrapper>
-    </ThemeProvider>
+    <MetadataProvider newMetadata={pageProps.metadata}>
+      <ThemeProvider>
+        <ApolloWrapper>
+          <AuthProvider>
+            <ProtectedRoute>
+              <FavoritesTradersProvider>
+                <ProfileUpdateAlertProvider>
+                  {getLayout(<Component {...pageProps} />)}
+                  <Toaster />
+                </ProfileUpdateAlertProvider>
+              </FavoritesTradersProvider>
+            </ProtectedRoute>
+          </AuthProvider>
+        </ApolloWrapper>
+      </ThemeProvider>
+    </MetadataProvider>
   );
 }

@@ -339,16 +339,31 @@ const SwapWrapper = styled("div")(() => ({
       background: "#364852",
       borderRadius: "5px",
     },
-  },
 
-  ".readOnly": {
-    fontSize: "16px",
-    color: "#fff",
-    textAlign: "right",
-  },
+    ".readOnly": {
+      fontSize: "16px",
+      color: "#fff",
+      textAlign: "right",
+    },
 
-  ".X": {
-    fontSize: "14px",
-    color: "#fff",
+    "&.x": {
+      fontSize: "14px",
+      color: "#fff",
+    },
+
+    ".max": {
+      fontSize: "14px",
+      color: "#fff",
+      background: "#364852",
+      padding: "5px",
+      borderRadius: "5px",
+      cursor: "pointer",
+      "&:hover": {
+        background: "#36485299",
+      },
+      "&:active": {
+        background: "#2D3B42",
+      },
+    },
   },
 }));
