@@ -33,6 +33,8 @@ import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import CryptoAssets from "./CryptoAssets";
 import { Iwallet } from "@/types/wallet";
 import { IoMdEyeOff } from "react-icons/io";
+import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 
 const Wallet = () => {
   const router = useRouter();
@@ -41,6 +43,40 @@ const Wallet = () => {
   const [balance, setBalance] = useState(0);
   const [activeTab, setActiveTab] = useState("transactions");
   const [balanceVisible, setBalanceVisible] = useState(true);
+
+  const { data: fiatWallet, refetch: refetchFiatWallet } = useQuery(
+    GET_FIAT_WALLET_QUERY
+  );
+
+  const {
+    data: currencyRates,
+    // loading: isLoadingCurrencyRates,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "KES",
+        currency: "USD",
+        value: fiatWallet?.fiatWallet.balance.toString(),
+      },
+    },
+  });
+
+  //refetch currency rates every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchCurrencyRates();
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [refetchCurrencyRates]);
+
+  //refetch fiat wallet every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchFiatWallet();
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [refetchFiatWallet]);
 
   // Handle balance visibility toggle
   const handleBalanceVisibility = () => {
@@ -98,7 +134,10 @@ const Wallet = () => {
           <BalanceAmount>
             {balanceVisible ? (
               <>
-                $<FormatWithSubscriptZeros value={balance} />
+                $
+                <FormatWithSubscriptZeros
+                  value={balance + currencyRates.currencyRate.data.value}
+                />
               </>
             ) : (
               "**********"
@@ -148,7 +187,9 @@ const Wallet = () => {
         </TabBar>
 
         {activeTab === "transactions" && <Transactions />}
-        {activeTab === "assets" && <CryptoAssets assets={assets} />}
+        {activeTab === "assets" && (
+          <CryptoAssets assets={assets} fiatWallet={fiatWallet?.fiatWallet} />
+        )}
         <DepositModal
           isOpen={isDepositModalOpen}
           onClose={() => setIsDepositModalOpen(false)}

@@ -19,6 +19,7 @@ export const GET_FIAT_WALLET_QUERY = gql`
       }
       fiatId
       balance
+      lockedBal
       createdAt
       updatedAt
     }
@@ -125,7 +126,7 @@ export const FIAT_WALLET_SEND_MONEY = gql`
 `;
 
 export const COPY_THE_TRADER_MUTATION = gql`
-  mutation($data: CopyTradeWhereInput!) {
+  mutation ($data: CopyTradeWhereInput!) {
     copyTheTrader(data: $data) {
       message
       # copyTrade {
