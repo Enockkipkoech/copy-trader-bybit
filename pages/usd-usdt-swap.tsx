@@ -1,0 +1,257 @@
+import { YellowButton } from "@/components/common/common-styles";
+import Layout from "@/components/Layout";
+import React, { useState } from "react";
+import styled from "styled-components";
+import { TfiExchangeVertical } from "react-icons/tfi";
+
+interface Token {
+  symbol: string;
+  name: string;
+  image: string;
+  balance: number;
+  style?: React.CSSProperties;
+}
+
+const Tokens: Token[] = [
+  {
+    symbol: "USDT",
+    name: "Tether",
+    image: "/currency/USDT.svg",
+    balance: 1000,
+  },
+  {
+    symbol: "USD",
+    name: "US Dollar",
+    image: "/currency/USD.svg",
+    balance: 2,
+    style: {
+      background: "#364852",
+      padding: "5px",
+    },
+  },
+];
+
+const exchangeRate = 1.06; // Example exchange rate for 1:1 conversion.
+
+const UsdUsdtSwap = () => {
+  const [isSwapped, setIsSwapped] = useState(false);
+  const [fromAmount, setFromAmount] = useState("");
+
+  const handleSwap = () => {
+    setIsSwapped(!isSwapped);
+  };
+
+  const handleFromAmountChange = (value: string) => {
+    setFromAmount(value);
+  };
+
+  const fromToken = isSwapped ? Tokens[0] : Tokens[1];
+  const toToken = isSwapped ? Tokens[1] : Tokens[0];
+
+  // Calculate `toAmount` based on `fromAmount` and `exchangeRate`
+  const toAmount = (Number(fromAmount) * exchangeRate).toFixed(4);
+
+  // Side : Buy or Sell
+  const side = isSwapped ? "Sell" : "Buy";
+
+  return (
+    <Layout>
+      <SwapWrapper>
+        <div className="innerContainer">
+          <h1>{side} USDT</h1>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+              justifyContent: "center",
+              alignItems: "center",
+              position: "relative",
+            }}
+          >
+            <div className="item">
+              <p>{isSwapped ? "To" : "From"}</p>
+              <div
+                className="flex-row"
+                style={{
+                  justifyContent: "space-between",
+                }}
+              >
+                <div className="flex-row">
+                  <img
+                    src={fromToken.image}
+                    alt={fromToken.name}
+                    style={fromToken.symbol === "USD" ? fromToken.style : {}}
+                  />
+                  {fromToken.symbol}
+                </div>
+                <input
+                  type="text"
+                  value={fromAmount}
+                  placeholder="0.00"
+                  onChange={(e) =>
+                    handleFromAmountChange(Number(e.target.value))
+                  }
+                  className="input"
+                />
+              </div>
+              <span>{fromToken.name}</span>
+            </div>
+            <div className="switcher" onClick={handleSwap}>
+              <TfiExchangeVertical size={16} color="#fff" />
+            </div>
+            <div className="item">
+              <p>{isSwapped ? "From" : "To"}</p>
+              <div
+                className="flex-row"
+                style={{
+                  justifyContent: "space-between",
+                }}
+              >
+                <div className="flex-row">
+                  <img
+                    src={toToken.image}
+                    alt={toToken.name}
+                    style={toToken.symbol === "USD" ? toToken.style : {}}
+                  />
+                  {toToken.symbol}
+                </div>
+                <div className="readOnly">{toAmount}</div>
+              </div>
+              <span>{toToken.name}</span>
+            </div>
+          </div>
+          <div className="X">1 USDT = {exchangeRate} USD</div>
+          <YellowButton>{side}</YellowButton>
+        </div>
+      </SwapWrapper>
+    </Layout>
+  );
+};
+
+export default UsdUsdtSwap;
+
+const SwapWrapper = styled("div")(() => ({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  alignItems: "center",
+  h1: {
+    color: "#fff",
+    fontSize: "16px",
+    fontWeight: "600",
+  },
+  p: {
+    color: "#707A83",
+    fontSize: "14px",
+    fontWeight: "400",
+  },
+  span: {
+    color: "#707A83",
+    fontSize: "12px",
+    fontWeight: "400",
+  },
+
+  ".innerContainer": {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    background: "#222E34",
+    width: "100%",
+    minHeight: "400px",
+    borderRadius: "10px",
+    padding: "20px",
+    gap: "20px",
+  },
+
+  ".item": {
+    display: "flex",
+    flexDirection: "column",
+    background: "#28363D",
+    width: "100%",
+    minHeight: "105px",
+    borderRadius: "10px",
+    padding: "20px",
+    gap: "10px",
+  },
+
+  ".switcher": {
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+    width: "35px",
+    height: "35px",
+    borderRadius: "50%",
+    background: "#364852",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    cursor: "pointer",
+
+    "&:hover": {
+      background: "#36485299",
+    },
+    "&:active": {
+      background: "#2D3B42",
+    },
+  },
+  ".flex-row": {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+
+    img: {
+      width: "30px",
+      height: "30px",
+      marginRight: "10px",
+      borderRadius: "50%",
+    },
+  },
+
+  input: {
+    display: "flex",
+    outline: "none",
+    border: "none",
+    background: "transparent",
+    fontSize: "16px",
+    width: "30%",
+    color: "#fff",
+    textAlign: "right",
+    appearance: "none",
+    WebkitAppearance: "none",
+    MozAppearance: "textfield",
+    padding: "5px",
+    "&::-webkit-outer-spin-button": {
+      WebkitAppearance: "none",
+      margin: 0,
+    },
+    "&::-webkit-inner-spin-button": {
+      WebkitAppearance: "none",
+      margin: 0,
+    },
+    "&:focus": {
+      outline: "none",
+      color: "#fff",
+      background: "#364852",
+      borderRadius: "5px",
+    },
+    "&:hover": {
+      outline: "none",
+      color: "#fff",
+      background: "#364852",
+      borderRadius: "5px",
+    },
+
+    ".readOnly": {
+      fontSize: "16px",
+      color: "#fff",
+      textAlign: "right",
+    },
+
+    ".x": {
+      fontSize: "14px",
+      color: "#fff",
+    },
+  },
+}));
