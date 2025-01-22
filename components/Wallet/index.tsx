@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-import { RiMore2Fill } from "react-icons/ri";
+// import { RiMore2Fill } from "react-icons/ri";
 import { TbRefresh } from "react-icons/tb";
 
 import {
