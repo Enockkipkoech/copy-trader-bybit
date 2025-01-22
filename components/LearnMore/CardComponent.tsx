@@ -6,7 +6,6 @@ import {
   SubTextWrapper,
 } from "./CardComponentStyle";
 import { Ring1, Ring2 } from "../LandingPage/styles";
-import { useRouter } from "next/router";
 
 const CardComponent = ({
   title,
@@ -21,7 +20,6 @@ const CardComponent = ({
   points: string[];
   onSkipClick: () => void;
 }) => {
-  const router = useRouter();
   return (
     <CardMainContainer>
       <InfoImageContainer $dynamicImage={img}>
