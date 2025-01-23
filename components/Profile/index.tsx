@@ -87,10 +87,10 @@ const Profile = () => {
             <GridHeader>Information</GridHeader>
             <GridTab onClick={() => router.push("/profile-information")}>
               <GridTabItem>
-                <GridImage src="/profile.png" alt="Profile Icon" />
+                <GridImage src="/profile2.png" alt="Profile Icon" />
                 <GridTitle>Personal Info</GridTitle>
               </GridTabItem>
-              <GoChevronRight fill="#A4A8AB" size={18} />
+              <GoChevronRight fill="#A4A8AB" size={24} />
             </GridTab>
             {/* <GridTab onClick={() => router.push("/profile-settings")}>
               <GridTabItem>
@@ -104,7 +104,7 @@ const Profile = () => {
                 <GridImage src="/logout.png" alt="Logout Icon" />
                 <GridTitle>Logout</GridTitle>
               </GridTabItem>
-              <GoChevronRight fill="#A4A8AB" size={18} />
+              <GoChevronRight fill="#A4A8AB" size={24} />
             </GridTab>
           </Grid2>
         </ProfileWrapper>
