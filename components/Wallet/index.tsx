@@ -84,7 +84,7 @@ const Wallet = () => {
   };
 
   // const percentageChange = 11.3;
-  // const isPositive = percentageChange >= 0;
+  // const $isPositive = percentageChange >= 0;
 
   const handleDeposit = () => {
     setIsDepositModalOpen(true);
