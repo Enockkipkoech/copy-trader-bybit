@@ -98,6 +98,20 @@ const Auth = () => {
     }
   };
 
+  const {email, token}=router.query;
+  //useEffect to check if email and token are present  then setIsOtpSend(true);
+  useEffect(() => {
+    if(email && token){
+      setEmailPhoneValue(email as string);
+      setIsOtpSend(true);
+      setOtpValue(token as string);
+    }
+  }, [email, token]);
+
+ 
+
+
+
   const handleVerifyOtp = async (e?: React.FormEvent<HTMLFormElement>) => {
     e?.preventDefault();
     try {
