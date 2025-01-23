@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from "react";
 import {
-  //   BottomContainer,
   Container,
-  //   ContinueButton,
   Currency,
   ErrorMessage,
   FeeItem,
   Input,
   InputGroup,
-  //   InputWrapper,
   Label,
   Title,
 } from "./styles";
@@ -22,11 +19,7 @@ import { Iwallet } from "@/types/wallet";
 import toast from "react-hot-toast";
 import Loader from "@/components/common/Loader";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
-
-// interface FeeInfo {
-//   networkFee: number;
-//   withdrawalFee: number;
-// }
+import { estimateGasFee } from "@/utils/getGasEstimate";
 
 const Amount: React.FC = () => {
   const router = useRouter();
@@ -34,19 +27,13 @@ const Amount: React.FC = () => {
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
   const [amount, setAmount] = useState("");
   const [showError, setShowError] = useState(false);
+  const [gasFee, setGasFee] = useState(0);
+  const [loadingGas, setLoadingGas] = useState(false);
 
   const [sendTokens, { loading: isLoading }] = useMutation(WITHDRAW_CRYPTO);
 
   const isWalletAddressValid =
     withdrawalAddress?.trim() === "" || isAddress(withdrawalAddress);
-
-  //   const fees: FeeInfo = useMemo(
-  //     () => ({
-  //       networkFee: amount ? parseFloat(amount) * 0.01 : 0,
-  //       withdrawalFee: 0.05,
-  //     }),
-  //     [amount]
-  //   );
 
   //paste wallet address from clipboard
   const handlePaste = async () => {
@@ -73,6 +60,11 @@ const Amount: React.FC = () => {
   //get balance of selected asset
   const selectedAssetData = balanceData?.myCryptoWallet?.find(
     (asset: Iwallet) => asset.symbol === router.query.symbol
+  );
+
+  //check bnb balance to compare with gas fee
+  const bnbBalance = balanceData?.myCryptoWallet?.find(
+    (asset: Iwallet) => asset.symbol === "BNB"
   );
 
   //onclick max button set max value of selected asset
@@ -135,6 +127,38 @@ const Amount: React.FC = () => {
     }
   };
 
+  //estimateGasFee
+
+  useEffect(() => {
+    if (
+      selectedAssetData &&
+      isAddress(withdrawalAddress) &&
+      amount.trim() !== ""
+    ) {
+      async function getGasEstimate() {
+        setLoadingGas(true);
+        const gasFee = await estimateGasFee({
+          amount: amount,
+          from: selectedAssetData.address,
+          toAddress: withdrawalAddress,
+          tokenSymbol: router.query.symbol as string,
+          tokenAddress: selectedAssetData.address,
+        });
+        if (gasFee?.success) {
+          setLoadingGas(false);
+          setGasFee(parseFloat(gasFee.gasPrice));
+        } else {
+          setLoadingGas(false);
+          setGasFee(0);
+        }
+      }
+
+      getGasEstimate();
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [withdrawalAddress, amount, router.query.symbol]);
+
   return (
     <Container>
       <Title>Withdraw&nbsp;{router.query.symbol}</Title>
@@ -178,6 +202,7 @@ const Amount: React.FC = () => {
             onChange={(e) => {
               setAmount(e.target.value);
               setShowError(false);
+              setGasFee(0);
             }}
             placeholder="Enter amount to withdraw"
             aria-label="Enter amount to withdraw"
@@ -199,10 +224,10 @@ const Amount: React.FC = () => {
         </InputBox>
       </InputGroup>
 
-      {/* <FeeItem>
+      <FeeItem>
         <span>Network Fees</span>
-        <span>{fees.networkFee.toFixed(2)} USDT</span>
-      </FeeItem> */}
+        <span>{gasFee}&nbsp;BNB</span>
+      </FeeItem>
 
       <FeeItem>
         <span>Withdrawal Fees</span>
@@ -211,7 +236,7 @@ const Amount: React.FC = () => {
           &nbsp;{router.query.symbol}
         </span>
       </FeeItem>
-      {showError && (
+      {(showError || parseFloat(bnbBalance?.balance) < gasFee) && (
         <ErrorMessage>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path
@@ -219,7 +244,11 @@ const Amount: React.FC = () => {
               fill="#FF3B30"
             />
           </svg>
-          <span>Insufficient Funds</span>
+          <span>
+            {parseFloat(bnbBalance?.balance) < gasFee
+              ? "Insufficient BNB for gas fee"
+              : "Insufficient Funds"}
+          </span>
         </ErrorMessage>
       )}
       {/* <BottomContainer> */}
