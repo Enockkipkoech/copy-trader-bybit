@@ -84,7 +84,7 @@ const Wallet = () => {
   };
 
   // const percentageChange = 11.3;
-  // const isPositive = percentageChange >= 0;
+  // const $isPositive = percentageChange >= 0;
 
   const handleDeposit = () => {
     setIsDepositModalOpen(true);
@@ -116,8 +116,6 @@ const Wallet = () => {
     }, 30000);
     return () => clearInterval(interval);
   }, [refetchWallet]);
-
-  console.log("currencyRates", currencyRates, isLoadingCurrencyRates);
 
   return (
     <PageContainer>

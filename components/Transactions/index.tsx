@@ -53,7 +53,7 @@ const Transactions = () => {
             {transactions.map((transaction: ITransaction, index: number) => (
               <S.TransactionItem key={index}>
                 <S.LeftSection>
-                  <S.IconWrapper isPositive={transaction.type === "Deposit"}>
+                  <S.IconWrapper $isPositive={transaction.type === "Deposit"}>
                     {transaction.type === "Deposit" ? (
                       <HiArrowDownRight size={20} strokeWidth={2} />
                     ) : (
@@ -68,7 +68,7 @@ const Transactions = () => {
                   </S.TransactionInfo>
                 </S.LeftSection>
                 <S.RightSection>
-                  <S.CryptoAmount isPositive={transaction.type === "Deposit"}>
+                  <S.CryptoAmount $isPositive={transaction.type === "Deposit"}>
                     {transaction.type === "Deposit" ? "+" : "-"}
                     <FormatWithSubscriptZeros
                       value={parseFloat(transaction.value)}

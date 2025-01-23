@@ -47,7 +47,7 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
 
   const validateForm = () => {
     // Validate phone number
-    const phonePattern = /^(?:\+254|254|0)?(?:1[0-9]|[7-9])[0-9]{7}$/;
+    const phonePattern = /^(?:\+254|254|0)?[17][0-9]{8}$/;
     const isPhoneValid = phonePattern.test(formData.phone);
     setIsPhoneValid(isPhoneValid);
     if (!isPhoneValid) return "Please enter a valid phone number";
