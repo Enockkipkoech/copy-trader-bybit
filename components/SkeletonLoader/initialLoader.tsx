@@ -39,7 +39,7 @@ const MainWrapper = styled("main")(({ theme }) => ({
     display: "flex",
     flexDirection: "column",
     width: "95%",
-    height: "400px",
+    height: "calc(100vh - 170px)",
     backgroundColor: "rgba(255, 255, 255, 0.01)",
     margin: "40px auto",
   },

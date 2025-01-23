@@ -50,7 +50,7 @@ const Wallet = () => {
 
   const {
     data: currencyRates,
-    // loading: isLoadingCurrencyRates,
+    loading: isLoadingCurrencyRates,
     refetch: refetchCurrencyRates,
   } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
@@ -84,7 +84,7 @@ const Wallet = () => {
   };
 
   // const percentageChange = 11.3;
-  // const isPositive = percentageChange >= 0;
+  // const $isPositive = percentageChange >= 0;
 
   const handleDeposit = () => {
     setIsDepositModalOpen(true);
@@ -136,7 +136,12 @@ const Wallet = () => {
               <>
                 $
                 <FormatWithSubscriptZeros
-                  value={balance + currencyRates.currencyRate.data.value}
+                  value={
+                    balance +
+                    (isLoadingCurrencyRates
+                      ? 0
+                      : currencyRates?.currencyRate.data.value)
+                  }
                 />
               </>
             ) : (

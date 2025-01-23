@@ -104,11 +104,11 @@ export const BalanceChange = styled.div`
   }
 `;
 
-export const PercentageWrapper = styled.span<{ isPositive: boolean }>`
+export const PercentageWrapper = styled.span<{ $isPositive: boolean }>`
   display: flex;
   align-items: center;
   gap: 2px;
-  color: ${(props) => (props.isPositive ? "#00B087" : "#FF6B6B")};
+  color: ${(props) => (props.$isPositive ? "#00B087" : "#FF6B6B")};
 `;
 
 export const ActionButtons = styled.div`
@@ -182,7 +182,7 @@ export const ActionLabel = styled.span`
 
 export const TabBar = styled("div")(({ theme }) => ({
   position: "sticky",
-  top:"110px",
+  top: "110px",
   zIndex: 10,
   background: theme.colors.background,
   height: "50px",
