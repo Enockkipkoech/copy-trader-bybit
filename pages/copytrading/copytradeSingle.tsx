@@ -8,17 +8,18 @@ import {
   TopCard,
   TradersContiner,
 } from "@/components/copytrading/styles";
-
 import Layout from "@/components/Layout";
 import AlertModal from "@/components/Modals/AlertModal";
+import { useFavoriteTraders } from "@/context/AddTradeToFav";
 import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useMutation } from "@apollo/client";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
+import { IoIosStarOutline } from "react-icons/io";
+import { IoStar } from "react-icons/io5";
 import styled from "styled-components";
 
 interface DialogOverlayProps {
@@ -46,6 +47,7 @@ const CopyTradeSingle = () => {
   const [isTraderCopied, setIsTraderCopied] = useState(false);
   const [redirectToReceiptTrade, setRedirectToReceiptTrade] = useState(false);
   const [selectedAsset, setSelectedAsset] = useState(cryptoData[0]);
+  const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
 
   const handleAssetChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedCode = e.target.value;
@@ -227,7 +229,9 @@ const CopyTradeSingle = () => {
                 </div>
               </div>
               <div
-                // onClick={() => toggleLike(trader.id)}
+                onClick={() =>
+                  traderData.id && toggleFavoriteTrader(traderData.id)
+                }
                 style={{
                   display: "flex",
                   padding: "12px",
@@ -241,12 +245,23 @@ const CopyTradeSingle = () => {
                   position: "relative",
                 }}
               >
-                <Image
-                  src="/home/star.svg"
-                  alt="Liked"
-                  width={24}
-                  height={24}
-                />
+                {traderData.id && favoriteTraders.has(traderData.id) ? (
+                  <IoStar
+                    style={{
+                      width: "60px",
+                      height: "60px",
+                      color: "#FFE24D",
+                    }}
+                  />
+                ) : (
+                  <IoIosStarOutline
+                    style={{
+                      width: "60px",
+                      height: "60px",
+                      color: "#FFE24D",
+                    }}
+                  />
+                )}
               </div>
             </TopCard>
             <CopyTradingFlexColumn>

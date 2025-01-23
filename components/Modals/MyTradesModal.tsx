@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { ShareSocial } from "react-share-social";
-
 import { YellowButton } from "../common/common-styles";
 import styled from "styled-components";
 // import toast from "react-hot-toast";
@@ -144,7 +143,7 @@ const MyTradesModal = ({
   // }, [imageUrl, onClose]);
   return (
     <>
-      <MyTradesModalWrapper />
+      <MyTradesModalWrapper onClick={onClose} />
       <MyTradesModalContainer>
         <SharePnlWrapper>
           <span className="title">Share PNL</span>
