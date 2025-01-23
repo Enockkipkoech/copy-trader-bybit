@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import { YellowButton } from "../common/common-styles";
 import { TokenIcon } from "../common/MyTradesContainer/styles";
@@ -117,6 +117,18 @@ const BuySellModal = ({
   amountFrom,
   amountTo,
 }: BuySellModalProps) => {
+  const [isConfirming, setIsConfirming] = useState(false);
+
+  const handleConfirm = async () => {
+    setIsConfirming(true);
+    try {
+      onConfirm();
+    } catch (error) {
+      console.error('Error during confirmation:', error);
+    } finally {
+      setIsConfirming(false);
+    }
+  };
   return (
     <>
       <BuySellWrapper />
@@ -149,8 +161,7 @@ const BuySellModal = ({
                 <span className="token">{tokenFrom}</span>
               </div>
               <span className="currency">
-                $
-                {/* <FormatWithSubscriptZeros value={amountFrom || 0} /> */}
+                ${/* <FormatWithSubscriptZeros value={amountFrom || 0} /> */}
                 {amountFrom}
               </span>
             </div>
@@ -200,7 +211,7 @@ const BuySellModal = ({
                 width: "100%",
               }}
             >
-             <FormatWithSubscriptZeros value={fee || 0} /> USD
+              <FormatWithSubscriptZeros value={fee || 0} /> USD
             </span>
           </div>
           <div
@@ -215,6 +226,7 @@ const BuySellModal = ({
           >
             <YellowButton
               onClick={onClose}
+              disabled={isConfirming}
               style={{
                 background: "#D6FC3E26",
                 color: "#D6FC3E",
@@ -223,7 +235,9 @@ const BuySellModal = ({
             >
               Cancel
             </YellowButton>
-            <YellowButton onClick={onConfirm}>Confirm</YellowButton>
+            <YellowButton onClick={handleConfirm} disabled={isConfirming}>
+              {isConfirming ? "Confirming..." : "Confirm"}
+            </YellowButton>
           </div>
         </ContainerWrapper>
       </BuySellModalContainer>
