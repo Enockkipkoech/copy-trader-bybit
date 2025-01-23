@@ -20,14 +20,21 @@ import toast from "react-hot-toast";
 import Loader from "@/components/common/Loader";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { estimateGasFee } from "@/utils/getGasEstimate";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 const Amount: React.FC = () => {
+  const { user } = useAuth();
   const router = useRouter();
 
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
   const [amount, setAmount] = useState("");
   const [showError, setShowError] = useState(false);
-  const [gasFee, setGasFee] = useState(0);
+  const [txFees, setTxFees] = useState({
+    withdrawalFee: 0,
+    gasFee: 0,
+  });
+
+  //eslint-disable-next-line
   const [loadingGas, setLoadingGas] = useState(false);
 
   const [sendTokens, { loading: isLoading }] = useMutation(WITHDRAW_CRYPTO);
@@ -69,7 +76,9 @@ const Amount: React.FC = () => {
 
   //onclick max button set max value of selected asset
   const handleMax = () => {
-    setAmount(selectedAssetData?.balance);
+    const maxAmount =
+      selectedAssetData?.balance - (txFees.withdrawalFee + txFees.gasFee);
+    setAmount(String(maxAmount > 0 ? maxAmount : 0));
   };
 
   //   console.log(selectedAssetData.address);
@@ -92,6 +101,11 @@ const Amount: React.FC = () => {
 
       if (!isWalletAddressValid) {
         toast.error("Invalid Wallet Address");
+        return;
+      }
+
+      if (withdrawalAddress === user?.pkAddress) {
+        toast.error("You cannot send to your own address");
         return;
       }
 
@@ -146,10 +160,16 @@ const Amount: React.FC = () => {
         });
         if (gasFee?.success) {
           setLoadingGas(false);
-          setGasFee(parseFloat(gasFee.gasPrice));
+          setTxFees({
+            gasFee: parseFloat(gasFee.gasPrice),
+            withdrawalFee: parseFloat(amount) * 0.001,
+          });
         } else {
           setLoadingGas(false);
-          setGasFee(0);
+          setTxFees({
+            gasFee: 0,
+            withdrawalFee: parseFloat(amount) * 0.001,
+          });
         }
       }
 
@@ -202,7 +222,10 @@ const Amount: React.FC = () => {
             onChange={(e) => {
               setAmount(e.target.value);
               setShowError(false);
-              setGasFee(0);
+              setTxFees({
+                withdrawalFee: parseFloat(e.target.value) * 0.001,
+                gasFee: 0,
+              });
             }}
             placeholder="Enter amount to withdraw"
             aria-label="Enter amount to withdraw"
@@ -226,7 +249,7 @@ const Amount: React.FC = () => {
 
       <FeeItem>
         <span>Network Fees</span>
-        <span>{gasFee}&nbsp;BNB</span>
+        <span>{txFees.gasFee}&nbsp;BNB</span>
       </FeeItem>
 
       <FeeItem>
@@ -236,7 +259,7 @@ const Amount: React.FC = () => {
           &nbsp;{router.query.symbol}
         </span>
       </FeeItem>
-      {(showError || parseFloat(bnbBalance?.balance) < gasFee) && (
+      {(showError || parseFloat(bnbBalance?.balance) < txFees.gasFee) && (
         <ErrorMessage>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path
@@ -245,7 +268,7 @@ const Amount: React.FC = () => {
             />
           </svg>
           <span>
-            {parseFloat(bnbBalance?.balance) < gasFee
+            {parseFloat(bnbBalance?.balance) < txFees.gasFee
               ? "Insufficient BNB for gas fee"
               : "Insufficient Funds"}
           </span>
