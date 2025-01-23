@@ -117,8 +117,6 @@ const Wallet = () => {
     return () => clearInterval(interval);
   }, [refetchWallet]);
 
-  console.log("currencyRates", currencyRates, isLoadingCurrencyRates);
-
   return (
     <PageContainer>
       <WalletContainer>
