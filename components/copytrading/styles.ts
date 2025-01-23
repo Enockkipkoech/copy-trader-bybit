@@ -6,14 +6,14 @@ export const CopyTradingContainer = styled("div")(({}) => ({
   width: "100%",
   alignItems: "center",
   justifyContent: "center",
-  height: "auto"
+  height: "auto",
 }));
 
 export const CopyTradingFlexColumn = styled("div")(({}) => ({
   width: "100%",
   display: "flex",
   flexDirection: "column",
-  boxSizing: "border-box"
+  boxSizing: "border-box",
 }));
 
 export const CheckBoxContainer = styled.input`
@@ -28,8 +28,8 @@ export const CheckBoxContainer = styled.input`
 
   /* :checked styles */
   &:checked {
-    background-color: ${props => props.theme.colors.primary};
-    border-color: ${props => props.theme.colors.primary};
+    background-color: ${(props) => props.theme.colors.primary};
+    border-color: ${(props) => props.theme.colors.primary};
   }
 
   /* :disabled styles */
@@ -42,7 +42,7 @@ export const HomeContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
   position: relative;
   height: auto;
   width: 100% !important;
@@ -58,10 +58,21 @@ export const HomeWrapper = styled.div`
 
   h1 {
     font-size: 20px;
-    /* font-family: 'DM Sans'; */
+    font-family: "DM Sans";
     font-weight: 700;
     color: #ffffff;
-    text-align: center;
+    text-align: start;
+    width: 100%;
+  }
+  ,
+  .content {
+    color: #bac2cc;
+    font-family: "DM Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    width: 100%;
+    line-height: 20px;
   }
 
   .setting {
@@ -117,7 +128,7 @@ export const CarouselCustomDotsContainer = styled.div`
     top: 15px;
 
     &.active {
-      background: #2b2b33;
+      background: #D6FC3E;
       height: 8px;
       width: 20px;
       border-radius: 24px;
