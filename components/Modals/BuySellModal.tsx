@@ -122,8 +122,9 @@ const BuySellModal = ({
   const handleConfirm = async () => {
     setIsConfirming(true);
     try {
-      await onConfirm();
+      onConfirm();
     } catch (error) {
+      console.error('Error during confirmation:', error);
     } finally {
       setIsConfirming(false);
     }
