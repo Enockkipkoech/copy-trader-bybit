@@ -22,3 +22,28 @@ export type Iwallet = {
     percent_change_30d: number;
   };
 };
+
+export type FiatWallet = {
+  __typename: "FiatWallet";
+  id: string;
+  user: {
+    __typename: "User";
+    id: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+    phoneVerified: boolean;
+  };
+  userId: string;
+  fiat: {
+    __typename: "Fiat";
+    id: string;
+    symbol: string;
+    name: string;
+  };
+  fiatId: string;
+  balance: number;
+  lockedBal: number;
+  createdAt: string; // ISO 8601 format
+  updatedAt: string; // ISO 8601 format
+};

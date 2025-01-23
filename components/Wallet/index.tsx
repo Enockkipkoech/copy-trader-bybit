@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-import { RiMore2Fill } from "react-icons/ri";
+// import { RiMore2Fill } from "react-icons/ri";
+import { TbRefresh } from "react-icons/tb";
 
 import {
   ActionButton,
@@ -32,6 +33,8 @@ import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import CryptoAssets from "./CryptoAssets";
 import { Iwallet } from "@/types/wallet";
 import { IoMdEyeOff } from "react-icons/io";
+import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 
 const Wallet = () => {
   const router = useRouter();
@@ -41,13 +44,47 @@ const Wallet = () => {
   const [activeTab, setActiveTab] = useState("transactions");
   const [balanceVisible, setBalanceVisible] = useState(true);
 
+  const { data: fiatWallet, refetch: refetchFiatWallet } = useQuery(
+    GET_FIAT_WALLET_QUERY
+  );
+
+  const {
+    data: currencyRates,
+    loading: isLoadingCurrencyRates,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "KES",
+        currency: "USD",
+        value: fiatWallet?.fiatWallet.balance.toString(),
+      },
+    },
+  });
+
+  //refetch currency rates every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchCurrencyRates();
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [refetchCurrencyRates]);
+
+  //refetch fiat wallet every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchFiatWallet();
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [refetchFiatWallet]);
+
   // Handle balance visibility toggle
   const handleBalanceVisibility = () => {
     setBalanceVisible((prev) => !prev);
   };
 
   // const percentageChange = 11.3;
-  // const isPositive = percentageChange >= 0;
+  // const $isPositive = percentageChange >= 0;
 
   const handleDeposit = () => {
     setIsDepositModalOpen(true);
@@ -97,7 +134,15 @@ const Wallet = () => {
           <BalanceAmount>
             {balanceVisible ? (
               <>
-                $<FormatWithSubscriptZeros value={balance} />
+                $
+                <FormatWithSubscriptZeros
+                  value={
+                    balance +
+                    (isLoadingCurrencyRates
+                      ? 0
+                      : currencyRates?.currencyRate.data.value)
+                  }
+                />
               </>
             ) : (
               "**********"
@@ -124,11 +169,11 @@ const Wallet = () => {
             </IconCircle>
             <ActionLabel>Swap</ActionLabel>
           </ActionButton>
-          <ActionButton>
+          <ActionButton onClick={() => router.push("/usd-usdt-swap")}>
             <IconCircle>
-              <RiMore2Fill size={24} />
+              <TbRefresh size={24} />
             </IconCircle>
-            <ActionLabel>More</ActionLabel>
+            <ActionLabel>Buy/Sell</ActionLabel>
           </ActionButton>
         </ActionButtons>
 
@@ -146,9 +191,10 @@ const Wallet = () => {
           ))}
         </TabBar>
 
-        {/* Tab Content */}
         {activeTab === "transactions" && <Transactions />}
-        {activeTab === "assets" && <CryptoAssets assets={assets} />}
+        {activeTab === "assets" && (
+          <CryptoAssets assets={assets} fiatWallet={fiatWallet?.fiatWallet} />
+        )}
         <DepositModal
           isOpen={isDepositModalOpen}
           onClose={() => setIsDepositModalOpen(false)}

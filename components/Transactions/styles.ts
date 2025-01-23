@@ -41,16 +41,16 @@ export const LeftSection = styled.div`
   gap: 12px;
 `;
 
-export const IconWrapper = styled.div<{ isPositive?: boolean }>`
+export const IconWrapper = styled.div<{ $isPositive?: boolean }>`
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background: ${(props) =>
-    props.isPositive ? "rgba(0, 210, 91, 0.15)" : "rgba(252, 66, 74, 0.15)"};
+    props.$isPositive ? "rgba(0, 210, 91, 0.15)" : "rgba(252, 66, 74, 0.15)"};
   display: flex;
   align-items: center;
   justify-content: center;
-  color: ${(props) => (props.isPositive ? "#02C173" : "#FC424A")};
+  color: ${(props) => (props.$isPositive ? "#02C173" : "#FC424A")};
   img {
     width: 35px;
     height: 35px;
@@ -89,8 +89,8 @@ export const RightSection = styled.div`
   gap: 4px;
 `;
 
-export const CryptoAmount = styled.span<{ isPositive?: boolean }>`
-  color: ${(props) => (props.isPositive ? "#02C173" : "#FC424A")};
+export const CryptoAmount = styled.span<{ $isPositive?: boolean }>`
+  color: ${(props) => (props.$isPositive ? "#02C173" : "#FC424A")};
   font-family: DM Sans;
   font-size: 16px;
   font-weight: 400;
