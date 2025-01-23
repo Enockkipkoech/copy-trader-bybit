@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { FiEdit2 } from "react-icons/fi";
+import { FiEdit2, FiLock } from "react-icons/fi";
 import { useRouter } from "next/router";
 import { useMutation } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY, UPDATE_USER_QUERY } from "@/queries/auth";
@@ -95,6 +95,15 @@ const AvatarWrapper = styled.div`
   }
 `;
 
+const DisabledField = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-style: italic;
+  font-size: 12px;
+`;
+
 type EditingState = {
   firstName: boolean;
   lastName: boolean;
@@ -131,6 +140,8 @@ const Edit = () => {
   const [showAvatarSelector, setShowAvatarSelector] = useState(false);
   const avatarPopoverRef = useRef<HTMLDivElement>(null);
   const avatarWrapperRef = useRef<HTMLDivElement>(null);
+  const [hasInitialEmail, setHasInitialEmail] = useState(false);
+  const [hasInitialPhone, setHasInitialPhone] = useState(false);
 
   const [updateProfile, { loading: updateLoading }] = useMutation(
     UPDATE_USER_QUERY,
@@ -185,8 +196,12 @@ const Edit = () => {
       };
       setFormData(initialData);
       setInitialFormData(initialData);
+      
+      // Set initial field existence
+      setHasInitialEmail(!!user?.email);
+      setHasInitialPhone(!!user?.phone);
     }
-  }, [user]);
+  }, [user])
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -215,6 +230,13 @@ const Edit = () => {
   };
 
   const toggleEdit = (field: EditableFieldName) => {
+    // Prevent editing email and phone if they already exist
+    if ((field === 'email' && hasInitialEmail) || 
+        (field === 'phone' && hasInitialPhone)) {
+      toast.error(`Cannot edit existing ${field}`);
+      return;
+    }
+    
     setIsEditing((prev) => ({
       ...prev,
       [field]: !prev[field],
@@ -380,7 +402,13 @@ const Edit = () => {
           <GridTab>
             <GridTabItem2>
               <GridTitle2>Email</GridTitle2>
-              {isEditing.email ? (
+              {hasInitialEmail ? (
+                <DisabledField>
+                  <FiLock size={12} />
+                  <span>Cannot edit existing email</span>
+                  <SubTitle2>{formData.email}</SubTitle2>
+                </DisabledField>
+              ) : isEditing.email ? (
                 <input
                   type="email"
                   value={formData.email}
@@ -394,20 +422,28 @@ const Edit = () => {
                   }}
                 />
               ) : (
-                <SubTitle2>{formData.email}</SubTitle2>
+                <SubTitle2>{formData.email || "No email added"}</SubTitle2>
               )}
             </GridTabItem2>
-            <div>
-              <IconButton3 onClick={() => toggleEdit("email")}>
-                <FiEdit2 size={13} fill="#8F94A3" />
-              </IconButton3>
-            </div>
+            {!hasInitialEmail && (
+              <div>
+                <IconButton3 onClick={() => toggleEdit("email")}>
+                  <FiEdit2 size={13} fill="#8F94A3" />
+                </IconButton3>
+              </div>
+            )}
           </GridTab>
 
           <GridTab>
             <GridTabItem2>
               <GridTitle2>Phone Number</GridTitle2>
-              {isEditing.phone ? (
+              {hasInitialPhone ? (
+                <DisabledField>
+                  <FiLock size={12} />
+                  <span>Cannot edit existing phone number</span>
+                  <SubTitle2>{formData.phone}</SubTitle2>
+                </DisabledField>
+              ) : isEditing.phone ? (
                 <input
                   type="tel"
                   value={formData.phone}
@@ -421,14 +457,16 @@ const Edit = () => {
                   }}
                 />
               ) : (
-                <SubTitle2>{formData.phone}</SubTitle2>
+                <SubTitle2>{formData.phone || "No phone number added"}</SubTitle2>
               )}
             </GridTabItem2>
-            <div>
-              <IconButton3 onClick={() => toggleEdit("phone")}>
-                <FiEdit2 size={13} fill="#8F94A3" />
-              </IconButton3>
-            </div>
+            {!hasInitialPhone && (
+              <div>
+                <IconButton3 onClick={() => toggleEdit("phone")}>
+                  <FiEdit2 size={13} fill="#8F94A3" />
+                </IconButton3>
+              </div>
+            )}
           </GridTab>
 
           <GridTab>
