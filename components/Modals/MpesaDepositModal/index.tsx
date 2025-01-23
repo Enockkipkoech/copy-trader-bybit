@@ -30,9 +30,10 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    const sanitizedValue = value.replace(/\s+/g, ""); // Remove spaces
     setFormData((prev) => ({
       ...prev,
-      [name]: name === "amount" ? formatAmount(value) : value,
+      [name]: name === "amount" ? formatAmount(sanitizedValue) : sanitizedValue,
     }));
     if (name === "phone") setIsPhoneValid(true);
     if (name === "amount") setIsAmountValid(true);
