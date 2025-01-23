@@ -185,7 +185,7 @@ export const ErrorMessage = styled.div`
   padding: 12px;
   background: rgba(255, 59, 48, 0.1);
   border-radius: 8px;
-  margin-top: 16px;
+  margin: 16px 0;
   
   svg {
     color: #F83F5B;
