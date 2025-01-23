@@ -1,8 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-// import setting from "../../public/home/setting.svg";
-import { IoStar } from "react-icons/io5";
-import { IoIosStarOutline } from "react-icons/io";
 import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
 import { YellowButton } from "@/components/common/common-styles";
@@ -27,6 +24,7 @@ import { formattedNumber } from "@/utils/formatNumber";
 import { useFavoriteTraders } from "@/context/AddTradeToFav";
 import CopyTradeSkeleton from "@/components/SkeletonLoader/copyTradeSkeleton";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
+import { GoStar,GoStarFill } from "react-icons/go";
 
 const Copytrade = () => {
   const { user } = useAuth();
@@ -210,7 +208,7 @@ const Copytrade = () => {
                         }
                       >
                         {trader.id && favoriteTraders.has(trader.id) ? (
-                          <IoStar
+                          <GoStarFill
                             style={{
                               width: "60px",
                               height: "60px",
@@ -218,7 +216,7 @@ const Copytrade = () => {
                             }}
                           />
                         ) : (
-                          <IoIosStarOutline
+                          <GoStar
                             style={{
                               width: "60px",
                               height: "60px",
