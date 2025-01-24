@@ -1,6 +1,6 @@
 import { YellowButton } from "@/components/common/common-styles";
 import Layout from "@/components/Layout";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { TfiExchangeVertical } from "react-icons/tfi";
 import BuySellModal from "@/components/Modals/BuySellModal";
@@ -8,6 +8,7 @@ import { useMutation } from "@apollo/client";
 import { BUY_SELL_QUERY } from "@/queries/buy-sell";
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
+import { CONVERTER_QUERY } from "@/queries/converter";
 
 interface Token {
   symbol: string;
@@ -33,6 +34,19 @@ interface BuySellInput {
   type: string;
 }
 
+interface TokenPriceResponse {
+  getTokenPrice: {
+    price: string;
+    symbol: string;
+  };
+}
+
+interface GetTokenPriceInput {
+  data: {
+    symbol: string;
+  };
+}
+
 const Tokens: Token[] = [
   {
     symbol: "USDT",
@@ -52,7 +66,7 @@ const Tokens: Token[] = [
   },
 ];
 
-const exchangeRate = 1.06;
+// const exchangeRate = 1.06;
 
 const UsdUsdtSwap = () => {
   const router = useRouter();
@@ -60,6 +74,32 @@ const UsdUsdtSwap = () => {
   const [fromAmount, setFromAmount] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [exchangeRate, setExchangeRate] = useState<number>(0);
+  
+
+  const [getTokenPrice] = useMutation<TokenPriceResponse, GetTokenPriceInput>(
+    CONVERTER_QUERY,
+    {
+      onCompleted: (data) => {
+        const rate = parseFloat(data.getTokenPrice.price);
+        setExchangeRate(rate);
+      },
+      onError: (error) => {
+        console.error("Failed to fetch exchange rate:", error);
+        toast.error("Failed to fetch exchange rate");
+      },
+    }
+  );
+
+  useEffect(() => {
+    getTokenPrice({
+      variables: {
+        data: {
+          symbol: "USDT",
+        },
+      },
+    });
+  }, [getTokenPrice]);
 
   const [executeBuySell, { loading }] = useMutation<
     { BuySell: BuySellResponse },
@@ -77,14 +117,13 @@ const UsdUsdtSwap = () => {
       const errorMessage = error.message || "Transaction failed";
       setError(errorMessage);
       toast.error(errorMessage);
-      
+
       if (errorMessage.toLowerCase().includes("insufficient")) {
         handlecloseModal();
         router.push("/usd-usdt-swap");
       }
     },
   });
-
 
   const handleSwap = () => {
     setIsSwapped(!isSwapped);
@@ -102,6 +141,10 @@ const UsdUsdtSwap = () => {
   const handleOpenModal = () => {
     if (!fromAmount || parseFloat(fromAmount) <= 0) {
       setError("Please enter a valid amount");
+      return;
+    }
+    if (!exchangeRate) {
+      setError("Exchange rate not available");
       return;
     }
     setOpenModal(true);
@@ -128,10 +171,15 @@ const UsdUsdtSwap = () => {
     }
   };
 
+
+
   const fromToken = isSwapped ? Tokens[0] : Tokens[1];
   const toToken = isSwapped ? Tokens[1] : Tokens[0];
-  const toAmount = (Number(fromAmount) * exchangeRate).toFixed(4);
+  const toAmount = exchangeRate
+    ? (Number(fromAmount) * exchangeRate).toFixed(4)
+    : "0.0000";
   const side = isSwapped ? "Sell" : "Buy";
+
 
   return (
     <Layout>
@@ -198,7 +246,7 @@ const UsdUsdtSwap = () => {
             </div>
           </div>
 
-          <div className="X">1 USDT = {exchangeRate} USD</div>
+          <div className="X">1 USDT = {exchangeRate.toFixed(4)} USD</div>
 
           {error && <div className="error">{error}</div>}
 
