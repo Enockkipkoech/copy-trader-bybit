@@ -18,8 +18,8 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
-import { IoIosStarOutline } from "react-icons/io";
-import { IoStar } from "react-icons/io5";
+import { GoStar,GoStarFill } from "react-icons/go";
+
 import styled from "styled-components";
 
 interface DialogOverlayProps {
@@ -246,7 +246,7 @@ const CopyTradeSingle = () => {
                 }}
               >
                 {traderData.id && favoriteTraders.has(traderData.id) ? (
-                  <IoStar
+                  <GoStarFill
                     style={{
                       width: "60px",
                       height: "60px",
@@ -254,7 +254,7 @@ const CopyTradeSingle = () => {
                     }}
                   />
                 ) : (
-                  <IoIosStarOutline
+                  <GoStar
                     style={{
                       width: "60px",
                       height: "60px",
