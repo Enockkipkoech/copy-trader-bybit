@@ -1,7 +1,6 @@
 import { TokenIcon } from "@/components/common/MyTradesContainer/styles";
 import Layout from "@/components/Layout";
 import MyTradesModal from "@/components/Modals/MyTradesModal";
-import { formatValue } from "@/components/MyTrades/ClosedTrades";
 import {
   MyTradeDetailsFlexColumn,
   MyTradeDetailsContainer,
@@ -221,14 +220,10 @@ const MyTradeDetails = () => {
               >
                 {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
                 {/* {(trader.copyTrades[0]?.closedPnl || 0).toFixed(6)} */}
-                {/* <FormatWithSubscriptZeros
+                <FormatWithSubscriptZeros
                   value={parseFloat(trader.copyTrades[0]?.closedPnl || 0)}
-                /> */}
-                <span
-                  dangerouslySetInnerHTML={{
-                    __html: formatValue(trader.copyTrades[0]?.closedPnl || 0),
-                  }}
                 />
+             
               </span>
               {/* <div
                 style={{

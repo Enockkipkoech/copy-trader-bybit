@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import {
   MyTradeContainer,
-  TokenIcon
+  TokenIcon,
 } from "../common/MyTradesContainer/styles";
 import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
-// import FormatWithSubscriptZeros from "@/utils/decimal-checker";
+import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import NoDataFound from "../NoDataFound";
 import ClosedTradeSkeleton from "../SkeletonLoader/CloseTradesSkeletone";
 
@@ -47,41 +47,6 @@ interface TradeInformation {
   side: string;
 }
 
-// Utility function to format the value
-export function formatValue(value: number) {
-  const isNegative = value < 0;
-  const absoluteValue = Math.abs(value);
-
-  let formattedValue: string;
-
-  if (absoluteValue === 0) {
-    formattedValue = absoluteValue.toFixed(2);
-  } else if (absoluteValue >= 1) {
-    formattedValue = (Math.floor(absoluteValue * 100) / 100).toFixed(2);
-  } else if (absoluteValue >= 0.1) {
-    formattedValue = (Math.floor(absoluteValue * 10000) / 10000).toFixed(4);
-  } else if (absoluteValue >= 0.001) {
-    formattedValue = (Math.floor(absoluteValue * 1000000) / 1000000).toFixed(6);
-  } else if (absoluteValue >= 0.0001) {
-    formattedValue = (Math.floor(absoluteValue * 10000000) / 10000000).toFixed(7);
-  } else {
-    // Handle values smaller than 0.0001
-    const valueString = absoluteValue.toString();
-    const leadingZeros = -Math.floor(Math.log(Number(valueString)) / Math.log(10) + 1);
-    const significantDigits = String(Number(valueString) * 10 ** leadingZeros)
-      .replace("0.", "")
-      .slice(0, 3);
-
-    formattedValue = `0.0${
-      leadingZeros > 0
-        ? `<sub style="font-size: 0.8em; font-style:italic; vertical-align: sub; color: #D6FC32;">${leadingZeros}</sub>`
-        : ""
-    }${significantDigits}`;
-  }
-
-  // Add the negative sign back if the original value was negative
-  return isNegative ? `${formattedValue}` : formattedValue;
-}
 const ClosedTrades = () => {
   const [isrefreshing, setIsRefreshing] = useState(false);
   const router = useRouter();
@@ -91,10 +56,10 @@ const ClosedTrades = () => {
   const {
     data: closedSalesData,
     refetch: refetchclosedSalesData,
-    loading: loadingclosedSalesData
+    loading: loadingclosedSalesData,
     // error: closedSalesDataErrors
   } = useQuery(COPYTRADESINFO_QUERY, {
-    variables: {}
+    variables: {},
   });
 
   const userId = currentUserData?.currentUser?.id || null;
@@ -152,7 +117,7 @@ const ClosedTrades = () => {
         display: "flex",
         gap: "10px",
         flexDirection: "column",
-        width: "100%"
+        width: "100%",
       }}
     >
       {filteredTrades.map((trader, index) => (
@@ -162,7 +127,7 @@ const ClosedTrades = () => {
           onClick={() =>
             router.push({
               pathname: "/my-trades/mytradesdetails",
-              query: { bybitOrderId: trader.bybitOrderId }
+              query: { bybitOrderId: trader.bybitOrderId },
             })
           }
         >
@@ -173,14 +138,14 @@ const ClosedTrades = () => {
               justifyContent: "center",
               alignItems: "flex-start",
               height: "100%",
-              gap: "20px"
+              gap: "20px",
             }}
           >
             <div
               style={{
                 display: "flex",
                 gap: "10px",
-                alignItems: "center"
+                alignItems: "center",
               }}
             >
               <TokenIcon>
@@ -194,7 +159,7 @@ const ClosedTrades = () => {
                 display: "flex",
                 gap: "7px",
                 alignItems: "center",
-                justifyContent: "center"
+                justifyContent: "center",
               }}
             >
               <span className="amount">
@@ -206,7 +171,7 @@ const ClosedTrades = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "6px",
-                  justifyContent: "center"
+                  justifyContent: "center",
                 }}
               >
                 <div
@@ -219,7 +184,7 @@ const ClosedTrades = () => {
                     background: "#303F47",
                     color: "rgba(255, 255, 255, 0.7)",
                     fontWeight: 400,
-                    fontSize: "12px"
+                    fontSize: "12px",
                   }}
                 >
                   Leverage
@@ -237,13 +202,13 @@ const ClosedTrades = () => {
               justifyContent: "space-between",
               //   gap: "3px",
               alignItems: "flex-end",
-              height: "100%"
+              height: "100%",
             }}
           >
             <div
               style={{
                 display: "flex",
-                gap: "15px"
+                gap: "15px",
               }}
             >
               <div
@@ -261,7 +226,7 @@ const ClosedTrades = () => {
                   overflow: "hidden",
                   fontSize: "11px",
                   color: "#A7ABAD",
-                  fontWeight: 700
+                  fontWeight: 700,
                 }}
               >
                 {trader.copyTrades[0]?.shiller?.name}
@@ -282,7 +247,7 @@ const ClosedTrades = () => {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  cursor: "pointer"
+                  cursor: "pointer",
                 }}
               >
                 {trader.side}
@@ -294,7 +259,7 @@ const ClosedTrades = () => {
                 gap: "3px",
                 display: "flex",
                 flexDirection: "column",
-                alignItems: "flex-end"
+                alignItems: "flex-end",
               }}
             >
               <span
@@ -303,20 +268,13 @@ const ClosedTrades = () => {
                   color:
                     trader.copyTrades[0]?.closedPnl > 0.0
                       ? "#28A745"
-                      : "#E73F3F"
+                      : "#E73F3F",
                 }}
               >
                 {trader.copyTrades[0]?.closedPnl > 0 ? "+$" : "-$"}
-                {/* <FormatWithSubscriptZeros
+                <FormatWithSubscriptZeros
                   value={trader.copyTrades[0]?.closedPnl || 0}
-                /> */}
-                {/* {Math.abs(parseFloat((trader.copyTrades[0]?.closedPnl || 0).toString())).toFixed(10)} */}
-                <span
-                  dangerouslySetInnerHTML={{
-                    __html: formatValue(trader.copyTrades[0]?.closedPnl || 0)
-                  }}
                 />
-                
               </span>
             </div>
           </div>
