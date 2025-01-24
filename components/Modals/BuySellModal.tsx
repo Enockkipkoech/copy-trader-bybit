@@ -199,7 +199,7 @@ const BuySellModal = ({
                 width: "100%",
               }}
             >
-              {rate}
+              {rate.toFixed(4)}
             </span>
           </div>
           <div className="items-flex">
