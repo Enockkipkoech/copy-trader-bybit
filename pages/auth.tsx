@@ -98,19 +98,15 @@ const Auth = () => {
     }
   };
 
-  const {email, token}=router.query;
+  const { email, token } = router.query;
   //useEffect to check if email and token are present  then setIsOtpSend(true);
   useEffect(() => {
-    if(email && token){
+    if (email && token) {
       setEmailPhoneValue(email as string);
       setIsOtpSend(true);
       setOtpValue(token as string);
     }
   }, [email, token]);
-
- 
-
-
 
   const handleVerifyOtp = async (e?: React.FormEvent<HTMLFormElement>) => {
     e?.preventDefault();
@@ -204,7 +200,7 @@ const Auth = () => {
             if (isOtpSend) {
               setIsOtpSend(false);
             } else {
-              window.location.href = "https://dollarsapp.ai";
+              router.push("/");
             }
           }}
         >
