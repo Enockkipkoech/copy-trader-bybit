@@ -120,11 +120,11 @@ const BuySellModal = ({
   const [isConfirming, setIsConfirming] = useState(false);
 
   const handleConfirm = async () => {
-    if (isConfirming) return; // Prevent double clicks
+    if (isConfirming) return; 
 
     setIsConfirming(true);
     try {
-      await onConfirm(); // Wait for confirmation
+      await onConfirm(); 
     } catch (error) {
       console.error("Error during confirmation:", error);
     } finally {
