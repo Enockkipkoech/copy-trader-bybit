@@ -33,8 +33,8 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
   } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
       input: {
-        base_currency: "USD",
-        currency: "KES",
+        base_currency: "KES",
+        currency: "USD",
         value: fiatWallet.balance.toString(),
       },
     },
