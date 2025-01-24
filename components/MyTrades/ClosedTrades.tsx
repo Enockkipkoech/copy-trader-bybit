@@ -7,7 +7,7 @@ import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
-import FormatWithSubscriptZeros from "@/utils/decimal-checker";
+// import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import NoDataFound from "../NoDataFound";
 import ClosedTradeSkeleton from "../SkeletonLoader/CloseTradesSkeletone";
 
@@ -45,6 +45,42 @@ interface TradeInformation {
   updatedAt: string;
   bybitOrderId: string;
   side: string;
+}
+
+// Utility function to format the value
+export function formatValue(value: number) {
+  const isNegative = value < 0;
+  const absoluteValue = Math.abs(value);
+
+  let formattedValue: string;
+
+  if (absoluteValue === 0) {
+    formattedValue = absoluteValue.toFixed(2);
+  } else if (absoluteValue >= 1) {
+    formattedValue = (Math.floor(absoluteValue * 100) / 100).toFixed(2);
+  } else if (absoluteValue >= 0.1) {
+    formattedValue = (Math.floor(absoluteValue * 10000) / 10000).toFixed(4);
+  } else if (absoluteValue >= 0.001) {
+    formattedValue = (Math.floor(absoluteValue * 1000000) / 1000000).toFixed(6);
+  } else if (absoluteValue >= 0.0001) {
+    formattedValue = (Math.floor(absoluteValue * 10000000) / 10000000).toFixed(7);
+  } else {
+    // Handle values smaller than 0.0001
+    const valueString = absoluteValue.toString();
+    const leadingZeros = -Math.floor(Math.log(Number(valueString)) / Math.log(10) + 1);
+    const significantDigits = String(Number(valueString) * 10 ** leadingZeros)
+      .replace("0.", "")
+      .slice(0, 3);
+
+    formattedValue = `0.0${
+      leadingZeros > 0
+        ? `<sub style="font-size: 0.8em; font-style:italic; vertical-align: sub; color: #D6FC32;">${leadingZeros}</sub>`
+        : ""
+    }${significantDigits}`;
+  }
+
+  // Add the negative sign back if the original value was negative
+  return isNegative ? `${formattedValue}` : formattedValue;
 }
 const ClosedTrades = () => {
   const [isrefreshing, setIsRefreshing] = useState(false);
@@ -270,10 +306,17 @@ const ClosedTrades = () => {
                       : "#E73F3F"
                 }}
               >
-                {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
-                <FormatWithSubscriptZeros
+                {trader.copyTrades[0]?.closedPnl > 0 ? "+$" : "-$"}
+                {/* <FormatWithSubscriptZeros
                   value={trader.copyTrades[0]?.closedPnl || 0}
+                /> */}
+                {/* {Math.abs(parseFloat((trader.copyTrades[0]?.closedPnl || 0).toString())).toFixed(10)} */}
+                <span
+                  dangerouslySetInnerHTML={{
+                    __html: formatValue(trader.copyTrades[0]?.closedPnl || 0)
+                  }}
                 />
+                
               </span>
             </div>
           </div>
