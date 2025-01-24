@@ -23,7 +23,7 @@ import {
   HiArrowsUpDown,
   // HiArrowUpRight,
 } from "react-icons/hi2";
-import ReferRewards from "../ReferRewards/ReferRewards";
+// import ReferRewards from "../ReferRewards/ReferRewards";
 import Transactions from "../Transactions";
 import DepositModal from "../Modals/DepositModal";
 import { useRouter } from "next/router";
@@ -177,7 +177,7 @@ const Wallet = () => {
           </ActionButton>
         </ActionButtons>
 
-        <ReferRewards />
+        {/* <ReferRewards /> */}
 
         <TabBar>
           {["Transactions", "Assets"].map((tab) => (
