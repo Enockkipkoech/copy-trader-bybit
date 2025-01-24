@@ -96,51 +96,7 @@ const MyTradesModal = ({
     setOpenSocial(!openSocial);
   };
 
-  // const handleShare = useCallback(async () => {
-  //   try {
-  //     toast(imageUrl);
-  //     const response = await fetch(imageUrl);
-
-  //     if (!response.ok) {
-  //       throw new Error("Failed to fetch the image.");
-  //     }
-
-  //     const blob = await response.blob();
-  //     const file = new File([blob], "pnl-image.jpg", { type: "image/jpg" });
-
-  //     const sharedData = {
-  //       title: "Check out this PNL!",
-  //       text: "Here's my PNL from trading. Check it out!",
-  //       files: [file]
-  //     };
-
-  //     if (navigator.canShare && navigator.canShare(sharedData)) {
-  //       try {
-  //         await navigator.share(sharedData);
-  //       } catch (error) {
-  //         console.error("Error sharing the image:", error);
-  //       }
-
-  //       toast.success("Image shared successfully!");
-  //     } else {
-  //       const link = document.createElement("a");
-  //       link.href = URL.createObjectURL(blob);
-  //       link.download = "pnl-image.jpg";
-  //       document.body.appendChild(link);
-  //       link.click();
-  //       document.body.removeChild(link);
-
-  //       toast(
-  //         "Sharing is not supported on your device. Image downloaded instead."
-  //       );
-  //     }
-  //   } catch (error) {
-  //     toast.error("An error occurred while sharing the image.");
-  //     console.error("Error sharing the image:", error);
-  //   } finally {
-  //     onClose();
-  //   }
-  // }, [imageUrl, onClose]);
+ 
   return (
     <>
       <MyTradesModalWrapper onClick={onClose} />

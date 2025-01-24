@@ -1,16 +1,7 @@
 import Layout from "@/components/Layout";
-
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-
-// Import avatar images
-// import Avatar1 from "../../public/Avatar.svg";
-
-// import Avatar2 from "../../public/Avatar2.svg";
-// import Avatar3 from "../../public/Avatar3.svg";
-// import Avatar4 from "../../public/Avatar4.svg";
-// import Avatar5 from "../../public/Avatar6.svg";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 const CopyTradereceipt = () => {
@@ -57,30 +48,6 @@ const CopyTradereceipt = () => {
     }
   }, [timeRemaining, lockPeriodInSeconds, showRedButton]);
 
-  // Map user photo value to the correct avatar
-  // const getAvatarImage = (val: number) => {
-  //   switch (val) {
-  //     case 1:
-  //       return Avatar1;
-  //     case 2:
-  //       return Avatar2;
-  //     case 3:
-  //       return Avatar3;
-  //     case 4:
-  //       return Avatar4;
-  //     case 5:
-  //       return Avatar5;
-  //     default:
-  //       return Avatar1;
-  //   }
-  // };
-
-  // Determine the profile image source
-  // const imageSrc =
-  //   user?.photo && !user.photo.includes("avatar")
-  //     ? getAvatarImage(Number(user.photo))
-  //     : Avatar1;
-
   return (
     <Layout>
       <div
@@ -88,7 +55,7 @@ const CopyTradereceipt = () => {
           display: "flex",
           alignItems: "center",
           width: "100%",
-          top: "70px"
+          top: "70px",
         }}
       >
         <div
@@ -97,7 +64,7 @@ const CopyTradereceipt = () => {
             alignItems: "center",
             width: "100%",
             flexDirection: "column",
-            gap: "1rem"
+            gap: "1rem",
           }}
         >
           <ItemsFlex style={{ padding: "24px 16px" }}>
@@ -105,7 +72,7 @@ const CopyTradereceipt = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "10px"
+                gap: "10px",
               }}
             >
               <img
@@ -119,7 +86,7 @@ const CopyTradereceipt = () => {
                     fontFamily: "Inter",
                     fontSize: "14px",
                     fontWeight: 600,
-                    color: "#FFFFFF"
+                    color: "#FFFFFF",
                   }}
                 >
                   {user?.firstName} {user?.lastName}
@@ -130,7 +97,7 @@ const CopyTradereceipt = () => {
                     fontSize: "12px",
                     fontWeight: 400,
                     color: "#FFFFFF",
-                    textAlign: "start"
+                    textAlign: "start",
                   }}
                 >
                   {user?.username}
@@ -140,7 +107,7 @@ const CopyTradereceipt = () => {
             <ItemsColumn
               style={{
                 alignItems: "flex-end",
-                gap: "5px"
+                gap: "5px",
               }}
             >
               <span
@@ -149,7 +116,7 @@ const CopyTradereceipt = () => {
                   fontSize: "16px",
                   fontWeight: 600,
                   color: "#FFFFFF",
-                  lineHeight: "20.8px"
+                  lineHeight: "20.8px",
                 }}
               >
                 10%
@@ -159,7 +126,7 @@ const CopyTradereceipt = () => {
                   fontFamily: "DM Sans",
                   fontSize: "12px",
                   fontWeight: 400,
-                  color: "#FFFFFF"
+                  color: "#FFFFFF",
                 }}
               >
                 Profit sharing
@@ -173,7 +140,7 @@ const CopyTradereceipt = () => {
             </ItemsColumn>
             <ItemsColumn
               style={{
-                alignItems: "flex-end"
+                alignItems: "flex-end",
               }}
             >
               <span className="amount">1</span>
@@ -182,7 +149,7 @@ const CopyTradereceipt = () => {
                   fontFamily: "DM Sans",
                   fontSize: "12px",
                   fontWeight: 400,
-                  color: "#FFFFFF"
+                  color: "#FFFFFF",
                 }}
               >
                 Active pools
@@ -196,7 +163,7 @@ const CopyTradereceipt = () => {
             </ItemsColumn>
             <ItemsColumn
               style={{
-                alignItems: "flex-end"
+                alignItems: "flex-end",
               }}
             >
               <span className="value">{selectLeverage}x</span>
