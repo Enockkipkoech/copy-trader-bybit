@@ -66,16 +66,25 @@ const UsdUsdtSwap = () => {
     { data: BuySellInput }
   >(BUY_SELL_QUERY, {
     onCompleted: () => {
-      toast.success(`Successfully ${isSwapped ? 'sold' : 'bought'} ${fromAmount} USDT`);
+      toast.success(
+        `Successfully ${isSwapped ? "sold" : "bought"} ${fromAmount} USDT`
+      );
       handlecloseModal();
       setFromAmount("");
-      router.push("/transactions");
+      router.push("/wallet");
     },
     onError: (error) => {
-      setError(error.message);
-      toast.error(error.message || "Transaction failed");
+      const errorMessage = error.message || "Transaction failed";
+      setError(errorMessage);
+      toast.error(errorMessage);
+      
+      if (errorMessage.toLowerCase().includes("insufficient")) {
+        handlecloseModal();
+        router.push("/usd-usdt-swap");
+      }
     },
   });
+
 
   const handleSwap = () => {
     setIsSwapped(!isSwapped);
@@ -110,7 +119,7 @@ const UsdUsdtSwap = () => {
           data: {
             amount: fromAmount,
             token: "0x55d398326f99059ff775485246999027b3197955",
-            type: side
+            type: side,
           },
         },
       });
@@ -129,17 +138,22 @@ const UsdUsdtSwap = () => {
       <SwapWrapper>
         <div className="innerContainer">
           <h1>{side} USDT</h1>
-          <div style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "10px",
-            justifyContent: "center",
-            alignItems: "center",
-            position: "relative",
-          }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+              justifyContent: "center",
+              alignItems: "center",
+              position: "relative",
+            }}
+          >
             <div className="item">
               <p>{isSwapped ? "To" : "From"}</p>
-              <div className="flex-row" style={{ justifyContent: "space-between" }}>
+              <div
+                className="flex-row"
+                style={{ justifyContent: "space-between" }}
+              >
                 <div className="flex-row">
                   <img
                     src={fromToken.image}
@@ -166,7 +180,10 @@ const UsdUsdtSwap = () => {
 
             <div className="item">
               <p>{isSwapped ? "From" : "To"}</p>
-              <div className="flex-row" style={{ justifyContent: "space-between" }}>
+              <div
+                className="flex-row"
+                style={{ justifyContent: "space-between" }}
+              >
                 <div className="flex-row">
                   <img
                     src={toToken.image}
@@ -182,14 +199,14 @@ const UsdUsdtSwap = () => {
           </div>
 
           <div className="X">1 USDT = {exchangeRate} USD</div>
-          
+
           {error && <div className="error">{error}</div>}
-          
-          <YellowButton 
-            onClick={handleOpenModal} 
-            disabled={loading || !!error || !fromAmount}
+
+          <YellowButton
+            onClick={handleOpenModal}
+            disabled={loading || !fromAmount}
           >
-            {loading ? "Processing..." : error ? error : side}
+            {loading ? "Processing..." : side}
           </YellowButton>
 
           {openModal && (
