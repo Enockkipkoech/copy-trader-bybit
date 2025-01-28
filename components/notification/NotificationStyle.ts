@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const NotificationContainer = styled.div`
   width: 100%;
   height: 100%;
-  font-family: "DM Sans";
+ 
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -43,7 +43,7 @@ export const TabBtnStyle = styled.button<{ $isChecked?: boolean }>`
   background: ${(props) => (props.$isChecked ? "#303f47" : "#222D33")};
   color: ${(props) => (props.$isChecked ? "#ffff" : "#FFFFFF80")};
   font-size: 14px;
-  font-family: "DM Sans";
+ 
   padding: 8px 16px;
   border-radius: 5px;
   border: none;
@@ -51,7 +51,7 @@ export const TabBtnStyle = styled.button<{ $isChecked?: boolean }>`
 `;
 
 export const NotificationItemContainer = styled.div`
-  font-family: "DM Sans";
+ 
   display: flex;
   flex-direction: column;
   gap: 10px;

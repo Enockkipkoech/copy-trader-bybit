@@ -34,7 +34,7 @@ export const FormGroup = styled.div`
 export const Label = styled.label`
   display: block;
   color: #ffffff;
-  font-family: DM Sans;
+ 
   font-size: 12px;
   font-weight: 500;
   line-height: 15.62px;
@@ -55,7 +55,7 @@ export const Input = styled.input<{ $isInputValid?: boolean }>`
 
   color: #ffffff;
   font-size: 16px;
-  font-family: "DM Sans", sans-serif;
+  
   line-height: 24px;
   outline: none;
 

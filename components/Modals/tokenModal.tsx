@@ -33,10 +33,9 @@ const ModalHeader = styled.div`
 
 const ModalTitle = styled.h2`
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 400;
   margin: 0;
   color: #fff;
-  font-family: "DM Sans", sans-serif;
 `;
 
 const CloseButton = styled.button`
@@ -76,7 +75,7 @@ const SearchInput = styled.input`
   border-radius: 12px;
   color: white;
   font-size: 16px;
-  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
   transition: background-color 0.2s;
 
   &::placeholder {
@@ -121,8 +120,7 @@ const QuickToken = styled.button<{ selected?: boolean }>`
   color: white;
   cursor: pointer;
   font-size: 14px;
-  font-weight: 500;
-  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
   white-space: nowrap;
   transition: background-color 0.2s;
 
@@ -199,21 +197,20 @@ const TokenDetails = styled.div`
 `;
 
 const TokenSymbol = styled.div`
-  font-weight: 500;
+  font-weight: 400;
   font-size: 16px;
   color: white;
-  font-family: "DM Sans", sans-serif;
 `;
 
 const TokenName = styled.div`
   color: #6c757d;
   font-size: 12px;
-  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
 `;
 
 const TokenValues = styled.div`
   text-align: right;
-  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
 `;
 
 const TokenBalance = styled.div`
@@ -231,7 +228,7 @@ const EmptyState = styled.div`
   text-align: center;
   padding: 20px;
   color: #6c757d;
-  font-family: "DM Sans", sans-serif;
+  
 `;
 
 interface Token {

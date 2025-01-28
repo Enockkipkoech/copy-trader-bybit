@@ -25,7 +25,6 @@ export const ButtonContainer = styled.div`
   justify-content: space-between;
   backdrop-filter: blur(12px);
   color: white;
-  font-family: Sk-Modernist, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 20.8px;
