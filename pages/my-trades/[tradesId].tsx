@@ -1,7 +1,6 @@
 import { TokenIcon } from "@/components/common/MyTradesContainer/styles";
 import Layout from "@/components/Layout";
 import MyTradesModal from "@/components/Modals/MyTradesModal";
-import { formatValue } from "@/components/MyTrades/ClosedTrades";
 import {
   MyTradeDetailsFlexColumn,
   MyTradeDetailsContainer,
@@ -221,41 +220,17 @@ const MyTradeDetails = () => {
               >
                 {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
                 {/* {(trader.copyTrades[0]?.closedPnl || 0).toFixed(6)} */}
-                {/* <FormatWithSubscriptZeros
+                <FormatWithSubscriptZeros
                   value={parseFloat(trader.copyTrades[0]?.closedPnl || 0)}
-                /> */}
-                <span
-                  dangerouslySetInnerHTML={{
-                    __html: formatValue(trader.copyTrades[0]?.closedPnl || 0),
-                  }}
                 />
+             
               </span>
-              {/* <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minWidth: "58px",
-                  height: "26px",
-                  background: "#00D25B26",
-                  borderRadius: "6px",
-                  fontSize: "10px",
-                  fontWeight: 400,
-                  lineHeight: "13px",
-                  color: "#02C173",
-                  padding: "5px 12px"
-                }}
-              >
-                +9.34%
-              </div> */}
+          
             </div>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
         <MyTradeDetailsContainer style={{ gap: "6px" }}>
-          {/* <MyTradeDetailsFlex>
-            <span className="title">Fees</span>
-            <span className="value">$0.8</span>
-          </MyTradeDetailsFlex> */}
+         
           <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
             <span className="value">
