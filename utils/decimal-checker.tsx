@@ -1,40 +1,36 @@
 function formatValue(value: number) {
-  if (value == 0) {
-    return value.toFixed(2);
-  }
-  if (value >= 1) {
-    return Math.floor(value * 100) / 100;
-  }
-  if (value >= 0.1) {
-    return Math.floor(value * 10000) / 10000;
+  const isNegative = value < 0;
+  const absoluteValue = Math.abs(value);
+
+  let formattedValue: string;
+
+  if (absoluteValue === 0) {
+    formattedValue = absoluteValue.toFixed(2);
+  } else if (absoluteValue >= 1) {
+    formattedValue = (Math.floor(absoluteValue * 100) / 100).toFixed(2);
+  } else if (absoluteValue >= 0.1) {
+    formattedValue = (Math.floor(absoluteValue * 10000) / 10000).toFixed(4);
+  } else if (absoluteValue >= 0.001) {
+    formattedValue = (Math.floor(absoluteValue * 1000000) / 1000000).toFixed(6);
+  } else if (absoluteValue >= 0.0001) {
+    formattedValue = (Math.floor(absoluteValue * 10000000) / 10000000).toFixed(7);
+  } else {
+    // Handle values smaller than 0.0001
+    const valueString = absoluteValue.toString();
+    const leadingZeros = -Math.floor(Math.log(Number(valueString)) / Math.log(10) + 1);
+    const significantDigits = String(Number(valueString) * 10 ** leadingZeros)
+      .replace("0.", "")
+      .slice(0, 3);
+
+    formattedValue = `0.0${
+      leadingZeros > 0
+        ? `<sub style="font-size: 0.8em; font-style:italic; vertical-align: sub; color: #D6FC32;">${leadingZeros}</sub>`
+        : ""
+    }${significantDigits}`;
   }
 
-  if (value >= 0.001) {
-    return Math.floor(value * 1000000) / 1000000;
-  }
-
-  if (value >= 0.0001) {
-    return Math.floor(value * 10000000) / 10000000;
-  }
-
-  // Handle values that are smaller than 1
-  const valueString = value.toString();
-
-  // Get the number of leading zeros after the decimal point
-  const leadingZeros = -Math.floor(
-    Math.log(Number(valueString)) / Math.log(10) + 1
-  );
-  // Display up to 3 significant digits after the leading zeros
-  const significantDigits = String(Number(valueString) * 10 ** leadingZeros)
-    .replace("0.", "")
-    .slice(0, 3);
-
-  // Format the value with subscript for leading zeros
-  return `0.0${
-    leadingZeros > 0
-      ? `<sub style="font-size: 0.8em; font-style:italic; vertical-align: sub; color: #D6FC32;">${leadingZeros}</sub>`
-      : ""
-  }${significantDigits}`;
+  // Add the negative sign back if the original value was negative
+  return isNegative ? `${formattedValue}` : formattedValue;
 }
 
 // Reusable component to display the formatted value

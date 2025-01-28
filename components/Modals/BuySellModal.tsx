@@ -94,7 +94,7 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
 interface BuySellModalProps {
   fee: number;
   rate: number;
-  onConfirm: () => void;
+  onConfirm: () => Promise<void>;
   onClose: () => void;
   // isloading?: boolean;
   imgSrcFrom?: string;
@@ -120,11 +120,13 @@ const BuySellModal = ({
   const [isConfirming, setIsConfirming] = useState(false);
 
   const handleConfirm = async () => {
+    if (isConfirming) return; 
+
     setIsConfirming(true);
     try {
-      onConfirm();
+      await onConfirm(); 
     } catch (error) {
-      console.error('Error during confirmation:', error);
+      console.error("Error during confirmation:", error);
     } finally {
       setIsConfirming(false);
     }
@@ -161,7 +163,7 @@ const BuySellModal = ({
                 <span className="token">{tokenFrom}</span>
               </div>
               <span className="currency">
-                ${/* <FormatWithSubscriptZeros value={amountFrom || 0} /> */}
+                $
                 {amountFrom}
               </span>
             </div>
@@ -184,7 +186,6 @@ const BuySellModal = ({
                   textAlign: "end",
                 }}
               >
-                {/* <FormatWithSubscriptZeros value={amountTo || 0} /> */}
                 {amountTo}
               </span>
             </div>
@@ -230,12 +231,20 @@ const BuySellModal = ({
               style={{
                 background: "#D6FC3E26",
                 color: "#D6FC3E",
-                //   hover
+                opacity: isConfirming ? 0.5 : 1,
+                cursor: isConfirming ? "not-allowed" : "pointer",
               }}
             >
               Cancel
             </YellowButton>
-            <YellowButton onClick={handleConfirm} disabled={isConfirming}>
+            <YellowButton
+              onClick={handleConfirm}
+              disabled={isConfirming}
+              style={{
+                opacity: isConfirming ? 0.5 : 1,
+                cursor: isConfirming ? "not-allowed" : "pointer",
+              }}
+            >
               {isConfirming ? "Confirming..." : "Confirm"}
             </YellowButton>
           </div>

@@ -54,7 +54,6 @@ const CopyTradeSingle = () => {
     const asset = cryptoData.find((crypto) => crypto.code === selectedCode);
     setSelectedAsset(asset!);
   };
-  // const [type, setType] = useState("crypto");
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -158,7 +157,6 @@ const CopyTradeSingle = () => {
     } finally {
       setIsClicked(false);
       handlecloseModal();
-      // setOpenSuccessModal(false);
       setSelectLock("2");
     }
   };
@@ -218,7 +216,6 @@ const CopyTradeSingle = () => {
                   <span
                     style={{
                       color: "#BAC2CC",
-                      //   fontFamily: "DM Sans",
                       fontSize: "12px",
                       fontWeight: 400,
                       lineHeight: "17.4px",
@@ -631,7 +628,6 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    // fontFamily: "DM Sans",
                   }}
                 >
                   Profit sharing
