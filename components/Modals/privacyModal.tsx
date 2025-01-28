@@ -43,7 +43,7 @@ const CancelButton = styled.button`
 const ModalTitle = styled.h2`
   color: #fff;
   font-feature-settings: "liga" off, "clig" off;
-  font-family: Inter;
+  
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
@@ -52,7 +52,7 @@ const ModalTitle = styled.h2`
 
 const ModalText = styled.p`
   color: #bac2cc;
-  font-family: "DM Sans";
+  
   font-size: 12px;
   font-style: normal;
   font-weight: 400;

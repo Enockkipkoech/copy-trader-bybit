@@ -806,7 +806,6 @@ const DialogContainer = styled.div`
 `;
 
 const DialogTitle = styled.p`
-  font-family: "DM Sans";
   font-weight: 900;
   margin: 0;
   text-align: center;
@@ -820,7 +819,7 @@ const DialogContent = styled.div`
 `;
 
 const Typography = styled.p`
-  font-family: "DM Sans", sans-serif;
+
   margin: 0 0 6px 0;
   padding-bottom: 8px;
 `;
@@ -829,7 +828,7 @@ const ListContainer = styled.ol`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  font-family: "DM Sans", sans-serif;
+
   padding: 10px 0 0 1rem;
 `;
 
@@ -840,7 +839,7 @@ const DialogActions = styled.div`
 `;
 
 const ActionButton = styled.button`
-  font-family: "DM Sans", sans-serif;
+
   border: none;
   border-radius: 14px;
   padding: 8px 16px;

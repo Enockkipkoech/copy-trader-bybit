@@ -58,7 +58,7 @@ export const HomeWrapper = styled.div`
 
   h1 {
     font-size: 20px;
-    font-family: "DM Sans";
+   
     font-weight: 700;
     color: #ffffff;
     text-align: start;
@@ -67,7 +67,7 @@ export const HomeWrapper = styled.div`
   ,
   .content {
     color: #bac2cc;
-    font-family: "DM Sans";
+   
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
@@ -166,7 +166,6 @@ export const ProfileCard = styled.div`
 
 export const ProSubTitle = styled.div`
   display: flex;
-  /* font-family: 'DM Sans'; */
   font-size: 14px;
   font-weight: 500;
   color: #ffffff;

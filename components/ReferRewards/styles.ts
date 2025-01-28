@@ -47,7 +47,6 @@ export const SubTitle = styled.span`
   color: #7893A3;
   font-size: 13px;
   font-weight: 700;
-  font-family: 'DM Sans', sans-serif;
   line-height: 13.02px;
   letter-spacing: 0.5px;
   text-align: left;
@@ -57,7 +56,6 @@ export const Title = styled.h2`
   color: #FFFFFF;
   font-size: 16px;
   font-weight: 500;
-  font-family: 'DM Sans', sans-serif;
   line-height: 20.6px;
   margin: 0;
   

@@ -9,7 +9,6 @@ export const Container = styled.div`
 
 export const Title = styled.h1`
   color: #FFFFFF;
-  font-family: Inter;
 font-size: 20px;
 font-weight: 700;
 line-height: 26px;
@@ -41,11 +40,11 @@ export const Input = styled.input`
   color: #FFFFFF;
   font-size: 16px;
   outline: none;
-    font-family: DM Sans;
+  
 
 
   &::placeholder {
-    font-family: DM Sans;
+  
 font-size: 16px;
 font-weight: 400;
 line-height: 20.83px;

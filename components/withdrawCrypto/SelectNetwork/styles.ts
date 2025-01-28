@@ -18,7 +18,7 @@ export const BottomContainer = styled.div`
 export const WarningMessage = styled.div`
  color: #A4A8AB;
 
-  font-family: Inter;
+ 
 font-size: 12px;
 font-weight: 500;
 line-height: 22px;
@@ -37,7 +37,7 @@ export const ContinueButton = styled.button`
 background: #D6FC3E;
   border: none;
   border-radius: 12px;
-  font-family: Inter;
+ 
 font-size: 16px;
 font-weight: 600;
 line-height: 22px;
