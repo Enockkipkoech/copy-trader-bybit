@@ -6,7 +6,7 @@ export const NoDataFoundWrapper = styled("div")(({ theme }) => ({
   justifyContent: "center",
   alignItems: "center",
   width: "100%",
-  minHeight: "200px",
+  minHeight: "calc(100vh - 300px)",
   background: "transparent",
   transition: "all 3s ease-in-out",
 
