@@ -31,12 +31,22 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     const sanitizedValue = value.replace(/\s+/g, ""); // Remove spaces
+
     setFormData((prev) => ({
       ...prev,
       [name]: name === "amount" ? formatAmount(sanitizedValue) : sanitizedValue,
     }));
-    if (name === "phone") setIsPhoneValid(true);
-    if (name === "amount") setIsAmountValid(true);
+
+    // Real-time validation
+    if (name === "phone") {
+      const phonePattern = /^(?:\+254|254|0)?[17][0-9]{8}$/;
+      setIsPhoneValid(phonePattern.test(sanitizedValue));
+    }
+
+    if (name === "amount") {
+      const amount = Number(sanitizedValue.replace(/,/g, ""));
+      setIsAmountValid(!isNaN(amount) && amount >= 1 && amount <= 50000);
+    }
   };
 
   // Format amount input with commas for display purposes
@@ -109,7 +119,13 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
       <ModalContent>
         <form onSubmit={handleMpesaDeposit}>
           <FormGroup>
-            <Label>Phone Number</Label>
+            <Label
+              style={{
+                color: isPhoneValid ? "" : "red",
+              }}
+            >
+              {isPhoneValid ? "Phone Number" : "Invalid Phone number"}
+            </Label>
             <Input
               type="text"
               name="phone"
@@ -123,7 +139,15 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
           </FormGroup>
 
           <FormGroup>
-            <Label>Amount (KES)</Label>
+            <Label
+              style={{
+                color: isAmountValid ? "" : "red",
+              }}
+            >
+              {isAmountValid
+                ? "Amount (KES)"
+                : "Sorry, you can only deposit between 1 and 50,000 KES."}
+            </Label>
             <Input
               type="text"
               name="amount"
@@ -136,7 +160,10 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
             />
           </FormGroup>
 
-          <YellowButton type="submit" disabled={loading}>
+          <YellowButton
+            type="submit"
+            disabled={loading || !isAmountValid || !isPhoneValid}
+          >
             {loading ? <Loader loaderMsg="loading..." /> : "Continue"}
           </YellowButton>
         </form>

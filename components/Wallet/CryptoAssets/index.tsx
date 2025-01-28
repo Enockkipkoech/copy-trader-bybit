@@ -5,6 +5,7 @@ import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { FiatWallet, Iwallet } from "@/types/wallet";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
+import WalletLoadersAssetsAndTx from "@/components/SkeletonLoader/walletLoadersAssetsAndTx";
 
 const Hr24Change = ({ value }: { value: number }) => {
   const isNegative = value < 0;
@@ -23,9 +24,14 @@ const Hr24Change = ({ value }: { value: number }) => {
 interface CryptoAsset {
   assets: Iwallet[];
   fiatWallet: FiatWallet;
+  isLoadingAssets?: boolean;
 }
 
-const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
+const CryptoAssets: React.FC<CryptoAsset> = ({
+  assets,
+  fiatWallet,
+  isLoadingAssets,
+}) => {
   const {
     data: currencyRates,
     // loading: isLoadingCurrencyRates,
@@ -47,6 +53,10 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
     }, 30000);
     return () => clearInterval(interval);
   }, [refetchCurrencyRates]);
+
+  if (isLoadingAssets) {
+    return <WalletLoadersAssetsAndTx isAssets={true} />;
+  }
 
   return (
     <AssetStyles.TransactionsList>
