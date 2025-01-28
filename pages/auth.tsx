@@ -161,7 +161,7 @@ const Auth = () => {
       //reset otp value
       setOtpValue("");
       const data = await handleAuth(e);
-      console.log("resend data", data);
+      // console.log("resend data", data);
       if (data.authUser.status !== "success") {
         toast.error(data.authUser.msg || "Failed to send OTP");
       }

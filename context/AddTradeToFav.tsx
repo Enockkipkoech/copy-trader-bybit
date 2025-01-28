@@ -61,7 +61,7 @@ export const FavoritesTradersProvider: React.FC<{
 
   // Debugging: Log favorite traders on update
   useEffect(() => {
-    console.log("Favorite traders updated:", Array.from(favoriteTraders));
+    // console.log("Favorite traders updated:", Array.from(favoriteTraders));
   }, [favoriteTraders]);
 
   return (

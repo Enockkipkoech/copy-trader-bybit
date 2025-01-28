@@ -33,9 +33,9 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
   } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
       input: {
-        base_currency: "KES",
-        currency: "USD",
-        value: fiatWallet.balance.toString(),
+        base_currency: "USD",
+        currency: "KES",
+        value: fiatWallet?.balance?.toString(),
       },
     },
   });
@@ -55,27 +55,27 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
           <AssetStyles.TransactionItem key={index}>
             <AssetStyles.LeftSection>
               <AssetStyles.IconWrapper>
-                <img src={`/currency/${asset.symbol}.svg`} alt="crypto" />
+                <img src={`/currency/${asset?.symbol}.svg`} alt="crypto" />
               </AssetStyles.IconWrapper>
               <AssetStyles.TransactionInfo>
                 <AssetStyles.TransactionType>
-                  {asset.symbol}
+                  {asset?.symbol}
                 </AssetStyles.TransactionType>
                 <AssetStyles.TransactionDate style={{ gap: "1px" }}>
-                  <FormatWithSubscriptZeros value={asset.info.price} />
-                  {Hr24Change({ value: asset.info.percent_change_24h })}
+                  <FormatWithSubscriptZeros value={asset?.info?.price} />
+                  {Hr24Change({ value: asset?.info?.percent_change_24h })}
                 </AssetStyles.TransactionDate>
               </AssetStyles.TransactionInfo>
             </AssetStyles.LeftSection>
             <AssetStyles.RightSection>
               <AssetStyles.CryptoAmount style={{ color: "#fff" }}>
-                <FormatWithSubscriptZeros value={parseFloat(asset.balance)} />
+                <FormatWithSubscriptZeros value={parseFloat(asset?.balance)} />
                 &nbsp;
                 {asset.symbol}
               </AssetStyles.CryptoAmount>
               <AssetStyles.FiatAmount>
                 <FormatWithSubscriptZeros
-                  value={parseFloat(asset.amountInUsd)}
+                  value={parseFloat(asset?.amountInUsd)}
                 />
                 &nbsp; USD
               </AssetStyles.FiatAmount>
@@ -99,14 +99,14 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
           <AssetStyles.RightSection>
             <AssetStyles.CryptoAmount style={{ color: "#fff" }}>
               <FormatWithSubscriptZeros
-                value={parseFloat(currencyRates.currencyRate.data.value)}
+                value={parseFloat(currencyRates?.currencyRate?.data?.value)}
               />
               &nbsp;
               {/* {asset.symbol} */}
             </AssetStyles.CryptoAmount>
             <AssetStyles.FiatAmount>
               <FormatWithSubscriptZeros
-                value={parseFloat(currencyRates.currencyRate.data.value)}
+                value={parseFloat(currencyRates?.currencyRate?.data?.value)}
               />
               &nbsp; USD
             </AssetStyles.FiatAmount>
