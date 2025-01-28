@@ -1,31 +1,29 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
-    height: 100vh;
+  height: 100vh;
 `;
 
 export const Title = styled.h1`
-  color: #FFFFFF;
+  color: #ffffff;
   font-family: Inter;
-font-size: 20px;
-font-weight: 700;
-line-height: 26px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-display: flex;
-justify-content: center;
-margin-top: 52px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  display: flex;
+  justify-content: center;
+  margin-top: 52px;
   margin-bottom: 32px;
-
 `;
-
-
 
 export const InputGroup = styled.div`
   margin-bottom: 24px;
+  width: 100%;
 `;
 
 export const Label = styled.div`
@@ -33,28 +31,27 @@ export const Label = styled.div`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  
+
   span:first-child {
     font-family: DM Sans;
-font-size: 12px;
-font-weight: 400;
-line-height: 15.62px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-color: #BAC2CC;
-
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 15.62px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #bac2cc;
   }
-  
+
   span:last-child {
     font-family: DM Sans;
-font-size: 12px;
-font-weight: 400;
-line-height: 15.62px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-color: #BAC2CC;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 15.62px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #bac2cc;
   }
 `;
 
@@ -73,17 +70,16 @@ export const Input = styled.input`
   font-size: 16px;
   width: 100%;
   outline: none;
-  
+
   &::placeholder {
     font-family: DM Sans;
-font-size: 12px;
-font-weight: 400;
-line-height: 24px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-color: #BAC2CC;
-
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 24px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #bac2cc;
   }
 
   &::-webkit-outer-spin-button,
@@ -92,14 +88,12 @@ color: #BAC2CC;
     margin: 0;
   }
 
-  
-  &[type='number'] {
+  &[type="number"] {
     -moz-appearance: textfield;
   }
 `;
 
 export const Currency = styled.span`
-  
   font-family: DM Sans;
   font-size: 14px;
   font-weight: 400;
@@ -107,40 +101,37 @@ export const Currency = styled.span`
   text-align: center;
   text-underline-position: from-font;
   text-decoration-skip-ink: none;
-  color: #FFFFFF80;
-  border-radius:5px;
-  padding:0px 5px;
-  background: #2A3840;
-
+  color: #ffffff80;
+  border-radius: 5px;
+  padding: 0px 5px;
+  background: #2a3840;
 `;
 
 export const FeeItem = styled.div`
   display: flex;
   justify-content: space-between;
   margin-bottom: 12px;
-  
-  span:first-child {
-  font-family: DM Sans;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 15.62px;
-  text-align: left;
-  text-underline-position: from-font;
-  text-decoration-skip-ink: none;
-  color: #BAC2CC;
 
+  span:first-child {
+    font-family: DM Sans;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 15.62px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #bac2cc;
   }
-  
+
   span:last-child {
     font-family: DM Sans;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 15.62px;
-  text-align: left;
-  text-underline-position: from-font;
-  text-decoration-skip-ink: none;
-  color: #BAC2CC;
-
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 15.62px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #bac2cc;
   }
 `;
 
@@ -158,9 +149,9 @@ export const BottomContainer = styled.div`
 
 export const ContinueButton = styled.button`
   width: 100%;
-  max-width: 343px; 
+  max-width: 343px;
   padding: 16px;
-  background: #D6FC3E;
+  background: #d6fc3e;
   border: none;
   border-radius: 12px;
   font-family: Inter;
@@ -172,7 +163,7 @@ export const ContinueButton = styled.button`
   cursor: pointer;
   transition: opacity 0.2s;
   margin-bottom: 70px;
-  
+
   &:hover {
     opacity: 0.9;
   }
@@ -186,14 +177,13 @@ export const ErrorMessage = styled.div`
   background: rgba(255, 59, 48, 0.1);
   border-radius: 8px;
   margin: 16px 0;
-  
-  svg {
-    color: #F83F5B;
 
+  svg {
+    color: #f83f5b;
   }
-  
+
   span {
-    color: #F83F5B;
+    color: #f83f5b;
     font-size: 14px;
   }
 `;
