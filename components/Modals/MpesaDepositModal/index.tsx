@@ -146,7 +146,7 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
             >
               {isAmountValid
                 ? "Amount (KES)"
-                : "Sorry, you can only deposit between 1 and 50,000 KES."}
+                : "Please deposit an amount between 1 KES and 50,000 KES"}
             </Label>
             <Input
               type="text"

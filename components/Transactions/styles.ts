@@ -54,6 +54,7 @@ export const IconWrapper = styled.div<{ $isPositive?: boolean }>`
   img {
     width: 35px;
     height: 35px;
+    border-radius: 50%;
   }
 `;
 

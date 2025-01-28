@@ -95,8 +95,16 @@ const CryptoAssets: React.FC<CryptoAsset> = ({
 
         <AssetStyles.TransactionItem>
           <AssetStyles.LeftSection>
-            <AssetStyles.IconWrapper>
-              <img src={`/currency/USD.svg`} alt="crypto" />
+            <AssetStyles.IconWrapper
+              style={{
+                backgroundColor: "#ffffff10",
+              }}
+            >
+              <img
+                src={`/currency/USD.svg`}
+                alt="crypto"
+                style={{ width: "28px", height: "28px" }}
+              />
             </AssetStyles.IconWrapper>
             <AssetStyles.TransactionInfo>
               <AssetStyles.TransactionType>USD</AssetStyles.TransactionType>
@@ -109,17 +117,21 @@ const CryptoAssets: React.FC<CryptoAsset> = ({
           <AssetStyles.RightSection>
             <AssetStyles.CryptoAmount style={{ color: "#fff" }}>
               <FormatWithSubscriptZeros
-                value={parseFloat(currencyRates?.currencyRate?.data?.value)}
+                value={
+                  parseFloat(currencyRates?.currencyRate?.data?.value) || 0
+                }
               />
-              &nbsp;
+              &nbsp;USD
               {/* {asset.symbol} */}
             </AssetStyles.CryptoAmount>
-            <AssetStyles.FiatAmount>
+            {/* <AssetStyles.FiatAmount>
               <FormatWithSubscriptZeros
-                value={parseFloat(currencyRates?.currencyRate?.data?.value)}
+                value={
+                  parseFloat(currencyRates?.currencyRate?.data?.value) || 0
+                }
               />
-              &nbsp; USD
-            </AssetStyles.FiatAmount>
+              &nbsp;USD
+            </AssetStyles.FiatAmount> */}
           </AssetStyles.RightSection>
         </AssetStyles.TransactionItem>
       </Fade>
