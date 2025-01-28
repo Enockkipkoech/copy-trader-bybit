@@ -18,7 +18,7 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
-import { GoStar,GoStarFill } from "react-icons/go";
+import { GoStar, GoStarFill } from "react-icons/go";
 
 import styled from "styled-components";
 
@@ -60,7 +60,7 @@ const CopyTradeSingle = () => {
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
 
-  console.log("traderDAta: ", traderData);
+  // console.log("traderDAta: ", traderData);
 
   const [copyTheTrader, { error: copyTheTraderError }] = useMutation(
     COPY_THE_TRADER_MUTATION
@@ -147,7 +147,9 @@ const CopyTradeSingle = () => {
       setRedirectToReceiptTrade(redirectToReceiptTrade);
       redirectToCopyTradeReceiptPage();
     } catch (error) {
-      console.log("Error: ", error);
+      if (error instanceof Error) {
+        toast.error(error.message);
+      }
       toast.error(
         copyTheTraderError?.message ||
           "Insufficient balance in your account. Please top update and try again later"
