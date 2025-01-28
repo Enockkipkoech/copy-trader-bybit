@@ -120,13 +120,15 @@ const BuySellModal = ({
   const [isConfirming, setIsConfirming] = useState(false);
 
   const handleConfirm = async () => {
-    if (isConfirming) return; 
+    if (isConfirming) return;
 
     setIsConfirming(true);
     try {
-      await onConfirm(); 
+      await onConfirm();
     } catch (error) {
-      console.error("Error during confirmation:", error);
+      if (error instanceof Error) {
+        // console.error("Error during confirmation:", error);
+      }
     } finally {
       setIsConfirming(false);
     }
@@ -162,10 +164,7 @@ const BuySellModal = ({
                 </TokenIcon>
                 <span className="token">{tokenFrom}</span>
               </div>
-              <span className="currency">
-                $
-                {amountFrom}
-              </span>
+              <span className="currency">${amountFrom}</span>
             </div>
             <div className="flex-column">
               <div

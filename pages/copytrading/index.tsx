@@ -21,17 +21,17 @@ import { IShiller } from "@/queries/copy-trade";
 import { SHILLER_QUERY } from "@/queries/payment";
 import { useQuery } from "@apollo/client";
 import { formattedNumber } from "@/utils/formatNumber";
-import { useFavoriteTraders } from "@/context/AddTradeToFav";
+// import { useFavoriteTraders } from "@/context/AddTradeToFav";
 import CopyTradeSkeleton from "@/components/SkeletonLoader/copyTradeSkeleton";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
-import { GoStar,GoStarFill } from "react-icons/go";
+// import { GoStar, GoStarFill } from "react-icons/go";
 
 const Copytrade = () => {
   const { user } = useAuth();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
-  const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
+  // const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
   const [traderToCopy, setTraderToCopy] = useState<IShiller | null>(null);
 
   const {
@@ -45,11 +45,11 @@ const Copytrade = () => {
 
   useEffect(() => {
     if (tradesLoading) {
-      console.log("Loading trades...");
+      // console.log("Loading trades...");
     } else if (tradesError) {
-      console.error("Error fetching trades:", tradesError);
+      // console.error("Error fetching trades:", tradesError);
     } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData.shillers);
+      // console.log("Fetched trades data:", tradesData.shillers);
     }
   }, [tradesLoading, tradesError, tradesData, refetchTrades, traderToCopy]);
 
@@ -190,7 +190,7 @@ const Copytrade = () => {
                           </span>
                         </div>
                       </div>
-                      <div
+                      {/* <div
                         style={{
                           display: "flex",
                           padding: "12px",
@@ -224,7 +224,7 @@ const Copytrade = () => {
                             }}
                           />
                         )}
-                      </div>
+                      </div> */}
                     </TopCard>
                     <div
                       style={{

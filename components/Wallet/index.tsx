@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-// import { RiMore2Fill } from "react-icons/ri";
 import { TbRefresh } from "react-icons/tb";
 
 import {
@@ -9,21 +8,14 @@ import {
   ActionButtons,
   ActionLabel,
   BalanceAmount,
-  // BalanceChange,
   BalanceLabel,
   BalanceSection,
   IconCircle,
   PageContainer,
   TabBar,
-  // PercentageWrapper,
   WalletContainer,
 } from "./styles";
-import {
-  // HiArrowDownRight,
-  HiArrowsUpDown,
-  // HiArrowUpRight,
-} from "react-icons/hi2";
-// import ReferRewards from "../ReferRewards/ReferRewards";
+import { HiArrowsUpDown } from "react-icons/hi2";
 import Transactions from "../Transactions";
 import DepositModal from "../Modals/DepositModal";
 import { useRouter } from "next/router";
@@ -35,6 +27,7 @@ import { Iwallet } from "@/types/wallet";
 import { IoMdEyeOff } from "react-icons/io";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import ReferRewards from "../ReferRewards/ReferRewards";
 
 const Wallet = () => {
   const router = useRouter();
@@ -55,8 +48,8 @@ const Wallet = () => {
   } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
       input: {
-        base_currency: "KES",
-        currency: "USD",
+        base_currency: "USD",
+        currency: "KES",
         value: fiatWallet?.fiatWallet.balance.toString(),
       },
     },
@@ -140,7 +133,7 @@ const Wallet = () => {
                     balance +
                     (isLoadingCurrencyRates
                       ? 0
-                      : currencyRates?.currencyRate.data.value)
+                      : currencyRates?.currencyRate?.data.value)
                   }
                 />
               </>
@@ -177,7 +170,7 @@ const Wallet = () => {
           </ActionButton>
         </ActionButtons>
 
-        {/* <ReferRewards /> */}
+        <ReferRewards />
 
         <TabBar>
           {["Transactions", "Assets"].map((tab) => (

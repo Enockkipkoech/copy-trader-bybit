@@ -78,8 +78,9 @@ const DepositUSDT: React.FC = () => {
       navigator.clipboard.writeText(currentAddress);
       toast.success("Address copied to clipboard");
     } catch (error) {
-      console.log(error);
-      toast.error("Failed to copy address");
+      if (error instanceof Error) {
+        toast.error(error.message || "An error occurred, please try again");
+      }
     }
   };
 
@@ -107,7 +108,9 @@ const DepositUSDT: React.FC = () => {
           toast.error("Sharing is not supported on this device.");
         }
       } catch (error) {
-        console.error("Error sharing Address or QR Code", error);
+        if (error instanceof Error) {
+          toast.error(error.message || "An error occurred, please try again");
+        }
       }
     }
   };

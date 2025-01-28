@@ -121,7 +121,7 @@ const Amount: React.FC = () => {
         },
       });
       if (data && data.withdrawCrypto) {
-        console.log("Send result:", data.withdrawCrypto);
+        // console.log("Send result:", data.withdrawCrypto);
         toast.success("Tokens sent successfully");
       } else {
         console.error("No data returned from the send token mutation.");

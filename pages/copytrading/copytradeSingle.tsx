@@ -1,4 +1,5 @@
-import { YellowButton } from "@/components/common/common-styles";
+import { InputBox, YellowButton } from "@/components/common/common-styles";
+import { CustomDropdown } from "@/components/common/MyTradesContainer/selectOption";
 import {
   CheckBoxContainer,
   CopyTradingContainer,
@@ -10,27 +11,43 @@ import {
 } from "@/components/copytrading/styles";
 import Layout from "@/components/Layout";
 import AlertModal from "@/components/Modals/AlertModal";
-import { useFavoriteTraders } from "@/context/AddTradeToFav";
+// import { Label } from "@/components/SwapHistory/style";
+import {
+  Currency,
+  Input,
+  InputGroup,
+} from "@/components/withdrawCrypto/Amount/styles";
+import { CRYPTO_WALLET } from "@/queries/explore";
 import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
+import { Iwallet } from "@/types/wallet";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
-import { useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { GoStar,GoStarFill } from "react-icons/go";
-
 import styled from "styled-components";
 
 interface DialogOverlayProps {
   open: boolean;
 }
+interface OptionType {
+  value: string;
+  label: string;
+}
 const cryptoData = [
-  { code: "USDT", label: "USDT", imageSrc: "/usdt.svg" },
-  { code: "BTC", label: "BTC", imageSrc: "/btc.png" },
-  { code: "ETH", label: "ETH", imageSrc: "/eth.png" },
-  { code: "BNB", label: "BNB", imageSrc: "/bnb.svg" },
-  { code: "USDC", label: "USDC", imageSrc: "/usdc.webp" },
+  { value: "USDT", label: "USDT", imageSrc: "/usdt.svg" },
+  { value: "BTC", label: "BTC", imageSrc: "/btc.png" },
+  { value: "ETH", label: "ETH", imageSrc: "/eth.png" },
+  { value: "BNB", label: "BNB", imageSrc: "/bnb.svg" },
+  { value: "USDC", label: "USDC", imageSrc: "/usdc.webp" },
+];
+
+const options: OptionType[] = [
+  { value: "1", label: "Trade 1 for 1" },
+  { value: "3", label: "3x" },
+  { value: "5", label: "5x" },
 ];
 
 const CopyTradeSingle = () => {
@@ -39,7 +56,7 @@ const CopyTradeSingle = () => {
   const [termsChecked, setTermsChecked] = useState(false);
   const [openTermsModal, setOpenTermsModal] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
-  const [selectLeverage, setSelectLeverage] = useState("1");
+  const [selectLeverage, setSelectLeverage] = useState<string>("1");
   const [showBlur, setShowBlur] = useState(false);
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [openSummaryModal, setOpenSummaryModal] = useState(false);
@@ -47,11 +64,11 @@ const CopyTradeSingle = () => {
   const [isTraderCopied, setIsTraderCopied] = useState(false);
   const [redirectToReceiptTrade, setRedirectToReceiptTrade] = useState(false);
   const [selectedAsset, setSelectedAsset] = useState(cryptoData[0]);
-  const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
-  const handleAssetChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedCode = e.target.value;
-    const asset = cryptoData.find((crypto) => crypto.code === selectedCode);
+  const handleAssetChange = (value: string) => {
+    const selectedCode = value;
+    const asset = cryptoData.find((crypto) => crypto.value === selectedCode);
     setSelectedAsset(asset!);
   };
 
@@ -60,17 +77,11 @@ const CopyTradeSingle = () => {
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
 
-  console.log("traderDAta: ", traderData);
+  // console.log("traderDAta: ", traderData);
 
   const [copyTheTrader, { error: copyTheTraderError }] = useMutation(
     COPY_THE_TRADER_MUTATION
   );
-
-  const getInputBorderColor = () => {
-    const value: number = parseFloat(amount);
-    if (amount === "") return "transparent";
-    else return isNaN(value) || value > 0 ? "yellow" : "transparent";
-  };
 
   const volume = parseFloat(
     (parseFloat(amount) * parseFloat(selectLeverage)).toString()
@@ -78,17 +89,24 @@ const CopyTradeSingle = () => {
 
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
+    // Validate the input amount
+    const numericValue = parseFloat(event.target.value);
+    if (isNaN(numericValue)) {
+      setErrorMessage("");
+    } else if (numericValue > selectedAssetData?.balance) {
+      setErrorMessage("You have insufficient balance in your wallet.");
+    } else {
+      setErrorMessage(""); // Clear error message when valid input is entered
+    }
   };
-  const handleLeverageChange = (
-    event: React.ChangeEvent<HTMLSelectElement>
-  ) => {
-    setSelectLeverage(event.target.value);
+  const handleLeverageChange = (value: string) => {
+    setSelectLeverage(value);
   };
   const isFormValid = () => {
     const amountValue = parseFloat(amount);
     return (
       selectLeverage &&
-      amountValue > 0 &&
+      amountValue <= selectedAssetData?.balance &&
       termsChecked &&
       selectLock &&
       copyTradingChecked &&
@@ -147,7 +165,9 @@ const CopyTradeSingle = () => {
       setRedirectToReceiptTrade(redirectToReceiptTrade);
       redirectToCopyTradeReceiptPage();
     } catch (error) {
-      console.log("Error: ", error);
+      if (error instanceof Error) {
+        toast.error(error.message);
+      }
       toast.error(
         copyTheTraderError?.message ||
           "Insufficient balance in your account. Please top update and try again later"
@@ -159,6 +179,38 @@ const CopyTradeSingle = () => {
       handlecloseModal();
       setSelectLock("2");
     }
+  };
+
+  //get all wallet assets info
+  const { data: balanceData, refetch: refetchBalance } =
+    useQuery(CRYPTO_WALLET);
+
+  //refetch wallet balance every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchBalance();
+    }, 10000); //refetch every 10 sec
+    return () => clearInterval(interval);
+  }, [refetchBalance]);
+
+  //get balance of selected asset
+  const selectedAssetData = balanceData?.myCryptoWallet?.find(
+    (asset: Iwallet) => asset.symbol === selectedAsset.value
+  );
+
+  //onclick max button set max value of selected asset
+  const handleMax = () => {
+    const maxAmount = selectedAssetData?.balance;
+    setAmount(String(maxAmount > 0 ? maxAmount : 0));
+  };
+
+  const getInputBorderColor = () => {
+    const value: number = parseFloat(amount);
+    if (amount === "") return "transparent";
+    else
+      return isNaN(value) || value > selectedAssetData?.balance
+        ? "red"
+        : "#D6FC3E";
   };
 
   return (
@@ -225,207 +277,99 @@ const CopyTradeSingle = () => {
                   </span>
                 </div>
               </div>
-              <div
-                onClick={() =>
-                  traderData.id && toggleFavoriteTrader(traderData.id)
-                }
-                style={{
-                  display: "flex",
-                  padding: "12px",
-                  background: "#28363D",
-                  borderRadius: "16px",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "48px",
-                  height: "48px",
-                  cursor: "pointer",
-                  position: "relative",
-                }}
-              >
-                {traderData.id && favoriteTraders.has(traderData.id) ? (
-                  <GoStarFill
-                    style={{
-                      width: "60px",
-                      height: "60px",
-                      color: "#FFE24D",
-                    }}
-                  />
-                ) : (
-                  <GoStar
-                    style={{
-                      width: "60px",
-                      height: "60px",
-                      color: "#FFE24D",
-                    }}
-                  />
-                )}
-              </div>
             </TopCard>
-            <CopyTradingFlexColumn>
-              <label
-                htmlFor="assets"
-                style={{
-                  fontSize: "12px",
-                  padding: "3px",
-                  color: "#BAC2CC",
-                  display: "flex",
-                  lineHeight: "16px",
-                  fontWeight: "400",
-                  fontFamily: "DM Sans",
-                }}
-              >
-                Asset
-              </label>
-
-              <div
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  background: "#28363D",
-                  borderRadius: "10px",
-                  padding: "10px",
-                  fontFamily: "DM Sans",
-                  color: "#8B9199",
-                  height: "52px",
-                  gap: "10px",
-                }}
-              >
-                <select
-                  value={selectedAsset.code}
-                  onChange={handleAssetChange}
-                  style={{
-                    width: "100%",
-                    fontSize: "12px",
-                    borderRadius: "10px",
-                    border: "none",
-                    background: "#28363D",
-                    color: "#8B9199",
-                    outline: "none",
-                    appearance: "none",
-                    padding: "10px",
-                    backgroundImage: `url(${selectedAsset.imageSrc}), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`,
-                    backgroundSize: "20px 20px, 40px 40px",
-                    backgroundRepeat: "no-repeat, no-repeat",
-                    backgroundPosition: "10px center, right 8px center",
-                    paddingLeft: "40px",
-                    cursor: "pointer",
-                    fontFamily: "DM Sans",
-                  }}
-                >
-                  {cryptoData.map((crypto) => (
-                    <option key={crypto.code} value={crypto.code}>
-                      {crypto.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </CopyTradingFlexColumn>
-            <CopyTradingFlexColumn>
-              <label
-                htmlFor="leverage"
-                style={{
-                  fontSize: "12px",
-                  padding: "3px",
-                  color: "#BAC2CC",
-                  display: "flex",
-                  lineHeight: "16px",
-                  fontWeight: "400",
-                  fontFamily: "DM Sans",
-                }}
-              >
-                Leverage
-              </label>
-              <select
-                id="leverage"
-                value={selectLeverage}
-                onChange={handleLeverageChange}
-                style={{
-                  width: "100%",
-                  fontSize: "12px",
-                  borderRadius: "10px",
-                  border: "none",
-                  background: "#28363D",
-                  padding: "12px",
-                  marginTop: "2px",
-                  color: "#8B9199",
-                  lineHeight: "14px",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  appearance: "none",
-                  paddingRight: "30px",
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
-                  backgroundRepeat: "no-repeat",
-                  backgroundPosition: "right 18px top 50%",
-                  backgroundColor: "#28363D",
-                  fontFamily: "DM Sans",
-                  backgroundSize: " 40px 40px",
-                  cursor: "pointer",
-                  outline: "none",
-                  height: "52px",
-                }}
-              >
-                <option value="1" id="options">
-                  Trade 1 for 1
-                </option>
-                <option value="3" id="options">
-                  3x
-                </option>
-                <option value="5" id="options">
-                  5x
-                </option>
-              </select>
-            </CopyTradingFlexColumn>
 
             <CopyTradingFlexColumn>
-              <label
-                htmlFor="input-items"
-                style={{
-                  fontSize: "12px",
-                  padding: "3px",
-                  color: "#BAC2CC",
-                  display: "flex",
-                  lineHeight: "21px",
-                  fontWeight: "400",
-                  fontFamily: "DM Sans",
-                }}
-              >
-                <div
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <span>Amount</span>
-                  <span>Min. 35 USD</span>
-                </div>
-              </label>
-              <input
-                id="input-items"
-                type="text"
-                value={amount}
-                onChange={handleAmountChange}
-                placeholder="0.00"
-                style={{
-                  fontSize: "12px",
-                  borderRadius: "10px",
-                  border: `1px solid ${getInputBorderColor()}`,
-                  outline: "none",
-                  padding: "12px",
-                  marginTop: "2px",
-                  background: "#28363D",
-                  color: "#8B9199",
-                  lineHeight: "14px",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                  width: "100%",
-                  fontFamily: "DM Sans",
-                  height: "52px",
-                }}
+              <CustomDropdown
+                options={cryptoData.map((crypto) => ({
+                  value: crypto.value,
+                  label: crypto.label,
+                  imageSrc: crypto.imageSrc,
+                }))}
+                value={selectedAsset.value}
+                onChange={handleAssetChange}
+                label="Asset"
               />
             </CopyTradingFlexColumn>
+
+            <CopyTradingFlexColumn>
+              <CustomDropdown
+                label="Leverage"
+                options={options}
+                value={selectLeverage}
+                onChange={handleLeverageChange}
+              />
+            </CopyTradingFlexColumn>
+            <InputGroup
+              style={{
+                width: "100%",
+              }}
+            >
+              <span
+                style={{
+                  color: "#BAC2CC",
+                  fontSize: "11px",
+                  fontWeight: 400,
+                  lineHeight: "17.4px",
+                  marginBottom: "16px",
+                }}
+              >
+                Min. 35 USDT
+              </span>
+              {errorMessage && (
+                <ErrorMessage>
+                  {errorMessage}{" "}
+                  <Link
+                    href="/wallet"
+                    style={{
+                      color: "yellow",
+                      textDecoration: "none",
+                      //  add hover effect
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.textDecoration = "underline";
+                      e.currentTarget.style.color = "yellow";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.color = "none";
+                    }}
+                  >
+                    Wallet
+                  </Link>
+                </ErrorMessage>
+              )}
+
+              <InputBox
+                $isInputValid={true}
+                style={{
+                  background: "#28363D",
+                  marginTop: "10px",
+                  border: `1px solid ${getInputBorderColor()}`,
+                }}
+              >
+                <Input
+                  type="number"
+                  value={amount}
+                  onChange={handleAmountChange}
+                  placeholder="Enter amount"
+                  aria-label="Enter amount"
+                  onWheel={(e) => e.currentTarget.blur()}
+                  min={0}
+                  required
+                />
+                <Currency
+                  style={{
+                    background: "none",
+                    color: "#D6FC3E",
+                    userSelect: "none",
+                    cursor: "pointer",
+                  }}
+                  onClick={handleMax}
+                >
+                  Max
+                </Currency>
+              </InputBox>
+            </InputGroup>
 
             <CopyTradingFlexColumn style={{ padding: "10px 0 10px 10px" }}>
               <div
@@ -470,7 +414,7 @@ const CopyTradeSingle = () => {
                   <span
                     onClick={() => setOpenTermsModal(true)}
                     style={{
-                      color: "#1E90FF",
+                      color: "#D6FC3E",
                       fontSize: "12px",
                       cursor: "pointer",
                     }}
@@ -661,35 +605,6 @@ const CopyTradeSingle = () => {
                     lineHeight: "20.83px",
                   }}
                 >
-                  {selectLock}
-                </span>
-                <span
-                  style={{
-                    fontWeight: 400,
-                    fontSize: "12px",
-                    color: "#BAC2CC",
-                    fontFamily: "DM Sans",
-                  }}
-                >
-                  Lock Days
-                </span>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: "10px",
-                }}
-              >
-                <span
-                  style={{
-                    fontWeight: 700,
-                    fontSize: "16px",
-                    color: "#FFFFFF",
-                    lineHeight: "20.83px",
-                  }}
-                >
                   $<FormatWithSubscriptZeros value={volume} />
                 </span>
                 <span
@@ -700,9 +615,10 @@ const CopyTradeSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  Vol
+                  Margin
                 </span>
               </div>
+      
               <div
                 style={{
                   display: "flex",
@@ -852,4 +768,11 @@ const ActionButton = styled.button`
   &:hover {
     background: #c5e835;
   }
+`;
+
+const ErrorMessage = styled.div`
+  color: red;
+  font-size: 12px;
+  margin-bottom: -8px;
+  font-family: "DM Sans";
 `;

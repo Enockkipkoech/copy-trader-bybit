@@ -115,7 +115,7 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
       cursor: "pointer",
     },
     "&:hover": {
-      backgroundColor: "#D6FC3E",
+      backgroundColor: "#D6FC3E99",
     },
 
     "&:disabled": {
