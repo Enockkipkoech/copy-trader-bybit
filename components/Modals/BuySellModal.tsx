@@ -163,7 +163,7 @@ const BuySellModal = ({
                 <span className="token">{tokenFrom}</span>
               </div>
               <span className="currency">
-                ${/* <FormatWithSubscriptZeros value={amountFrom || 0} /> */}
+                $
                 {amountFrom}
               </span>
             </div>
@@ -186,7 +186,6 @@ const BuySellModal = ({
                   textAlign: "end",
                 }}
               >
-                {/* <FormatWithSubscriptZeros value={amountTo || 0} /> */}
                 {amountTo}
               </span>
             </div>
