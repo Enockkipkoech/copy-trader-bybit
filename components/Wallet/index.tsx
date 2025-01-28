@@ -140,7 +140,7 @@ const Wallet = () => {
                     balance +
                     (isLoadingCurrencyRates
                       ? 0
-                      : currencyRates?.currencyRate.data.value)
+                      : currencyRates?.currencyRate?.data.value)
                   }
                 />
               </>
