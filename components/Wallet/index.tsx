@@ -55,8 +55,8 @@ const Wallet = () => {
   } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
       input: {
-        base_currency: "KES",
-        currency: "USD",
+        base_currency: "USD",
+        currency: "KES",
         value: fiatWallet?.fiatWallet.balance.toString(),
       },
     },
@@ -140,7 +140,7 @@ const Wallet = () => {
                     balance +
                     (isLoadingCurrencyRates
                       ? 0
-                      : currencyRates?.currencyRate.data.value)
+                      : currencyRates?.currencyRate?.data.value)
                   }
                 />
               </>

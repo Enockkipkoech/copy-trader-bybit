@@ -66,7 +66,7 @@ const OngoingTrades = () => {
     try {
       const res = await refetch(); // Attempt to refresh the data
       if (res) {
-        console.log("Data refreshed successfully:", res);
+        // console.log("Data refreshed successfully:", res);
       } else {
         console.log("No data found.");
       }
