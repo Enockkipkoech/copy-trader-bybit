@@ -12,7 +12,7 @@ export const Title = styled.h2`
   height: 50px;
   background: ${(props) => props.theme.colors.background};
   color: #ffffff;
-  font-family: DM Sans;
+ 
   font-size: 14px;
   font-weight: 700;
   line-height: 18.2px;
@@ -68,13 +68,13 @@ export const TransactionType = styled.span`
   color: #ffffff;
   font-size: 16px;
   font-weight: 400;
-  font-family: DM Sans;
+ 
   line-height: 20.8px;
 `;
 
 export const TransactionDate = styled.span`
   color: rgba(255, 255, 255, 0.6);
-  font-family: DM Sans;
+ 
   font-size: 12px;
   font-weight: 400;
   line-height: 15.6px;
@@ -92,7 +92,7 @@ export const RightSection = styled.div`
 
 export const CryptoAmount = styled.span<{ $isPositive?: boolean }>`
   color: ${(props) => (props.$isPositive ? "#02C173" : "#FC424A")};
-  font-family: DM Sans;
+ 
   font-size: 16px;
   font-weight: 400;
   line-height: 20.8px;
@@ -103,7 +103,7 @@ export const CryptoAmount = styled.span<{ $isPositive?: boolean }>`
 
 export const FiatAmount = styled.span`
   color: rgba(255, 255, 255, 0.5);
-  font-family: DM Sans;
+ 
   font-size: 12px;
   font-weight: 400;
   line-height: 15.6px;

@@ -9,7 +9,7 @@ export const Container = styled.div`
 
 export const Title = styled.h1`
   color: #FFFFFF;
-  font-family: Inter;
+
 font-size: 20px;
 font-weight: 700;
 line-height: 26px;

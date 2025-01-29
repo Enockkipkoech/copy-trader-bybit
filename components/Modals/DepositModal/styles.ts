@@ -49,7 +49,7 @@ export const OptionButton = styled.button`
 
 export const OptionText = styled.span`
   color: #ffffff;
-  font-family: DM Sans;
+ 
   font-size: 14px;
   font-weight: 700;
   line-height: 18.23px;
@@ -61,7 +61,7 @@ export const OptionText = styled.span`
 
 export const SelectText = styled.div`
   color: rgba(87, 91, 102, 1);
-  font-family: DM Sans;
+ 
   font-size: 16px;
   font-weight: 500;
   line-height: 15.62px;

@@ -201,21 +201,18 @@ const ValuesContainer = styled.div`
   border-radius: 10px;
 
   .value {
-    font-family: Inter;
     font-size: 16px;
     font-weight: 600;
     line-height: 20.8px;
     color: #ffffff;
   }
   .label {
-    font-family: DM Sans;
     font-size: 11px;
     font-weight: 400;
     line-height: 15px;
     color: #ffffff;
   }
   .increment {
-    font-family: Inter;
     font-size: 16px;
     font-weight: 600;
     line-height: 20.8px;
