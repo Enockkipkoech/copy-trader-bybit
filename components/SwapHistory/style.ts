@@ -134,7 +134,7 @@ export const SwapList = styled.div`
 
 export const SwapItem = styled.div`
   background-color: #29363d;
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   padding: 1rem;
   display: flex;
   gap: 0.75rem;
