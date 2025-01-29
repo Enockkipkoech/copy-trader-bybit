@@ -8,6 +8,7 @@ import {
 } from "@/components/MyTrades/styles";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
+import { formattedDateTime } from "@/utils/formatTimeStamp";
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
@@ -67,6 +68,7 @@ const MyTradeDetails = () => {
 
   if (error) return <p>Error: {error.message}</p>;
   const tradeInformation = data?.tradeInformation;
+  console.log("tradeInfo",tradeInformation);
 
   if (!tradeInformation || tradeInformation.length === 0) {
     return (
@@ -258,6 +260,12 @@ const MyTradeDetails = () => {
             <span className="title">Stop Loss</span>
             <span className="value">
               $<FormatWithSubscriptZeros value={trader.stopLoss} />
+            </span>
+          </MyTradeDetailsFlex>
+          <MyTradeDetailsFlex>
+            <span className="title">Date</span>
+            <span className="value">
+              {formattedDateTime(trader.createdAt,"date")}
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
