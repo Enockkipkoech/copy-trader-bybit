@@ -83,7 +83,11 @@ const Wallet = () => {
     setIsDepositModalOpen(true);
   };
 
-  const { data: wallet, refetch: refetchWallet } = useQuery(CRYPTO_WALLET);
+  const {
+    data: wallet,
+    refetch: refetchWallet,
+    loading: isLoadingAssets,
+  } = useQuery(CRYPTO_WALLET);
 
   useEffect(() => {
     let balance = 0;
@@ -190,7 +194,11 @@ const Wallet = () => {
 
         {activeTab === "transactions" && <Transactions />}
         {activeTab === "assets" && (
-          <CryptoAssets assets={assets} fiatWallet={fiatWallet?.fiatWallet} />
+          <CryptoAssets
+            assets={assets}
+            currencyRates={currencyRates}
+            isLoadingAssets={isLoadingAssets || isLoadingCurrencyRates}
+          />
         )}
         <DepositModal
           isOpen={isDepositModalOpen}

@@ -56,6 +56,12 @@ export const LeftSection = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
+  span {
+    color: #ffffff;
+  }
+  svg {
+    color: #ffffff;
+  }
 `;
 
 export const IconWrapper = styled.div<{ $isPositive?: boolean }>`

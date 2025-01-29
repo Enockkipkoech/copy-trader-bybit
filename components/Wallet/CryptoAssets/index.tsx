@@ -1,10 +1,8 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Fade } from "react-awesome-reveal";
 import * as AssetStyles from "@/components/Transactions/styles";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
-import { FiatWallet, Iwallet } from "@/types/wallet";
-import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
-import { useQuery } from "@apollo/client";
+import { Iwallet } from "@/types/wallet";
 import WalletLoadersAssetsAndTx from "@/components/SkeletonLoader/walletLoadersAssetsAndTx";
 
 const Hr24Change = ({ value }: { value: number }) => {
@@ -23,37 +21,16 @@ const Hr24Change = ({ value }: { value: number }) => {
 
 interface CryptoAsset {
   assets: Iwallet[];
-  fiatWallet: FiatWallet;
   isLoadingAssets?: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  currencyRates: any;
 }
 
 const CryptoAssets: React.FC<CryptoAsset> = ({
   assets,
-  fiatWallet,
   isLoadingAssets,
+  currencyRates,
 }) => {
-  const {
-    data: currencyRates,
-    // loading: isLoadingCurrencyRates,
-    refetch: refetchCurrencyRates,
-  } = useQuery(CURRENCY_RATES_CONVERTER, {
-    variables: {
-      input: {
-        base_currency: "KES",
-        currency: "USD",
-        value: fiatWallet?.balance?.toString(),
-      },
-    },
-  });
-
-  //refetch currency rates every 30 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      refetchCurrencyRates();
-    }, 30000);
-    return () => clearInterval(interval);
-  }, [refetchCurrencyRates]);
-
   if (isLoadingAssets) {
     return <WalletLoadersAssetsAndTx isAssets={true} />;
   }

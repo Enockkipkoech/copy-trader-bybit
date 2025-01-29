@@ -6,10 +6,11 @@ import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { Fade } from "react-awesome-reveal";
-import { MdErrorOutline } from "react-icons/md";
+// import { MdErrorOutline } from "react-icons/md";
 import { ITransaction } from "@/types/transactions";
 import WalletLoadersAssetsAndTx from "../SkeletonLoader/walletLoadersAssetsAndTx";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
+import NoDataFound from "../NoDataFound";
 
 const Transactions = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -115,12 +116,14 @@ const Transactions = () => {
             )}
           </Fade>
         ) : (
-          <S.TransactionItem>
-            <S.LeftSection style={{ gap: "8px" }}>
-              <MdErrorOutline size={20} />
-              You don&#39;t have any transactions yet.
-            </S.LeftSection>
-          </S.TransactionItem>
+          <NoDataFound
+            style={{
+              minHeight: "150px !important",
+              maxHeight: "150px !important",
+              height: "150px !important",
+            }}
+            description="No transactions found"
+          />
         )}
       </S.TransactionsList>
     </S.TransactionsContainer>
