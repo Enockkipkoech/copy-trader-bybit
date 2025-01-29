@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { HiArrowUpRight, HiArrowDownRight } from "react-icons/hi2";
 import * as S from "./styles";
 import { useQuery } from "@apollo/client";
@@ -6,10 +6,11 @@ import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { Fade } from "react-awesome-reveal";
-import { MdErrorOutline } from "react-icons/md";
+// import { MdErrorOutline } from "react-icons/md";
 import { ITransaction } from "@/types/transactions";
 import WalletLoadersAssetsAndTx from "../SkeletonLoader/walletLoadersAssetsAndTx";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
+import NoDataFound from "../NoDataFound";
 
 const Transactions = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -52,10 +53,8 @@ const Transactions = () => {
     }));
   };
 
-  console.log("transactions", groupTransactionsByDate(transactions));
-
   //refetchTransactions every 60 seconds
-  React.useEffect(() => {
+  useEffect(() => {
     const interval = setInterval(() => {
       refetchTransactions();
     }, 60000);
@@ -108,7 +107,6 @@ const Transactions = () => {
                             />
                             &nbsp;{transaction.tokenSymbol}
                           </S.CryptoAmount>
-                          {/* <S.FiatAmount>{transaction.value}&nbsp;USD</S.FiatAmount> */}
                         </S.RightSection>
                       </S.TransactionItem>
                     )
@@ -118,12 +116,14 @@ const Transactions = () => {
             )}
           </Fade>
         ) : (
-          <S.TransactionItem>
-            <S.LeftSection style={{ gap: "8px" }}>
-              <MdErrorOutline size={20} />
-              You don&#39;t have any transactions yet.
-            </S.LeftSection>
-          </S.TransactionItem>
+          <NoDataFound
+            style={{
+              minHeight: "200px !important",
+              maxHeight: "200px !important",
+              height: "200px !important",
+            }}
+            description="No transactions available"
+          />
         )}
       </S.TransactionsList>
     </S.TransactionsContainer>

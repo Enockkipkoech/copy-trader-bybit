@@ -1,17 +1,15 @@
-import styled from 'styled-components';
-
+import styled from "styled-components";
 
 export const Title = styled.div`
-
-font-size: 20px;
-font-weight: 700;
-line-height: 26px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-margin-top: 52px;
-  margin-bottom: 32px;
-
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  margin-top: 52px;
+  margin-bottom: 30px;
+  color: #ffffff;
 `;
 export const Item = styled.div`
   display: flex;
@@ -19,16 +17,16 @@ export const Item = styled.div`
   padding: 20px 16px;
   cursor: pointer;
   position: relative;
- 
+
   &:hover {
     background-color: rgba(255, 255, 255, 0.05);
     border-radius: 10px;
   }
 
   svg {
-    color: #6F767E;
+    color: #6f767e;
     &:hover {
-      color: #8F959D;
+      color: #8f959d;
     }
   }
 `;
@@ -43,7 +41,7 @@ export const CoinIcon = styled.div`
   width: 32px;
   height: 32px;
   margin-right: 12px;
-  
+
   img {
     width: 100%;
     height: 100%;
@@ -52,27 +50,27 @@ export const CoinIcon = styled.div`
 `;
 
 export const Text = styled.span`
-  color: #FFFFFF;
- 
-font-size: 18px;
-font-weight: 400;
-line-height: 23.44px;
-text-align: left;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-flex: 1;
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 23.44px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  flex: 1;
 `;
 
 export const Amount = styled.span`
-  color: #FFFFFF;
- 
-font-size: 12px;
-font-weight: 400;
-line-height: 18.2px;
-text-align: center;
-text-underline-position: from-font;
-text-decoration-skip-ink: none;
-margin-right:5px;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18.2px;
+  text-align: center;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  margin-right: 5px;
 `;
 
 export const Wrapper = styled.div`

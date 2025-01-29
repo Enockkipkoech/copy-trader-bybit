@@ -10,6 +10,8 @@ import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import NoDataFound from "../NoDataFound";
 import ClosedTradeSkeleton from "../SkeletonLoader/CloseTradesSkeletone";
+import { formattedDateTime } from "@/utils/formatTimeStamp";
+import { TransactionsByDateWrapper } from "../Transactions/styles";
 
 interface CopyTrade {
   id: string;
@@ -89,8 +91,30 @@ const ClosedTrades = () => {
     return () => clearInterval(intervalId);
   }, [refetchclosedSalesData]);
 
-  // console.log("filteredTrades", filteredTrades);
+  console.log("filteredTrades", filteredTrades);
 
+  const groupClosedTradesByDate = (filteredTrades: TradeInformation[]) => {
+    // Group transactions by date
+    const grouped = filteredTrades.reduce<Record<string, TradeInformation[]>>(
+      (groups, filteredTrades) => {
+        const date = formattedDateTime(filteredTrades.createdAt, "date");
+        if (!groups[date]) {
+          groups[date] = [];
+        }
+        groups[date].push(filteredTrades);
+        return groups;
+      },
+      {} as Record<string, TradeInformation[]>
+    );
+
+    // Convert the grouped result into an array of objects
+    return Object.entries(grouped).map(([date, filteredTrades]) => ({
+      date,
+      filteredTrades,
+    }));
+  };
+
+  console.log("groups", groupClosedTradesByDate(filteredTrades));
   if (loadingclosedSalesData || isrefreshing) {
     return <ClosedTradeSkeleton />;
   } else if (filteredTrades.length === 0) {
@@ -120,166 +144,177 @@ const ClosedTrades = () => {
         width: "100%",
       }}
     >
-      {filteredTrades.map((trader, index) => (
-        <MyTradeContainer
-          key={index}
-          style={{ cursor: "pointer" }}
-          onClick={() =>
-            router.push({
-              pathname: "/my-trades/mytradesdetails",
-              query: { bybitOrderId: trader.bybitOrderId },
-            })
-          }
-        >
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "flex-start",
-              height: "100%",
-              gap: "20px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                alignItems: "center",
-              }}
-            >
-              <TokenIcon>
-                <img src={trader.trade.tokenImage} alt="token" />
-              </TokenIcon>
-              <span className="token">{trader?.trade?.token}</span>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                gap: "7px",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <span className="amount">
-                {(trader.copyTrades[0]?.amount).toFixed(4)}
-                USDT
-              </span>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  justifyContent: "center",
-                }}
+      {groupClosedTradesByDate(filteredTrades).map(
+        (tradeData, index: number) => (
+          <TransactionsByDateWrapper key={index} index={index}>
+            <header>
+              {tradeData.date === formattedDateTime(Date.now(), "date")
+                ? "Today"
+                : tradeData.date}
+            </header>
+            {filteredTrades.map((trader, index) => (
+              <MyTradeContainer
+                key={index}
+                style={{ cursor: "pointer" }}
+                onClick={() =>
+                  router.push({
+                    pathname: "/my-trades/mytradesdetails",
+                    query: { bybitOrderId: trader.bybitOrderId },
+                  })
+                }
               >
                 <div
                   style={{
                     display: "flex",
-                    alignItems: "center",
-                    padding: "4px 8px",
-                    borderRadius: "4px",
-                    width: "60px",
-                    background: "#303F47",
-                    color: "rgba(255, 255, 255, 0.7)",
-                    fontWeight: 400,
-                    fontSize: "12px",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                    height: "100%",
+                    gap: "20px",
                   }}
                 >
-                  Leverage
-                </div>
-                <span className="leverage">
-                  X {trader.copyTrades[0]?.leverage}
-                </span>
-              </div>
-            </div>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              //   gap: "3px",
-              alignItems: "flex-end",
-              height: "100%",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                gap: "15px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  // padding: "5px 12px",
-                  // background: "#303F47",
-                  // borderRadius: "6px",
-                  textTransform: "capitalize",
-                  maxWidth: "40px",
-                  // borderRadius: "6px",
-                  whiteSpace: "nowrap",
-                  textOverflow: "ellipsis",
-                  overflow: "hidden",
-                  fontSize: "11px",
-                  color: "#A7ABAD",
-                  fontWeight: 700,
-                }}
-              >
-                {trader.copyTrades[0]?.shiller?.name}
-              </div>
-              <div
-                style={{
-                  width: "47px",
-                  height: "23px",
-                  background:
-                    trader.side === "Buy"
-                      ? "rgba(40, 164, 112, 0.15)"
-                      : "rgba(252, 66, 74, 0.15)",
-                  padding: "5px 12px",
-                  borderRadius: "6px",
-                  color: trader.side === "Buy" ? "#28A470" : "#FC424A",
-                  fontWeight: 500,
-                  fontSize: "11px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                }}
-              >
-                {trader.side}
-              </div>
-            </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "10px",
+                      alignItems: "center",
+                    }}
+                  >
+                    <TokenIcon>
+                      <img src={trader.trade.tokenImage} alt="token" />
+                    </TokenIcon>
+                    <span className="token">{trader?.trade?.token}</span>
+                  </div>
 
-            <div
-              style={{
-                gap: "3px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-end",
-              }}
-            >
-              <span
-                className="amount-change"
-                style={{
-                  color:
-                    trader.copyTrades[0]?.closedPnl > 0.0
-                      ? "#28A745"
-                      : "#E73F3F",
-                }}
-              >
-                {trader.copyTrades[0]?.closedPnl > 0 ? "+$" : "-$"}
-                <FormatWithSubscriptZeros
-                  value={trader.copyTrades[0]?.closedPnl || 0}
-                />
-              </span>
-            </div>
-          </div>
-        </MyTradeContainer>
-      ))}
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "7px",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <span className="amount">
+                      {(trader.copyTrades[0]?.amount).toFixed(4)}
+                      USDT
+                    </span>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          padding: "4px 8px",
+                          borderRadius: "4px",
+                          width: "60px",
+                          background: "#303F47",
+                          color: "rgba(255, 255, 255, 0.7)",
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        Leverage
+                      </div>
+                      <span className="leverage">
+                        X {trader.copyTrades[0]?.leverage}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    //   gap: "3px",
+                    alignItems: "flex-end",
+                    height: "100%",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "15px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        // padding: "5px 12px",
+                        // background: "#303F47",
+                        // borderRadius: "6px",
+                        textTransform: "capitalize",
+                        maxWidth: "40px",
+                        // borderRadius: "6px",
+                        whiteSpace: "nowrap",
+                        textOverflow: "ellipsis",
+                        overflow: "hidden",
+                        fontSize: "11px",
+                        color: "#A7ABAD",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {trader.copyTrades[0]?.shiller?.name}
+                    </div>
+                    <div
+                      style={{
+                        width: "47px",
+                        height: "23px",
+                        background:
+                          trader.side === "Buy"
+                            ? "rgba(40, 164, 112, 0.15)"
+                            : "rgba(252, 66, 74, 0.15)",
+                        padding: "5px 12px",
+                        borderRadius: "6px",
+                        color: trader.side === "Buy" ? "#28A470" : "#FC424A",
+                        fontWeight: 500,
+                        fontSize: "11px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {trader.side}
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      gap: "3px",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-end",
+                    }}
+                  >
+                    <span
+                      className="amount-change"
+                      style={{
+                        color:
+                          trader.copyTrades[0]?.closedPnl > 0.0
+                            ? "#28A745"
+                            : "#E73F3F",
+                      }}
+                    >
+                      {trader.copyTrades[0]?.closedPnl > 0 ? "+$" : "-$"}
+                      <FormatWithSubscriptZeros
+                        value={trader.copyTrades[0]?.closedPnl || 0}
+                      />
+                    </span>
+                  </div>
+                </div>
+              </MyTradeContainer>
+            ))}
+          </TransactionsByDateWrapper>
+        )
+      )}
     </div>
   );
 };
