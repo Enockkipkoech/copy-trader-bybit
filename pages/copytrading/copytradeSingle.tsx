@@ -11,7 +11,6 @@ import {
 } from "@/components/copytrading/styles";
 import Layout from "@/components/Layout";
 import AlertModal from "@/components/Modals/AlertModal";
-// import { Label } from "@/components/SwapHistory/style";
 import {
   Currency,
   Input,
@@ -23,7 +22,6 @@ import { Iwallet } from "@/types/wallet";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useMutation, useQuery } from "@apollo/client";
 import Link from "next/link";
-// import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
@@ -88,8 +86,6 @@ const CopyTradeSingle = () => {
     (parseFloat(amount) * parseFloat(selectLeverage)).toString()
   );
 
-
-  
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
     // Validate the input amount
@@ -207,14 +203,16 @@ const CopyTradeSingle = () => {
     setAmount(String(maxAmount > 0 ? maxAmount : 0));
   };
 
-  const getInputBorderColor = () => {
-    const value: number = parseFloat(amount);
-    if (amount === "") return "transparent";
-    else
-      return isNaN(value) || value > selectedAssetData?.balance
-        ? "red"
-        : "#D6FC3E";
-  };
+  // const getInputBorderColor = () => {
+  //   const value: number = parseFloat(amount);
+  //   if (amount === "") return "transparent";
+  //   else
+  //     return isNaN(value) || value > selectedAssetData?.balance
+  //       ? "red"
+  //       : "#D6FC3E";
+  // };
+
+
 
   return (
     <Layout>
@@ -344,11 +342,10 @@ const CopyTradeSingle = () => {
               </span>
 
               <InputBox
-                $isInputValid={true}
+                $isInputValid={amount <= selectedAssetData?.balance}
                 style={{
                   background: "#28363D",
                   marginTop: "10px",
-                  border: `1px solid ${getInputBorderColor()}`,
                 }}
               >
                 <Input
@@ -733,7 +730,6 @@ const DialogContent = styled.div`
 `;
 
 const Typography = styled.p`
-
   margin: 0 0 6px 0;
   padding-bottom: 8px;
 `;
@@ -753,7 +749,6 @@ const DialogActions = styled.div`
 `;
 
 const ActionButton = styled.button`
-
   border: none;
   border-radius: 14px;
   padding: 8px 16px;
@@ -772,5 +767,4 @@ const ErrorMessage = styled.div`
   color: red;
   font-size: 12px;
   margin-bottom: -8px;
-  font-family: "DM Sans";
 `;

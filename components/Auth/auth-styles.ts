@@ -8,7 +8,6 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
   padding: "20px",
   background: theme.colors.background,
   color: theme.colors.text,
-  fontFamily: "Inter",
   ".back_button": {
     display: "flex",
     width: "100%",
@@ -62,7 +61,6 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
 
 export const TypoGetStarted = styled("h1")(({ theme }) => ({
   color: theme.colors.text,
-  fontFamily: "Inter",
   fontStyle: "normal",
   fontWeight: "600",
   lineHeight: "110%",
@@ -107,7 +105,6 @@ export const OtpInputBox = styled("div")(({ theme }) => ({
     backgroundColor: "#222E34",
     color: theme.colors.text,
     fontSize: "16px",
-    fontFamily: "Inter",
     "&:focus": {
       outline: "none",
       border: `1px solid ${theme.colors.primary}`,

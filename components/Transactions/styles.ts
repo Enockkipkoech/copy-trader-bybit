@@ -12,17 +12,34 @@ export const Title = styled.h2`
   height: 50px;
   background: ${(props) => props.theme.colors.background};
   color: #ffffff;
- 
+
   font-size: 14px;
   font-weight: 700;
   line-height: 18.2px;
   z-index: 2;
 `;
 
-export const TransactionsList = styled.div`
+interface TransactionsByDateWrapperProps {
+  index: number;
+}
+
+export const TransactionsByDateWrapper = styled.div<TransactionsByDateWrapperProps>`
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  header {
+    display: flex;
+    color: #ffffff99;
+    font-size: 14px;
+    margin-top: ${(props) => (props?.index === 0 ? "0px" : "20px")};
+  }
+`;
+
+export const TransactionsList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 `;
 
 export const TransactionItem = styled.div`
@@ -68,13 +85,13 @@ export const TransactionType = styled.span`
   color: #ffffff;
   font-size: 16px;
   font-weight: 400;
- 
+
   line-height: 20.8px;
 `;
 
 export const TransactionDate = styled.span`
   color: rgba(255, 255, 255, 0.6);
- 
+
   font-size: 12px;
   font-weight: 400;
   line-height: 15.6px;
@@ -92,7 +109,7 @@ export const RightSection = styled.div`
 
 export const CryptoAmount = styled.span<{ $isPositive?: boolean }>`
   color: ${(props) => (props.$isPositive ? "#02C173" : "#FC424A")};
- 
+
   font-size: 16px;
   font-weight: 400;
   line-height: 20.8px;
@@ -103,7 +120,7 @@ export const CryptoAmount = styled.span<{ $isPositive?: boolean }>`
 
 export const FiatAmount = styled.span`
   color: rgba(255, 255, 255, 0.5);
- 
+
   font-size: 12px;
   font-weight: 400;
   line-height: 15.6px;
