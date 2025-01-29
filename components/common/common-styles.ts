@@ -81,7 +81,6 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
     border: "none",
     fontWeight: fontWeight ? fontWeight : 600,
     fontSize: fontSize ? fontSize : "16px",
-    fontFamily: "Inter",
     // transition: "backgroundColor 0.3s ease-in-out color 0.2s ease-in-out",
     position: "relative",
 
@@ -152,7 +151,6 @@ export const InputBox = styled("div")<InputProps>(({ $sx, $isInputValid }) => {
     alignItems: "center",
     padding: "0 20px",
     gap: "10px",
-    fontFamily: "Inter",
 
     // Border style for focus-within and validation
     border: `1px solid ${$isInputValid === false ? "red" : "transparent"}`,

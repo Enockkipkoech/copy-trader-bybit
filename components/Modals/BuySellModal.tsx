@@ -46,7 +46,6 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     color: "#BAC2CC",
     textAlign: "start",
     width: "100%",
-    fontFamily: "DM Sans",
   },
   ".items-flex": {
     display: "flex",
@@ -61,21 +60,18 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     lineHeight: "normal",
     color: "#707A83",
     width: "100%",
-    fontFamily: "Poppins",
   },
   ".currecncy-symbol": {
     fontSize: "14px",
     fontWeight: 700,
     lineHeight: "normal",
     color: "#BAC2CC",
-    fontFamily: "DM Sans",
   },
   ".rate": {
     fontSize: "14px",
     fontWeight: 500,
     lineHeight: "normal",
     color: "#FFF",
-    fontFamily: "Inter",
   },
   ".flex-column": {
     display: "flex",
@@ -87,7 +83,6 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     fontWeight: 400,
     lineHeight: "normal",
     color: "rgba(255, 255, 255, 0.50)",
-    fontFamily: "Inter",
   },
 }));
 

@@ -56,7 +56,6 @@ export const FooterWrapper = styled("footer")(({ theme }) => ({
     transition: "all 0.3s ease-in-out",
 
     span: {
-      fontFamily: "DM Sans",
       fontSize: "10px",
       color: theme.colors.text,
       fontWeight: 600,
