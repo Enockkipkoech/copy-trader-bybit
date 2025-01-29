@@ -42,7 +42,7 @@ export const CoinIcon = styled.div`
 
 export const CoinName = styled.span`
   color: #FFFFFF;
-  font-family: DM Sans;
+ 
 font-size: 18px;
 font-weight: 400;
 line-height: 23.44px;
@@ -61,7 +61,7 @@ export const NetworkInfo = styled.div`
 export const NetworkName = styled.span`
   color: rgba(255, 255, 255, 0.6);
   font-size: 16px;
-  font-family: 'Inter', sans-serif;
+  
   background: rgba(42, 56, 64, 1);
   padding: 6px;
   border-radius:8px;
@@ -95,7 +95,7 @@ export const DropdownContainer = styled.div<{ isOpen: boolean }>`
 
   ${CoinName} {
   color: #FFFFFF;
-  font-family: DM Sans;
+ 
   font-size: 18px;
   font-weight: 400;
   line-height: 23.44px;
@@ -105,7 +105,7 @@ export const DropdownContainer = styled.div<{ isOpen: boolean }>`
   white-space: nowrap;
 
   ${NetworkName} {
-  font-family: DM Sans;
+ 
   font-size: 9.8px;
   font-weight: 400;
   line-height: 18.2px;

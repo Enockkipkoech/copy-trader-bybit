@@ -7,6 +7,18 @@ export const Container = styled.div`
 `;
 
 export const Title = styled.h1`
+<<<<<<< HEAD
+  color: #FFFFFF;
+font-size: 20px;
+font-weight: 700;
+line-height: 26px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+display: flex;
+justify-content: center;
+margin-top: 52px;
+=======
   color: #ffffff;
   font-family: Inter;
   font-size: 20px;
@@ -18,6 +30,7 @@ export const Title = styled.h1`
   display: flex;
   justify-content: center;
   margin-top: 52px;
+>>>>>>> 784bfedf3cacadbdfc1431422f85dbe4b9bfa21c
   margin-bottom: 32px;
 `;
 
@@ -33,6 +46,17 @@ export const Label = styled.div`
   margin-bottom: 8px;
 
   span:first-child {
+<<<<<<< HEAD
+  
+font-size: 12px;
+font-weight: 400;
+line-height: 15.62px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+color: #BAC2CC;
+
+=======
     font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
@@ -41,9 +65,20 @@ export const Label = styled.div`
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
     color: #bac2cc;
+>>>>>>> 784bfedf3cacadbdfc1431422f85dbe4b9bfa21c
   }
 
   span:last-child {
+<<<<<<< HEAD
+  
+font-size: 12px;
+font-weight: 400;
+line-height: 15.62px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+color: #BAC2CC;
+=======
     font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
@@ -52,6 +87,7 @@ export const Label = styled.div`
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
     color: #bac2cc;
+>>>>>>> 784bfedf3cacadbdfc1431422f85dbe4b9bfa21c
   }
 `;
 
@@ -72,6 +108,17 @@ export const Input = styled.input`
   outline: none;
 
   &::placeholder {
+<<<<<<< HEAD
+  
+font-size: 12px;
+font-weight: 400;
+line-height: 24px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+color: #BAC2CC;
+
+=======
     font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
@@ -80,6 +127,7 @@ export const Input = styled.input`
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
     color: #bac2cc;
+>>>>>>> 784bfedf3cacadbdfc1431422f85dbe4b9bfa21c
   }
 
   &::-webkit-outer-spin-button,
@@ -111,6 +159,19 @@ export const FeeItem = styled.div`
   display: flex;
   justify-content: space-between;
   margin-bottom: 12px;
+<<<<<<< HEAD
+  
+  span:first-child {
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.62px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  color: #BAC2CC;
+=======
+>>>>>>> 784bfedf3cacadbdfc1431422f85dbe4b9bfa21c
 
   span:first-child {
     font-family: DM Sans;
@@ -124,6 +185,17 @@ export const FeeItem = styled.div`
   }
 
   span:last-child {
+<<<<<<< HEAD
+  
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15.62px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  color: #BAC2CC;
+
+=======
     font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
@@ -132,6 +204,7 @@ export const FeeItem = styled.div`
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
     color: #bac2cc;
+>>>>>>> 784bfedf3cacadbdfc1431422f85dbe4b9bfa21c
   }
 `;
 
@@ -154,7 +227,6 @@ export const ContinueButton = styled.button`
   background: #d6fc3e;
   border: none;
   border-radius: 12px;
-  font-family: Inter;
   font-size: 16px;
   font-weight: 600;
   line-height: 22px;

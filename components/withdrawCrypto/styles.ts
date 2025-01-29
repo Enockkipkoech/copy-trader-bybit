@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 
 export const Title = styled.div`
-font-family: Inter;
+
 font-size: 20px;
 font-weight: 700;
 line-height: 26px;
@@ -53,7 +53,7 @@ export const CoinIcon = styled.div`
 
 export const Text = styled.span`
   color: #FFFFFF;
-  font-family: DM Sans;
+ 
 font-size: 18px;
 font-weight: 400;
 line-height: 23.44px;
@@ -65,7 +65,7 @@ flex: 1;
 
 export const Amount = styled.span`
   color: #FFFFFF;
-  font-family: DM Sans;
+ 
 font-size: 12px;
 font-weight: 400;
 line-height: 18.2px;

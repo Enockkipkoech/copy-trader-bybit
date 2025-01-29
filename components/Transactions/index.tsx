@@ -9,33 +9,26 @@ import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { Fade } from "react-awesome-reveal";
 import { MdErrorOutline } from "react-icons/md";
 import { ITransaction } from "@/types/transactions";
+import WalletLoadersAssetsAndTx from "../SkeletonLoader/walletLoadersAssetsAndTx";
 
 const Transactions = () => {
   const { data: currentUserData } = useQuery(GET_CURRENT_USER_QUERY);
 
   const userId = currentUserData?.currentUser?.id || null;
 
-  const { data: transactionsData, refetch: refetchTransactions } = useQuery(
-    CRYPTO_TRANSACTIONS_QUERY,
-    {
-      variables: {
-        where: {
-          userId: userId,
-        },
+  const {
+    data: transactionsData,
+    refetch: refetchTransactions,
+    loading: isLoadingTx,
+  } = useQuery(CRYPTO_TRANSACTIONS_QUERY, {
+    variables: {
+      where: {
+        userId: userId,
       },
-    }
-  );
+    },
+  });
 
   const transactions = transactionsData?.cryptoTransactions || [];
-  //filter transactions where from= "0x0000000000000000000000000000000000000000" and status = "Failed" and value=0
-  // const transactions = (transactionsData?.cryptoTransactions || []).filter(
-  //   (transaction: ITransaction) =>
-  //     transaction.status !== "Failed" &&
-  //     transaction.from !== "0x0000000000000000000000000000000000000000" &&
-  //     !transaction.tokenSymbol?.includes("Rare Address Generator") &&
-  //     !transaction.tokenSymbol?.includes("claim") &&
-  //     parseFloat(transaction.value) > 1e-12 // Filter out extremely small values
-  // );
 
   //refetchTransactions every 60 seconds
   React.useEffect(() => {
@@ -44,6 +37,10 @@ const Transactions = () => {
     }, 60000);
     return () => clearInterval(interval);
   }, [refetchTransactions]);
+
+  if (isLoadingTx) {
+    return <WalletLoadersAssetsAndTx />;
+  }
 
   return (
     <S.TransactionsContainer>

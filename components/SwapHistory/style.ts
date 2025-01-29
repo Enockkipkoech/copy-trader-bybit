@@ -2,121 +2,226 @@ import styled from "styled-components";
 
 export const Container = styled.div`
   background-color: #1b262c;
-  padding: 1.5rem;
   border-radius: 10px;
   width: 100%;
   height: 100%;
+  // padding: 1.5rem;
+`;
+
+export const DetailContainer = styled(Container)`
+  color: white;
+`;
+
+
+export const BackButton = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 2rem;
+  transition: color 0.2s;
+
+  &:hover {
+    color: white;
+  }
+`;
+
+export const TokenPairHeader = styled.div`
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 2rem;
+`;
+
+export const DetailSection = styled.div`
+  background-color: #29363d;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+`;
+
+export const DetailRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+`;
+
+export const DetailLabel = styled.div`
+  color: rgba(255, 255, 255, 0.6);
+`;
+
+export const DetailValue = styled.div`
+  color: rgba(255, 255, 255, 0.8);
+`;
+
+export const StatusTag = styled.div`
+  color: #0FF317;
+  font-weight: 500;
+`;
+
+export const DetailSectionTitle = styled.div`
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+`;
+
+export const SwapDetailsContainer = styled(DetailSection)`
+  margin-bottom: 0;
+`;
+
+export const ProviderRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+`;
+
+export const ViewOnExplorer = styled.a`
+  color: #8B5CF6;
+  text-decoration: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: rgba(139, 92, 246, 0.1);
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  
+  &:hover {
+    background-color: rgba(139, 92, 246, 0.2);
+  }
+`;
+
+export const DateHeader = styled.div`
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+  
+  &:first-child {
+    margin-top: 0;
+  }
 `;
 
 export const Header = styled.div`
+  font-size: 20px;
   margin-bottom: 1.5rem;
 `;
 
 export const Title = styled.h2`
   color: #fff;
-  font-family: Inter;
   font-size: 20px;
   font-style: normal;
   font-weight: 700;
   line-height: normal;
-  margin-bottom: 1rem;
-`;
-
-export const TabContainer = styled.div`
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-`;
-
-export const TabButton = styled.button`
-  color: white;
-  opacity: 0.8;
-  font-weight: 500;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-
-  &:hover {
-    opacity: 1;
-  }
 `;
 
 export const SwapList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+  margin-top: 1.5rem;
 `;
 
 export const SwapItem = styled.div`
   background-color: #29363d;
   border-radius: 0.5rem;
   padding: 1rem;
-  transition: background-color 0.2s ease;
-
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  
   &:hover {
-    background-color: #29363d;
+    background-color: #344147;
+  }
+  
+  &:last-child {
+    margin-bottom: 0;
   }
 `;
 
-export const SwapContent = styled.div`
+export const TokenIcons = styled.div`
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 4px;
+`;
+
+export const TokenIcon = styled.div<{ $type: 'from' | 'to' }>`
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #29363d;
+  overflow: hidden;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  &:last-child {
+    margin-left: -16px;
+  }
+`;
+
+export const ContentWrapper = styled.div`
+  flex: 1;
+`;
+
+export const SwapInfo = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
 `;
 
-interface SwapSectionProps {
-  $isTo?: boolean;
-}
-
-export const SwapSection = styled.div<SwapSectionProps>`
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  text-align: ${(props) => (props.$isTo ? "right" : "left")};
+export const SwapTitle = styled.h3`
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
 `;
 
-export const Label = styled.p`
+export const SwapSubtitle = styled.p`
   color: rgba(255, 255, 255, 0.6);
-  font-family: Inter;
-  font-size: 12px;
-  font-style: normal;
+  font-size: 14px;
+  margin: 4px 0 0 0;
+`;
+
+export const AmountInfo = styled.div`
+  text-align: right;
+`;
+
+export const PositiveAmount = styled.p`
+  color: #0FF317;
+  font-size: 18px;
   font-weight: 600;
-  line-height: normal;
+  margin: 0;
 `;
 
-export const Amount = styled.span`
-  color: #fff;
-  font-family: Inter;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
+export const NegativeAmount = styled.p`
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin: 4px 0 0 0;
 `;
 
-export const Value = styled.p`
-  color: var(--White, #fff);
-  font-family: "DM Sans";
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  opacity: 0.6;
-`;
-
-interface TransactionStatusProps {
-  $status: 'success' | 'failed' | 'pending';
-}
-
-export const TransactionStatus = styled.span<TransactionStatusProps>`
-  padding: 4px 8px;
-  border-radius: 4px;
+export const TimeStamp = styled.p`
   font-size: 12px;
-  font-weight: 500;
-  color: white;
-  text-transform: capitalize;
-  display: inline-flex;
-  align-items: center;
+  color: #666;
+  margin: 8px 0 0 0;
+  font-style: italic;
 `;
 
 export const LoaderWrapper = styled.div`
@@ -127,35 +232,12 @@ export const LoaderWrapper = styled.div`
   color: #666666;
 `;
 
-export const TransactionHash = styled.a`
-  font-size: 12px;
-  color: #1A73E8;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`;
-
-export const EmptyState = styled.div`
-  text-align: center;
-  padding: 40px;
-  color: #666666;
-  font-size: 14px;
-`;
-
-export const DateText = styled.div`
-  margin-bottom: 10px;
-  font-size: 14px;
-  color: #666;
-`;
-
-export const StatusContainer = styled.div`
-  margin-top: 10px;
+export const NetworkInfo = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
 `;

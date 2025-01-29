@@ -15,7 +15,7 @@ export const Title = styled.h1`
   font-weight: 600;
   margin-top: 52px;
   margin-bottom: 32px;
-  font-family: "Inter", sans-serif;
+ 
   text-align: center;
 `;
 
@@ -74,7 +74,7 @@ export const AddressBar = styled.div`
 export const Address = styled.span`
   color: #000000;
   font-size: 14px;
-  font-family: "Inter", sans-serif;
+ 
 `;
 
 export const CopyButton = styled.button`
@@ -102,7 +102,7 @@ export const Warning = styled.div`
     color: rgba(164, 168, 171, 1);
     font-size: 12px;
     text-align: center;
-    font-family: "Inter", sans-serif;
+   
     font-weight: 500;
     line-height: 22px;
   }

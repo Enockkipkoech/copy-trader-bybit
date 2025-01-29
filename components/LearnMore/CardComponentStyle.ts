@@ -26,7 +26,7 @@ export const BottomItemContainer = styled.div`
   height: 40vh;
   min-height: 300px;
   h2 {
-    font-family: "DM Sans";
+    
     font-size: 16px;
     font-weight: 700;
     color: #ffffff;
@@ -35,7 +35,7 @@ export const BottomItemContainer = styled.div`
     width: 100%;
     height: 50px;
     background: #d6fc3e;
-    font-family: "DM Sans";
+    
     font-size: 14px;
     font-weight: 700;
     color: #131316;
@@ -48,14 +48,14 @@ export const BottomItemContainer = styled.div`
 
 export const SubTextWrapper = styled.div`
   p {
-    font-family: "DM Sans";
+    
     font-size: 12px;
     font-weight: 400;
     color: #ffffff99;
     line-height: 18px;
   }
   ul {
-    font-family: "DM Sans";
+    
     font-size: 12px;
     font-weight: 400;
     color: #ffffff99;

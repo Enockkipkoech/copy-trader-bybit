@@ -48,7 +48,7 @@ export const ProfileImage = styled.img`
 export const ProfileName = styled.h2`
   color: #eff3ff;
   text-align: center;
-  font-family: "DM Sans";
+  
   font-size: 18px;
   font-style: normal;
   font-weight: 900;
@@ -57,7 +57,7 @@ export const ProfileName = styled.h2`
 
 export const ProfileName2 = styled.h2`
   color: #b5b6c4;
-  font-family: "DM Sans";
+  
   font-size: 12px;
   font-style: normal;
   font-weight: 600;
@@ -77,7 +77,7 @@ export const GridHeader = styled.div`
   display: flex;
   color: #a4a8ab;
   text-align: center;
-  font-family: "DM Sans";
+  
   font-size: 16px;
   font-style: normal;
   font-weight: 700;
@@ -123,7 +123,7 @@ export const GridImage = styled.img`
 
 export const GridTitle = styled.div`
   color: #a4a8ab;
-  font-family: Inter;
+ 
   font-size: 12px;
   font-style: normal;
   font-weight: 600;
@@ -133,7 +133,7 @@ export const GridTitle = styled.div`
 export const GridTitle2 = styled.div`
   color: #8f94a3;
   font-feature-settings: "liga" off, "clig" off;
-  font-family: Inter;
+ 
   font-size: 10px;
   font-style: normal;
   font-weight: 600;
@@ -143,7 +143,7 @@ export const GridTitle2 = styled.div`
 export const SubTitle2 = styled.div`
   color: #fff;
   font-feature-settings: "liga" off, "clig" off;
-  font-family: Inter;
+ 
   font-size: 14px;
   font-style: normal;
   font-weight: 500;
@@ -206,7 +206,7 @@ export const SaveButton = styled.button`
   cursor: pointer;
   border: none;
   text-align: center;
-  font-family: "DM Sans";
+  
   font-size: 14px;
   font-style: normal;
   font-weight: 700;
