@@ -5,6 +5,7 @@ import {
 } from "./NotificationStyle";
 import { useMutation } from "@apollo/client";
 import { UPDATE_MY_NOTIFICATIONS_READ_STATUS } from "@/queries/notification";
+import { TradeMessageFormatter } from "./Notification";
 
 const IndividualNotification = ({
   title,
@@ -37,11 +38,11 @@ const IndividualNotification = ({
 
   return (
     <SingleNotificationContainer>
-      <NotificationCardTitleWrapper>
+      <NotificationCardTitleWrapper $isRead={isRead}>
         <h4>{title}</h4>
         <p>{time}</p>
       </NotificationCardTitleWrapper>
-      <p>{body}</p>
+      <p>{TradeMessageFormatter(body, 8)}</p>
     </SingleNotificationContainer>
   );
 };
