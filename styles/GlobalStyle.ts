@@ -1,12 +1,13 @@
 // styles/GlobalStyle.ts
 import { createGlobalStyle } from "styled-components";
-import {Lexend} from 'next/font/google';
-const lexend = Lexend({ subsets: ['latin'] });
+import { Lexend } from "next/font/google";
+const lexend = Lexend({ subsets: ["latin"] });
 
 const GlobalStyle = createGlobalStyle`
   html,
   body {
     max-width: 100vw;
+    font-family: ${lexend.style.fontFamily};
   }
 
   body {
@@ -22,6 +23,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   * {
+     font-family: ${lexend.style.fontFamily};
     box-sizing: border-box;
     padding: 0;
     margin: 0;

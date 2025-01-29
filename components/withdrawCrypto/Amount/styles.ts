@@ -8,7 +8,6 @@ export const Container = styled.div`
 
 export const Title = styled.h1`
   color: #ffffff;
-  font-family: Inter;
   font-size: 20px;
   font-weight: 700;
   line-height: 26px;
@@ -33,7 +32,6 @@ export const Label = styled.div`
   margin-bottom: 8px;
 
   span:first-child {
-    font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
     line-height: 15.62px;
@@ -44,7 +42,6 @@ export const Label = styled.div`
   }
 
   span:last-child {
-    font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
     line-height: 15.62px;
@@ -72,7 +69,6 @@ export const Input = styled.input`
   outline: none;
 
   &::placeholder {
-    font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
     line-height: 24px;
@@ -95,7 +91,6 @@ export const Input = styled.input`
 `;
 
 export const Currency = styled.span`
-  font-family: DM Sans;
   font-size: 14px;
   font-weight: 400;
   line-height: 18.2px;
@@ -114,7 +109,6 @@ export const FeeItem = styled.div`
   margin-bottom: 12px;
 
   span:first-child {
-    font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
     line-height: 15.62px;
@@ -125,7 +119,6 @@ export const FeeItem = styled.div`
   }
 
   span:last-child {
-    font-family: DM Sans;
     font-size: 12px;
     font-weight: 400;
     line-height: 15.62px;

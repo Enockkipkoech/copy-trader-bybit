@@ -86,8 +86,6 @@ const CopyTradeSingle = () => {
     (parseFloat(amount) * parseFloat(selectLeverage)).toString()
   );
 
-
-  
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
     // Validate the input amount
@@ -732,7 +730,6 @@ const DialogContent = styled.div`
 `;
 
 const Typography = styled.p`
-
   margin: 0 0 6px 0;
   padding-bottom: 8px;
 `;
@@ -752,7 +749,6 @@ const DialogActions = styled.div`
 `;
 
 const ActionButton = styled.button`
-
   border: none;
   border-radius: 14px;
   padding: 8px 16px;
@@ -771,5 +767,4 @@ const ErrorMessage = styled.div`
   color: red;
   font-size: 12px;
   margin-bottom: -8px;
-  font-family: "DM Sans";
 `;

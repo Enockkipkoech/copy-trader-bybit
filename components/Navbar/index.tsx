@@ -39,6 +39,8 @@ const Navbar = () => {
   const handleBack = () => {
     if (previousPath.current === "/auth") {
       router.push("/");
+    } else if (router.pathname === "/my-trades/[tradesId]") {
+      router.push("/my-trades?tab=1");
     } else {
       router.back();
     }

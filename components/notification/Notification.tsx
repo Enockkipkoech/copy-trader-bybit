@@ -158,7 +158,7 @@ const Notification = () => {
                         <h5>{notification.category}</h5>
                         <p>{notification.formattedTime}</p>
                       </NotificationCardTitleWrapper>
-                      <p>{notification.body.message}</p>
+                      <p>{TradeMessageFormatter(notification.body.message)}</p>
                     </NotificationCard>
                   )
                 )}
@@ -190,3 +190,55 @@ const Notification = () => {
 };
 
 export default Notification;
+
+export const TradeMessageFormatter = (
+  message: string,
+  decimalPoint: number = 6
+) => {
+  const formatNumber = (num: string) => {
+    const value = parseFloat(num);
+    return value.toFixed(decimalPoint);
+  };
+
+  const processMessage = (text: string) => {
+    let processedMessage = text;
+
+    const patterns = [
+      {
+        regex: /Your profit\/loss is ([-]?\d+\.?\d*)/,
+        formatValue: (value: number) => {
+          const formattedValue = formatNumber(value.toString());
+          return value >= 0 ? `+${formattedValue}` : formattedValue;
+        },
+        threshold: 0,
+      },
+      {
+        regex: /Your net return is ([-]?\d+\.?\d*)/,
+        formatValue: (value: number) => {
+          const difference = value - 1;
+          return (difference >= 0 ? "+" : "") + difference.toFixed(4);
+        },
+        threshold: 1,
+      },
+    ];
+
+    // Process each pattern
+    patterns.forEach(({ regex, formatValue, threshold }) => {
+      const match = text.match(regex);
+      if (match) {
+        const value = parseFloat(match[1]);
+        const displayValue = formatValue(value);
+        const styledSpan = `<span class="value" style="color: ${
+          value >= threshold ? "#22C55E" : "#EF4444"
+        };">${displayValue}</span>`;
+        processedMessage = processedMessage.replace(match[1], styledSpan);
+      }
+    });
+
+    return processedMessage;
+  };
+
+  const processedText = processMessage(message);
+
+  return <div dangerouslySetInnerHTML={{ __html: processedText }} />;
+};

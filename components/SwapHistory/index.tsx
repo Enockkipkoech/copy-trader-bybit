@@ -3,6 +3,7 @@ import { useQuery } from "@apollo/client";
 import toast from "react-hot-toast";
 import { SWAP_TRANSACTION_HISTORY } from "@/queries/crypto-history";
 import { CRYPTO_WALLET } from "@/queries/explore";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import {
   Container,
   SwapList,
@@ -20,7 +21,6 @@ import {
   Header,
   Title,
   DateHeader,
-  // DetailView,
   DetailContainer,
   BackButton,
   DetailRow,
@@ -29,11 +29,9 @@ import {
   DetailSection,
   DetailSectionTitle,
   SwapDetailsContainer,
-  // NetworkInfo,
   StatusTag,
   TokenPairHeader,
   ProviderRow,
-  // ViewOnExplorer,
 } from "./style";
 
 const SUPPORTED_TOKENS = {
@@ -70,12 +68,14 @@ const SUPPORTED_TOKENS = {
 };
 
 interface Transaction {
+  userId: string;
   id: string;
   hash: string;
   from: string;
   to: string;
   value: string;
   tokenSymbol: string;
+  toSymbol: string; 
   type: string;
   status: string;
   fee: string;
@@ -87,21 +87,29 @@ interface Transaction {
 
 const SwapHistory = () => {
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
-  const [tokenPairMap, setTokenPairMap] = useState<Record<string, string>>({});
   const [tokenPrices, setTokenPrices] = useState<Record<string, number>>({});
+
+  const { data: currentUserData } = useQuery(GET_CURRENT_USER_QUERY);
+  const userId = currentUserData?.currentUser?.id;
 
   const { loading: historyLoading, error: historyError, data: historyData } = useQuery(SWAP_TRANSACTION_HISTORY, {
     variables: {
       where: {
-        type: "Exchange"
+        type: "Exchange",
+        userId: userId,
       }
     },
     fetchPolicy: "network-only",
-    pollInterval: 10000
+    pollInterval: 10000,
+    skip: !userId,
   });
 
   const { loading: walletLoading, error: walletError, data: walletData } = useQuery(CRYPTO_WALLET, {
+    variables: {
+      userId: userId // Add userId variable
+    },
     fetchPolicy: "network-only",
+    skip: !userId,
     onError: (error) => {
       console.error("Wallet fetch error:", error);
       toast.error("Failed to fetch wallet data");
@@ -111,49 +119,29 @@ const SwapHistory = () => {
   useEffect(() => {
     if (walletData?.myCryptoWallet) {
       const prices: Record<string, number> = {};
-      walletData.myCryptoWallet.forEach((token: { symbol: string; info?: { price?: number } }) => {
-        if (token.info?.price) {
-          prices[token.symbol] = token.info.price;
+      walletData.myCryptoWallet.forEach(
+        (token: { symbol: string; info?: { price?: number } }) => {
+          if (token.info?.price) {
+            prices[token.symbol] = token.info.price;
+          }
         }
-      });
+      );
       setTokenPrices(prices);
     }
   }, [walletData]);
 
-  useEffect(() => {
-    if (historyData?.cryptoTransactions) {
-      const newTokenPairMap: Record<string, string> = {};
-      const transactions = [...historyData.cryptoTransactions].sort((a, b) => 
-        new Date(a.timeStamp).getTime() - new Date(b.timeStamp).getTime()
-      );
-
-      transactions.forEach((tx, index) => {
-        const prevTx = transactions[index - 1];
-        if (prevTx && prevTx.hash === tx.hash) {
-          newTokenPairMap[tx.tokenSymbol] = prevTx.tokenSymbol;
-          newTokenPairMap[prevTx.tokenSymbol] = tx.tokenSymbol;
-        }
-      });
-
-      setTokenPairMap(newTokenPairMap);
-    }
-  }, [historyData]);
-
   const getSwapPair = (transaction: Transaction) => {
-    const { tokenSymbol, methodId } = transaction;
-    const pairedToken = tokenPairMap[tokenSymbol];
-    const isTokenIn = methodId?.toLowerCase().includes('in') || false;
-    
+    const { tokenSymbol, toSymbol } = transaction;
     return {
-      fromToken: isTokenIn ? tokenSymbol : pairedToken || tokenSymbol,
-      toToken: isTokenIn ? pairedToken || tokenSymbol : tokenSymbol
+      fromToken: tokenSymbol,
+      toToken: toSymbol || tokenSymbol 
     };
   };
 
   const processTransaction = (transaction: Transaction) => {
     const { fromToken, toToken } = getSwapPair(transaction);
     const fromAmount = formatCryptoAmount(transaction.value);
-    
+
     const exchangeRate = getExchangeRate(fromToken, toToken);
     const toAmount = (parseFloat(transaction.value) * exchangeRate).toFixed(3);
 
@@ -182,42 +170,40 @@ const SwapHistory = () => {
   };
 
   const formatDate = (timestamp: string) => {
-    return new Date(timestamp).toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      hour12: true
+    return new Date(timestamp).toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      hour12: true,
     });
   };
 
   const groupTransactionsByDate = (transactions: Transaction[]) => {
     const groups: Record<string, Transaction[]> = {};
-    
-    transactions.forEach(transaction => {
+
+    transactions.forEach((transaction) => {
       const date = new Date(transaction.timeStamp);
-      const dateKey = date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
+      const dateKey = date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
       });
-      
+
       if (!groups[dateKey]) {
         groups[dateKey] = [];
       }
       groups[dateKey].push(transaction);
     });
-    
+
     return groups;
   };
 
-  if (historyLoading || walletLoading) {
+  if ( !userId || historyLoading || walletLoading) {
     return (
       <Container>
-        <LoaderWrapper>
-          Loading transactions...
-        </LoaderWrapper>
+        <LoaderWrapper>Loading transactions...</LoaderWrapper>
       </Container>
     );
   }
@@ -227,7 +213,9 @@ const SwapHistory = () => {
     return null;
   }
 
-  const transactions = historyData?.cryptoTransactions || [];
+  const transactions = historyData?.cryptoTransactions?.filter(
+    (tx: Transaction) => tx.userId === userId
+  ) || [];
   const groupedTransactions = groupTransactionsByDate(transactions);
 
   if (selectedTransaction) {
@@ -235,12 +223,19 @@ const SwapHistory = () => {
     return (
       <DetailContainer>
         <BackButton onClick={() => setSelectedTransaction(null)}>
-          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            stroke="currentColor"
+            strokeWidth="2"
+            fill="none"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
           Back
         </BackButton>
-        
+
         <TokenPairHeader>
           {processedTx.fromToken} → {processedTx.toToken}
         </TokenPairHeader>
@@ -260,7 +255,9 @@ const SwapHistory = () => {
           </DetailRow>
           <DetailRow>
             <DetailLabel>Network Fee</DetailLabel>
-            <DetailValue>-{processedTx.fee} {processedTx.toToken}</DetailValue>
+            <DetailValue>
+              -{processedTx.fee} {processedTx.toToken}
+            </DetailValue>
           </DetailRow>
         </DetailSection>
 
@@ -268,17 +265,19 @@ const SwapHistory = () => {
         <SwapDetailsContainer>
           <DetailRow>
             <DetailLabel>Provider</DetailLabel>
-            <ProviderRow>
-              {processedTx.provider}
-            </ProviderRow>
+            <ProviderRow>{processedTx.provider}</ProviderRow>
           </DetailRow>
           <DetailRow>
             <DetailLabel>You Paid</DetailLabel>
-            <NegativeAmount>-{processedTx.fromAmount} {processedTx.fromToken}</NegativeAmount>
+            <NegativeAmount>
+              -{processedTx.fromAmount} {processedTx.fromToken}
+            </NegativeAmount>
           </DetailRow>
           <DetailRow>
             <DetailLabel>You Received</DetailLabel>
-            <PositiveAmount>+{processedTx.toAmount} {processedTx.toToken}</PositiveAmount>
+            <PositiveAmount>
+              +{processedTx.toAmount} {processedTx.toToken}
+            </PositiveAmount>
           </DetailRow>
         </SwapDetailsContainer>
       </DetailContainer>
@@ -297,22 +296,30 @@ const SwapHistory = () => {
             <DateHeader>{date}</DateHeader>
             {dateTransactions.map((transaction: Transaction) => {
               const processedTx = processTransaction(transaction);
-              const fromTokenData = SUPPORTED_TOKENS[processedTx.fromToken as keyof typeof SUPPORTED_TOKENS];
-              const toTokenData = SUPPORTED_TOKENS[processedTx.toToken as keyof typeof SUPPORTED_TOKENS];
+              const fromTokenData =
+                SUPPORTED_TOKENS[
+                  processedTx.fromToken as keyof typeof SUPPORTED_TOKENS
+                ];
+              const toTokenData =
+                SUPPORTED_TOKENS[
+                  processedTx.toToken as keyof typeof SUPPORTED_TOKENS
+                ];
 
               return (
-                <SwapItem 
+                <SwapItem
                   key={transaction.id}
                   onClick={() => setSelectedTransaction(transaction)}
                 >
                   <TokenIcons>
-                    <TokenIcon 
+                    <TokenIcon
                       as="img"
-                      src={fromTokenData?.icon || "/tokens/placeholder-token.png"}
+                      src={
+                        fromTokenData?.icon || "/tokens/placeholder-token.png"
+                      }
                       alt={processedTx.fromToken}
                       $type="from"
                     />
-                    <TokenIcon 
+                    <TokenIcon
                       as="img"
                       src={toTokenData?.icon || "/tokens/placeholder-token.png"}
                       alt={processedTx.toToken}
@@ -326,8 +333,12 @@ const SwapHistory = () => {
                         <SwapSubtitle>Dollars App</SwapSubtitle>
                       </div>
                       <AmountInfo>
-                        <PositiveAmount>+{processedTx.toAmount} {processedTx.toToken}</PositiveAmount>
-                        <NegativeAmount>-{processedTx.fromAmount} {processedTx.fromToken}</NegativeAmount>
+                        <PositiveAmount>
+                          +{processedTx.toAmount} {processedTx.toToken}
+                        </PositiveAmount>
+                        <NegativeAmount>
+                          -{processedTx.fromAmount} {processedTx.fromToken}
+                        </NegativeAmount>
                       </AmountInfo>
                     </SwapInfo>
                   </ContentWrapper>

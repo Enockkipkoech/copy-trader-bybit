@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const SWAP_TRANSACTION_HISTORY = gql`
-  query CryptoTransactions($where: CryptoTransactionWhereInput) {
+query CryptoTransactions($where: CryptoTransactionWhereInput) {
     cryptoTransactions(where: $where) {
       id
       userId
@@ -30,6 +30,7 @@ export const SWAP_TRANSACTION_HISTORY = gql`
       tokenSymbol
       createdAt
       updatedAt
+      toSymbol
     }
   }
 `;

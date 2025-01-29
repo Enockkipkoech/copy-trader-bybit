@@ -11,7 +11,7 @@ export const lightTheme: DefaultTheme = {
     secondary: "#171717",
     secondaryBackground: "#1F2C33",
     fadedBackground: "rgba(255, 255, 255, 0.08)",
-    modalBackground:"#222E34"
+    modalBackground: "#222E34",
   },
   typography: {
     fontFamily: "Lexend, sans-serif",
@@ -38,8 +38,7 @@ export const darkTheme: DefaultTheme = {
     secondary: "#ffffff",
     secondaryBackground: "#1F2C33",
     fadedBackground: "rgba(255, 255, 255, 0.08)",
-    modalBackground:"#222E34"
-
+    modalBackground: "#222E34",
   },
   typography: {
     fontFamily: "Lexend, sans-serif",
