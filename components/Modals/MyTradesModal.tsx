@@ -207,6 +207,5 @@ const style = {
   title: {
     color: "#BAC2CC",
     fontStyle: "normal",
-    fontFamily: "DM Sans"
   }
 };
