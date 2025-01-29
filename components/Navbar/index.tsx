@@ -13,7 +13,6 @@ import { FiEdit2 } from "react-icons/fi";
 const Navbar = () => {
   const { previousPath } = useAuth();
   const router = useRouter();
-  console.log("router.asPath", router);
   const [unReadCount, setUReadCount] = useState(0);
 
   // Fetch and count unread notifications
