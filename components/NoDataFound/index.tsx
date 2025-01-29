@@ -9,6 +9,7 @@ interface INodatafound {
   action?: () => void;
   actionText?: string;
   loading?: boolean;
+  style?: React.CSSProperties;
 }
 
 const NoDataFound: React.FC<INodatafound> = ({
@@ -18,9 +19,10 @@ const NoDataFound: React.FC<INodatafound> = ({
   action,
   actionText,
   loading,
+  style,
 }) => {
   return (
-    <NoDataFoundWrapper>
+    <NoDataFoundWrapper style={style}>
       {imgSrc ? <img src={imgSrc} alt="error" /> : <NotfoundIcon />}
       {title && <h3>{title}</h3>}
       <p>{description || "No data found"}</p>

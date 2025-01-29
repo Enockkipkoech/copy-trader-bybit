@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
 import { YellowButton } from "@/components/common/common-styles";
 import { PageContainer } from "@/components/Wallet/styles";
