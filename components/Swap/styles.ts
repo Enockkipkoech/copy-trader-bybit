@@ -16,7 +16,7 @@ export const SwapWrapper = styled.div`
   align-items: center;
   width: 100%;
   max-width: 480px;
-  padding: 0 20px;
+  padding: 0 10px;
 `;
 
 export const TopBar = styled.div`
