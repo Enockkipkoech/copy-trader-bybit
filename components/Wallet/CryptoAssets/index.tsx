@@ -39,8 +39,8 @@ const CryptoAssets: React.FC<CryptoAsset> = ({
   } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
       input: {
-        base_currency: "USD",
-        currency: "KES",
+        base_currency: "KES",
+        currency: "USD",
         value: fiatWallet?.balance?.toString(),
       },
     },
@@ -108,10 +108,9 @@ const CryptoAssets: React.FC<CryptoAsset> = ({
             </AssetStyles.IconWrapper>
             <AssetStyles.TransactionInfo>
               <AssetStyles.TransactionType>USD</AssetStyles.TransactionType>
-              <AssetStyles.TransactionDate style={{ gap: "1px" }}>
-                {/* <FormatWithSubscriptZeros value={0.0} /> */}
-                {/* {Hr24Change({ value: 0 })} */}
-              </AssetStyles.TransactionDate>
+              <AssetStyles.TransactionDate
+                style={{ gap: "1px" }}
+              ></AssetStyles.TransactionDate>
             </AssetStyles.TransactionInfo>
           </AssetStyles.LeftSection>
           <AssetStyles.RightSection>
@@ -122,16 +121,7 @@ const CryptoAssets: React.FC<CryptoAsset> = ({
                 }
               />
               &nbsp;USD
-              {/* {asset.symbol} */}
             </AssetStyles.CryptoAmount>
-            {/* <AssetStyles.FiatAmount>
-              <FormatWithSubscriptZeros
-                value={
-                  parseFloat(currencyRates?.currencyRate?.data?.value) || 0
-                }
-              />
-              &nbsp;USD
-            </AssetStyles.FiatAmount> */}
           </AssetStyles.RightSection>
         </AssetStyles.TransactionItem>
       </Fade>

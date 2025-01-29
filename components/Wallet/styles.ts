@@ -189,6 +189,7 @@ export const TabBar = styled("div")(({ theme }) => ({
   gap: "10px",
   margin: "20px 0 8px 0",
   width: "100%",
+  alignItems: "center",
   button: {
     padding: "0",
     border: "none",

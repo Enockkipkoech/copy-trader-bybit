@@ -37,7 +37,7 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
       [name]: name === "amount" ? formatAmount(sanitizedValue) : sanitizedValue,
     }));
 
-    // Real-time validation
+    // on input validation
     if (name === "phone") {
       const phonePattern = /^(?:\+254|254|0)?[17][0-9]{8}$/;
       setIsPhoneValid(phonePattern.test(sanitizedValue));
