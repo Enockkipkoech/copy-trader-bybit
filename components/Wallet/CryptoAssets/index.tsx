@@ -95,7 +95,7 @@ const CryptoAssets: React.FC<CryptoAsset> = ({
             <AssetStyles.CryptoAmount style={{ color: "#fff" }}>
               <FormatWithSubscriptZeros
                 value={
-                  parseFloat(currencyRates?.currencyRate?.data?.value) || 0
+                  parseFloat(currencyRates?.currencyRate?.data?.value) ?? 0
                 }
               />
               &nbsp;USD
