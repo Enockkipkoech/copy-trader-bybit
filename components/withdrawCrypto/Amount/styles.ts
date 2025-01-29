@@ -87,6 +87,7 @@ export const Input = styled.input`
   &[type="number"] {
     -moz-appearance: textfield;
   }
+    
 `;
 
 export const Currency = styled.span`

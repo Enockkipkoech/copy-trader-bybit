@@ -11,7 +11,6 @@ import {
 } from "@/components/copytrading/styles";
 import Layout from "@/components/Layout";
 import AlertModal from "@/components/Modals/AlertModal";
-// import { Label } from "@/components/SwapHistory/style";
 import {
   Currency,
   Input,
@@ -23,7 +22,6 @@ import { Iwallet } from "@/types/wallet";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useMutation, useQuery } from "@apollo/client";
 import Link from "next/link";
-// import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
@@ -205,14 +203,16 @@ const CopyTradeSingle = () => {
     setAmount(String(maxAmount > 0 ? maxAmount : 0));
   };
 
-  const getInputBorderColor = () => {
-    const value: number = parseFloat(amount);
-    if (amount === "") return "transparent";
-    else
-      return isNaN(value) || value > selectedAssetData?.balance
-        ? "red"
-        : "#D6FC3E";
-  };
+  // const getInputBorderColor = () => {
+  //   const value: number = parseFloat(amount);
+  //   if (amount === "") return "transparent";
+  //   else
+  //     return isNaN(value) || value > selectedAssetData?.balance
+  //       ? "red"
+  //       : "#D6FC3E";
+  // };
+
+
 
   return (
     <Layout>
@@ -342,11 +342,10 @@ const CopyTradeSingle = () => {
               </span>
 
               <InputBox
-                $isInputValid={true}
+                $isInputValid={amount <= selectedAssetData?.balance}
                 style={{
                   background: "#28363D",
                   marginTop: "10px",
-                  border: `1px solid ${getInputBorderColor()}`,
                 }}
               >
                 <Input
