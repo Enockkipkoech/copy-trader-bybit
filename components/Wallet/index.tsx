@@ -34,7 +34,7 @@ const Wallet = () => {
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
   const [assets, setAssets] = useState<Iwallet[]>([]);
   const [balance, setBalance] = useState(0);
-  const [activeTab, setActiveTab] = useState("transactions");
+  const [activeTab, setActiveTab] = useState("assets");
   const [balanceVisible, setBalanceVisible] = useState(true);
 
   const { data: fiatWallet, refetch: refetchFiatWallet } = useQuery(
@@ -83,7 +83,11 @@ const Wallet = () => {
     setIsDepositModalOpen(true);
   };
 
-  const { data: wallet, refetch: refetchWallet } = useQuery(CRYPTO_WALLET);
+  const {
+    data: wallet,
+    refetch: refetchWallet,
+    loading: isLoadingAssets,
+  } = useQuery(CRYPTO_WALLET);
 
   useEffect(() => {
     let balance = 0;
@@ -116,7 +120,11 @@ const Wallet = () => {
         <BalanceSection>
           <BalanceLabel>
             Total balance
-            <div role="button" onClick={handleBalanceVisibility}>
+            <div
+              role="button"
+              onClick={handleBalanceVisibility}
+              style={{ cursor: "pointer" }}
+            >
               {balanceVisible ? (
                 <IoEyeOutline size={20} />
               ) : (
@@ -126,17 +134,19 @@ const Wallet = () => {
           </BalanceLabel>
           <BalanceAmount>
             {balanceVisible ? (
-              <>
-                $
-                <FormatWithSubscriptZeros
-                  value={
-                    balance +
-                    (isLoadingCurrencyRates
-                      ? 0
-                      : currencyRates?.currencyRate?.data.value)
-                  }
-                />
-              </>
+              isLoadingCurrencyRates || isLoadingAssets ? (
+                <span style={{ opacity: 0.5 }}>--.--</span> // Placeholder
+              ) : (
+                <>
+                  $
+                  <FormatWithSubscriptZeros
+                    value={
+                      (balance ?? 0) +
+                      (currencyRates?.currencyRate?.data?.value ?? 0)
+                    }
+                  />
+                </>
+              )
             ) : (
               "**********"
             )}
@@ -186,7 +196,11 @@ const Wallet = () => {
 
         {activeTab === "transactions" && <Transactions />}
         {activeTab === "assets" && (
-          <CryptoAssets assets={assets} fiatWallet={fiatWallet?.fiatWallet} />
+          <CryptoAssets
+            assets={assets}
+            currencyRates={currencyRates}
+            isLoadingAssets={isLoadingAssets || isLoadingCurrencyRates}
+          />
         )}
         <DepositModal
           isOpen={isDepositModalOpen}

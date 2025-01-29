@@ -11,6 +11,8 @@ import ProtectedRoute from "@/context/auth-provider-and-protected-route/Protecte
 import { FavoritesTradersProvider } from "@/context/AddTradeToFav";
 import ProfileUpdateAlertProvider from "@/context/ProfileUpdateAlertProvider";
 import MetadataProvider from "@/context/useMetadata";
+import "react-alice-carousel/lib/alice-carousel.css";
+
 
 // Types for page and layout props
 export type NextPageWithLayout<P = object, IP = P> = NextPage<P, IP> & {
