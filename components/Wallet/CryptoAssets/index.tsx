@@ -61,10 +61,11 @@ const CryptoAssets: React.FC<CryptoAsset> = ({
                 {asset.symbol}
               </AssetStyles.CryptoAmount>
               <AssetStyles.FiatAmount>
+                &asymp;&nbsp;
                 <FormatWithSubscriptZeros
                   value={parseFloat(asset?.amountInUsd)}
                 />
-                &nbsp; USD
+                &nbsp;USD
               </AssetStyles.FiatAmount>
             </AssetStyles.RightSection>
           </AssetStyles.TransactionItem>
