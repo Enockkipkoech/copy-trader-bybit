@@ -24,7 +24,7 @@ const spin = keyframes`
 
 const Spinner = styled.div`
   border: 4px solid rgba(0, 0, 0, 0.1);
-  border-top: 4px solid #3498db;
+  border-top: 4px solid #d6fc3e;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -85,7 +85,6 @@ const MyTradeDetails = () => {
             color: "#575B66",
             fontWeight: 400,
             fontSize: "13px",
-            fontFamily: "DM Sans",
           }}
         >
           No closed trades details found!.
@@ -130,7 +129,16 @@ const MyTradeDetails = () => {
                 alt={trader.status}
               />
             </TokenIcon>
-            <span className="token">{trader?.trade.token}</span>
+            <span
+              style={{
+                fontSize: "14px",
+                fontWeight: "400",
+                lineHeight: " 20.8px",
+                color: "rgba(255, 255, 255, 0.90)",
+              }}
+            >
+              {trader?.trade.token}
+            </span>
           </div>
           <div
             style={{
@@ -223,14 +231,11 @@ const MyTradeDetails = () => {
                 <FormatWithSubscriptZeros
                   value={parseFloat(trader.copyTrades[0]?.closedPnl || 0)}
                 />
-             
               </span>
-          
             </div>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
         <MyTradeDetailsContainer style={{ gap: "6px" }}>
-         
           <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
             <span className="value">

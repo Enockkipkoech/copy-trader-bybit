@@ -180,7 +180,6 @@ const Copytrade = () => {
                           <span
                             style={{
                               color: "#BAC2CC",
-                              //   fontFamily: "DM Sans",
                               fontSize: "12px",
                               fontWeight: 400,
                               lineHeight: "17.4px",
@@ -229,7 +228,6 @@ const Copytrade = () => {
                     <div
                       style={{
                         color: "#BAC2CC",
-                        fontFamily: "DM Sans",
                         fontWeight: 400,
                         fontSize: "13px",
                         width: "100%",
@@ -276,7 +274,6 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             Win rate
@@ -324,7 +321,6 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             Net Copy Amnt
@@ -354,7 +350,6 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             Win Count
@@ -408,7 +403,6 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center",
                             }}
@@ -436,7 +430,6 @@ const Copytrade = () => {
                               color: "#BAC2CC",
                               fontWeight: 500,
                               fontSize: "12px",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             <Image
@@ -454,7 +447,6 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center",
                             }}
@@ -482,7 +474,6 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center",
                             }}

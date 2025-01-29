@@ -88,6 +88,8 @@ const CopyTradeSingle = () => {
     (parseFloat(amount) * parseFloat(selectLeverage)).toString()
   );
 
+
+  
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
     // Validate the input amount
@@ -386,7 +388,6 @@ const CopyTradeSingle = () => {
                   style={{
                     fontSize: "12px",
                     color: "#575B66",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   I agree to the DollarsApp profit sharing of 10%
@@ -409,7 +410,6 @@ const CopyTradeSingle = () => {
                   style={{
                     fontSize: "12px",
                     color: "#575B66",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   I have read and agree to the DollarsApp &nbsp;
@@ -505,7 +505,6 @@ const CopyTradeSingle = () => {
                 color: "#BAC2CC",
                 fontWeight: 700,
                 lineHeight: "21px",
-                fontFamily: "DM Sans",
               }}
             >
               Summary
@@ -545,7 +544,6 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   Amount utilized
@@ -614,7 +612,6 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   Margin
@@ -644,7 +641,6 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   Leverage

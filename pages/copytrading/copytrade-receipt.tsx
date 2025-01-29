@@ -83,7 +83,6 @@ const CopyTradereceipt = () => {
               <ItemsColumn style={{ gap: "5px" }}>
                 <span
                   style={{
-                    fontFamily: "Inter",
                     fontSize: "14px",
                     fontWeight: 600,
                     color: "#FFFFFF",
@@ -93,7 +92,6 @@ const CopyTradereceipt = () => {
                 </span>
                 <span
                   style={{
-                    fontFamily: "DM Sans",
                     fontSize: "12px",
                     fontWeight: 400,
                     color: "#FFFFFF",
@@ -112,7 +110,6 @@ const CopyTradereceipt = () => {
             >
               <span
                 style={{
-                  fontFamily: "Inter",
                   fontSize: "16px",
                   fontWeight: 600,
                   color: "#FFFFFF",
@@ -123,7 +120,6 @@ const CopyTradereceipt = () => {
               </span>
               <span
                 style={{
-                  fontFamily: "DM Sans",
                   fontSize: "12px",
                   fontWeight: 400,
                   color: "#FFFFFF",
@@ -146,7 +142,6 @@ const CopyTradereceipt = () => {
               <span className="amount">1</span>
               <span
                 style={{
-                  fontFamily: "DM Sans",
                   fontSize: "12px",
                   fontWeight: 400,
                   color: "#FFFFFF",
