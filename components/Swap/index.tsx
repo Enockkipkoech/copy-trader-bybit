@@ -6,6 +6,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import toast from "react-hot-toast";
 import SwapHistory from "../SwapHistory";
 
+
 import TokenModal from "../Modals/tokenModal";
 import {
   SwapContainer,
@@ -132,6 +133,7 @@ const SwapComponent = () => {
   const [error, setError] = useState<string | null>(null);
   const [isFromModalOpen, setIsFromModalOpen] = useState(false);
   const [isToModalOpen, setIsToModalOpen] = useState(false);
+  
 
   const validateAmount = (amount: string, balance: string): string | null => {
     if (!amount || amount === "0") return null;

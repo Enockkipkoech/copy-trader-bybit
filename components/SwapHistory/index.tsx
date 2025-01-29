@@ -3,6 +3,7 @@ import { useQuery } from "@apollo/client";
 import toast from "react-hot-toast";
 import { SWAP_TRANSACTION_HISTORY } from "@/queries/crypto-history";
 import { CRYPTO_WALLET } from "@/queries/explore";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import {
   Container,
   SwapList,
@@ -20,7 +21,6 @@ import {
   Header,
   Title,
   DateHeader,
-  // DetailView,
   DetailContainer,
   BackButton,
   DetailRow,
@@ -29,11 +29,9 @@ import {
   DetailSection,
   DetailSectionTitle,
   SwapDetailsContainer,
-  // NetworkInfo,
   StatusTag,
   TokenPairHeader,
   ProviderRow,
-  // ViewOnExplorer,
 } from "./style";
 
 const SUPPORTED_TOKENS = {
@@ -70,12 +68,14 @@ const SUPPORTED_TOKENS = {
 };
 
 interface Transaction {
+  userId: string;
   id: string;
   hash: string;
   from: string;
   to: string;
   value: string;
   tokenSymbol: string;
+  toSymbol: string; 
   type: string;
   status: string;
   fee: string;
@@ -87,21 +87,29 @@ interface Transaction {
 
 const SwapHistory = () => {
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
-  const [tokenPairMap, setTokenPairMap] = useState<Record<string, string>>({});
   const [tokenPrices, setTokenPrices] = useState<Record<string, number>>({});
+
+  const { data: currentUserData } = useQuery(GET_CURRENT_USER_QUERY);
+  const userId = currentUserData?.currentUser?.id;
 
   const { loading: historyLoading, error: historyError, data: historyData } = useQuery(SWAP_TRANSACTION_HISTORY, {
     variables: {
       where: {
-        type: "Exchange"
+        type: "Exchange",
+        userId: userId,
       }
     },
     fetchPolicy: "network-only",
-    pollInterval: 10000
+    pollInterval: 10000,
+    skip: !userId,
   });
 
   const { loading: walletLoading, error: walletError, data: walletData } = useQuery(CRYPTO_WALLET, {
+    variables: {
+      userId: userId // Add userId variable
+    },
     fetchPolicy: "network-only",
+    skip: !userId,
     onError: (error) => {
       console.error("Wallet fetch error:", error);
       toast.error("Failed to fetch wallet data");
@@ -120,33 +128,11 @@ const SwapHistory = () => {
     }
   }, [walletData]);
 
-  useEffect(() => {
-    if (historyData?.cryptoTransactions) {
-      const newTokenPairMap: Record<string, string> = {};
-      const transactions = [...historyData.cryptoTransactions].sort((a, b) => 
-        new Date(a.timeStamp).getTime() - new Date(b.timeStamp).getTime()
-      );
-
-      transactions.forEach((tx, index) => {
-        const prevTx = transactions[index - 1];
-        if (prevTx && prevTx.hash === tx.hash) {
-          newTokenPairMap[tx.tokenSymbol] = prevTx.tokenSymbol;
-          newTokenPairMap[prevTx.tokenSymbol] = tx.tokenSymbol;
-        }
-      });
-
-      setTokenPairMap(newTokenPairMap);
-    }
-  }, [historyData]);
-
   const getSwapPair = (transaction: Transaction) => {
-    const { tokenSymbol, methodId } = transaction;
-    const pairedToken = tokenPairMap[tokenSymbol];
-    const isTokenIn = methodId?.toLowerCase().includes('in') || false;
-    
+    const { tokenSymbol, toSymbol } = transaction;
     return {
-      fromToken: isTokenIn ? tokenSymbol : pairedToken || tokenSymbol,
-      toToken: isTokenIn ? pairedToken || tokenSymbol : tokenSymbol
+      fromToken: tokenSymbol,
+      toToken: toSymbol || tokenSymbol 
     };
   };
 
@@ -212,7 +198,7 @@ const SwapHistory = () => {
     return groups;
   };
 
-  if (historyLoading || walletLoading) {
+  if ( !userId || historyLoading || walletLoading) {
     return (
       <Container>
         <LoaderWrapper>
@@ -227,7 +213,9 @@ const SwapHistory = () => {
     return null;
   }
 
-  const transactions = historyData?.cryptoTransactions || [];
+  const transactions = historyData?.cryptoTransactions?.filter(
+    (tx: Transaction) => tx.userId === userId
+  ) || [];
   const groupedTransactions = groupTransactionsByDate(transactions);
 
   if (selectedTransaction) {
