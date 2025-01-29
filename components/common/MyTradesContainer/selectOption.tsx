@@ -19,43 +19,32 @@ const DropdownContainer = styled.div`
   width: 100%;
 `;
 
-interface CustomSelectProps {
-  imageSrc?: string;
-}
-
-const CustomSelect = styled.div<CustomSelectProps>`
+const CustomSelect = styled.div`
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
-  padding-left: 40px;
+  padding: 7px 15px;
   font-size: 12px;
   background: #28363d;
   color: #8b9199;
   border-radius: 10px;
   cursor: pointer;
   position: relative;
-  padding: 15px;
   font-family: "DM Sans";
   outline: none;
-  background-image: ${({ imageSrc }: { imageSrc?: string }) =>
-    imageSrc
-      ? `url(${imageSrc}), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`
-      : ""};
-  background-size: 20px 20px, 40px 40px;
-  background-repeat: no-repeat, no-repeat;
-  background-position: 10px center, right 8px center;
-  padding-left: ${({ imageSrc }) => (imageSrc ? "40px" : "15px")};
+  justify-content: space-between;
+`;
+
+const SelectedOption = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
 `;
 
 const Arrow = styled.div`
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  width: 30px;
-  height: 30px;
+  width: 35px;
+  height:35px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: contain;
@@ -123,6 +112,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
   return (
     <DropdownContainer ref={dropdownRef}>
       <span
@@ -138,11 +128,17 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
       >
         {label}
       </span>
-      <CustomSelect
-        onClick={() => setIsOpen(!isOpen)}
-        imageSrc={selectedOption?.imageSrc}
-      >
-        {options.find((option) => option.value === value)?.label || "Select"}
+      <CustomSelect onClick={() => setIsOpen(!isOpen)}>
+        <SelectedOption>
+          {selectedOption?.imageSrc && (
+            <img
+              src={selectedOption.imageSrc}
+              alt={selectedOption.label}
+              style={{ width: "20px", height: "20px", borderRadius: "50%" }}
+            />
+          )}
+          {selectedOption?.label || "Select"}
+        </SelectedOption>
         <Arrow />
       </CustomSelect>
       {isOpen && (
