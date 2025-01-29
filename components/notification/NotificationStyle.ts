@@ -27,7 +27,7 @@ export const NotificationHeaderWrapper = styled.div`
 export const CustomButton = styled.button`
   background: transparent;
   border: none;
-  color: #177dff;
+  color: #d6fc3e;
   cursor: pointer;
 `;
 
@@ -99,7 +99,7 @@ export const NotificationCardTitleWrapper = styled.div<{ $isRead?: boolean }>`
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background-color: ${(props) => (props.$isRead ? "#8b9199" : "#177dff")};
+      background-color: ${(props) => (props.$isRead ? "#8b9199" : "#d6fc3e")};
     }
   }
   p {
