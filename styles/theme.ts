@@ -14,7 +14,7 @@ export const lightTheme: DefaultTheme = {
     modalBackground:"#222E34"
   },
   typography: {
-    fontFamily: "Arial, sans-serif",
+    fontFamily: "Lexend, sans-serif",
   },
   chart: {
     background: "#29363D",
@@ -42,7 +42,7 @@ export const darkTheme: DefaultTheme = {
 
   },
   typography: {
-    fontFamily: "Arial, sans-serif",
+    fontFamily: "Lexend, sans-serif",
   },
   chart: {
     background: "#29363D",
