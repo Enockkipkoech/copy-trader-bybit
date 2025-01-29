@@ -14,9 +14,6 @@ declare module "styled-components" {
       secondaryBackground: string;
       modalBackground: string;
     };
-    typography: {
-      fontFamily: string;
-    };
     chart: {
       // Candlestick chart colors OHLC
       upColor: string; // Color of the candle when the close is higher than the open
