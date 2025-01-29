@@ -123,7 +123,6 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
           display: "flex",
           lineHeight: "16px",
           fontWeight: "400",
-          fontFamily: "DM Sans",
         }}
       >
         {label}

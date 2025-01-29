@@ -13,7 +13,9 @@ export const lightTheme: DefaultTheme = {
     fadedBackground: "rgba(255, 255, 255, 0.08)",
     modalBackground: "#222E34",
   },
-
+  typography: {
+    fontFamily: "Lexend, sans-serif",
+  },
   chart: {
     background: "#29363D",
     upColor: "#00C383",
@@ -38,7 +40,9 @@ export const darkTheme: DefaultTheme = {
     fadedBackground: "rgba(255, 255, 255, 0.08)",
     modalBackground: "#222E34",
   },
-
+  typography: {
+    fontFamily: "Lexend, sans-serif",
+  },
   chart: {
     background: "#29363D",
     upColor: "#00C383",

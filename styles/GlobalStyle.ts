@@ -1,7 +1,7 @@
 // styles/GlobalStyle.ts
 import { createGlobalStyle } from "styled-components";
-import {Lexend} from 'next/font/google';
-const lexend = Lexend({ subsets: ['latin'] });
+import { Lexend } from "next/font/google";
+const lexend = Lexend({ subsets: ["latin"] });
 
 const GlobalStyle = createGlobalStyle`
   html,
