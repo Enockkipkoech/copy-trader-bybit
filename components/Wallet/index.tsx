@@ -116,7 +116,11 @@ const Wallet = () => {
         <BalanceSection>
           <BalanceLabel>
             Total balance
-            <div role="button" onClick={handleBalanceVisibility}>
+            <div
+              role="button"
+              onClick={handleBalanceVisibility}
+              style={{ cursor: "pointer" }}
+            >
               {balanceVisible ? (
                 <IoEyeOutline size={20} />
               ) : (

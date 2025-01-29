@@ -32,7 +32,7 @@ export const TransactionsByDateWrapper = styled.div<TransactionsByDateWrapperPro
     display: flex;
     color: #ffffff99;
     font-size: 14px;
-    margin-top: ${(props) => (props?.index === 0 ? "0px" : "20px")};
+    margin-top: ${(props) => (props?.index === 0 ? "0px" : "10px")};
   }
 `;
 

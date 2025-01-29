@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { HiArrowUpRight, HiArrowDownRight } from "react-icons/hi2";
 import * as S from "./styles";
 import { useQuery } from "@apollo/client";
@@ -52,10 +52,8 @@ const Transactions = () => {
     }));
   };
 
-  console.log("transactions", groupTransactionsByDate(transactions));
-
   //refetchTransactions every 60 seconds
-  React.useEffect(() => {
+  useEffect(() => {
     const interval = setInterval(() => {
       refetchTransactions();
     }, 60000);
@@ -108,7 +106,6 @@ const Transactions = () => {
                             />
                             &nbsp;{transaction.tokenSymbol}
                           </S.CryptoAmount>
-                          {/* <S.FiatAmount>{transaction.value}&nbsp;USD</S.FiatAmount> */}
                         </S.RightSection>
                       </S.TransactionItem>
                     )
