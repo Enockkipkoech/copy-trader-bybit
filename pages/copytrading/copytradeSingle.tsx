@@ -23,6 +23,7 @@ import { Iwallet } from "@/types/wallet";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useMutation, useQuery } from "@apollo/client";
 import Link from "next/link";
+// import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
@@ -94,7 +95,7 @@ const CopyTradeSingle = () => {
     if (isNaN(numericValue)) {
       setErrorMessage("");
     } else if (numericValue > selectedAssetData?.balance) {
-      setErrorMessage("You have insufficient balance in your wallet.");
+      setErrorMessage("Insufficient funds.");
     } else {
       setErrorMessage(""); // Clear error message when valid input is entered
     }
@@ -307,37 +308,38 @@ const CopyTradeSingle = () => {
             >
               <span
                 style={{
-                  color: "#BAC2CC",
+                  color: errorMessage ? "red" : "#BAC2CC",
                   fontSize: "11px",
                   fontWeight: 400,
                   lineHeight: "17.4px",
                   marginBottom: "16px",
                 }}
               >
-                Min. 35 USDT
+                {errorMessage ? (
+                  <ErrorMessage>
+                    {errorMessage} {""} Add funds to your {""}
+                    <Link
+                      href="/wallet"
+                      style={{
+                        color: "yellow",
+                        textDecoration: "none",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.textDecoration = "underline";
+                        e.currentTarget.style.color = "yellow";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.color = "none";
+                      }}
+                    >
+                      wallet {""}
+                    </Link>
+                    to continue.
+                  </ErrorMessage>
+                ) : (
+                  "Min. 35 USDT"
+                )}
               </span>
-              {errorMessage && (
-                <ErrorMessage>
-                  {errorMessage}{" "}
-                  <Link
-                    href="/wallet"
-                    style={{
-                      color: "yellow",
-                      textDecoration: "none",
-                      //  add hover effect
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.textDecoration = "underline";
-                      e.currentTarget.style.color = "yellow";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = "none";
-                    }}
-                  >
-                    Wallet
-                  </Link>
-                </ErrorMessage>
-              )}
 
               <InputBox
                 $isInputValid={true}
@@ -618,7 +620,7 @@ const CopyTradeSingle = () => {
                   Margin
                 </span>
               </div>
-      
+
               <div
                 style={{
                   display: "flex",
