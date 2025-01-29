@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useQuery } from "@apollo/client";
 import toast from "react-hot-toast";
+import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
+import styled, { useTheme } from "styled-components";
 import { SWAP_TRANSACTION_HISTORY } from "@/queries/crypto-history";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+import NoDataFound from "../NoDataFound";
 import {
   Container,
   SwapList,
@@ -17,7 +20,7 @@ import {
   AmountInfo,
   PositiveAmount,
   NegativeAmount,
-  LoaderWrapper,
+  // LoaderWrapper,
   Header,
   Title,
   DateHeader,
@@ -75,7 +78,7 @@ interface Transaction {
   to: string;
   value: string;
   tokenSymbol: string;
-  toSymbol: string; 
+  toSymbol: string;
   type: string;
   status: string;
   fee: string;
@@ -85,28 +88,113 @@ interface Transaction {
   provider?: string;
 }
 
+const SwapHistoryLoader = () => {
+  const theme = useTheme();
+
+  return (
+    <SkeletonTheme
+      baseColor={theme.colors.background}
+      highlightColor={theme.colors.fadedBackground}
+    >
+      <Container>
+        <Header>
+          <Title>Swap History</Title>
+        </Header>
+        <SwapList>
+          {Array.from({ length: 4 }).map((_, groupIndex) => (
+            <div key={groupIndex}>
+              <DateHeader>
+                <Skeleton width={120} height={20} />
+              </DateHeader>
+              {Array.from({ length: 2 }).map((_, index) => (
+                <SwapLoaderItem key={index}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "20px",
+                    }}
+                  >
+                    <TokenIcons>
+                      <Skeleton circle width={30} height={30} />
+                      <Skeleton
+                        circle
+                        width={30}
+                        height={30}
+                        style={{ marginLeft: "-10px" }}
+                      />
+                    </TokenIcons>
+                    <ContentWrapper>
+                      <SwapInfo>
+                        <div>
+                          <Skeleton width={80} height={16} />
+                          <Skeleton
+                            width={60}
+                            height={14}
+                            style={{ marginTop: "4px" }}
+                          />
+                        </div>
+                        <AmountInfo>
+                          <Skeleton width={100} height={16} />
+                          <Skeleton
+                            width={100}
+                            height={14}
+                            style={{ marginTop: "4px" }}
+                          />
+                        </AmountInfo>
+                      </SwapInfo>
+                    </ContentWrapper>
+                  </div>
+                </SwapLoaderItem>
+              ))}
+            </div>
+          ))}
+        </SwapList>
+      </Container>
+    </SkeletonTheme>
+  );
+};
+
+const SwapLoaderItem = styled(SwapItem)({
+  cursor: "default",
+  "&:hover": {
+    backgroundColor: "transparent",
+  },
+});
+
 const SwapHistory = () => {
-  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
+  const [selectedTransaction, setSelectedTransaction] =
+    useState<Transaction | null>(null);
   const [tokenPrices, setTokenPrices] = useState<Record<string, number>>({});
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const { data: currentUserData } = useQuery(GET_CURRENT_USER_QUERY);
   const userId = currentUserData?.currentUser?.id;
 
-  const { loading: historyLoading, error: historyError, data: historyData } = useQuery(SWAP_TRANSACTION_HISTORY, {
+  const {
+    loading: historyLoading,
+    error: historyError,
+    data: historyData,
+    refetch: refetchHistory,
+  } = useQuery(SWAP_TRANSACTION_HISTORY, {
     variables: {
       where: {
         type: "Exchange",
         userId: userId,
-      }
+      },
     },
     fetchPolicy: "network-only",
     pollInterval: 10000,
     skip: !userId,
   });
 
-  const { loading: walletLoading, error: walletError, data: walletData } = useQuery(CRYPTO_WALLET, {
+  const {
+    loading: walletLoading,
+    error: walletError,
+    data: walletData,
+  } = useQuery(CRYPTO_WALLET, {
     variables: {
-      userId: userId // Add userId variable
+      userId: userId,
     },
     fetchPolicy: "network-only",
     skip: !userId,
@@ -134,7 +222,7 @@ const SwapHistory = () => {
     const { tokenSymbol, toSymbol } = transaction;
     return {
       fromToken: tokenSymbol,
-      toToken: toSymbol || tokenSymbol 
+      toToken: toSymbol || tokenSymbol,
     };
   };
 
@@ -200,12 +288,8 @@ const SwapHistory = () => {
     return groups;
   };
 
-  if ( !userId || historyLoading || walletLoading) {
-    return (
-      <Container>
-        <LoaderWrapper>Loading transactions...</LoaderWrapper>
-      </Container>
-    );
+  if (!userId || historyLoading || walletLoading || isRefreshing) {
+    return <SwapHistoryLoader />;
   }
 
   if (historyError || walletError) {
@@ -213,9 +297,27 @@ const SwapHistory = () => {
     return null;
   }
 
-  const transactions = historyData?.cryptoTransactions?.filter(
-    (tx: Transaction) => tx.userId === userId
-  ) || [];
+  const transactions =
+    historyData?.cryptoTransactions?.filter(
+      (tx: Transaction) => tx.userId === userId
+    ) || [];
+  if (transactions.length === 0) {
+    return (
+      <NoDataFound
+        description="No swap history available."
+        action={async () => {
+          setIsRefreshing(true);
+          try {
+            await refetchHistory();
+          } finally {
+            setIsRefreshing(false);
+          }
+        }}
+        actionText="refresh"
+        loading={isRefreshing}
+      />
+    );
+  }
   const groupedTransactions = groupTransactionsByDate(transactions);
 
   if (selectedTransaction) {
