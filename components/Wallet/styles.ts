@@ -192,7 +192,6 @@ export const TabBar = styled("div")(({ theme }) => ({
   button: {
     padding: "0",
     border: "none",
-    fontFamily: "DM Sans",
     fontSize: "16px",
     fontWeight: 500,
     cursor: "pointer",

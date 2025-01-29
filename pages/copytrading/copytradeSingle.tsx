@@ -23,6 +23,7 @@ import { Iwallet } from "@/types/wallet";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { useMutation, useQuery } from "@apollo/client";
 import Link from "next/link";
+// import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
@@ -87,6 +88,8 @@ const CopyTradeSingle = () => {
     (parseFloat(amount) * parseFloat(selectLeverage)).toString()
   );
 
+
+  
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
     // Validate the input amount
@@ -94,7 +97,7 @@ const CopyTradeSingle = () => {
     if (isNaN(numericValue)) {
       setErrorMessage("");
     } else if (numericValue > selectedAssetData?.balance) {
-      setErrorMessage("You have insufficient balance in your wallet.");
+      setErrorMessage("Insufficient funds.");
     } else {
       setErrorMessage(""); // Clear error message when valid input is entered
     }
@@ -307,37 +310,38 @@ const CopyTradeSingle = () => {
             >
               <span
                 style={{
-                  color: "#BAC2CC",
+                  color: errorMessage ? "red" : "#BAC2CC",
                   fontSize: "11px",
                   fontWeight: 400,
                   lineHeight: "17.4px",
                   marginBottom: "16px",
                 }}
               >
-                Min. 35 USDT
+                {errorMessage ? (
+                  <ErrorMessage>
+                    {errorMessage} {""} Add funds to your {""}
+                    <Link
+                      href="/wallet"
+                      style={{
+                        color: "yellow",
+                        textDecoration: "none",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.textDecoration = "underline";
+                        e.currentTarget.style.color = "yellow";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.color = "none";
+                      }}
+                    >
+                      wallet {""}
+                    </Link>
+                    to continue.
+                  </ErrorMessage>
+                ) : (
+                  "Min. 35 USDT"
+                )}
               </span>
-              {errorMessage && (
-                <ErrorMessage>
-                  {errorMessage}{" "}
-                  <Link
-                    href="/wallet"
-                    style={{
-                      color: "yellow",
-                      textDecoration: "none",
-                      //  add hover effect
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.textDecoration = "underline";
-                      e.currentTarget.style.color = "yellow";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = "none";
-                    }}
-                  >
-                    Wallet
-                  </Link>
-                </ErrorMessage>
-              )}
 
               <InputBox
                 $isInputValid={true}
@@ -384,7 +388,6 @@ const CopyTradeSingle = () => {
                   style={{
                     fontSize: "12px",
                     color: "#575B66",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   I agree to the DollarsApp profit sharing of 10%
@@ -407,7 +410,6 @@ const CopyTradeSingle = () => {
                   style={{
                     fontSize: "12px",
                     color: "#575B66",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   I have read and agree to the DollarsApp &nbsp;
@@ -503,7 +505,6 @@ const CopyTradeSingle = () => {
                 color: "#BAC2CC",
                 fontWeight: 700,
                 lineHeight: "21px",
-                fontFamily: "DM Sans",
               }}
             >
               Summary
@@ -543,7 +544,6 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   Amount utilized
@@ -612,13 +612,12 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   Margin
                 </span>
               </div>
-      
+
               <div
                 style={{
                   display: "flex",
@@ -642,7 +641,6 @@ const CopyTradeSingle = () => {
                     fontWeight: 400,
                     fontSize: "12px",
                     color: "#BAC2CC",
-                    fontFamily: "DM Sans",
                   }}
                 >
                   Leverage
