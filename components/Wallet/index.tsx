@@ -34,7 +34,7 @@ const Wallet = () => {
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
   const [assets, setAssets] = useState<Iwallet[]>([]);
   const [balance, setBalance] = useState(0);
-  const [activeTab, setActiveTab] = useState("transactions");
+  const [activeTab, setActiveTab] = useState("assets");
   const [balanceVisible, setBalanceVisible] = useState(true);
 
   const { data: fiatWallet, refetch: refetchFiatWallet } = useQuery(
@@ -134,17 +134,19 @@ const Wallet = () => {
           </BalanceLabel>
           <BalanceAmount>
             {balanceVisible ? (
-              <>
-                $
-                <FormatWithSubscriptZeros
-                  value={
-                    balance +
-                    (isLoadingCurrencyRates
-                      ? 0
-                      : currencyRates?.currencyRate?.data.value)
-                  }
-                />
-              </>
+              isLoadingCurrencyRates || isLoadingAssets ? (
+                <span style={{ opacity: 0.5 }}>--.--</span> // Placeholder
+              ) : (
+                <>
+                  $
+                  <FormatWithSubscriptZeros
+                    value={
+                      (balance ?? 0) +
+                      (currencyRates?.currencyRate?.data?.value ?? 0)
+                    }
+                  />
+                </>
+              )
             ) : (
               "**********"
             )}

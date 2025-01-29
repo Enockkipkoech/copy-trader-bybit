@@ -118,11 +118,11 @@ const Transactions = () => {
         ) : (
           <NoDataFound
             style={{
-              minHeight: "150px !important",
-              maxHeight: "150px !important",
-              height: "150px !important",
+              minHeight: "200px !important",
+              maxHeight: "200px !important",
+              height: "200px !important",
             }}
-            description="No transactions found"
+            description="No transactions available"
           />
         )}
       </S.TransactionsList>
