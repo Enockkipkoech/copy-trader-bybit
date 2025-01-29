@@ -31,7 +31,6 @@ const CustomSelect = styled.div`
   border-radius: 10px;
   cursor: pointer;
   position: relative;
-  font-family: "DM Sans";
   outline: none;
   justify-content: space-between;
 `;

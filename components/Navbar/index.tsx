@@ -13,6 +13,7 @@ import { FiEdit2 } from "react-icons/fi";
 const Navbar = () => {
   const { previousPath } = useAuth();
   const router = useRouter();
+  console.log("router.asPath", router);
   const [unReadCount, setUReadCount] = useState(0);
 
   // Fetch and count unread notifications
@@ -39,6 +40,8 @@ const Navbar = () => {
   const handleBack = () => {
     if (previousPath.current === "/auth") {
       router.push("/");
+    } else if (router.pathname === "/my-trades/[tradesId]") {
+      router.push("/my-trades?tab=1");
     } else {
       router.back();
     }
