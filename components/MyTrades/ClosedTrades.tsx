@@ -272,8 +272,8 @@ const ClosedTrades = () => {
                             ? "rgba(40, 164, 112, 0.15)"
                             : "rgba(252, 66, 74, 0.15)",
                         padding: "5px 12px",
-                        borderRadius: "6px",
-                        color: trader.side === "Buy" ? "#28A470" : "#FC424A",
+                        borderRadius: "24px",
+                        color: trader.side === "Buy" ? "rgba(0 255 148)" : "#FC424A",
                         fontWeight: 500,
                         fontSize: "11px",
                         display: "flex",
