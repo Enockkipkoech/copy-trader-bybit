@@ -24,7 +24,7 @@ import {
   Header,
   Title,
   DateHeader,
-  DetailContainer,
+  // DetailContainer,
   BackButton,
   DetailRow,
   DetailLabel,
@@ -35,6 +35,8 @@ import {
   StatusTag,
   TokenPairHeader,
   ProviderRow,
+  OverlayContainer,
+  DetailContent,
 } from "./style";
 
 const SUPPORTED_TOKENS = {
@@ -63,11 +65,6 @@ const SUPPORTED_TOKENS = {
     name: "Bitcoin",
     icon: "/btc.png",
   },
-  SOL: {
-    symbol: "SOL",
-    name: "Solana",
-    icon: "/sol.svg",
-  },
 };
 
 interface Transaction {
@@ -87,6 +84,7 @@ interface Transaction {
   network?: string;
   provider?: string;
 }
+
 
 const SwapHistoryLoader = () => {
   const theme = useTheme();
@@ -304,6 +302,10 @@ const SwapHistory = () => {
   if (transactions.length === 0) {
     return (
       <NoDataFound
+        style={{
+          height: "200px",
+          minHeight: "200px",
+        }}
         description="No swap history available."
         action={async () => {
           setIsRefreshing(true);
@@ -323,7 +325,8 @@ const SwapHistory = () => {
   if (selectedTransaction) {
     const processedTx = processTransaction(selectedTransaction);
     return (
-      <DetailContainer>
+      <OverlayContainer>
+        <DetailContent>
         <BackButton onClick={() => setSelectedTransaction(null)}>
           <svg
             viewBox="0 0 24 24"
@@ -339,7 +342,47 @@ const SwapHistory = () => {
         </BackButton>
 
         <TokenPairHeader>
-          {processedTx.fromToken} → {processedTx.toToken}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <TokenIcons>
+                <TokenIcon
+                  as="img"
+                  src={
+                    SUPPORTED_TOKENS[
+                      processedTx.fromToken as keyof typeof SUPPORTED_TOKENS
+                    ]?.icon || "/tokens/placeholder-token.png"
+                  }
+                  alt={processedTx.fromToken}
+                  $type="from"
+                />
+                <TokenIcon
+                  as="img"
+                  src={
+                    SUPPORTED_TOKENS[
+                      processedTx.toToken as keyof typeof SUPPORTED_TOKENS
+                    ]?.icon || "/tokens/placeholder-token.png"
+                  }
+                  alt={processedTx.toToken}
+                  $type="to"
+                />
+              </TokenIcons>
+              {processedTx.fromToken} → {processedTx.toToken}
+            </div>
+          </div>
         </TokenPairHeader>
 
         <DetailSection>
@@ -382,7 +425,8 @@ const SwapHistory = () => {
             </PositiveAmount>
           </DetailRow>
         </SwapDetailsContainer>
-      </DetailContainer>
+        </DetailContent>
+        </OverlayContainer>
     );
   }
 

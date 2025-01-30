@@ -28,7 +28,7 @@ const Navbar = () => {
 
   useEffect(() => {
     if (notificationData) {
-      const unreadNotifications = notificationData?.myNotifications.filter(
+      const unreadNotifications = notificationData?.myNotifications?.filter(
         (notification: Notification) => notification.status !== "Read"
       );
       setUReadCount(unreadNotifications.length);
