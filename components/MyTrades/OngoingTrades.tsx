@@ -1,9 +1,5 @@
-/**
- * candleStick data also ref as KlineData in bybit
- */
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChartContainer, ChartHeader, OngoingTradesContainer } from "./styles";
 import { createChart, IChartApi, ISeriesApi, Time } from "lightweight-charts";
@@ -39,6 +35,10 @@ const OngoingTrades = () => {
   const [tradeCreatedAt, setTradeCreatedAt] = useState("");
   const [tradeUpdatedAt, setTradeUpdatedAt] = useState("");
   const [tradeData, setTradeData] = useState<Record<number, TradeInfor>>({});
+  const [candlestickData, setCandlestickData] = useState<
+    Record<string, ICandlestickData[]>
+  >({});
+  const [isLoadingCandles, setIsLoadingCandles] = useState(false);
 
   const [isrefreshing, setIsRefreshing] = useState(false);
   const [clickCount, setClickCount] = useState(0);
@@ -80,20 +80,53 @@ const OngoingTrades = () => {
     }
   };
 
-  const allCopyTradeInfor = useMemo(() => {
-    return CandlestickData?.myCopyTrades?.map((item: any) => ({
-      Trader: item.shiller,
-      position: item.TradeInformation.side,
-      stopLoss: item.TradeInformation.stopLoss,
-      takeProfit: item.TradeInformation.takeProfit,
-      entryPrice: item.TradeInformation.avgEntryPrice,
-      candleStick: item.TradeInformation.trade.klineData,
-      symbol: item.TradeInformation.trade.klineData[0]?.symbol,
-      createdAt: item.TradeInformation.createdAt,
-      updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
-      tokenImage: item.TradeInformation.trade.tokenImage,
-    }));
+  const fetchCandlestickBySymbol = async (symbol: string) => {
+    try {
+      setIsLoadingCandles(true);
+      const response = await fetch(
+        `/api/candlesticks?instId=${symbol}&interval=15&daysAgo=7`
+      );
+      const data = await response.json();
+      setCandlestickData((prevData) => ({
+        ...prevData,
+        [symbol]: data,
+      }));
+      setIsLoadingCandles(false);
+    } catch (error) {
+      setIsLoadingCandles(false);
+      console.error(`Failed to fetch candlestick data for ${symbol}`, error);
+    }
+  };
+
+  useEffect(() => {
+    if (CandlestickData?.myCopyTrades) {
+      CandlestickData.myCopyTrades.forEach((item: any) => {
+        const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+        if (symbol) {
+          fetchCandlestickBySymbol(symbol);
+        }
+      });
+    }
   }, [CandlestickData]);
+
+  const allCopyTradeInfor = useMemo(() => {
+    return CandlestickData?.myCopyTrades?.map((item: any) => {
+      const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+
+      return {
+        Trader: item.shiller,
+        position: item.TradeInformation.side,
+        stopLoss: item.TradeInformation.stopLoss,
+        takeProfit: item.TradeInformation.takeProfit,
+        entryPrice: item.TradeInformation.avgEntryPrice,
+        candleStick: candlestickData[symbol] || [],
+        symbol,
+        createdAt: item.TradeInformation.createdAt,
+        updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+        tokenImage: item.TradeInformation.trade.tokenImage,
+      };
+    });
+  }, [CandlestickData, candlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -395,7 +428,7 @@ const OngoingTrades = () => {
     [allCopyTradeInfor]
   );
 
-  if (loading || isrefreshing) {
+  if (loading || isrefreshing || isLoadingCandles) {
     return <ChartCardSkeleton />;
   } else if (
     !allCopyTradeInfor ||
