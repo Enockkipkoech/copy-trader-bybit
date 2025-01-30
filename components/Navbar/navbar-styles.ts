@@ -27,8 +27,8 @@ export const NotificationBadge = styled.span`
   position: absolute;
   top: -5px;
   right: -5px;
-  background-color: red;
-  color: white;
+  background-color: yellow;
+  color: black;
   font-size: 12px;
   font-weight: bold;
   border-radius: 50%;

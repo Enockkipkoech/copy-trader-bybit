@@ -15,10 +15,19 @@ import {
   GridTabItem2,
   GridTitle2,
   SubTitle2,
+  GridTabItem,
+  GridImage,
+  GridTitle,
 } from "./styles";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
+import LogoutModal from "../Modals/logoutModal";
+import Cookies from "js-cookie";
+import { GoChevronRight } from "react-icons/go";
+
 
 const Information = () => {
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
+  
   const { user } = useAuth();
   const router = useRouter();
   const [imageError, setImageError] = useState(false);
@@ -63,45 +72,66 @@ const Information = () => {
     );
   };
 
+   const handleLogout = () => {
+      Cookies.remove("token");
+      localStorage.removeItem("token");
+      setShowLogoutModal(false);
+      router.push("/auth");
+    };
+
   return (
     // <ProfieContainer>
-    <ProfileWrapper>
-      <ProfileHeader>
-        <HeaderGrid>
-          <ProfileImageComponent />
-          <ProfileName>{getDisplayName()}</ProfileName>
-          <ProfileName2>{user?.username || "username"}</ProfileName2>
-        </HeaderGrid>
-      </ProfileHeader>
+    <>
+      <ProfileWrapper>
+        <ProfileHeader>
+          <HeaderGrid>
+            <ProfileImageComponent />
+            <ProfileName>{getDisplayName()}</ProfileName>
+            <ProfileName2>{user?.username || "username"}</ProfileName2>
+          </HeaderGrid>
+        </ProfileHeader>
 
-      <Grid2>
-        <GridHeader>Personal Info</GridHeader>
-        <GridTab>
-          <GridTabItem2>
-            <GridTitle2>Name</GridTitle2>
-            <SubTitle2>
-              {user?.firstName && user?.lastName
-                ? `${user?.firstName} ${user?.lastName}`
-                : "Not updated"}
-            </SubTitle2>
-          </GridTabItem2>
-        </GridTab>
+        <Grid2>
+          <GridHeader>Personal Info</GridHeader>
+          <GridTab>
+            <GridTabItem2>
+              <GridTitle2>Name</GridTitle2>
+              <SubTitle2>
+                {user?.firstName && user?.lastName
+                  ? `${user?.firstName} ${user?.lastName}`
+                  : "Not updated"}
+              </SubTitle2>
+            </GridTabItem2>
+          </GridTab>
 
-        <GridTab>
-          <GridTabItem2>
-            <GridTitle2>Email</GridTitle2>
-            <SubTitle2>{user?.email || "Not updated"}</SubTitle2>
-          </GridTabItem2>
-        </GridTab>
+          <GridTab>
+            <GridTabItem2>
+              <GridTitle2>Email</GridTitle2>
+              <SubTitle2>{user?.email || "Not updated"}</SubTitle2>
+            </GridTabItem2>
+          </GridTab>
 
-        <GridTab>
-          <GridTabItem2>
-            <GridTitle2>Phone Number</GridTitle2>
-            <SubTitle2>{user?.phone || "Not updated"}</SubTitle2>
-          </GridTabItem2>
-        </GridTab>
-      </Grid2>
-    </ProfileWrapper>
+          <GridTab>
+            <GridTabItem2>
+              <GridTitle2>Phone Number</GridTitle2>
+              <SubTitle2>{user?.phone || "Not updated"}</SubTitle2>
+            </GridTabItem2>
+          </GridTab>
+          <GridTab onClick={() => setShowLogoutModal(true)}>
+            <GridTabItem>
+              <GridImage src="/logout.png" alt="Logout Icon" />
+              <GridTitle>Logout</GridTitle>
+            </GridTabItem>
+            <GoChevronRight fill="#A4A8AB" size={24} />
+          </GridTab>
+        </Grid2>
+      </ProfileWrapper>
+      <LogoutModal
+        isOpen={showLogoutModal}
+        onClose={() => setShowLogoutModal(false)}
+        onLogout={handleLogout}
+      />
+    </>
     // </ProfieContainer>
   );
 };
