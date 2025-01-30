@@ -304,6 +304,10 @@ const SwapHistory = () => {
   if (transactions.length === 0) {
     return (
       <NoDataFound
+        style={{
+          height: "200px",
+          minHeight: "200px",
+        }}
         description="No swap history available."
         action={async () => {
           setIsRefreshing(true);
