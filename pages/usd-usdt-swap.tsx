@@ -1,21 +1,35 @@
 import { YellowButton } from "@/components/common/common-styles";
 import Layout from "@/components/Layout";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import styled from "styled-components";
 import { TfiExchangeVertical } from "react-icons/tfi";
 import BuySellModal from "@/components/Modals/BuySellModal";
-import { useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import { BUY_SELL_QUERY } from "@/queries/buy-sell";
+import { CRYPTO_WALLET } from "@/queries/explore";
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
 import { CONVERTER_QUERY } from "@/queries/converter";
+import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 
 interface Token {
   symbol: string;
   name: string;
   image: string;
-  balance: number;
+  balance?: string;
+  amountInUsd?: string;
   style?: React.CSSProperties;
+}
+
+interface WalletToken {
+  symbol: string;
+  balance: string;
+  amountInUsd: string;
+  info?: {
+    price?: number;
+    name?: string;
+  };
 }
 
 interface BuySellResponse {
@@ -47,26 +61,22 @@ interface GetTokenPriceInput {
   };
 }
 
-const Tokens: Token[] = [
+const DEFAULT_TOKENS: Token[] = [
   {
     symbol: "USDT",
     name: "Tether",
     image: "/currency/USDT.svg",
-    balance: 1000,
   },
   {
     symbol: "USD",
     name: "US Dollar",
     image: "/currency/USD.svg",
-    balance: 2,
     style: {
       background: "#364852",
       padding: "5px",
     },
   },
 ];
-
-// const exchangeRate = 1.06;
 
 const UsdUsdtSwap = () => {
   const router = useRouter();
@@ -75,7 +85,58 @@ const UsdUsdtSwap = () => {
   const [openModal, setOpenModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [exchangeRate, setExchangeRate] = useState<number>(0);
-  
+
+  // Fetch fiat wallet data for USD balance
+  const { data: fiatWallet, refetch: refetchFiatWallet } = useQuery(
+    GET_FIAT_WALLET_QUERY
+  );
+
+  // Get currency rates for USD conversion
+  const { data: currencyRates } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "KES",
+        currency: "USD",
+        value: fiatWallet?.fiatWallet.balance.toString(),
+      },
+    },
+  });
+
+  // Fetch wallet data
+  const { data: walletData, refetch: refetchWallet } = useQuery(CRYPTO_WALLET, {
+    fetchPolicy: "network-only",
+    onError: (error) => {
+      console.error("Wallet fetch error:", error);
+      toast.error("Failed to fetch wallet data");
+    },
+  });
+
+  // Get token balances from wallet data
+  const tokens = useMemo(() => {
+    if (!walletData?.myCryptoWallet && !fiatWallet?.fiatWallet)
+      return DEFAULT_TOKENS;
+
+    return DEFAULT_TOKENS.map((token) => {
+      if (token.symbol === "USD") {
+        return {
+          ...token,
+          balance: (currencyRates?.currencyRate?.data?.value ?? 0).toString(),
+          amountInUsd: (
+            currencyRates?.currencyRate?.data?.value ?? 0
+          ).toString(),
+        };
+      }
+
+      const walletToken = walletData?.myCryptoWallet?.find(
+        (wt: WalletToken) => wt.symbol === token.symbol
+      );
+      return {
+        ...token,
+        balance: walletToken?.balance || "0",
+        amountInUsd: walletToken?.amountInUsd || "0",
+      };
+    });
+  }, [walletData, fiatWallet, currencyRates]);
 
   const [getTokenPrice] = useMutation<TokenPriceResponse, GetTokenPriceInput>(
     CONVERTER_QUERY,
@@ -105,10 +166,12 @@ const UsdUsdtSwap = () => {
     { BuySell: BuySellResponse },
     { data: BuySellInput }
   >(BUY_SELL_QUERY, {
-    onCompleted: () => {
+    onCompleted: async () => {
       toast.success(
         `Successfully ${isSwapped ? "sold" : "bought"} ${fromAmount} USDT`
       );
+      // Refresh both wallets after transaction
+      await Promise.all([refetchWallet(), refetchFiatWallet()]);
       handlecloseModal();
       setFromAmount("");
       router.push("/wallet");
@@ -128,19 +191,46 @@ const UsdUsdtSwap = () => {
   const handleSwap = () => {
     setIsSwapped(!isSwapped);
     setError(null);
+    setFromAmount("");
+  };
+
+  const fromToken = isSwapped ? tokens[0] : tokens[1];
+  const toToken = isSwapped ? tokens[1] : tokens[0];
+
+  const validateAmount = (amount: string): string | null => {
+    if (!amount || amount === "0") return "Please enter a valid amount";
+
+    const numAmount = parseFloat(amount);
+    const balance = parseFloat(fromToken.balance || "0");
+
+    if (isNaN(numAmount)) return "Please enter a valid amount";
+    if (numAmount <= 0) return "Amount must be greater than 0";
+    if (numAmount > balance) return `Insufficient ${fromToken.symbol} balance`;
+
+    return null;
   };
 
   const handleFromAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       setFromAmount(value);
+      const validationError = value ? validateAmount(value) : null;
+      setError(validationError);
+    }
+  };
+
+  const handleMaxClick = () => {
+    if (fromToken.balance) {
+      const maxAmount = parseFloat(fromToken.balance).toFixed(6);
+      setFromAmount(maxAmount);
       setError(null);
     }
   };
 
   const handleOpenModal = () => {
-    if (!fromAmount || parseFloat(fromAmount) <= 0) {
-      setError("Please enter a valid amount");
+    const validationError = validateAmount(fromAmount);
+    if (validationError) {
+      setError(validationError);
       return;
     }
     if (!exchangeRate) {
@@ -171,15 +261,10 @@ const UsdUsdtSwap = () => {
     }
   };
 
-
-
-  const fromToken = isSwapped ? Tokens[0] : Tokens[1];
-  const toToken = isSwapped ? Tokens[1] : Tokens[0];
   const toAmount = exchangeRate
     ? (Number(fromAmount) * exchangeRate).toFixed(4)
     : "0.0000";
   const side = isSwapped ? "Sell" : "Buy";
-
 
   return (
     <Layout>
@@ -197,7 +282,18 @@ const UsdUsdtSwap = () => {
             }}
           >
             <div className="item">
-              <p>{isSwapped ? "To" : "From"}</p>
+              <div className="balance-row">
+                <p>{isSwapped ? "To" : "From"}</p>
+                <div className="balance-info">
+                  <span>
+                    Available: {parseFloat(fromToken.balance || "0").toFixed(4)}{" "}
+                    {fromToken.symbol}
+                  </span>
+                  <button className="max-button" onClick={handleMaxClick}>
+                    MAX
+                  </button>
+                </div>
+              </div>
               <div
                 className="flex-row"
                 style={{ justifyContent: "space-between" }}
@@ -219,7 +315,16 @@ const UsdUsdtSwap = () => {
                   disabled={loading}
                 />
               </div>
-              <span>{fromToken.name}</span>
+              <div className="token-info">
+                <span>{fromToken.name}</span>
+                <span className="usd-value">
+                  ≈ $
+                  {(
+                    parseFloat(fromAmount || "0") *
+                    (fromToken.symbol === "USDT" ? 1 : exchangeRate)
+                  ).toFixed(2)}
+                </span>
+              </div>
             </div>
 
             <div className="switcher" onClick={handleSwap}>
@@ -227,7 +332,15 @@ const UsdUsdtSwap = () => {
             </div>
 
             <div className="item">
-              <p>{isSwapped ? "From" : "To"}</p>
+              <div className="balance-row">
+                <p>{isSwapped ? "From" : "To"}</p>
+                <div className="balance-info">
+                  <span>
+                    Available: {parseFloat(toToken.balance || "0").toFixed(4)}{" "}
+                    {toToken.symbol}
+                  </span>
+                </div>
+              </div>
               <div
                 className="flex-row"
                 style={{ justifyContent: "space-between" ,color:"#fff"}}
@@ -242,7 +355,16 @@ const UsdUsdtSwap = () => {
                 </div>
                 <div className="readOnly">{toAmount}</div>
               </div>
-              <span>{toToken.name}</span>
+              <div className="token-info">
+                <span>{toToken.name}</span>
+                <span className="usd-value">
+                  ≈ $
+                  {(
+                    parseFloat(toAmount || "0") *
+                    (toToken.symbol === "USDT" ? 1 : exchangeRate)
+                  ).toFixed(2)}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -252,9 +374,9 @@ const UsdUsdtSwap = () => {
 
           <YellowButton
             onClick={handleOpenModal}
-            disabled={loading || !fromAmount}
+            disabled={loading || !fromAmount || !!error}
           >
-            {loading ? "Processing..." : side}
+            {loading ? "Processing..." : error || side}
           </YellowButton>
 
           {openModal && (
@@ -331,6 +453,53 @@ const SwapWrapper = styled("div")(() => ({
     gap: "10px",
   },
 
+  ".balance-row": {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    width: "100%",
+  },
+
+  ".balance-info": {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+
+    span: {
+      color: "#707A83",
+      fontSize: "12px",
+    },
+  },
+
+  ".token-info": {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+
+    ".usd-value": {
+      color: "#707A83",
+      fontSize: "12px",
+    },
+  },
+
+  ".max-button": {
+    background: "inherit",
+    color: "#D6FC3E",
+    border: "none",
+    padding: "4px 8px",
+    borderRadius: "4px",
+    fontSize: "12px",
+    cursor: "pointer",
+
+    "&:hover": {
+      background: "#36485299",
+    },
+
+    "&:active": {
+      background: "#2D3B42",
+    },
+  },
+
   ".switcher": {
     position: "absolute",
     top: "50%",
@@ -365,6 +534,12 @@ const SwapWrapper = styled("div")(() => ({
       marginRight: "10px",
       borderRadius: "50%",
     },
+  },
+
+  ".readOnly": {
+    fontSize: "16px",
+    color: "#fff",
+    textAlign: "right",
   },
 
   input: {
@@ -406,7 +581,12 @@ const SwapWrapper = styled("div")(() => ({
       background: "#364852",
       borderRadius: "5px",
     },
+  },
 
+  ".X": {
+    fontSize: "14px",
+    color: "#fff",
+    textAlign: "center",
     ".readOnly": {
       fontSize: "16px",
       color: "#fff",
