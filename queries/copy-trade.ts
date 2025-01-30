@@ -351,6 +351,7 @@ export const MyCopyTrades_With_KlineData = gql`
         id
         createdAt
         trade {
+          tokenImage
           klineData {
             closePrice
             highPrice

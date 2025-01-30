@@ -12,6 +12,7 @@ import NoDataFound from "../NoDataFound";
 import ClosedTradeSkeleton from "../SkeletonLoader/CloseTradesSkeletone";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import { TransactionsByDateWrapper } from "../Transactions/styles";
+import { GoArrowUpRight, GoArrowDownLeft } from "react-icons/go";
 
 interface CopyTrade {
   id: string;
@@ -91,7 +92,7 @@ const ClosedTrades = () => {
     return () => clearInterval(intervalId);
   }, [refetchclosedSalesData]);
 
-  console.log("filteredTrades", filteredTrades);
+  // console.log("filteredTrades", filteredTrades);
 
   const groupClosedTradesByDate = (filteredTrades: TradeInformation[]) => {
     // Group transactions by date
@@ -114,7 +115,7 @@ const ClosedTrades = () => {
     }));
   };
 
-  console.log("groups", groupClosedTradesByDate(filteredTrades));
+  // console.log("groups", groupClosedTradesByDate(filteredTrades));
   if (loadingclosedSalesData || isrefreshing) {
     return <ClosedTradeSkeleton />;
   } else if (filteredTrades.length === 0) {
@@ -195,14 +196,14 @@ const ClosedTrades = () => {
                     }}
                   >
                     <span className="amount">
-                      {(trader.copyTrades[0]?.amount).toFixed(4)}
+                      {(trader.copyTrades[0]?.amount).toFixed(3)}
                       USDT
                     </span>
                     <div
                       style={{
                         display: "flex",
                         alignItems: "center",
-                        gap: "6px",
+                        gap: "10px",
                         justifyContent: "center",
                       }}
                     >
@@ -211,8 +212,8 @@ const ClosedTrades = () => {
                           display: "flex",
                           alignItems: "center",
                           padding: "4px 8px",
-                          borderRadius: "4px",
-                          width: "60px",
+                          borderRadius: "24px",
+                          width: "max-content",
                           background: "#303F47",
                           color: "rgba(255, 255, 255, 0.7)",
                           fontWeight: 400,
@@ -247,12 +248,8 @@ const ClosedTrades = () => {
                       style={{
                         display: "flex",
                         alignItems: "center",
-                        // padding: "5px 12px",
-                        // background: "#303F47",
-                        // borderRadius: "6px",
                         textTransform: "capitalize",
                         maxWidth: "40px",
-                        // borderRadius: "6px",
                         whiteSpace: "nowrap",
                         textOverflow: "ellipsis",
                         overflow: "hidden",
@@ -265,24 +262,26 @@ const ClosedTrades = () => {
                     </div>
                     <div
                       style={{
-                        width: "47px",
+                        width: "max-content",
                         height: "23px",
                         background:
                           trader.side === "Buy"
                             ? "rgba(40, 164, 112, 0.15)"
                             : "rgba(252, 66, 74, 0.15)",
-                        padding: "5px 12px",
-                        borderRadius: "6px",
-                        color: trader.side === "Buy" ? "#28A470" : "#FC424A",
+                        padding: "5px 8px",
+                        borderRadius: "24px",
+                        color:
+                          trader.side === "Buy" ? "rgba(0 255 148)" : "#FC424A",
                         fontWeight: 500,
                         fontSize: "11px",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         cursor: "pointer",
+                        gap: "1px",
                       }}
                     >
-                      {trader.side}
+                      {trader.side==="Buy" ? <GoArrowUpRight size={17}/>: <GoArrowDownLeft size={17}/>}{trader.side}
                     </div>
                   </div>
 

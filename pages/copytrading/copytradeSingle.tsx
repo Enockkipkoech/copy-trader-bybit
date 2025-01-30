@@ -26,6 +26,7 @@ import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { GoStarFill } from "react-icons/go";
 import styled from "styled-components";
 
 interface DialogOverlayProps {
@@ -212,8 +213,6 @@ const CopyTradeSingle = () => {
   //       : "#D6FC3E";
   // };
 
-
-
   return (
     <Layout>
       <div
@@ -277,6 +276,28 @@ const CopyTradeSingle = () => {
                     Top trader
                   </span>
                 </div>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  padding: "12px",
+                  background: "#28363D",
+                  borderRadius: "16px",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "48px",
+                  height: "48px",
+                  cursor: "pointer",
+                  position: "relative",
+                }}
+              >
+                <GoStarFill
+                  style={{
+                    width: "60px",
+                    height: "60px",
+                    color: "#FFE24D",
+                  }}
+                />
               </div>
             </TopCard>
 
@@ -672,7 +693,7 @@ const CopyTradeSingle = () => {
           {/* success modal */}
           {openSuccessModal && (
             <AlertModal
-              imageSrc="/success.png"
+              lottieSrc="https://lottie.host/e72ff484-b8fb-45de-aab7-6738a4a06c67/NcKY9kIbMs.lottie"
               message="Your copy trade has been placed successfully"
               buttontext="Close"
               header=""

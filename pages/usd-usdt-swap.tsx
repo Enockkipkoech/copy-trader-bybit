@@ -230,7 +230,7 @@ const UsdUsdtSwap = () => {
               <p>{isSwapped ? "From" : "To"}</p>
               <div
                 className="flex-row"
-                style={{ justifyContent: "space-between" }}
+                style={{ justifyContent: "space-between" ,color:"#fff"}}
               >
                 <div className="flex-row">
                   <img
@@ -246,7 +246,7 @@ const UsdUsdtSwap = () => {
             </div>
           </div>
 
-          <div className="X">1 USDT = {exchangeRate.toFixed(4)} USD</div>
+          <div className="x" style={{color:"#fff"}}>1 USDT = {exchangeRate.toFixed(4)} USD</div>
 
           {error && <div className="error">{error}</div>}
 
@@ -317,6 +317,7 @@ const SwapWrapper = styled("div")(() => ({
     borderRadius: "10px",
     padding: "20px",
     gap: "20px",
+
   },
 
   ".item": {
@@ -356,6 +357,7 @@ const SwapWrapper = styled("div")(() => ({
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
+    color: "#fff",
 
     img: {
       width: "30px",
@@ -411,7 +413,7 @@ const SwapWrapper = styled("div")(() => ({
       textAlign: "right",
     },
 
-    "&.x": {
+    ".x": {
       fontSize: "14px",
       color: "#fff",
     },

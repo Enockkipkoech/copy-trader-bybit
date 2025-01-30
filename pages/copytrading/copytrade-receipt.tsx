@@ -139,7 +139,7 @@ const CopyTradereceipt = () => {
                 alignItems: "flex-end",
               }}
             >
-              <span className="amount">1</span>
+              <span style={{color:"#fff"}}>1</span>
               <span
                 style={{
                   fontSize: "12px",
