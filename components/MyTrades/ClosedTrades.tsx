@@ -91,7 +91,7 @@ const ClosedTrades = () => {
     return () => clearInterval(intervalId);
   }, [refetchclosedSalesData]);
 
-  console.log("filteredTrades", filteredTrades);
+  // console.log("filteredTrades", filteredTrades);
 
   const groupClosedTradesByDate = (filteredTrades: TradeInformation[]) => {
     // Group transactions by date
@@ -114,7 +114,7 @@ const ClosedTrades = () => {
     }));
   };
 
-  console.log("groups", groupClosedTradesByDate(filteredTrades));
+  // console.log("groups", groupClosedTradesByDate(filteredTrades));
   if (loadingclosedSalesData || isrefreshing) {
     return <ClosedTradeSkeleton />;
   } else if (filteredTrades.length === 0) {
