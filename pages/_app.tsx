@@ -12,6 +12,7 @@ import { FavoritesTradersProvider } from "@/context/AddTradeToFav";
 import ProfileUpdateAlertProvider from "@/context/ProfileUpdateAlertProvider";
 import MetadataProvider from "@/context/useMetadata";
 import "react-alice-carousel/lib/alice-carousel.css";
+import NetworkError from "@/components/NetworkError";
 
 
 // Types for page and layout props
@@ -61,6 +62,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
                 <ProfileUpdateAlertProvider>
                   {getLayout(<Component {...pageProps} />)}
                   <Toaster />
+                  <NetworkError />
                 </ProfileUpdateAlertProvider>
               </FavoritesTradersProvider>
             </ProtectedRoute>

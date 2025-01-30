@@ -12,6 +12,7 @@ import { formattedDateTime } from "@/utils/formatTimeStamp";
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
+import { GoArrowDownLeft, GoArrowUpRight } from "react-icons/go";
 import styled, { keyframes } from "styled-components";
 
 const spin = keyframes`
@@ -68,7 +69,7 @@ const MyTradeDetails = () => {
 
   if (error) return <p>Error: {error.message}</p>;
   const tradeInformation = data?.tradeInformation;
-  console.log("tradeInfo",tradeInformation);
+  console.log("tradeInfo", tradeInformation);
 
   if (!tradeInformation || tradeInformation.length === 0) {
     return (
@@ -144,14 +145,14 @@ const MyTradeDetails = () => {
           </div>
           <div
             style={{
-              width: "47px",
+              width: "max-content",
               height: "23px",
               background:
                 trader.side === "Buy"
                   ? "rgba(40, 164, 112, 0.15)"
                   : "rgba(252, 66, 74, 0.15)",
-              padding: "5px 12px",
-              borderRadius: "6px",
+              padding: "5px 8px",
+              borderRadius: "24px",
               color: trader.side === "Buy" ? "#28A470" : "#FC424A",
               fontWeight: 500,
               fontSize: "11px",
@@ -160,6 +161,7 @@ const MyTradeDetails = () => {
               justifyContent: "center",
             }}
           >
+             {trader.side==="Buy" ? <GoArrowUpRight size={17}/>: <GoArrowDownLeft size={17}/>}
             {trader.side}
           </div>
         </div>
@@ -265,7 +267,7 @@ const MyTradeDetails = () => {
           <MyTradeDetailsFlex>
             <span className="title">Date</span>
             <span className="value">
-              {formattedDateTime(trader.createdAt,"date")}
+              {formattedDateTime(trader.createdAt, "date")}
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
