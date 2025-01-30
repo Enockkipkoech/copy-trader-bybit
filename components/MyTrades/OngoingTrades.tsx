@@ -71,10 +71,10 @@ const OngoingTrades = () => {
       if (res) {
         // console.log("Data refreshed successfully:", res);
       } else {
-        console.log("No data found.");
+        // console.log("No data found.");
       }
     } catch (error) {
-      console.error("Refresh failed:", error);
+      // console.error("Refresh failed:", error);
     } finally {
       setIsRefreshing(false);
     }
@@ -91,10 +91,9 @@ const OngoingTrades = () => {
       symbol: item.TradeInformation.trade.klineData[0]?.symbol,
       createdAt: item.TradeInformation.createdAt,
       updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+      tokenImage: item.TradeInformation.trade.tokenImage,
     }));
   }, [CandlestickData]);
-
-  // console.log("allCopyTradeInfor", allCopyTradeInfor);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -203,7 +202,7 @@ const OngoingTrades = () => {
 
     const baselineData = [];
     const endTime = Math.floor(Date.now() / 1000); // Current time in seconds
-    const startTime = endTime - 5; // Last 5 seconds
+    const startTime = endTime - 10; // Last 5 seconds
 
     for (let i = startTime; i <= endTime; i += 1) {
       const time = i as Time;
@@ -317,7 +316,6 @@ const OngoingTrades = () => {
 
     // Prepare and set initial trade data
     allCopyTradeInfor.forEach((item: any) => {
-      console.log("item", item);
       if (item.candleStick.length > 0) {
         const initialTradeData: Record<number, TradeInfor> = {
           [item.Trader.id]: {
@@ -397,7 +395,7 @@ const OngoingTrades = () => {
           <OngoingTradesContainer key={uniquieId}>
             <div>
               <div role="button" className="trader_details">
-                <img src={item.Trader?.photo} alt="" />
+                <img src={item.Trader?.photo} alt="trader" />
                 <article className="name_bio">
                   <h3 className="name">{item.Trader?.name}</h3>
                   <p className="bio">Trader</p>
@@ -406,8 +404,22 @@ const OngoingTrades = () => {
             </div>
             <ChartHeader>
               <label>
-                <img src={""} alt={item.symbol} />
-                <span>{item.symbol}</span>
+                <div className="overlapping_icons">
+                  <img
+                    src="/currency/USDT.svg"
+                    alt={item.symbol}
+                    className="icon-1"
+                  />
+                  <img
+                    src={item.tokenImage}
+                    alt={item.symbol}
+                    className="icon-2"
+                  />
+                </div>
+                <span style={{ marginLeft: "28px" }}>
+                  {item.symbol.replace("USDT", "")}
+                  <span className="usdt">USDT</span>
+                </span>
               </label>
               <label style={{ background: isBuy ? "#02C17315" : "#F83F5B15" }}>
                 {isBuy ? (

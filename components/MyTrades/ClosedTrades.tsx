@@ -92,6 +92,7 @@ const ClosedTrades = () => {
     return () => clearInterval(intervalId);
   }, [refetchclosedSalesData]);
 
+  // console.log("filteredTrades", filteredTrades);
 
   const groupClosedTradesByDate = (filteredTrades: TradeInformation[]) => {
     // Group transactions by date

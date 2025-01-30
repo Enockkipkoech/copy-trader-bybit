@@ -15,8 +15,8 @@ export const SwapWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 480px;
-  padding: 0 10px;
+  // max-width: 480px;
+  // padding: 0 10px;
 `;
 
 export const TopBar = styled.div`
@@ -41,8 +41,8 @@ export const SwapCard = styled.div`
   display: flex;
   border-radius: 18px;
   background: #222e34;
-  padding: 24px;
-  width: 345px;
+  padding: 10px;
+  width: 100%;
   justify-content: center;
   align-items: center;
   flex-direction: column;
