@@ -404,19 +404,8 @@ const OngoingTrades = () => {
             </div>
             <ChartHeader>
               <label>
-                <div className="overlapping_icons">
-                  <img
-                    src="/currency/USDT.svg"
-                    alt={item.symbol}
-                    className="icon-1"
-                  />
-                  <img
-                    src={item.tokenImage}
-                    alt={item.symbol}
-                    className="icon-2"
-                  />
-                </div>
-                <span style={{ marginLeft: "28px" }}>
+                <img src={item.tokenImage} alt={item.symbol} />
+                <span>
                   {item.symbol.replace("USDT", "")}
                   <span className="usdt">USDT</span>
                 </span>

@@ -88,15 +88,15 @@ export const ChartHeader = styled("div")(({ theme }) => ({
     color: "#ffffff",
     fontSize: "12px",
     fontWeight: 400,
-    padding: "10px 20px",
-    borderRadius: "50px",
+    padding: "5px 10px",
+    borderRadius: "1.2rem",
     backgroundColor: "#1F2C33",
 
     img: {
       width: "20px",
       height: "20px",
       borderRadius: "50%",
-      background: "#ffffff99",
+      // background: "#ffffff99",
     },
 
     ".usdt": {
