@@ -157,6 +157,7 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
               disabled={loading}
               $isInputValid={isAmountValid}
               required
+              
             />
           </FormGroup>
 
