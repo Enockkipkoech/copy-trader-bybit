@@ -9,7 +9,7 @@ const MainWrapper = styled("main")(({ theme }) => ({
   flexDirection: "column",
   height: "calc(100vh - 130px)",
   width: "100vw",
-  padding: "20px 5% 50px 5%",
+  padding: "1.5rem",
   top: "60px",
   backgroundColor: theme.colors.background,
   overflowX: "hidden",

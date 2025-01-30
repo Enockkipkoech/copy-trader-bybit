@@ -1,7 +1,9 @@
 import { gql } from "@apollo/client";
 
 export const CREATE_SWAP_CRYPTO_TRANSACTION = gql`
-  mutation CreateSwapCryptoTransaction($data: SwapCryptoTransactionCreateInput!) {
+  mutation CreateSwapCryptoTransaction(
+    $data: SwapCryptoTransactionCreateInput!
+  ) {
     createSwapCryptoTransaction(data: $data) {
       id
       userId
@@ -29,5 +31,3 @@ export const CREATE_SWAP_CRYPTO_TRANSACTION = gql`
     }
   }
 `;
-
-
