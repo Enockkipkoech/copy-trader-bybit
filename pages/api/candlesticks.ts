@@ -43,7 +43,7 @@ const getHeaders = (method: string, requestPath: string, body: string = "") => {
     const signature = createSignature(timestamp, method, requestPath, body);
 
     return {
-      "X-BAPI-API-KE": apiKey,
+      "X-BAPI-API-KEY": apiKey,
       "X-BAPI-SIGN": signature,
       "X-BAPI-TIMESTAMP": timestamp,
       "Content-Type": "application/json",
