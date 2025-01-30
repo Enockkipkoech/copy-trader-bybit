@@ -82,7 +82,7 @@ const Navbar = () => {
         <IoChevronBackOutline size={22} />
       </IconButtons>
       <div className="right_side">
-        {router.asPath === "/profile-information" ? (
+        {router.asPath === "/profile" ? (
           <IconButtons onClick={() => router.push("/profile-edit")}>
             <FiEdit2 size={20} />
           </IconButtons>

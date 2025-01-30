@@ -343,7 +343,7 @@ const UsdUsdtSwap = () => {
               </div>
               <div
                 className="flex-row"
-                style={{ justifyContent: "space-between" }}
+                style={{ justifyContent: "space-between" ,color:"#fff"}}
               >
                 <div className="flex-row">
                   <img
@@ -368,9 +368,7 @@ const UsdUsdtSwap = () => {
             </div>
           </div>
 
-          <div className="exchange-rate">
-            1 USDT = {exchangeRate.toFixed(4)} USD
-          </div>
+          <div className="x" style={{color:"#fff"}}>1 USDT = {exchangeRate.toFixed(4)} USD</div>
 
           {error && <div className="error">{error}</div>}
 
@@ -441,6 +439,7 @@ const SwapWrapper = styled("div")(() => ({
     borderRadius: "10px",
     padding: "20px",
     gap: "20px",
+
   },
 
   ".item": {
@@ -527,6 +526,7 @@ const SwapWrapper = styled("div")(() => ({
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
+    color: "#fff",
 
     img: {
       width: "30px",
@@ -587,5 +587,30 @@ const SwapWrapper = styled("div")(() => ({
     fontSize: "14px",
     color: "#fff",
     textAlign: "center",
+    ".readOnly": {
+      fontSize: "16px",
+      color: "#fff",
+      textAlign: "right",
+    },
+
+    ".x": {
+      fontSize: "14px",
+      color: "#fff",
+    },
+
+    ".max": {
+      fontSize: "14px",
+      color: "#fff",
+      background: "#364852",
+      padding: "5px",
+      borderRadius: "5px",
+      cursor: "pointer",
+      "&:hover": {
+        background: "#36485299",
+      },
+      "&:active": {
+        background: "#2D3B42",
+      },
+    },
   },
 }));

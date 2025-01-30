@@ -23,7 +23,7 @@ import { formattedNumber } from "@/utils/formatNumber";
 // import { useFavoriteTraders } from "@/context/AddTradeToFav";
 import CopyTradeSkeleton from "@/components/SkeletonLoader/copyTradeSkeleton";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
-// import { GoStar, GoStarFill } from "react-icons/go";
+import { GoStarFill } from "react-icons/go";
 
 const Copytrade = () => {
   const { user } = useAuth();
@@ -188,7 +188,7 @@ const Copytrade = () => {
                           </span>
                         </div>
                       </div>
-                      {/* <div
+                      <div
                         style={{
                           display: "flex",
                           padding: "12px",
@@ -201,11 +201,11 @@ const Copytrade = () => {
                           cursor: "pointer",
                           position: "relative",
                         }}
-                        onClick={() =>
-                          trader.id && toggleFavoriteTrader(trader.id)
-                        }
+                        // onClick={() =>
+                        //   trader.id && toggleFavoriteTrader(trader.id)
+                        // }
                       >
-                        {trader.id && favoriteTraders.has(trader.id) ? (
+                        {/* {trader.id && favoriteTraders.has(trader.id) ? (
                           <GoStarFill
                             style={{
                               width: "60px",
@@ -221,8 +221,15 @@ const Copytrade = () => {
                               color: "#FFE24D",
                             }}
                           />
-                        )}
-                      </div> */}
+                        )} */}
+                        <GoStarFill
+                          style={{
+                            width: "60px",
+                            height: "60px",
+                            color: "#FFE24D",
+                          }}
+                        />
+                      </div>
                     </TopCard>
                     <div
                       style={{

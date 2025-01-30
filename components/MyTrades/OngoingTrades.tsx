@@ -71,10 +71,10 @@ const OngoingTrades = () => {
       if (res) {
         // console.log("Data refreshed successfully:", res);
       } else {
-        console.log("No data found.");
+        // console.log("No data found.");
       }
     } catch (error) {
-      console.error("Refresh failed:", error);
+      // console.error("Refresh failed:", error);
     } finally {
       setIsRefreshing(false);
     }
@@ -91,10 +91,9 @@ const OngoingTrades = () => {
       symbol: item.TradeInformation.trade.klineData[0]?.symbol,
       createdAt: item.TradeInformation.createdAt,
       updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+      tokenImage: item.TradeInformation.trade.tokenImage,
     }));
   }, [CandlestickData]);
-
-  // console.log("allCopyTradeInfor", allCopyTradeInfor);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -145,7 +144,11 @@ const OngoingTrades = () => {
           );
         }
 
-        if (tradeData[traderId] && tradeData[traderId].entryPrice !== null) {
+        if (
+          tradeData[traderId] &&
+          tradeData[traderId].entryPrice !== null &&
+          tradeData[traderId].entryPrice !== 0
+        ) {
           priceLineRefs.current[traderId] = candlestickSeriesRefs.current[
             traderId
           ].createPriceLine({
@@ -164,7 +167,11 @@ const OngoingTrades = () => {
           takeProfitLineRefs.current[traderId]
         );
       }
-      if (tradeData[traderId] && tradeData[traderId].takeProfitPrice !== null) {
+      if (
+        tradeData[traderId] &&
+        tradeData[traderId].takeProfitPrice !== null &&
+        tradeData[traderId].takeProfitPrice !== 0
+      ) {
         takeProfitLineRefs.current[traderId] = candlestickSeriesRefs.current[
           traderId
         ].createPriceLine({
@@ -177,13 +184,21 @@ const OngoingTrades = () => {
         });
       }
 
-      if (tradeData[traderId] && stopLossLineRefs.current[traderId]) {
+      if (
+        tradeData[traderId] &&
+        stopLossLineRefs.current[traderId] &&
+        tradeData[traderId].stopLossPrice !== null
+      ) {
         candlestickSeriesRefs.current[traderId].removePriceLine(
           stopLossLineRefs.current[traderId]
         );
       }
 
-      if (tradeData[traderId] && tradeData[traderId].stopLossPrice !== null) {
+      if (
+        tradeData[traderId] &&
+        tradeData[traderId].stopLossPrice !== null &&
+        tradeData[traderId].stopLossPrice !== 0
+      ) {
         stopLossLineRefs.current[traderId] = candlestickSeriesRefs.current[
           traderId
         ].createPriceLine({
@@ -201,13 +216,25 @@ const OngoingTrades = () => {
   const updateTargetZone = (traderId: number) => {
     if (!baselineSeriesRefs.current[traderId]) return;
 
+    // Check if any of the key values are 0, and return early if so
+    const trade = tradeData[traderId];
+    if (
+      !trade ||
+      trade.entryPrice === 0 ||
+      trade.takeProfitPrice === 0 ||
+      trade.stopLossPrice === 0
+    ) {
+      baselineSeriesRefs.current[traderId].setData([]); // Clear baseline data
+      return;
+    }
+
     const baselineData = [];
     const endTime = Math.floor(Date.now() / 1000); // Current time in seconds
-    const startTime = endTime - 5; // Last 5 seconds
+    const startTime = endTime - 10; // Last 10 seconds
 
     for (let i = startTime; i <= endTime; i += 1) {
       const time = i as Time;
-      const value = tradeData[traderId]?.entryPrice;
+      const value = trade.entryPrice;
       baselineData.push({ time, value });
     }
 
@@ -317,7 +344,6 @@ const OngoingTrades = () => {
 
     // Prepare and set initial trade data
     allCopyTradeInfor.forEach((item: any) => {
-      console.log("item", item);
       if (item.candleStick.length > 0) {
         const initialTradeData: Record<number, TradeInfor> = {
           [item.Trader.id]: {
@@ -397,7 +423,7 @@ const OngoingTrades = () => {
           <OngoingTradesContainer key={uniquieId}>
             <div>
               <div role="button" className="trader_details">
-                <img src={item.Trader?.photo} alt="" />
+                <img src={item.Trader?.photo} alt="trader" />
                 <article className="name_bio">
                   <h3 className="name">{item.Trader?.name}</h3>
                   <p className="bio">Trader</p>
@@ -406,8 +432,11 @@ const OngoingTrades = () => {
             </div>
             <ChartHeader>
               <label>
-                <img src={""} alt={item.symbol} />
-                <span>{item.symbol}</span>
+                <img src={item.tokenImage} alt={item.symbol} />
+                <span>
+                  {item.symbol.replace("USDT", "")}
+                  <span className="usdt">USDT</span>
+                </span>
               </label>
               <label style={{ background: isBuy ? "#02C17315" : "#F83F5B15" }}>
                 {isBuy ? (
