@@ -94,36 +94,41 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const { instId, interval, daysAgo } = req.query;
+  try {
+    const { instId, interval, daysAgo } = req.query;
 
-  if (!instId) {
-    res.status(400).json({
-      error: "Missing required query parameters: instId and interval",
+    if (!instId) {
+      res.status(400).json({
+        error: "Missing required query parameters: instId and interval",
+      });
+      return;
+    }
+
+    const cacheKey = `${instId}-${interval}-${daysAgo}`;
+    const cachedData = cache[cacheKey];
+
+    if (cachedData && cachedData.timestamp > Date.now() - CACHE_DURATION) {
+      res.status(200).json(cachedData.data);
+      return;
+    }
+
+    const candlesticks = await getCandlesticksBybit({
+      instId: instId as string,
+      interval: interval as string,
+      daysAgo: daysAgo ? parseInt(daysAgo as string) : undefined,
     });
-    return;
-  }
 
-  const cacheKey = `${instId}-${interval}-${daysAgo}`;
-  const cachedData = cache[cacheKey];
-
-  if (cachedData && cachedData.timestamp > Date.now() - CACHE_DURATION) {
-    res.status(200).json(cachedData.data);
-    return;
-  }
-
-  const candlesticks = await getCandlesticksBybit({
-    instId: instId as string,
-    interval: interval as string,
-    daysAgo: daysAgo ? parseInt(daysAgo as string) : undefined,
-  });
-
-  if (candlesticks) {
-    cache[cacheKey] = {
-      timestamp: Date.now(),
-      data: candlesticks,
-    };
-    res.status(200).json(candlesticks);
-  } else {
-    res.status(500).json({ error: "Failed to fetch candlestick data" });
+    if (candlesticks) {
+      cache[cacheKey] = {
+        timestamp: Date.now(),
+        data: candlesticks,
+      };
+      res.status(200).json(candlesticks);
+    } else {
+      res.status(500).json({ error: "Failed to fetch candlestick data" });
+    }
+  } catch (error) {
+    console.error("Error fetching candlestick data:", error);
+    res.status(500).json({ error: "Internal server error", details: error });
   }
 }
