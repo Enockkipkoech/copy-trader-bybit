@@ -15,7 +15,7 @@ type CandleData = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const cache: { [key: string]: any } = {};
-const CACHE_DURATION = 20 * 1000; // Cache duration in milliseconds (e.g., 1 minute is 60 * 1000)
+const CACHE_DURATION = 60 * 1000; // Cache duration in milliseconds (e.g., 1 minute is 60 * 1000)
 
 //get candlesticks data from bybit
 /**
