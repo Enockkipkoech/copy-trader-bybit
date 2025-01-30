@@ -5,6 +5,9 @@ import crypto from "crypto";
 const apiKey = process.env.BYBIT_API_KEY || "";
 const secretKey = process.env.BYBIT_SECRET_KEY || "";
 
+console.log("Bybit API Key:", process.env.BYBIT_API_KEY, apiKey);
+console.log("Bybit Secret Key:", process.env.BYBIT_SECRET_KEY, secretKey);
+
 /**
  * Generates a signature using HMAC-SHA256 encryption for authentication.
  * @param timestamp - The timestamp for the request.
