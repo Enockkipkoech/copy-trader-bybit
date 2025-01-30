@@ -83,29 +83,29 @@ const OngoingTrades = () => {
       console.error(`Failed to fetch candlestick data for ${symbol}`, error);
     }
   };
-  useEffect(() => {
-    const fetchAllCandlestickData = async () => {
-      if (!CandlestickData?.myCopyTrades) return;
+  // useEffect(() => {
+  //   const fetchAllCandlestickData = async () => {
+  //     if (!CandlestickData?.myCopyTrades) return;
 
-      const fetchPromises = CandlestickData.myCopyTrades.map(
-        async (item: any) => {
-          const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
-          if (symbol) {
-            await fetchCandlestickBySymbol(symbol);
-          }
-        }
-      );
+  //     const fetchPromises = CandlestickData.myCopyTrades.map(
+  //       async (item: any) => {
+  //         const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+  //         if (symbol) {
+  //           await fetchCandlestickBySymbol(symbol);
+  //         }
+  //       }
+  //     );
 
-      await Promise.all(fetchPromises);
-    };
+  //     await Promise.all(fetchPromises);
+  //   };
 
-    fetchAllCandlestickData();
+  //   fetchAllCandlestickData();
 
-    // Refetch candlestick data every 20 seconds
-    const interval = setInterval(fetchAllCandlestickData, 20000); 
+  //   // Refetch candlestick data every 20 seconds
+  //   const interval = setInterval(fetchAllCandlestickData, 20000);
 
-    return () => clearInterval(interval);
-  }, [CandlestickData]);
+  //   return () => clearInterval(interval);
+  // }, [CandlestickData]);
 
   const allCopyTradeInfor = useMemo(() => {
     return CandlestickData?.myCopyTrades?.map((item: any) => {
@@ -117,15 +117,14 @@ const OngoingTrades = () => {
         stopLoss: item.TradeInformation.stopLoss,
         takeProfit: item.TradeInformation.takeProfit,
         entryPrice: item.TradeInformation.avgEntryPrice,
-        candleStick:
-          candlestickData[symbol] || item.TradeInformation.trade.klineData,
+        candleStick: item.TradeInformation.trade.klineData || [],
         symbol,
         createdAt: item.TradeInformation.createdAt,
         updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
         tokenImage: item.TradeInformation.trade.tokenImage,
       };
     });
-  }, [CandlestickData, candlestickData]);
+  }, [CandlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
