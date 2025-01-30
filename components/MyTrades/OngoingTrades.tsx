@@ -52,8 +52,6 @@ const OngoingTrades = () => {
     variables: { where: { status: "Ongoing" } },
   });
 
-  console.log(CandlestickData);
-
   useEffect(() => {
     // Refetch every 20 second
     const interval = setInterval(() => {
