@@ -5,9 +5,6 @@ import crypto from "crypto";
 const apiKey = process.env.BYBIT_API_KEY || "";
 const secretKey = process.env.BYBIT_SECRET_KEY || "";
 
-console.log("Bybit API Key:", process.env.BYBIT_API_KEY, apiKey);
-console.log("Bybit Secret Key:", process.env.BYBIT_SECRET_KEY, secretKey);
-
 /**
  * Generates a signature using HMAC-SHA256 encryption for authentication.
  * @param timestamp - The timestamp for the request.
@@ -72,7 +69,6 @@ type CandleData = [
 const cache: { [key: string]: any } = {};
 const CACHE_DURATION = 60 * 1000; // Cache duration in milliseconds (e.g., 1 minute is 60 * 1000)
 
-//get candlesticks data from bybit
 /**
  * Fetches candlestick data from the Bybit API for a given instrument ID and interval.
  *
