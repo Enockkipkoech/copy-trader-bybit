@@ -13,6 +13,7 @@ import { useQuery } from "@apollo/client";
 import { MyCopyTrades_With_KlineData } from "@/queries/copy-trade";
 import ChartCardSkeleton from "../SkeletonLoader/chartCardSkeleton";
 import NoDataFound from "../NoDataFound";
+import { FaArrowUp } from "react-icons/fa";
 
 interface TradeInfor {
   entryPrice: number;
@@ -398,9 +399,24 @@ const OngoingTrades = () => {
                 <label>
                   <span>{item.symbol}</span>
                 </label>
-                <label>
-                  <span>
-                    pos:{" "}
+                <label
+                  style={{
+                    background:
+                      tradeData[index] &&
+                      tradeData[index].positionSide === "Buy"
+                        ? "#02C17315"
+                        : "#F83F5B15",
+                  }}
+                >
+                  <span
+                    style={{
+                      color:
+                        tradeData[index] &&
+                        tradeData[index].positionSide === "Buy"
+                          ? "#02C173"
+                          : "#F83F5B",
+                    }}
+                  >
                     {tradeData[index] && tradeData[index].positionSide === "Buy"
                       ? "long"
                       : "short"}
