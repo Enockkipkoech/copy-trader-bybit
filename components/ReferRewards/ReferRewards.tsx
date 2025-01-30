@@ -82,6 +82,7 @@ const ReferRewards: React.FC<ReferRewardsProps> = ({ className }) => {
         infinite
         disableButtonsControls
         autoPlayInterval={6000}
+        autoPlay
         mouseTracking
         onSlideChanged={(event) => {
           const correctIndex = event.item % 3;
