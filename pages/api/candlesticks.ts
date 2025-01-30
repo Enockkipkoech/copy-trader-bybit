@@ -15,7 +15,7 @@ type CandleData = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const cache: { [key: string]: any } = {};
-const CACHE_DURATION = 10 * 1000; // Cache duration in milliseconds (e.g., 1 minute is 60 * 1000)
+const CACHE_DURATION = 20 * 1000; // Cache duration in milliseconds (e.g., 1 minute is 60 * 1000)
 
 //get candlesticks data from bybit
 /**
@@ -56,7 +56,7 @@ const getCandlesticksBybit = async ({
   try {
     const currentDate = new Date();
     const startTime = new Date(
-      currentDate.getTime() - daysAgo * 24 * 60 * 60 * 1000 * 12 //12 months
+      currentDate.getTime() - daysAgo * 24 * 60 * 60 * 1000
     ).getTime();
     const endTime = currentDate.getTime();
 
