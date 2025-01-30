@@ -52,6 +52,8 @@ const OngoingTrades = () => {
     variables: { where: { status: "Ongoing" } },
   });
 
+  console.log(CandlestickData);
+
   useEffect(() => {
     // Refetch every 20 second
     const interval = setInterval(() => {
@@ -144,7 +146,11 @@ const OngoingTrades = () => {
           );
         }
 
-        if (tradeData[traderId] && tradeData[traderId].entryPrice !== null) {
+        if (
+          tradeData[traderId] &&
+          tradeData[traderId].entryPrice !== null &&
+          tradeData[traderId].entryPrice !== 0
+        ) {
           priceLineRefs.current[traderId] = candlestickSeriesRefs.current[
             traderId
           ].createPriceLine({
@@ -163,7 +169,11 @@ const OngoingTrades = () => {
           takeProfitLineRefs.current[traderId]
         );
       }
-      if (tradeData[traderId] && tradeData[traderId].takeProfitPrice !== null) {
+      if (
+        tradeData[traderId] &&
+        tradeData[traderId].takeProfitPrice !== null &&
+        tradeData[traderId].takeProfitPrice !== 0
+      ) {
         takeProfitLineRefs.current[traderId] = candlestickSeriesRefs.current[
           traderId
         ].createPriceLine({
@@ -176,13 +186,21 @@ const OngoingTrades = () => {
         });
       }
 
-      if (tradeData[traderId] && stopLossLineRefs.current[traderId]) {
+      if (
+        tradeData[traderId] &&
+        stopLossLineRefs.current[traderId] &&
+        tradeData[traderId].stopLossPrice !== null
+      ) {
         candlestickSeriesRefs.current[traderId].removePriceLine(
           stopLossLineRefs.current[traderId]
         );
       }
 
-      if (tradeData[traderId] && tradeData[traderId].stopLossPrice !== null) {
+      if (
+        tradeData[traderId] &&
+        tradeData[traderId].stopLossPrice !== null &&
+        tradeData[traderId].stopLossPrice !== 0
+      ) {
         stopLossLineRefs.current[traderId] = candlestickSeriesRefs.current[
           traderId
         ].createPriceLine({
@@ -200,13 +218,25 @@ const OngoingTrades = () => {
   const updateTargetZone = (traderId: number) => {
     if (!baselineSeriesRefs.current[traderId]) return;
 
+    // Check if any of the key values are 0, and return early if so
+    const trade = tradeData[traderId];
+    if (
+      !trade ||
+      trade.entryPrice === 0 ||
+      trade.takeProfitPrice === 0 ||
+      trade.stopLossPrice === 0
+    ) {
+      baselineSeriesRefs.current[traderId].setData([]); // Clear baseline data
+      return;
+    }
+
     const baselineData = [];
     const endTime = Math.floor(Date.now() / 1000); // Current time in seconds
-    const startTime = endTime - 10; // Last 5 seconds
+    const startTime = endTime - 10; // Last 10 seconds
 
     for (let i = startTime; i <= endTime; i += 1) {
       const time = i as Time;
-      const value = tradeData[traderId]?.entryPrice;
+      const value = trade.entryPrice;
       baselineData.push({ time, value });
     }
 
