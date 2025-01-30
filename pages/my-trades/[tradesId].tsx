@@ -69,7 +69,6 @@ const MyTradeDetails = () => {
 
   if (error) return <p>Error: {error.message}</p>;
   const tradeInformation = data?.tradeInformation;
-  console.log("tradeInfo", tradeInformation);
 
   if (!tradeInformation || tradeInformation.length === 0) {
     return (

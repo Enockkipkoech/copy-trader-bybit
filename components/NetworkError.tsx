@@ -26,10 +26,10 @@ const NetworkError: React.FC = () => {
   return (
     <OfflineWrappr>
       <h1 className="heading">Network Error</h1>
-      <p className="message">
+      <span className="message">
         It seems you are offline or have a poor network connection. Please check
         your internet connection and try again.
-      </p>
+      </span>
       <button className="button" onClick={handleRetry}>
         Retry
       </button>
