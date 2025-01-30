@@ -41,7 +41,7 @@ export const SwapCard = styled.div`
   display: flex;
   border-radius: 18px;
   background: #222e34;
-  // padding: 10px;
+  padding: 10px;
   width: 100%;
   justify-content: center;
   align-items: center;
@@ -68,14 +68,12 @@ interface TabProps {
 
 export const Tab = styled.button<TabProps>`
   color: ${(props) => (props.active ? "#ffffff" : "#7185A9")};
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
-  display: flex;
-  margin-top: 10px;
   transition: color 0.2s;
 `;
 

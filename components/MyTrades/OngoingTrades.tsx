@@ -416,7 +416,10 @@ const OngoingTrades = () => {
                     className="icon-2"
                   />
                 </div>
-                <span style={{ marginLeft: "28px" }}>{item.symbol}</span>
+                <span style={{ marginLeft: "28px" }}>
+                  {item.symbol.replace("USDT", "")}
+                  <span className="usdt">USDT</span>
+                </span>
               </label>
               <label style={{ background: isBuy ? "#02C17315" : "#F83F5B15" }}>
                 {isBuy ? (

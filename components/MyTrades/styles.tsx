@@ -100,7 +100,7 @@ export const ChartHeader = styled("div")(({ theme }) => ({
     },
 
     ".usdt": {
-      color: "#ffffff99",
+      color: "#ffffff80",
     },
 
     ".overlapping_icons": {
