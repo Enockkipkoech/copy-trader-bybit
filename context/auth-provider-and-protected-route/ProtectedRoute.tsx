@@ -10,7 +10,7 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, isAuthenticated } = useAuth();
   const router = useRouter();
   const excludedRoutes = ["/", "/auth", "/learn-more"]; // Routes that don't need protection
 
@@ -38,7 +38,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router.pathname]); // Depend only on the pathname to prevent continuous redirects
+  }, [router.pathname, isAuthenticated]); // Depend only on the pathname to prevent continuous redirects
 
   if (isLoading && !excludedRoutes.includes(router.pathname)) {
     return <InitialLoader />;
