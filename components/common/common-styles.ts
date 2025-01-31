@@ -126,6 +126,7 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
 //outline button
 export const OutlineButton = styled("button")<ButtonProps>(({ $sx }) => {
   const {
+    display,
     width,
     height,
     fontWeight,
@@ -137,7 +138,7 @@ export const OutlineButton = styled("button")<ButtonProps>(({ $sx }) => {
   } = $sx || {};
   return {
     ...$sx,
-    display: "flex",
+    display: display || "flex",
     justifyContent: "center",
     alignItems: "center",
     height: height ? height : "52px",
