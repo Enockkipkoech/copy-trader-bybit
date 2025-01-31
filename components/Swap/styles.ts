@@ -15,8 +15,6 @@ export const SwapWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   width: 100%;
-  // max-width: 480px;
-  // padding: 0 10px;
 `;
 
 export const TopBar = styled.div`
