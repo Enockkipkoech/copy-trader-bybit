@@ -21,6 +21,7 @@ export const Title = styled.h2`
 
 interface TransactionsByDateWrapperProps {
   index: number;
+  $isClosedTrades?: boolean;
 }
 
 export const TransactionsByDateWrapper = styled.div<TransactionsByDateWrapperProps>`
@@ -32,7 +33,14 @@ export const TransactionsByDateWrapper = styled.div<TransactionsByDateWrapperPro
     display: flex;
     color: #ffffff99;
     font-size: 14px;
-    margin-top: ${(props) => (props?.index === 0 ? "0px" : "10px")};
+    margin-top: ${(props) =>
+      props?.index === 0
+        ? props.$isClosedTrades
+          ? "10px"
+          : "0px"
+        : props.$isClosedTrades
+        ? "25px"
+        : "10px"};
   }
 `;
 

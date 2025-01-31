@@ -147,7 +147,7 @@ const ClosedTrades = () => {
     >
       {groupClosedTradesByDate(filteredTrades).map(
         (tradeData, index: number) => (
-          <TransactionsByDateWrapper key={index} index={index}>
+          <TransactionsByDateWrapper key={index} index={index} $isClosedTrades>
             <header>
               {tradeData.date === formattedDateTime(Date.now(), "date")
                 ? "Today"
@@ -184,7 +184,10 @@ const ClosedTrades = () => {
                     <TokenIcon>
                       <img src={trader.trade.tokenImage} alt="token" />
                     </TokenIcon>
-                    <span className="token">{trader?.trade?.token}</span>
+                    <span className="token">
+                      {trader?.trade?.token.replace("USDT", "")}
+                      <span style={{ color: "#ffffff99" }}>USDT</span>
+                    </span>
                   </div>
 
                   <div
@@ -196,8 +199,7 @@ const ClosedTrades = () => {
                     }}
                   >
                     <span className="amount">
-                      {(trader.copyTrades[0]?.amount).toFixed(3)}
-                      USDT
+                      {(trader.copyTrades[0]?.amount).toFixed(3)}&nbsp;USDT
                     </span>
                     <div
                       style={{
@@ -281,7 +283,12 @@ const ClosedTrades = () => {
                         gap: "1px",
                       }}
                     >
-                      {trader.side==="Buy" ? <GoArrowUpRight size={17}/>: <GoArrowDownLeft size={17}/>}{trader.side}
+                      {trader.side === "Buy" ? (
+                        <GoArrowUpRight size={17} />
+                      ) : (
+                        <GoArrowDownLeft size={17} />
+                      )}
+                      {trader.side}
                     </div>
                   </div>
 
