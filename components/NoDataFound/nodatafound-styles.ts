@@ -20,6 +20,10 @@ export const NoDataFoundWrapper = styled("div")<INodatafound>(
       background: "transparent",
       transition: "all 3s ease-in-out",
 
+      ".lottie-container": {
+        height: "240px",
+      },
+
       img: {
         width: "50px",
         height: "50px",
@@ -28,15 +32,16 @@ export const NoDataFoundWrapper = styled("div")<INodatafound>(
         width: "50px",
         height: "50px",
       },
+
       h3: {
         fontSize: "16px",
         color: `${theme.colors.text}50`,
-        marginTop: title && lottieSrc ? "-20px" : "20px",
+        marginTop: title && lottieSrc ? "50px" : "20px",
       },
       p: {
         fontSize: "14px",
         color: `${theme.colors.text}`,
-        marginTop: description && lottieSrc ? "-40px" : "10px",
+        marginTop: description && lottieSrc ? "-30px" : "10px",
       },
       button: {
         border: `1px solid ${theme.colors.primary}`,

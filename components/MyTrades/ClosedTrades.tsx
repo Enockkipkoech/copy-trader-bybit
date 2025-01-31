@@ -123,7 +123,7 @@ const ClosedTrades = () => {
   } else if (filteredTrades.length === 0) {
     return (
       <NoDataFound
-        description="No  closed trades available."
+        description="No closed trades available."
         lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
         action={async () => {
           setIsRefreshing(true);

@@ -302,7 +302,6 @@ const SwapHistory = () => {
     return (
       <NoDataFound
         style={{
-          // height: "200px",
           minHeight: "200px",
         }}
         lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
