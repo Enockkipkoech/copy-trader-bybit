@@ -1,10 +1,12 @@
-/**
- * candleStick data also ref as KlineData in bybit
- */
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useMemo, useRef, useState } from "react";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { ChartContainer, ChartHeader, OngoingTradesContainer } from "./styles";
 import { createChart, IChartApi, ISeriesApi, Time } from "lightweight-charts";
 import { ICandlestickData, positionSide } from "@/types/chart";
@@ -39,8 +41,11 @@ const OngoingTrades = () => {
   const [tradeCreatedAt, setTradeCreatedAt] = useState("");
   const [tradeUpdatedAt, setTradeUpdatedAt] = useState("");
   const [tradeData, setTradeData] = useState<Record<number, TradeInfor>>({});
-
-  const [isrefreshing, setIsRefreshing] = useState(false);
+  const [candlestickData, setCandlestickData] = useState<
+    Record<string, ICandlestickData[]>
+  >({});
+  const [isLoadingCandles, setIsLoadingCandles] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [clickCount, setClickCount] = useState(0);
 
   const {
@@ -50,49 +55,76 @@ const OngoingTrades = () => {
     refetch,
   } = useQuery(MyCopyTrades_With_KlineData, {
     variables: { where: { status: "Ongoing" } },
+    pollInterval: 20000,
   });
 
-  useEffect(() => {
-    // Refetch every 20 second
-    const interval = setInterval(() => {
-      refetch();
-    }, 20000);
-    return () => clearInterval(interval);
-  }, [refetch]);
-
-  const handleAction = async () => {
-    if (clickCount >= 5) return; // Stop further retries after 5 clicks
+  const handleAction = useCallback(() => {
+    if (isRefreshing) return; // Prevent multiple refreshes at once
+    setClickCount((prevCount) => prevCount + 1);
 
     setIsRefreshing(true);
-    setClickCount((prev) => prev + 1); // Increment click count
+    refetch().finally(() => setIsRefreshing(false));
+  }, [refetch, isRefreshing]);
 
+  const fetchCandlestickBySymbol = async (symbol: string) => {
     try {
-      const res = await refetch(); // Attempt to refresh the data
-      if (res) {
-        // console.log("Data refreshed successfully:", res);
-      } else {
-        // console.log("No data found.");
-      }
+      setIsLoadingCandles(true);
+      const response = await fetch(
+        ` /api/candlesticks?instId=${symbol}&interval=15&daysAgo=7`
+      );
+      const data = await response.json();
+      setCandlestickData((prevData) => ({
+        ...prevData,
+        [symbol]: data,
+      }));
+      setIsLoadingCandles(false);
     } catch (error) {
-      // console.error("Refresh failed:", error);
-    } finally {
-      setIsRefreshing(false);
+      setIsLoadingCandles(false);
+      console.error(`Failed to fetch candlestick data for ${symbol}`, error);
     }
   };
+  
+  // useEffect(() => {
+  //   const fetchAllCandlestickData = async () => {
+  //     if (!CandlestickData?.myCopyTrades) return;
+
+  //     const fetchPromises = CandlestickData.myCopyTrades.map(
+  //       async (item: any) => {
+  //         const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+  //         if (symbol) {
+  //           await fetchCandlestickBySymbol(symbol);
+  //         }
+  //       }
+  //     );
+
+  //     await Promise.all(fetchPromises);
+  //   };
+
+  //   fetchAllCandlestickData();
+
+  //   // Refetch candlestick data every 20 seconds
+  //   const interval = setInterval(fetchAllCandlestickData, 20000);
+
+  //   return () => clearInterval(interval);
+  // }, [CandlestickData]);
 
   const allCopyTradeInfor = useMemo(() => {
-    return CandlestickData?.myCopyTrades?.map((item: any) => ({
-      Trader: item.shiller,
-      position: item.TradeInformation.side,
-      stopLoss: item.TradeInformation.stopLoss,
-      takeProfit: item.TradeInformation.takeProfit,
-      entryPrice: item.TradeInformation.avgEntryPrice,
-      candleStick: item.TradeInformation.trade.klineData,
-      symbol: item.TradeInformation.trade.klineData[0]?.symbol,
-      createdAt: item.TradeInformation.createdAt,
-      updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
-      tokenImage: item.TradeInformation.trade.tokenImage,
-    }));
+    return CandlestickData?.myCopyTrades?.map((item: any) => {
+      const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+
+      return {
+        Trader: item.shiller,
+        position: item.TradeInformation.side,
+        stopLoss: item.TradeInformation.stopLoss,
+        takeProfit: item.TradeInformation.takeProfit,
+        entryPrice: item.TradeInformation.avgEntryPrice,
+        candleStick: item.TradeInformation.trade.klineData || [],
+        symbol,
+        createdAt: item.TradeInformation.createdAt,
+        updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+        tokenImage: item.TradeInformation.trade.tokenImage,
+      };
+    });
   }, [CandlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
@@ -380,7 +412,7 @@ const OngoingTrades = () => {
           setTradeUpdatedAt(item.updatedAt);
         }
       });
-    }, 10000);
+    }, 60000);
 
     // Cleanup on unmount
     return () => {
@@ -395,7 +427,7 @@ const OngoingTrades = () => {
     [allCopyTradeInfor]
   );
 
-  if (loading || isrefreshing) {
+  if (loading || isRefreshing) {
     return <ChartCardSkeleton />;
   } else if (
     !allCopyTradeInfor ||
@@ -406,7 +438,9 @@ const OngoingTrades = () => {
         description="No active trades"
         action={clickCount < 5 ? handleAction : undefined}
         actionText={clickCount < 5 ? "Refresh" : undefined}
-        loading={isrefreshing}
+        loading={isRefreshing}
+        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
+
       />
     );
   }

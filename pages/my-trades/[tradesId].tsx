@@ -10,28 +10,10 @@ import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import { useQuery } from "@apollo/client";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
 import { GoArrowDownLeft, GoArrowUpRight } from "react-icons/go";
-import styled, { keyframes } from "styled-components";
-
-const spin = keyframes`
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-`;
-
-const Spinner = styled.div`
-  border: 4px solid rgba(0, 0, 0, 0.1);
-  border-top: 4px solid #d6fc3e;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: ${spin} 1s linear infinite;
-`;
 
 const MyTradeDetails = () => {
   const [showModal, setShowModal] = useState(false);
@@ -55,7 +37,7 @@ const MyTradeDetails = () => {
     return (
       <div
         style={{
-          height: "55vh",
+          height: "60vh",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
@@ -63,18 +45,22 @@ const MyTradeDetails = () => {
           width: "100%",
         }}
       >
-        <Spinner />
+        <DotLottieReact
+          src="https://lottie.host/ac514799-95a0-44f7-9374-e40f1a95bd9a/t47WxIWN9i.lottie"
+          loop
+          autoplay
+        />
       </div>
     );
 
-  if (error) return <p>Error: {error.message}</p>;
+  if (error) return <span>Error: {error.message}</span>;
   const tradeInformation = data?.tradeInformation;
 
   if (!tradeInformation || tradeInformation.length === 0) {
     return (
       <div
         style={{
-          height: "25vh",
+          height: "50vh",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
@@ -82,6 +68,11 @@ const MyTradeDetails = () => {
           width: "100%",
         }}
       >
+        <DotLottieReact
+          src="https://lottie.host/bac9a73c-9169-4d27-bd2f-859dc37b2448/cTQWc4LTCG.lottie"
+          loop
+          autoplay
+        />
         <span
           style={{
             color: "#575B66",
@@ -139,7 +130,9 @@ const MyTradeDetails = () => {
                 color: "rgba(255, 255, 255, 0.90)",
               }}
             >
-              {trader?.trade.token}
+              {/* {trader?.trade.token} */}
+              {trader?.trade?.token.replace("USDT", "")}
+              <span style={{ color: "#A7ABAD" }}>USDT</span>
             </span>
           </div>
           <div
@@ -160,7 +153,11 @@ const MyTradeDetails = () => {
               justifyContent: "center",
             }}
           >
-             {trader.side==="Buy" ? <GoArrowUpRight size={17}/>: <GoArrowDownLeft size={17}/>}
+            {trader.side === "Buy" ? (
+              <GoArrowUpRight size={17} />
+            ) : (
+              <GoArrowDownLeft size={17} />
+            )}
             {trader.side}
           </div>
         </div>

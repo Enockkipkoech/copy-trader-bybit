@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ModalContent, ModalOverlay, FormGroup, Label, Input } from "./styles";
 import { useMutation } from "@apollo/client";
 import { MpesaDepositMutation } from "@/queries/mpesa-txns";
 import toast from "react-hot-toast";
 import Loader from "@/components/common/Loader";
 import { YellowButton } from "@/components/common/common-styles";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 interface MpesaDepositModalProps {
   isOpen: boolean;
@@ -15,15 +16,24 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  //use auth hook
+  const { user } = useAuth();
+
   const [mpesaDeposit, { loading }] = useMutation(MpesaDepositMutation);
   const [isPhoneValid, setIsPhoneValid] = useState(true);
   const [isAmountValid, setIsAmountValid] = useState(true);
-  const [formData, setFormData] = useState({ phone: "", amount: "" });
+  const [formData, setFormData] = useState({ phone: user?.phone || "", amount: "" });
+
+  useEffect(() => {
+    if (user?.phone) {
+      setFormData((prev) => ({ ...prev, phone: user.phone }));
+    }
+  }, [user?.phone]);
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
       //reset form data
-      setFormData({ phone: "", amount: "" });
+      setFormData({ phone: user?.phone || "", amount: "" });
       onClose();
     }
   };
@@ -94,7 +104,7 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
       });
 
       if (data.mpesaDeposit.success) {
-        setFormData({ phone: "", amount: "" });
+        setFormData({ phone: user?.phone || "", amount: "" });
         toast.success(
           data.mpesaDeposit.message || "Mpesa deposit initiated successfully",
           { duration: 5000 }

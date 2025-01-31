@@ -13,6 +13,7 @@ import ClosedTradeSkeleton from "../SkeletonLoader/CloseTradesSkeletone";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import { TransactionsByDateWrapper } from "../Transactions/styles";
 import { GoArrowUpRight, GoArrowDownLeft } from "react-icons/go";
+import { Fade } from "react-awesome-reveal";
 
 interface CopyTrade {
   id: string;
@@ -97,23 +98,24 @@ const ClosedTrades = () => {
   const groupClosedTradesByDate = (filteredTrades: TradeInformation[]) => {
     // Group transactions by date
     const grouped = filteredTrades.reduce<Record<string, TradeInformation[]>>(
-      (groups, filteredTrades) => {
-        const date = formattedDateTime(filteredTrades.createdAt, "date");
+      (groups, trade) => {
+        const date = formattedDateTime(trade.createdAt, "date");
         if (!groups[date]) {
           groups[date] = [];
         }
-        groups[date].push(filteredTrades);
+        groups[date].push(trade);
         return groups;
       },
       {} as Record<string, TradeInformation[]>
     );
 
     // Convert the grouped result into an array of objects
-    return Object.entries(grouped).map(([date, filteredTrades]) => ({
+    return Object.entries(grouped).map(([date, trades]) => ({
       date,
-      filteredTrades,
+      trades,
     }));
   };
+  const groupedTrades = groupClosedTradesByDate(filteredTrades);
 
   // console.log("groups", groupClosedTradesByDate(filteredTrades));
   if (loadingclosedSalesData || isrefreshing) {
@@ -122,6 +124,7 @@ const ClosedTrades = () => {
     return (
       <NoDataFound
         description="No  closed trades available."
+        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
         action={async () => {
           setIsRefreshing(true);
           const res = await refetchclosedSalesData();
@@ -145,15 +148,15 @@ const ClosedTrades = () => {
         width: "100%",
       }}
     >
-      {groupClosedTradesByDate(filteredTrades).map(
-        (tradeData, index: number) => (
-          <TransactionsByDateWrapper key={index} index={index}>
+      <Fade cascade duration={5} style={{ zIndex: 1 }}>
+        {groupedTrades.map((tradeData, index: number) => (
+          <TransactionsByDateWrapper key={index} index={index} $isClosedTrades>
             <header>
               {tradeData.date === formattedDateTime(Date.now(), "date")
                 ? "Today"
                 : tradeData.date}
             </header>
-            {filteredTrades.map((trader, index) => (
+            {tradeData.trades.map((trader, index) => (
               <MyTradeContainer
                 key={index}
                 style={{ cursor: "pointer" }}
@@ -184,7 +187,10 @@ const ClosedTrades = () => {
                     <TokenIcon>
                       <img src={trader.trade.tokenImage} alt="token" />
                     </TokenIcon>
-                    <span className="token">{trader?.trade?.token}</span>
+                    <span className="token">
+                      {trader?.trade?.token.replace("USDT", "")}
+                      <span style={{ color: "#A7ABAD" }}>USDT</span>
+                    </span>
                   </div>
 
                   <div
@@ -196,8 +202,7 @@ const ClosedTrades = () => {
                     }}
                   >
                     <span className="amount">
-                      {(trader.copyTrades[0]?.amount).toFixed(3)}
-                      USDT
+                      {(trader.copyTrades[0]?.amount).toFixed(3)}&nbsp;USDT
                     </span>
                     <div
                       style={{
@@ -281,7 +286,12 @@ const ClosedTrades = () => {
                         gap: "1px",
                       }}
                     >
-                      {trader.side==="Buy" ? <GoArrowUpRight size={17}/>: <GoArrowDownLeft size={17}/>}{trader.side}
+                      {trader.side === "Buy" ? (
+                        <GoArrowUpRight size={17} />
+                      ) : (
+                        <GoArrowDownLeft size={17} />
+                      )}
+                      {trader.side}
                     </div>
                   </div>
 
@@ -312,8 +322,8 @@ const ClosedTrades = () => {
               </MyTradeContainer>
             ))}
           </TransactionsByDateWrapper>
-        )
-      )}
+        ))}
+      </Fade>
     </div>
   );
 };
