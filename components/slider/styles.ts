@@ -13,6 +13,16 @@ export const slideAnimations = {
     from { opacity: 0; }
     to { opacity: 1; }
   `,
+  titleFadeUp: keyframes`
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  `
 };
 
 export const Container = styled.div<{ $isActive: boolean }>`
@@ -87,7 +97,7 @@ export const Image = styled.div<{ $image: string }>`
   background: url(${({ $image }) => $image}) center / contain no-repeat;
 `;
 
-export const Title = styled.h1`
+export const Title = styled.h1<{ $isActive?: boolean }>`
   color: #fff;
   text-align: center;
   font-family: inherit;
@@ -95,6 +105,9 @@ export const Title = styled.h1`
   line-height: 130%;
   margin: 1rem 0;
   background: url("/dashed.svg") no-repeat center center;
+  opacity: 0;
+  animation: ${({ $isActive }) => 
+    $isActive && css`${slideAnimations.titleFadeUp} 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards`};
 `;
 
 export const Text = styled.p`
@@ -102,7 +115,6 @@ export const Text = styled.p`
   color: rgba(255, 255, 255, 0.8);
   text-align: center;
   max-width: min(80%, 420px);
-  font-family: "DM Sans";
 `;
 
 export const SwipeButton = styled.button`
@@ -115,7 +127,6 @@ export const SwipeButton = styled.button`
   align-items: center;
   gap: 0.5rem;
   color: white;
-  font-family: "DM Sans";
   width: min(100%, 340px);
   border: none;
   cursor: pointer;
@@ -126,4 +137,21 @@ export const SwipeButton = styled.button`
   &:active {
     transform: scale(0.98);
   }
+`;
+
+export const LearnMoreLinkWrapper = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  color: #bac2cc;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
 `;

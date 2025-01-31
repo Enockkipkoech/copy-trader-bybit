@@ -79,7 +79,6 @@ const ArrowIcon = styled.div<{ $index: number; $isDragging: boolean }>`
 const Text = styled.span`
   position: relative;
   color: white;
-  font-family: -apple-system, system-ui;
   font-size: 16px;
   font-weight: 500;
   flex: 1;

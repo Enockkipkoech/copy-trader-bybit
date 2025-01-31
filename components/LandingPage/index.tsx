@@ -42,9 +42,7 @@ const LandingPage = () => {
           </Subtitle>
         </TextSection>
         <SwipeButton />
-        <StyleLearnMoreLinkWrapper>
-          <Link href={"/learn-more"}> Learn More about Dollars App</Link>
-        </StyleLearnMoreLinkWrapper>
+        
         {/* <IntroBottomLinkContainer>
           <p>© 2024 Dollar App</p>
           <button
