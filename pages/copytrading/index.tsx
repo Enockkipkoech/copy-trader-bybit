@@ -175,7 +175,24 @@ const Copytrade = () => {
                             gap: "5px",
                           }}
                         >
-                          <ProSubTitle>{trader.name}</ProSubTitle>
+                          <div
+                            style={{
+                              display: "flex",
+                              gap: "5px",
+                              alignItems: "center",
+                            }}
+                          >  <ProSubTitle>{trader.name}</ProSubTitle>
+                          <img
+                            src="/verified.svg"
+                            alt="verified"
+                            style={{
+                              height: "16px",
+                              width: "16px",
+                            }}
+                          />
+
+                          </div>
+                        
                           <span
                             style={{
                               color: "#BAC2CC",
