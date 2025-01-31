@@ -83,6 +83,7 @@ const OngoingTrades = () => {
       console.error(`Failed to fetch candlestick data for ${symbol}`, error);
     }
   };
+  
   // useEffect(() => {
   //   const fetchAllCandlestickData = async () => {
   //     if (!CandlestickData?.myCopyTrades) return;
