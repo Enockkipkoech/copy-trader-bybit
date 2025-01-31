@@ -439,6 +439,8 @@ const OngoingTrades = () => {
         action={clickCount < 5 ? handleAction : undefined}
         actionText={clickCount < 5 ? "Refresh" : undefined}
         loading={isRefreshing}
+        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
+
       />
     );
   }
