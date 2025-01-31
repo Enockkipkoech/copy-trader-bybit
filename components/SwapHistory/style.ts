@@ -5,7 +5,6 @@ export const Container = styled.div`
   border-radius: 10px;
   width: 100%;
   height: 100%;
-  // padding: 1.5rem;
 `;
 
 export const OverlayContainer = styled.div`
