@@ -10,9 +10,15 @@ const slides = [
   {
     id: "2",
     image: "/wallet-card.svg",
-    title: "Smart Trading Made Simple Just Copy Experts",
-    text: "Let AI and Trading Experts Guide Your Investment, Gain Consitent Returns By Following Realible Strategies Without Complex Market Analysis",
+    title: "Smart Trading Made Simple",
+    text: "No Complex Analysis Needed, Get Consistent Returns",
   },
+  {
+    id: "3",
+    image: "/trading.svg",
+    title: "Grow Your Portfolio",
+    text: "Start Any Amount, Scale with Confidence"
+  }
 ];
 
 export default function OnboardingPage() {

@@ -42,14 +42,13 @@ const Container = styled.div<{ $isActive: boolean }>`
       : "url('/ellipse-bg.svg') no-repeat center top"};
   background-size: 100% 50%;
   @media (min-width: 768px) {
-    max-width: 420px;
+    max-width: 375px;
     margin: 0 auto;
   }
 `
 
 const Navigation = styled.div`
   width: 100%;
-  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,11 +68,11 @@ const Track = styled.div<{ $offset: number; $isDragging: boolean }>`
 
 const Slide = styled.div<{ $isActive: boolean; $direction: "left" | "right" | null }>`
   flex: 0 0 100%;
-  height: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   opacity: ${({ $isActive }) => ($isActive ? 1 : 0)};
   animation: ${({ $isActive, $direction }) =>
     $isActive &&
@@ -89,6 +88,7 @@ const Image = styled.div<{ $image: string }>`
   aspect-ratio: 1;
   background: url(${({ $image }) => $image}) center / contain no-repeat;
   margin: 0 auto;
+  height: auto;
 `
 
 const Title = styled.h1<{ $isActive?: boolean }>`
@@ -111,7 +111,7 @@ const Text = styled.p`
   font-size: clamp(1rem, 2vw, 1.1rem);
   color: rgba(255, 255, 255, 0.8);
   text-align: center;
-  max-width: min(80%, 420px);
+  max-width: min(80%, 375px);
 `
 
 const SwipeButton = styled.button`
