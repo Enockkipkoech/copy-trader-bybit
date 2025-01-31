@@ -785,7 +785,7 @@ const ActionButton = styled.button`
 `;
 
 const ErrorMessage = styled.div`
-  color: red;
+  color: #F83F5B;
   font-size: 12px;
   margin-bottom: -8px;
 `;
