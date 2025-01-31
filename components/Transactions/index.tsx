@@ -69,7 +69,7 @@ const Transactions = () => {
     <S.TransactionsContainer>
       <S.TransactionsList>
         {transactions.length > 0 ? (
-          <Fade cascade duration={3} style={{ zIndex: 1 }}>
+          <Fade cascade duration={5} style={{ zIndex: 1 }}>
             {groupTransactionsByDate(transactions).map(
               (transaction, index: number) => (
                 <S.TransactionsByDateWrapper key={index} index={index}>
