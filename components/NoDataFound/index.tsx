@@ -31,6 +31,7 @@ const NoDataFound: React.FC<INodatafound> = ({
           loop
           autoplay
           height="200"
+          width="300"
           style={{
             height: "30%",
           }}
