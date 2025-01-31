@@ -31,16 +31,15 @@ export const Slider = memo(function Slider({
     handleDragStart,
     handleDragMove,
     handleDragEnd,
-    goNext
+    goNext,
+    // goPrev
   } = useSlider({ slides, onComplete })
 
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const autoPlayRef = useRef<NodeJS.Timeout | null>(null)
 
   const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
-      handleDragMove(e.clientX)
-    },
+    (e: MouseEvent) => handleDragMove(e.clientX),
     [handleDragMove]
   )
 
@@ -50,9 +49,8 @@ export const Slider = memo(function Slider({
     window.removeEventListener("mouseup", handleMouseUp)
   }, [handleDragEnd, handleMouseMove])
 
-  const next = useCallback(() => {
-    goNext()
-  }, [goNext])
+  const next = useCallback(() => goNext(), [goNext])
+  // const prev = useCallback(() => goPrev(), [goPrev])
 
   const handleAutoPlay = useCallback(() => {
     if (autoPlayRef.current) clearInterval(autoPlayRef.current)
@@ -71,8 +69,8 @@ export const Slider = memo(function Slider({
   const handleInteraction = useCallback(() => {
     setIsAutoPlaying(false)
     if (autoPlayRef.current) clearInterval(autoPlayRef.current)
-    setTimeout(() => setIsAutoPlaying(true), 5000)
-  }, [])
+    setTimeout(() => setIsAutoPlaying(true), autoPlayInterval * 2)
+  }, [autoPlayInterval])
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent) => {
@@ -92,15 +90,11 @@ export const Slider = memo(function Slider({
       handleInteraction()
       handleDragStart(e.touches[0].clientX, e.touches[0].clientY)
     }
-    const onTouchMove = (e: TouchEvent) => {
-      handleDragMove(e.touches[0].clientX)
-    }
-    const onTouchEnd = () => {
-      handleDragEnd()
-    }
+    const onTouchMove = (e: TouchEvent) => handleDragMove(e.touches[0].clientX)
+    const onTouchEnd = () => handleDragEnd()
 
-    track.addEventListener("touchstart", onTouchStart, { passive: true })
-    track.addEventListener("touchmove", onTouchMove, { passive: true })
+    track.addEventListener("touchstart", onTouchStart, { passive: false })
+    track.addEventListener("touchmove", onTouchMove, { passive: false })
     track.addEventListener("touchend", onTouchEnd)
 
     return () => {
@@ -121,21 +115,18 @@ export const Slider = memo(function Slider({
           $isAnimating={isAnimating}
           onMouseDown={handleMouseDown}
         >
-          {extendedSlides.map((slide, i) => {
-            const active = i === currentIndex
-            return (
-              <S.Slide
-                key={`${slide.id}-${i}`}
-                $isActive={active}
-                $direction={direction}
-                $isAnimating={isAnimating}
-              >
-                <S.Image $image={slide.image} />
-                <S.Title $isActive={active}>{slide.title}</S.Title>
-                <S.Text>{slide.text}</S.Text>
-              </S.Slide>
-            )
-          })}
+          {extendedSlides.map((slide, i) => (
+            <S.Slide
+              key={`${slide.id}-${i}`}
+              $isActive={i === currentIndex}
+              $direction={direction}
+              $isAnimating={isAnimating}
+            >
+              <S.Image $image={slide.image} />
+              <S.Title $isActive={i === currentIndex}>{slide.title}</S.Title>
+              <S.Text>{slide.text}</S.Text>
+            </S.Slide>
+          ))}
         </S.Track>
         <DotIndicator
           currentIndex={getRealIndex()}
@@ -143,7 +134,7 @@ export const Slider = memo(function Slider({
           goToSlide={next}
         />
       </S.Navigation>
-      <SwipeButton />
+      <SwipeButton goToNextSlide={next} />
       <S.LearnMoreLinkWrapper>
         <Link href="/learn-more">Learn More about Dollars App</Link>
       </S.LearnMoreLinkWrapper>
