@@ -85,7 +85,6 @@ interface Transaction {
   provider?: string;
 }
 
-
 const SwapHistoryLoader = () => {
   const theme = useTheme();
 
@@ -303,9 +302,9 @@ const SwapHistory = () => {
     return (
       <NoDataFound
         style={{
-          height: "200px",
           minHeight: "200px",
         }}
+        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
         description="No swap history available."
         action={async () => {
           setIsRefreshing(true);
@@ -327,106 +326,106 @@ const SwapHistory = () => {
     return (
       <OverlayContainer>
         <DetailContent>
-        <BackButton onClick={() => setSelectedTransaction(null)}>
-          <svg
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            stroke="currentColor"
-            strokeWidth="2"
-            fill="none"
-          >
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
-          Back
-        </BackButton>
+          <BackButton onClick={() => setSelectedTransaction(null)}>
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              stroke="currentColor"
+              strokeWidth="2"
+              fill="none"
+            >
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back
+          </BackButton>
 
-        <TokenPairHeader>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "8px",
-            }}
-          >
+          <TokenPairHeader>
             <div
               style={{
                 display: "flex",
-                flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                gap: "8px",
               }}
             >
-              <TokenIcons>
-                <TokenIcon
-                  as="img"
-                  src={
-                    SUPPORTED_TOKENS[
-                      processedTx.fromToken as keyof typeof SUPPORTED_TOKENS
-                    ]?.icon || "/tokens/placeholder-token.png"
-                  }
-                  alt={processedTx.fromToken}
-                  $type="from"
-                />
-                <TokenIcon
-                  as="img"
-                  src={
-                    SUPPORTED_TOKENS[
-                      processedTx.toToken as keyof typeof SUPPORTED_TOKENS
-                    ]?.icon || "/tokens/placeholder-token.png"
-                  }
-                  alt={processedTx.toToken}
-                  $type="to"
-                />
-              </TokenIcons>
-              {processedTx.fromToken} → {processedTx.toToken}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <TokenIcons>
+                  <TokenIcon
+                    as="img"
+                    src={
+                      SUPPORTED_TOKENS[
+                        processedTx.fromToken as keyof typeof SUPPORTED_TOKENS
+                      ]?.icon || "/tokens/placeholder-token.png"
+                    }
+                    alt={processedTx.fromToken}
+                    $type="from"
+                  />
+                  <TokenIcon
+                    as="img"
+                    src={
+                      SUPPORTED_TOKENS[
+                        processedTx.toToken as keyof typeof SUPPORTED_TOKENS
+                      ]?.icon || "/tokens/placeholder-token.png"
+                    }
+                    alt={processedTx.toToken}
+                    $type="to"
+                  />
+                </TokenIcons>
+                {processedTx.fromToken} → {processedTx.toToken}
+              </div>
             </div>
-          </div>
-        </TokenPairHeader>
+          </TokenPairHeader>
 
-        <DetailSection>
-          <DetailRow>
-            <DetailLabel>Date</DetailLabel>
-            <DetailValue>{formatDate(processedTx.timestamp)}</DetailValue>
-          </DetailRow>
-          <DetailRow>
-            <DetailLabel>Status</DetailLabel>
-            <StatusTag>{processedTx.status}</StatusTag>
-          </DetailRow>
-          <DetailRow>
-            <DetailLabel>Network</DetailLabel>
-            <DetailValue>{processedTx.network}</DetailValue>
-          </DetailRow>
-          <DetailRow>
-            <DetailLabel>Network Fee</DetailLabel>
-            <DetailValue>
-              -{processedTx.fee} {processedTx.toToken}
-            </DetailValue>
-          </DetailRow>
-        </DetailSection>
+          <DetailSection>
+            <DetailRow>
+              <DetailLabel>Date</DetailLabel>
+              <DetailValue>{formatDate(processedTx.timestamp)}</DetailValue>
+            </DetailRow>
+            <DetailRow>
+              <DetailLabel>Status</DetailLabel>
+              <StatusTag>{processedTx.status}</StatusTag>
+            </DetailRow>
+            <DetailRow>
+              <DetailLabel>Network</DetailLabel>
+              <DetailValue>{processedTx.network}</DetailValue>
+            </DetailRow>
+            <DetailRow>
+              <DetailLabel>Network Fee</DetailLabel>
+              <DetailValue>
+                -{processedTx.fee} {processedTx.toToken}
+              </DetailValue>
+            </DetailRow>
+          </DetailSection>
 
-        <DetailSectionTitle>Swap Details</DetailSectionTitle>
-        <SwapDetailsContainer>
-          <DetailRow>
-            <DetailLabel>Provider</DetailLabel>
-            <ProviderRow>{processedTx.provider}</ProviderRow>
-          </DetailRow>
-          <DetailRow>
-            <DetailLabel>You Paid</DetailLabel>
-            <NegativeAmount>
-              -{processedTx.fromAmount} {processedTx.fromToken}
-            </NegativeAmount>
-          </DetailRow>
-          <DetailRow>
-            <DetailLabel>You Received</DetailLabel>
-            <PositiveAmount>
-              +{processedTx.toAmount} {processedTx.toToken}
-            </PositiveAmount>
-          </DetailRow>
-        </SwapDetailsContainer>
+          <DetailSectionTitle>Swap Details</DetailSectionTitle>
+          <SwapDetailsContainer>
+            <DetailRow>
+              <DetailLabel>Provider</DetailLabel>
+              <ProviderRow>{processedTx.provider}</ProviderRow>
+            </DetailRow>
+            <DetailRow>
+              <DetailLabel>You Paid</DetailLabel>
+              <NegativeAmount>
+                -{processedTx.fromAmount} {processedTx.fromToken}
+              </NegativeAmount>
+            </DetailRow>
+            <DetailRow>
+              <DetailLabel>You Received</DetailLabel>
+              <PositiveAmount>
+                +{processedTx.toAmount} {processedTx.toToken}
+              </PositiveAmount>
+            </DetailRow>
+          </SwapDetailsContainer>
         </DetailContent>
-        </OverlayContainer>
+      </OverlayContainer>
     );
   }
 

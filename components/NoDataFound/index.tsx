@@ -1,6 +1,6 @@
 import React from "react";
 import { NoDataFoundWrapper } from "./nodatafound-styles";
-// import NotfoundIcon from "@/public/notfoundIcon";
+import NotfoundIcon from "@/public/notfoundIcon";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 interface INodatafound {
@@ -22,21 +22,24 @@ const NoDataFound: React.FC<INodatafound> = ({
   loading,
   style,
   lottieSrc,
+  imgSrc,
 }) => {
   return (
-    <NoDataFoundWrapper style={style}>
-      {lottieSrc && (
-        <DotLottieReact
-          src={lottieSrc}
-          loop
-          autoplay
-          height="200"
-          style={{
-            height: "30%",
-          }}
-        />
+    <NoDataFoundWrapper
+      style={style}
+      lottieSrc={lottieSrc}
+      title={title}
+      description={description}
+    >
+      {lottieSrc ? (
+        <div className="lottie-container">
+          <DotLottieReact src={lottieSrc} loop autoplay />
+        </div>
+      ) : imgSrc ? (
+        <img src={imgSrc} alt="error" />
+      ) : (
+        <NotfoundIcon />
       )}
-      {/* {imgSrc ? <img src={imgSrc} alt="error" /> : <NotfoundIcon />} */}
       {title && <h3>{title}</h3>}
       <p>{description || "No data found"}</p>
       {action && (

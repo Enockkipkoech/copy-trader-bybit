@@ -86,12 +86,12 @@ const UsdUsdtSwap = () => {
   const [error, setError] = useState<string | null>(null);
   const [exchangeRate, setExchangeRate] = useState<number>(0);
 
-  // Fetch fiat wallet data for USD balance
+  
   const { data: fiatWallet, refetch: refetchFiatWallet } = useQuery(
     GET_FIAT_WALLET_QUERY
   );
 
-  // Get currency rates for USD conversion
+ 
   const { data: currencyRates } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
       input: {
@@ -102,7 +102,7 @@ const UsdUsdtSwap = () => {
     },
   });
 
-  // Fetch wallet data
+ 
   const { data: walletData, refetch: refetchWallet } = useQuery(CRYPTO_WALLET, {
     fetchPolicy: "network-only",
     onError: (error) => {
@@ -111,7 +111,7 @@ const UsdUsdtSwap = () => {
     },
   });
 
-  // Get token balances from wallet data
+  
   const tokens = useMemo(() => {
     if (!walletData?.myCryptoWallet && !fiatWallet?.fiatWallet)
       return DEFAULT_TOKENS;
@@ -170,7 +170,7 @@ const UsdUsdtSwap = () => {
       toast.success(
         `Successfully ${isSwapped ? "sold" : "bought"} ${fromAmount} USDT`
       );
-      // Refresh both wallets after transaction
+      
       await Promise.all([refetchWallet(), refetchFiatWallet()]);
       handlecloseModal();
       setFromAmount("");
