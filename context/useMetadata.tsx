@@ -49,7 +49,7 @@ const MetadataProvider: React.FC<MetadataProviderProps> = ({
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
         <meta name="keywords" content={metadata.keywords} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=320, initial-scale=1" />
         <link rel="icon" href={metadata.favicon} />
         <link rel="canonical" href={metadata.url} />
 

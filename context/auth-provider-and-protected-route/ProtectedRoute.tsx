@@ -12,35 +12,45 @@ interface ProtectedRouteProps {
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const { user, isLoading, isAuthenticated } = useAuth();
   const router = useRouter();
-  const excludedRoutes = ["/", "/auth", "/learn-more"]; // Routes that don't need protection
+
+  const publicPaths = [
+    "/",
+    "/auth",
+    "/learn-more",
+    "/policy/terms",
+    "/policy/cookie",
+    "/policy/privacy"
+  ];
+
+  const isPublicPath = (path: string): boolean => {
+    const isExactMatch = publicPaths.includes(path);
+    const isPolicyPath = path.startsWith("/policy/");
+    return isExactMatch || isPolicyPath;
+  };
+
+  const handleSessionExpired = () => {
+    Cookies.remove("token");
+    localStorage.removeItem("token");
+    toast.error("Session expired, please login again");
+    router.push("/auth");
+  };
 
   useEffect(() => {
+    const currentPath = router.pathname;
+    if (isPublicPath(currentPath)) return;
+
     const token = Cookies.get("token") || localStorage.getItem("token");
-    if (!user && !token && !excludedRoutes.includes(router.pathname)) {
+    const shouldRedirect = !user && !token;
+    const isSessionExpired = token && !isLoading && !user;
+
+    if (shouldRedirect) {
       router.push("/auth");
-    } else if (
-      token &&
-      !isLoading &&
-      !excludedRoutes.includes(router.pathname)
-    ) {
-      if (!user) {
-        toast.error("Session expired, please login again");
-
-        //remove token from cookies and local storage
-        Cookies.remove("token");
-        localStorage.removeItem("token");
-
-        //timeout out and route to auth
-        setTimeout(() => {
-          router.push("/auth");
-        }, 2000);
-      }
+    } else if (isSessionExpired) {
+      handleSessionExpired();
     }
+  }, [router.pathname, isAuthenticated, user, isLoading]);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router.pathname, isAuthenticated]); // Depend only on the pathname to prevent continuous redirects
-
-  if (isLoading && !excludedRoutes.includes(router.pathname)) {
+  if (isLoading && !isPublicPath(router.pathname)) {
     return <InitialLoader />;
   }
 
