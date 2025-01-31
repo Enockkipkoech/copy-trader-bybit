@@ -1,3 +1,4 @@
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 
@@ -25,6 +26,11 @@ const NetworkError: React.FC = () => {
 
   return (
     <OfflineWrappr>
+      <DotLottieReact
+        src="https://lottie.host/bac9a73c-9169-4d27-bd2f-859dc37b2448/cTQWc4LTCG.lottie"
+        loop
+        autoplay
+      />
       <h1 className="heading">Network Error</h1>
       <span className="message">
         It seems you are offline or have a poor network connection. Please check
