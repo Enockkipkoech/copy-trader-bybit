@@ -130,7 +130,9 @@ const MyTradeDetails = () => {
                 color: "rgba(255, 255, 255, 0.90)",
               }}
             >
-              {trader?.trade.token}
+              {/* {trader?.trade.token} */}
+              {trader?.trade?.token.replace("USDT", "")}
+              <span style={{ color: "#A7ABAD" }}>USDT</span>
             </span>
           </div>
           <div
