@@ -1,4 +1,10 @@
-import React, { useEffect, useRef } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useCallback,
+  useState,
+  memo
+} from "react";
 import * as S from "./styles";
 import { useSlider } from "@/hooks/useSlider";
 import { SlideContent } from "./types";
@@ -13,7 +19,7 @@ interface AdvancedSliderProps {
   autoPlayInterval?: number;
 }
 
-export const Slider = React.memo(
+export const Slider = memo(
   ({ slides, onComplete, autoPlayInterval = 5000 }: AdvancedSliderProps) => {
     const {
       containerRef,
@@ -26,39 +32,39 @@ export const Slider = React.memo(
     } = useSlider({ slides, onComplete });
 
     const autoPlayRef = useRef<NodeJS.Timeout | null>(null);
-    const [isAutoPlaying, setIsAutoPlaying] = React.useState(true);
+    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
-    const next = () => {
+    const next = useCallback(() => {
       if (currentIndex < slides.length - 1) {
         goToSlide(currentIndex + 1);
       } else {
         goToSlide(0);
       }
-    };
+    }, [currentIndex, slides.length, goToSlide]);
 
-    const startAutoPlay = () => {
+    const startAutoPlay = useCallback(() => {
       if (autoPlayRef.current) {
         clearInterval(autoPlayRef.current);
       }
       autoPlayRef.current = setInterval(() => {
         next();
       }, autoPlayInterval);
-    };
+    }, [autoPlayInterval, next]);
 
-    const stopAutoPlay = () => {
+    const stopAutoPlay = useCallback(() => {
       if (autoPlayRef.current) {
         clearInterval(autoPlayRef.current);
         autoPlayRef.current = null;
       }
-    };
+    }, []);
 
-    const handleInteraction = () => {
+    const handleInteraction = useCallback(() => {
       setIsAutoPlaying(false);
       stopAutoPlay();
       setTimeout(() => {
         setIsAutoPlaying(true);
       }, 5000);
-    };
+    }, [stopAutoPlay]);
 
     useEffect(() => {
       if (isAutoPlaying) {
@@ -67,13 +73,13 @@ export const Slider = React.memo(
       return () => {
         stopAutoPlay();
       };
-    }, [isAutoPlaying, currentIndex]);
+    }, [isAutoPlaying, currentIndex, startAutoPlay, stopAutoPlay]);
 
     useEffect(() => {
       if (isDragging) {
         handleInteraction();
       }
-    }, [isDragging]);
+    }, [isDragging, handleInteraction]);
 
     return (
       <S.Container
@@ -105,7 +111,7 @@ export const Slider = React.memo(
         </S.Navigation>
         <SwipeButton />
         <S.LearnMoreLinkWrapper>
-          <Link href={"/learn-more"}> Learn More about Dollars App</Link>
+          <Link href={"/learn-more"}>Learn More about Dollars App</Link>
         </S.LearnMoreLinkWrapper>
         <Footer />
       </S.Container>

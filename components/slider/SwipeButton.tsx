@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import styled, { keyframes, css } from "styled-components";
 import { useRouter } from "next/router";
-import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 const slideAnimation = keyframes`
   0% { transform: translateX(-10px); opacity: 0.3; }
@@ -18,7 +17,7 @@ const successAnimation = keyframes`
 const Container = styled.div<{ $isDragging: boolean; $isSuccess: boolean }>`
   position: relative;
   width: min(100%, 90vw);
-  height: 56px;
+  height: 72px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -43,15 +42,16 @@ const BackgroundGlow = styled.div<{ $dragProgress: number }>`
       100%
   );
   border-radius: 16px;
-  border: 1px solid #ffffff;
+  border: 1px solid #5b676c;
   transition: background 0.3s ease;
   backdrop-filter: blur(10px);
+  z-index: 1;
   -webkit-backdrop-filter: blur(10px);
 `;
 
 const IconContainer = styled.div<{ $offsetX: number; $isSuccess: boolean }>`
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   background: white;
   border-radius: 16px;
   display: grid;
@@ -61,11 +61,12 @@ const IconContainer = styled.div<{ $offsetX: number; $isSuccess: boolean }>`
   ${({ $isSuccess }) =>
     $isSuccess &&
     css`
-      background: #4caf50;
+      background: #D6FC3E;
       svg {
-        stroke: white;
+        stroke: #000;
       }
     `}
+    z-index: 3;
 `;
 
 const ArrowIcon = styled.div<{ $index: number; $isDragging: boolean }>`
@@ -80,7 +81,7 @@ const Text = styled.span`
   position: relative;
   color: white;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   flex: 1;
   text-align: center;
   z-index: 3;
@@ -90,6 +91,7 @@ const Arrows = styled.div`
   display: flex;
   gap: 2px;
   margin-right: 12px;
+  z-index: 3;
 `;
 
 interface SwipeButtonProps {

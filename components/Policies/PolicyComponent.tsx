@@ -137,9 +137,7 @@ const renderContent = (content: string, isContactSection: boolean) => {
 export const PolicyComponent: React.FC<PolicyComponentProps> = ({
   title,
   lastUpdated,
-  content,
-  onAccept,
-  onDecline,
+  content
 }) => {
   const router = useRouter();
 
