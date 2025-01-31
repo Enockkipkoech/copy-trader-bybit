@@ -116,7 +116,7 @@ const ClosedTrades = () => {
   };
   const groupedTrades = groupClosedTradesByDate(filteredTrades);
 
-  console.log("groups", groupClosedTradesByDate(filteredTrades));
+  // console.log("groups", groupClosedTradesByDate(filteredTrades));
   if (loadingclosedSalesData || isrefreshing) {
     return <ClosedTradeSkeleton />;
   } else if (filteredTrades.length === 0) {
