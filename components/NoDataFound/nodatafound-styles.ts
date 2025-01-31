@@ -1,10 +1,13 @@
 import styled from "styled-components";
 interface INodatafound {
   style?: React.CSSProperties;
+  lottieSrc?: string;
+  title?: string;
+  description?: string;
 }
 
 export const NoDataFoundWrapper = styled("div")<INodatafound>(
-  ({ theme, style }) => {
+  ({ theme, style, lottieSrc, title, description }) => {
     const { height, minHeight } = style || {};
     return {
       display: "flex",
@@ -17,6 +20,10 @@ export const NoDataFoundWrapper = styled("div")<INodatafound>(
       background: "transparent",
       transition: "all 3s ease-in-out",
 
+      ".lottie-container": {
+        height: "240px",
+      },
+
       img: {
         width: "50px",
         height: "50px",
@@ -25,23 +32,24 @@ export const NoDataFoundWrapper = styled("div")<INodatafound>(
         width: "50px",
         height: "50px",
       },
+
       h3: {
         fontSize: "16px",
         color: `${theme.colors.text}50`,
-        marginTop: "20px",
+        marginTop: title && lottieSrc ? "50px" : "20px",
       },
       p: {
         fontSize: "14px",
-        color: `${theme.colors.text}50`,
-        marginTop: "10px",
+        color: `${theme.colors.text}`,
+        marginTop: description && lottieSrc ? "-30px" : "10px",
       },
       button: {
-        border: `1px solid ${theme.colors.text}50`,
+        border: `1px solid ${theme.colors.primary}`,
         background: "transparent",
         padding: "6px 15px !important",
         borderRadius: "10px !important",
         width: "max-content",
-        color: `${theme.colors.text}50`,
+        color: `${theme.colors.primary}`,
         cursor: "pointer",
         marginTop: "10px",
 
