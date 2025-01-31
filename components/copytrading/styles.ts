@@ -103,7 +103,9 @@ export const CarouselContainer = styled.div`
   }
 `;
 
-export const CarouselCustomDotsContainer = styled.div<{ customDotsTop?: string }>`
+export const CarouselCustomDotsContainer = styled.div<{
+  $customDotsTop?: string;
+}>`
   display: flex;
   align-items: center;
   position: absolute;
@@ -125,7 +127,7 @@ export const CarouselCustomDotsContainer = styled.div<{ customDotsTop?: string }
     border-radius: 50%;
     background: var(--Grayscale-500, #a6a6a6);
     z-index: 2;
-    top: ${(props) => props?.customDotsTop || "15px"};
+    top: ${(props) => props?.$customDotsTop || "15px"};
 
     &.active {
       background: #d6fc3e;
