@@ -1,6 +1,5 @@
 // components/LandingPage/styles.ts
 import styled from "styled-components";
-
 export const Container = styled.div`
   min-height: 100dvh;
   min-height: 100vh;
@@ -8,21 +7,14 @@ export const Container = styled.div`
   position: relative;
   overflow: hidden;
   background: rgba(27, 38, 44, 1);
-
   > * {
     position: relative;
     z-index: 2;
   }
-
   @media (min-width: 600px) {
     width: 400px;
   }
-
-  /* @media screen and (max-width: 768px) {
-    padding-bottom: 100px;
-  } */
 `;
-
 export const Ring1 = styled.img`
   position: absolute;
   width: auto;
@@ -31,7 +23,6 @@ export const Ring1 = styled.img`
   left: 0px;
   z-index: 1;
 `;
-
 export const Ring2 = styled.img`
   position: absolute;
   width: auto;
@@ -40,12 +31,10 @@ export const Ring2 = styled.img`
   right: 0px;
   z-index: 1;
 `;
-
 export const CardImage = styled.div`
   width: 100%;
   height: 400px;
   position: relative;
-
   &::before {
     content: "";
     position: absolute;
@@ -59,16 +48,13 @@ export const CardImage = styled.div`
     background-position: center;
     z-index: 1;
   }
-
   @media (max-height: 800px) {
     height: 380px;
-
     /* &::before {
       top: -80px;
     } */
   }
 `;
-
 export const TextSection = styled.div`
   margin-top: 40px;
   padding: 0 24px;
@@ -93,23 +79,19 @@ export const TextSection = styled.div`
 `;
 export const Title = styled.h1`
   color: #ffffff;
-
   font-size: 40px;
   font-weight: 700;
   line-height: 52px;
   margin: 0;
-
   span.experts {
     display: block;
   }
 `;
-
 export const MoneyText = styled.span`
   position: relative;
   display: inline-block;
   margin-left: 8px;
 `;
-
 export const Underline = styled.img`
   position: absolute;
   bottom: -8px;
@@ -118,16 +100,13 @@ export const Underline = styled.img`
   width: 100%;
   height: auto;
 `;
-
 export const Subtitle = styled.p`
   color: rgba(255, 255, 255, 0.6);
   font-size: 16px;
   line-height: 20.8px;
-
   margin-top: 24px;
   // max-width: 380px;
 `;
-
 export const StyleLearnMoreLinkWrapper = styled.div`
   text-align: center;
   line-height: 15.62px;
@@ -141,7 +120,6 @@ export const StyleLearnMoreLinkWrapper = styled.div`
     text-decoration: underline;
   }
 `;
-
 export const IntroBottomLinkContainer = styled.div`
   display: flex;
   justify-content: center;
@@ -150,12 +128,10 @@ export const IntroBottomLinkContainer = styled.div`
   p,
   a {
     color: "#BAC2CC";
-
     font-size: 10px;
     font-weight: 400;
     text-align: center;
   }
-
   @media screen and (max-width: 768px) {
     padding-bottom: 100px;
   }
