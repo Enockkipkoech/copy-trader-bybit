@@ -7,10 +7,6 @@ import {
   CarouselCustomDotsContainer,
 } from "../copytrading/styles";
 
-interface ReferRewardsProps {
-  className?: string;
-}
-
 const CarouselData = [
   {
     title: "Easy Transactions",
@@ -32,7 +28,7 @@ const CarouselData = [
   },
 ];
 
-const ReferRewards: React.FC<ReferRewardsProps> = ({ className }) => {
+const ReferRewards = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
 
