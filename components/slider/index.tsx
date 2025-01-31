@@ -1,100 +1,147 @@
-import React, {
-  useEffect,
-  useRef,
-  useCallback,
-  useState,
-  memo
-} from "react";
-import * as S from "./styles";
-import { DotIndicator } from "./DotsSlider";
-import { SwipeButton } from "./SwipeButton";
-import Link from "next/link";
-import Footer from "./Footer";
-import { SlideContent } from "./types";
-import { useSlider } from "@/hooks/useSlider";
+import React, { useEffect, useRef, useCallback, useState, memo } from "react"
+import * as S from "./styles"
+import { DotIndicator } from "./DotsSlider"
+import { SwipeButton } from "./SwipeButton"
+import Link from "next/link"
+import Footer from "./Footer"
+import { SlideContent } from "./types"
+import { useSlider } from "@/hooks/useSlider"
 
-
-interface AdvancedSliderProps {
+interface SliderProps {
   slides: SlideContent[]
   onComplete?: () => void
   autoPlayInterval?: number
 }
 
-export const Slider = memo(function AdvancedSlider({
+export const Slider = memo(function Slider({
   slides,
   onComplete,
   autoPlayInterval = 5000
-}: AdvancedSliderProps) {
-  const { containerRef, trackRef, currentIndex, offset, isDragging, direction, goToSlide } = useSlider({
-    slides,
-    onComplete
-  })
-  const autoPlayRef = useRef<NodeJS.Timeout | null>(null)
+}: SliderProps) {
+  const {
+    containerRef,
+    trackRef,
+    extendedSlides,
+    currentIndex,
+    offset,
+    isDragging,
+    direction,
+    isAnimating,
+    getRealIndex,
+    handleDragStart,
+    handleDragMove,
+    handleDragEnd,
+    goNext
+  } = useSlider({ slides, onComplete })
+
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
+  const autoPlayRef = useRef<NodeJS.Timeout | null>(null)
+
+  const handleMouseMove = useCallback(
+    (e: MouseEvent) => {
+      handleDragMove(e.clientX)
+    },
+    [handleDragMove]
+  )
+
+  const handleMouseUp = useCallback(() => {
+    handleDragEnd()
+    window.removeEventListener("mousemove", handleMouseMove)
+    window.removeEventListener("mouseup", handleMouseUp)
+  }, [handleDragEnd, handleMouseMove])
 
   const next = useCallback(() => {
-    if (currentIndex < slides.length - 1) {
-      goToSlide(currentIndex + 1)
-    } else {
-      goToSlide(0)
-    }
-  }, [currentIndex, slides.length, goToSlide])
+    goNext()
+  }, [goNext])
 
-  const startAutoPlay = useCallback(() => {
+  const handleAutoPlay = useCallback(() => {
     if (autoPlayRef.current) clearInterval(autoPlayRef.current)
-    autoPlayRef.current = setInterval(() => {
-      next()
-    }, autoPlayInterval)
-  }, [autoPlayInterval, next])
-
-  const stopAutoPlay = useCallback(() => {
-    if (autoPlayRef.current) {
-      clearInterval(autoPlayRef.current)
-      autoPlayRef.current = null
+    if (isAutoPlaying && slides.length > 1) {
+      autoPlayRef.current = setInterval(next, autoPlayInterval)
     }
-  }, [])
+  }, [isAutoPlaying, slides.length, next, autoPlayInterval])
+
+  useEffect(() => {
+    handleAutoPlay()
+    return () => {
+      if (autoPlayRef.current) clearInterval(autoPlayRef.current)
+    }
+  }, [handleAutoPlay])
 
   const handleInteraction = useCallback(() => {
     setIsAutoPlaying(false)
-    stopAutoPlay()
-    setTimeout(() => {
-      setIsAutoPlaying(true)
-    }, 5000)
-  }, [stopAutoPlay])
+    if (autoPlayRef.current) clearInterval(autoPlayRef.current)
+    setTimeout(() => setIsAutoPlaying(true), 5000)
+  }, [])
 
-  useEffect(() => {
-    if (isAutoPlaying) {
-      startAutoPlay()
-    }
-    return () => {
-      stopAutoPlay()
-    }
-  }, [isAutoPlaying, currentIndex, startAutoPlay, stopAutoPlay])
-
-  useEffect(() => {
-    if (isDragging) {
+  const handleMouseDown = useCallback(
+    (e: React.MouseEvent) => {
       handleInteraction()
+      handleDragStart(e.clientX, e.clientY)
+      window.addEventListener("mousemove", handleMouseMove)
+      window.addEventListener("mouseup", handleMouseUp)
+    },
+    [handleInteraction, handleDragStart, handleMouseMove, handleMouseUp]
+  )
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+
+    const onTouchStart = (e: TouchEvent) => {
+      handleInteraction()
+      handleDragStart(e.touches[0].clientX, e.touches[0].clientY)
     }
-  }, [isDragging, handleInteraction])
+    const onTouchMove = (e: TouchEvent) => {
+      handleDragMove(e.touches[0].clientX)
+    }
+    const onTouchEnd = () => {
+      handleDragEnd()
+    }
+
+    track.addEventListener("touchstart", onTouchStart, { passive: true })
+    track.addEventListener("touchmove", onTouchMove, { passive: true })
+    track.addEventListener("touchend", onTouchEnd)
+
+    return () => {
+      track.removeEventListener("touchstart", onTouchStart)
+      track.removeEventListener("touchmove", onTouchMove)
+      track.removeEventListener("touchend", onTouchEnd)
+      if (autoPlayRef.current) clearInterval(autoPlayRef.current)
+    }
+  }, [handleInteraction, handleDragStart, handleDragMove, handleDragEnd, trackRef])
 
   return (
-    <S.Container
-      $isActive={currentIndex === 0}
-      ref={containerRef}
-      onMouseEnter={handleInteraction}
-      onTouchStart={handleInteraction}
-    >
+    <S.Container $isActive={getRealIndex() === 0} ref={containerRef}>
       <S.Navigation>
-        <S.Track ref={trackRef} $offset={offset} $isDragging={isDragging}>
-          {slides.map((slide, i) => (
-            <S.Slide key={slide.id} $isActive={i === currentIndex} $direction={direction}>
-              <S.Image $image={slide.image} />
-              <S.Title $isActive={i === currentIndex}>{slide.title}</S.Title>
-              <S.Text>{slide.text}</S.Text>
-            </S.Slide>
-          ))}
+        <S.Track
+          ref={trackRef}
+          $offset={offset}
+          $isDragging={isDragging}
+          $isAnimating={isAnimating}
+          onMouseDown={handleMouseDown}
+        >
+          {extendedSlides.map((slide, i) => {
+            const active = i === currentIndex
+            return (
+              <S.Slide
+                key={`${slide.id}-${i}`}
+                $isActive={active}
+                $direction={direction}
+                $isAnimating={isAnimating}
+              >
+                <S.Image $image={slide.image} />
+                <S.Title $isActive={active}>{slide.title}</S.Title>
+                <S.Text>{slide.text}</S.Text>
+              </S.Slide>
+            )
+          })}
         </S.Track>
-        <DotIndicator currentIndex={currentIndex} total={slides.length} goToSlide={next} />
+        <DotIndicator
+          currentIndex={getRealIndex()}
+          total={slides.length}
+          goToSlide={next}
+        />
       </S.Navigation>
       <SwipeButton />
       <S.LearnMoreLinkWrapper>
@@ -104,4 +151,5 @@ export const Slider = memo(function AdvancedSlider({
     </S.Container>
   )
 })
-Slider.displayName = "AdvancedSlider";
+
+export default Slider

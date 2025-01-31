@@ -1,108 +1,153 @@
-import { SlideContent } from "@/components/slider/types";
-import { useState, useCallback, useRef, useEffect } from "react";
+import { SlideContent } from "@/components/slider/types"
+import { useState, useCallback, useRef, useEffect } from "react"
 
 interface UseSliderProps {
-  slides: SlideContent[];
-  onComplete?: () => void;
+  slides: SlideContent[]
+  onComplete?: () => void
 }
 
 export const useSlider = ({ slides, onComplete }: UseSliderProps) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [offset, setOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [direction, setDirection] = useState<"left" | "right" | null>(null);
-  const [containerWidth, setContainerWidth] = useState(0);
+  const extendedSlides = slides.length > 1 ? [...slides, ...slides] : slides
+  const [currentIndex, setCurrentIndex] = useState(
+    slides.length > 1 ? slides.length : 0
+  )
+  const [offset, setOffset] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const [direction, setDirection] = useState<"left" | "right" | null>(null)
+  const [containerWidth, setContainerWidth] = useState(0)
+  const [isAnimating, setIsAnimating] = useState(false)
 
-  const trackRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const startX = useRef(0);
-  const currentX = useRef(0);
+  const trackRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  const startX = useRef(0)
+  const currentX = useRef(0)
 
   const measure = useCallback(() => {
     if (containerRef.current) {
-      const w = containerRef.current.getBoundingClientRect().width;
-      setContainerWidth(w);
-      setOffset(-(currentIndex * w));
+      const w = containerRef.current.getBoundingClientRect().width
+      setContainerWidth(w)
+      setOffset(-currentIndex * w)
     }
-  }, [currentIndex]);
+  }, [currentIndex])
 
   useEffect(() => {
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [measure]);
+    measure()
+    window.addEventListener("resize", measure)
+    return () => {
+      window.removeEventListener("resize", measure)
+    }
+  }, [measure])
 
-  const handleDragStart = useCallback((x: number) => {
-    setIsDragging(true);
-    startX.current = x;
-    currentX.current = x;
-  }, []);
+  const getRealIndex = useCallback(() => {
+    if (!slides.length) return 0
+    return currentIndex % slides.length
+  }, [currentIndex, slides.length])
+
+  const goNext = useCallback(() => {
+    if (extendedSlides.length < 2 || isAnimating) return
+    setIsAnimating(true)
+    setDirection("right")
+    const nextIndex = currentIndex + 1
+    setCurrentIndex(nextIndex)
+    setOffset(-nextIndex * containerWidth)
+    if (onComplete && getRealIndex() === slides.length - 1) onComplete()
+  }, [
+    extendedSlides.length,
+    isAnimating,
+    currentIndex,
+    containerWidth,
+    slides.length,
+    onComplete,
+    getRealIndex
+  ])
+
+  const handleDragStart = useCallback(
+    (x: number, y: number) => {
+      if (isAnimating) return
+      setIsDragging(true)
+      startX.current = x
+      currentX.current = x
+    },
+    [isAnimating]
+  )
 
   const handleDragMove = useCallback(
     (x: number) => {
-      if (!isDragging) return;
-      const diff = x - currentX.current;
-      currentX.current = x;
-      setOffset((p) => p + diff);
+      if (!isDragging || isAnimating) return
+      const diff = x - currentX.current
+      currentX.current = x
+      setOffset(o => o + diff)
     },
-    [isDragging]
-  );
+    [isDragging, isAnimating]
+  )
 
   const handleDragEnd = useCallback(() => {
-    if (!isDragging) return;
-    const threshold = containerWidth * 0.2;
-    const diff = currentX.current - startX.current;
-    let next = currentIndex;
+    if (!isDragging || isAnimating) return
+    const threshold = containerWidth * 0.2
+    const diff = currentX.current - startX.current
     if (Math.abs(diff) > threshold) {
-      if (diff > 0 && currentIndex > 0) {
-        next = currentIndex - 1;
-        setDirection("left");
-      } else if (diff < 0 && currentIndex < slides.length - 1) {
-        next = currentIndex + 1;
-        setDirection("right");
+      if (diff < 0) goNext()
+      else {
+        if (extendedSlides.length < 2 || isAnimating) return
+        setIsAnimating(true)
+        setDirection("left")
+        const prevIndex = currentIndex - 1
+        setCurrentIndex(prevIndex)
+        setOffset(-prevIndex * containerWidth)
       }
+    } else {
+      setOffset(-currentIndex * containerWidth)
     }
-    setCurrentIndex(next);
-    setOffset(-(next * containerWidth));
-    setIsDragging(false);
-  }, [isDragging, containerWidth, currentIndex, slides.length]);
-
-  const goToSlide = useCallback(
-    (i: number) => {
-      if (i < 0 || i >= slides.length) return;
-      setDirection(i > currentIndex ? "right" : "left");
-      setCurrentIndex(i);
-      setOffset(-(i * containerWidth));
-    },
-    [currentIndex, containerWidth, slides.length]
-  );
+    setIsDragging(false)
+  }, [
+    isDragging,
+    isAnimating,
+    containerWidth,
+    currentIndex,
+    extendedSlides.length,
+    goNext
+  ])
 
   useEffect(() => {
-    const t = trackRef.current;
-    if (!t) return;
-    const start = (e: TouchEvent) => handleDragStart(e.touches[0].clientX);
-    const move = (e: TouchEvent) => {
-      e.preventDefault();
-      handleDragMove(e.touches[0].clientX);
-    };
-    const end = () => handleDragEnd();
-    t.addEventListener("touchstart", start, { passive: true });
-    t.addEventListener("touchmove", move, { passive: false });
-    t.addEventListener("touchend", end);
+    const track = trackRef.current
+    if (!track) return
+    const end = () => {
+      if (!isAnimating) return
+      setIsAnimating(false)
+      if (slides.length < 2) return
+      const minIndex = slides.length
+      const maxIndex = slides.length * 2 - 1
+      let idx = currentIndex
+      if (idx < minIndex) {
+        idx += slides.length
+        setCurrentIndex(idx)
+        setOffset(-idx * containerWidth)
+      } else if (idx > maxIndex) {
+        idx -= slides.length
+        setCurrentIndex(idx)
+        setOffset(-idx * containerWidth)
+      }
+    }
+    track.addEventListener("transitionend", end)
     return () => {
-      t.removeEventListener("touchstart", start);
-      t.removeEventListener("touchmove", move);
-      t.removeEventListener("touchend", end);
-    };
-  }, [handleDragStart, handleDragMove, handleDragEnd]);
+      track.removeEventListener("transitionend", end)
+    }
+  }, [isAnimating, currentIndex, containerWidth, slides.length])
 
   return {
     containerRef,
     trackRef,
+    extendedSlides,
     currentIndex,
     offset,
     isDragging,
     direction,
-    goToSlide,
-  };
-};
+    isAnimating,
+    getRealIndex,
+    handleDragStart,
+    handleDragMove,
+    handleDragEnd,
+    goNext
+  }
+}
