@@ -123,6 +123,7 @@ const ClosedTrades = () => {
     return (
       <NoDataFound
         description="No  closed trades available."
+        // lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
         action={async () => {
           setIsRefreshing(true);
           const res = await refetchclosedSalesData();
@@ -196,7 +197,7 @@ const ClosedTrades = () => {
                   }}
                 >
                   <span className="amount">
-                    {(trader.copyTrades[0]?.amount).toFixed(3)}
+                    {(trader.copyTrades[0]?.amount).toFixed(4)}
                     USDT
                   </span>
                   <div
