@@ -180,9 +180,10 @@ export const OutlineButton = styled("button")<ButtonProps>(({ $sx }) => {
 
     "@media (min-width: 600px)": {
       cursor: "pointer",
-    },
-    "&:hover": {
-      backgroundColor: hoverColor || "#D6FC3E99",
+
+      "&:hover": {
+        backgroundColor: hoverColor || "#D6FC3E99",
+      },
     },
 
     "&:disabled": {
