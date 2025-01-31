@@ -11,12 +11,20 @@ import { ITransaction } from "@/types/transactions";
 import WalletLoadersAssetsAndTx from "../SkeletonLoader/walletLoadersAssetsAndTx";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 import NoDataFound from "../NoDataFound";
+import { OutlineButton } from "../common/common-styles";
 
 const Transactions = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { isAuthenticated, user } = useAuth();
-
   const userId = user?.id || null;
+
+  const [initialDisplayOfTxNumber, setInitialDisplayOfTxNumber] =
+    React.useState(10);
+
+  //handle increment view more transactions
+  const handleViewMoreTransactions = () => {
+    setInitialDisplayOfTxNumber((prev) => prev + 10);
+  };
 
   const {
     data: transactionsData,
@@ -70,8 +78,9 @@ const Transactions = () => {
       <S.TransactionsList>
         {transactions.length > 0 ? (
           <Fade cascade duration={5} style={{ zIndex: 1 }}>
-            {groupTransactionsByDate(transactions).map(
-              (transaction, index: number) => (
+            {groupTransactionsByDate(transactions)
+              .slice(0, initialDisplayOfTxNumber)
+              .map((transaction, index: number) => (
                 <S.TransactionsByDateWrapper key={index} index={index}>
                   <header>
                     {transaction.date === formattedDateTime(Date.now(), "date")
@@ -112,8 +121,26 @@ const Transactions = () => {
                     )
                   )}
                 </S.TransactionsByDateWrapper>
-              )
-            )}
+              ))}
+            <OutlineButton
+              onClick={handleViewMoreTransactions}
+              $sx={{
+                display:
+                  groupTransactionsByDate(transactions).length <=
+                  initialDisplayOfTxNumber
+                    ? "none"
+                    : "block",
+
+                width: "100%",
+                fontWeight: 400,
+                color: "#fff",
+                border: "1px solid #ffffff99",
+                hoverColor: "#ffffff99",
+                backgroundColor: "#222E34",
+              }}
+            >
+              View more transactions
+            </OutlineButton>
           </Fade>
         ) : (
           <NoDataFound
