@@ -11,6 +11,27 @@ interface ReferRewardsProps {
   className?: string;
 }
 
+const CarouselData = [
+  {
+    title: "Easy Transactions",
+    statement: "Deposit, withdraw, swap seamlessly anytime",
+    image: "/wallet/easy-transaction.gif",
+    path: "",
+  },
+  {
+    title: "Instant Swap",
+    statement: "Swap coins instantly with no delays.",
+    image: "/wallet/instant-swap.gif",
+    path: "",
+  },
+  {
+    title: "Secure Wallet",
+    statement: "Store, manage your assets safely and easily.",
+    image: "/wallet/secure-wallet.gif",
+    path: "",
+  },
+];
+
 const ReferRewards: React.FC<ReferRewardsProps> = ({ className }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
@@ -32,6 +53,7 @@ const ReferRewards: React.FC<ReferRewardsProps> = ({ className }) => {
   }) => {
     return (
       <CarouselCustomDotsContainer
+        customDotsTop="5px"
         style={{ display: itemsCount === 1 ? "none" : "" }}
       >
         {Array.from({ length: itemsCount }).map((_, index) => (
@@ -55,25 +77,18 @@ const ReferRewards: React.FC<ReferRewardsProps> = ({ className }) => {
   return (
     <CarouselContainer>
       <AliceCarousel
-        items={Array.from({ length: 3 }).map((_, i) => (
+        items={CarouselData.map((data, i) => (
           <div
             style={{ display: "flex", flexDirection: "row", width: "100%" }}
             key={i}
           >
-            <S.Container className={className}>
+            <S.Container>
               <S.ContentWrapper>
-                <S.SubTitle>Refer Rewards</S.SubTitle>
-                <S.Title>Earn 5$ rewards on every successfull referal</S.Title>
+                <S.SubTitle>{data.title}</S.SubTitle>
+                <S.Title>{data.statement}</S.Title>
               </S.ContentWrapper>
               <S.ImageWrapper>
-                <S.StyledImage
-                  src="/gift.png"
-                  alt="Gift Box Reward"
-                  width={100}
-                  height={87}
-                  priority
-                  quality={90}
-                />
+                <img src={data.image} alt={data.title} />
               </S.ImageWrapper>
             </S.Container>
           </div>
@@ -81,7 +96,7 @@ const ReferRewards: React.FC<ReferRewardsProps> = ({ className }) => {
         disableDotsControls
         infinite
         disableButtonsControls
-        autoPlayInterval={6000}
+        autoPlayInterval={6250}
         autoPlay
         mouseTracking
         onSlideChanged={(event) => {
