@@ -19,7 +19,6 @@ export const useSlider = ({ slides, onComplete }: UseSliderProps) => {
 
   const trackRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-
   const startX = useRef(0)
   const currentX = useRef(0)
 
