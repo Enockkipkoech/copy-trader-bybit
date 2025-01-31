@@ -81,7 +81,6 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
     border: "none",
     fontWeight: fontWeight ? fontWeight : 600,
     fontSize: fontSize ? fontSize : "16px",
-    fontFamily: "Inter",
     // transition: "backgroundColor 0.3s ease-in-out color 0.2s ease-in-out",
     position: "relative",
 
@@ -115,7 +114,76 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
       cursor: "pointer",
     },
     "&:hover": {
-      backgroundColor: "#D6FC3E",
+      backgroundColor: "#D6FC3E99",
+    },
+
+    "&:disabled": {
+      cursor: "not-allowed",
+    },
+  };
+});
+
+//outline button
+export const OutlineButton = styled("button")<ButtonProps>(({ $sx }) => {
+  const {
+    display,
+    width,
+    height,
+    fontWeight,
+    fontSize,
+    color,
+    border,
+    backgroundColor,
+    hoverColor,
+  } = $sx || {};
+  return {
+    ...$sx,
+    display: display || "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: height ? height : "52px",
+    width: width ? width : "100%",
+    borderRadius: "10px",
+    backgroundColor: backgroundColor || "transparent",
+    color: color || "#D6FC3E",
+    border: border || "1px solid #D6FC3E",
+    fontWeight: fontWeight ? fontWeight : 600,
+    fontSize: fontSize ? fontSize : "16px",
+    // transition: "backgroundColor 0.3s ease-in-out color 0.2s ease-in-out",
+    position: "relative",
+
+    "&:before": {
+      content: '""',
+      position: "absolute",
+      left: "50%",
+      top: "50%",
+      width: "101%", // Start big so it grows to full size
+      height: "101%",
+      borderRadius: "inherit",
+      backgroundColor: "rgba(0, 0, 0, 0.5)",
+      transform: "translate(-50%, -50%) scale(0.99)",
+      transition: "transform 1s ease, opacity 1s ease",
+      opacity: "0",
+      overflow: "hidden",
+    },
+
+    "&:active": {
+      "&:before": {
+        transform: "translate(-50%, -50%) scale(1.01)",
+        opacity: "0.5",
+        transition: "transform 0.1s ease, opacity 0.1s ease",
+      },
+      svg: {
+        transform: "scale(0.95)",
+      },
+    },
+
+    "@media (min-width: 600px)": {
+      cursor: "pointer",
+
+      "&:hover": {
+        backgroundColor: hoverColor || "#D6FC3E99",
+      },
     },
 
     "&:disabled": {
@@ -152,7 +220,6 @@ export const InputBox = styled("div")<InputProps>(({ $sx, $isInputValid }) => {
     alignItems: "center",
     padding: "0 20px",
     gap: "10px",
-    fontFamily: "Inter",
 
     // Border style for focus-within and validation
     border: `1px solid ${$isInputValid === false ? "red" : "transparent"}`,

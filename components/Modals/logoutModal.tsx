@@ -27,7 +27,7 @@ const ModalContainer = styled.div`
 
 const ModalTitle = styled.h2`
   color: #bac2cc;
-  font-family: "DM Sans";
+  
   font-size: 16px;
   font-style: normal;
   font-weight: 700;
@@ -36,7 +36,7 @@ const ModalTitle = styled.h2`
 
 const ModalText = styled.p`
   color: #bac2cc;
-  font-family: "DM Sans";
+  
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
@@ -65,7 +65,7 @@ const CancelButton = styled(Button)`
   color: #d6fc3e;
 
   text-align: center;
-  font-family: "DM Sans";
+  
   font-size: 14px;
   font-style: normal;
   font-weight: 700;
@@ -82,7 +82,7 @@ const LogoutButton = styled(Button)`
   background-color: #d6fc3e;
   color: #131316;
   text-align: center;
-  font-family: "DM Sans";
+  
   font-size: 14px;
   font-style: normal;
   font-weight: 700;

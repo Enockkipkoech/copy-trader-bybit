@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const NotificationContainer = styled.div`
   width: 100%;
   height: 100%;
-  font-family: "DM Sans";
+
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -27,7 +27,7 @@ export const NotificationHeaderWrapper = styled.div`
 export const CustomButton = styled.button`
   background: transparent;
   border: none;
-  color: #177dff;
+  color: #d6fc3e;
   cursor: pointer;
 `;
 
@@ -43,7 +43,7 @@ export const TabBtnStyle = styled.button<{ $isChecked?: boolean }>`
   background: ${(props) => (props.$isChecked ? "#303f47" : "#222D33")};
   color: ${(props) => (props.$isChecked ? "#ffff" : "#FFFFFF80")};
   font-size: 14px;
-  font-family: "DM Sans";
+
   padding: 8px 16px;
   border-radius: 5px;
   border: none;
@@ -51,7 +51,6 @@ export const TabBtnStyle = styled.button<{ $isChecked?: boolean }>`
 `;
 
 export const NotificationItemContainer = styled.div`
-  font-family: "DM Sans";
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -83,7 +82,8 @@ export const NotificationCardTitleWrapper = styled.div<{ $isRead?: boolean }>`
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  h5 {
+  h5,
+  h4 {
     position: relative;
     padding-left: 20px;
     color: #ffffff;
@@ -99,7 +99,7 @@ export const NotificationCardTitleWrapper = styled.div<{ $isRead?: boolean }>`
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background-color: ${(props) => (props.$isRead ? "#8b9199" : "#177dff")};
+      background-color: ${(props) => (props.$isRead ? "#8b9199" : "#d6fc3e")};
     }
   }
   p {

@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ModalContent, ModalOverlay, FormGroup, Label, Input } from "./styles";
 import { useMutation } from "@apollo/client";
 import { MpesaDepositMutation } from "@/queries/mpesa-txns";
 import toast from "react-hot-toast";
 import Loader from "@/components/common/Loader";
 import { YellowButton } from "@/components/common/common-styles";
+import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 
 interface MpesaDepositModalProps {
   isOpen: boolean;
@@ -15,15 +16,24 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  //use auth hook
+  const { user } = useAuth();
+
   const [mpesaDeposit, { loading }] = useMutation(MpesaDepositMutation);
   const [isPhoneValid, setIsPhoneValid] = useState(true);
   const [isAmountValid, setIsAmountValid] = useState(true);
-  const [formData, setFormData] = useState({ phone: "", amount: "" });
+  const [formData, setFormData] = useState({ phone: user?.phone || "", amount: "" });
+
+  useEffect(() => {
+    if (user?.phone) {
+      setFormData((prev) => ({ ...prev, phone: user.phone }));
+    }
+  }, [user?.phone]);
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
       //reset form data
-      setFormData({ phone: "", amount: "" });
+      setFormData({ phone: user?.phone || "", amount: "" });
       onClose();
     }
   };
@@ -31,12 +41,22 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     const sanitizedValue = value.replace(/\s+/g, ""); // Remove spaces
+
     setFormData((prev) => ({
       ...prev,
       [name]: name === "amount" ? formatAmount(sanitizedValue) : sanitizedValue,
     }));
-    if (name === "phone") setIsPhoneValid(true);
-    if (name === "amount") setIsAmountValid(true);
+
+    // on input validation
+    if (name === "phone") {
+      const phonePattern = /^(?:\+254|254|0)?[17][0-9]{8}$/;
+      setIsPhoneValid(phonePattern.test(sanitizedValue));
+    }
+
+    if (name === "amount") {
+      const amount = Number(sanitizedValue.replace(/,/g, ""));
+      setIsAmountValid(!isNaN(amount) && amount >= 1 && amount <= 50000);
+    }
   };
 
   // Format amount input with commas for display purposes
@@ -84,7 +104,7 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
       });
 
       if (data.mpesaDeposit.success) {
-        setFormData({ phone: "", amount: "" });
+        setFormData({ phone: user?.phone || "", amount: "" });
         toast.success(
           data.mpesaDeposit.message || "Mpesa deposit initiated successfully",
           { duration: 5000 }
@@ -109,7 +129,13 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
       <ModalContent>
         <form onSubmit={handleMpesaDeposit}>
           <FormGroup>
-            <Label>Phone Number</Label>
+            <Label
+              style={{
+                color: isPhoneValid ? "" : "red",
+              }}
+            >
+              {isPhoneValid ? "Phone Number" : "Invalid Phone number"}
+            </Label>
             <Input
               type="text"
               name="phone"
@@ -123,7 +149,15 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
           </FormGroup>
 
           <FormGroup>
-            <Label>Amount (KES)</Label>
+            <Label
+              style={{
+                color: isAmountValid ? "" : "red",
+              }}
+            >
+              {isAmountValid
+                ? "Amount (KES)"
+                : "Please deposit an amount between 1 KES and 50,000 KES"}
+            </Label>
             <Input
               type="text"
               name="amount"
@@ -136,7 +170,10 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
             />
           </FormGroup>
 
-          <YellowButton type="submit" disabled={loading}>
+          <YellowButton
+            type="submit"
+            disabled={loading || !isAmountValid || !isPhoneValid}
+          >
             {loading ? <Loader loaderMsg="loading..." /> : "Continue"}
           </YellowButton>
         </form>

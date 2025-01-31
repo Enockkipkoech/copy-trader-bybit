@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { IoEyeOutline } from "react-icons/io5";
 import { HiMinus, HiPlus } from "react-icons/hi";
-// import { RiMore2Fill } from "react-icons/ri";
 import { TbRefresh } from "react-icons/tb";
 
 import {
@@ -9,21 +8,14 @@ import {
   ActionButtons,
   ActionLabel,
   BalanceAmount,
-  // BalanceChange,
   BalanceLabel,
   BalanceSection,
   IconCircle,
   PageContainer,
   TabBar,
-  // PercentageWrapper,
   WalletContainer,
 } from "./styles";
-import {
-  // HiArrowDownRight,
-  HiArrowsUpDown,
-  // HiArrowUpRight,
-} from "react-icons/hi2";
-// import ReferRewards from "../ReferRewards/ReferRewards";
+import { HiArrowsUpDown } from "react-icons/hi2";
 import Transactions from "../Transactions";
 import DepositModal from "../Modals/DepositModal";
 import { useRouter } from "next/router";
@@ -35,13 +27,14 @@ import { Iwallet } from "@/types/wallet";
 import { IoMdEyeOff } from "react-icons/io";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import ReferRewards from "../ReferRewards/ReferRewards";
 
 const Wallet = () => {
   const router = useRouter();
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
   const [assets, setAssets] = useState<Iwallet[]>([]);
   const [balance, setBalance] = useState(0);
-  const [activeTab, setActiveTab] = useState("transactions");
+  const [activeTab, setActiveTab] = useState("assets");
   const [balanceVisible, setBalanceVisible] = useState(true);
 
   const { data: fiatWallet, refetch: refetchFiatWallet } = useQuery(
@@ -55,8 +48,8 @@ const Wallet = () => {
   } = useQuery(CURRENCY_RATES_CONVERTER, {
     variables: {
       input: {
-        base_currency: "USD",
-        currency: "KES",
+        base_currency: "KES",
+        currency: "USD",
         value: fiatWallet?.fiatWallet.balance.toString(),
       },
     },
@@ -90,7 +83,11 @@ const Wallet = () => {
     setIsDepositModalOpen(true);
   };
 
-  const { data: wallet, refetch: refetchWallet } = useQuery(CRYPTO_WALLET);
+  const {
+    data: wallet,
+    refetch: refetchWallet,
+    loading: isLoadingAssets,
+  } = useQuery(CRYPTO_WALLET);
 
   useEffect(() => {
     let balance = 0;
@@ -123,7 +120,11 @@ const Wallet = () => {
         <BalanceSection>
           <BalanceLabel>
             Total balance
-            <div role="button" onClick={handleBalanceVisibility}>
+            <div
+              role="button"
+              onClick={handleBalanceVisibility}
+              style={{ cursor: "pointer" }}
+            >
               {balanceVisible ? (
                 <IoEyeOutline size={20} />
               ) : (
@@ -133,17 +134,19 @@ const Wallet = () => {
           </BalanceLabel>
           <BalanceAmount>
             {balanceVisible ? (
-              <>
-                $
-                <FormatWithSubscriptZeros
-                  value={
-                    balance +
-                    (isLoadingCurrencyRates
-                      ? 0
-                      : currencyRates?.currencyRate.data.value)
-                  }
-                />
-              </>
+              isLoadingCurrencyRates || isLoadingAssets ? (
+                <span style={{ opacity: 0.5 }}>--.--</span> // Placeholder
+              ) : (
+                <>
+                  $
+                  <FormatWithSubscriptZeros
+                    value={
+                      (balance ?? 0) +
+                      (currencyRates?.currencyRate?.data?.value ?? 0)
+                    }
+                  />
+                </>
+              )
             ) : (
               "**********"
             )}
@@ -177,7 +180,7 @@ const Wallet = () => {
           </ActionButton>
         </ActionButtons>
 
-        {/* <ReferRewards /> */}
+        <ReferRewards />
 
         <TabBar>
           {["Transactions", "Assets"].map((tab) => (
@@ -193,7 +196,11 @@ const Wallet = () => {
 
         {activeTab === "transactions" && <Transactions />}
         {activeTab === "assets" && (
-          <CryptoAssets assets={assets} fiatWallet={fiatWallet?.fiatWallet} />
+          <CryptoAssets
+            assets={assets}
+            currencyRates={currencyRates}
+            isLoadingAssets={isLoadingAssets || isLoadingCurrencyRates}
+          />
         )}
         <DepositModal
           isOpen={isDepositModalOpen}

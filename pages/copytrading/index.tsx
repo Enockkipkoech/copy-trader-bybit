@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import "react-alice-carousel/lib/alice-carousel.css";
 import AliceCarousel from "react-alice-carousel";
 import { YellowButton } from "@/components/common/common-styles";
 import { PageContainer } from "@/components/Wallet/styles";
@@ -21,17 +20,17 @@ import { IShiller } from "@/queries/copy-trade";
 import { SHILLER_QUERY } from "@/queries/payment";
 import { useQuery } from "@apollo/client";
 import { formattedNumber } from "@/utils/formatNumber";
-import { useFavoriteTraders } from "@/context/AddTradeToFav";
+// import { useFavoriteTraders } from "@/context/AddTradeToFav";
 import CopyTradeSkeleton from "@/components/SkeletonLoader/copyTradeSkeleton";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
-import { GoStar,GoStarFill } from "react-icons/go";
+import { GoStarFill } from "react-icons/go";
 
 const Copytrade = () => {
   const { user } = useAuth();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
-  const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
+  // const { favoriteTraders, toggleFavoriteTrader } = useFavoriteTraders();
   const [traderToCopy, setTraderToCopy] = useState<IShiller | null>(null);
 
   const {
@@ -45,11 +44,11 @@ const Copytrade = () => {
 
   useEffect(() => {
     if (tradesLoading) {
-      console.log("Loading trades...");
+      // console.log("Loading trades...");
     } else if (tradesError) {
-      console.error("Error fetching trades:", tradesError);
+      // console.error("Error fetching trades:", tradesError);
     } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData.shillers);
+      // console.log("Fetched trades data:", tradesData.shillers);
     }
   }, [tradesLoading, tradesError, tradesData, refetchTrades, traderToCopy]);
 
@@ -180,7 +179,6 @@ const Copytrade = () => {
                           <span
                             style={{
                               color: "#BAC2CC",
-                              //   fontFamily: "DM Sans",
                               fontSize: "12px",
                               fontWeight: 400,
                               lineHeight: "17.4px",
@@ -203,11 +201,11 @@ const Copytrade = () => {
                           cursor: "pointer",
                           position: "relative",
                         }}
-                        onClick={() =>
-                          trader.id && toggleFavoriteTrader(trader.id)
-                        }
+                        // onClick={() =>
+                        //   trader.id && toggleFavoriteTrader(trader.id)
+                        // }
                       >
-                        {trader.id && favoriteTraders.has(trader.id) ? (
+                        {/* {trader.id && favoriteTraders.has(trader.id) ? (
                           <GoStarFill
                             style={{
                               width: "60px",
@@ -223,13 +221,19 @@ const Copytrade = () => {
                               color: "#FFE24D",
                             }}
                           />
-                        )}
+                        )} */}
+                        <GoStarFill
+                          style={{
+                            width: "60px",
+                            height: "60px",
+                            color: "#FFE24D",
+                          }}
+                        />
                       </div>
                     </TopCard>
                     <div
                       style={{
                         color: "#BAC2CC",
-                        fontFamily: "DM Sans",
                         fontWeight: 400,
                         fontSize: "13px",
                         width: "100%",
@@ -276,7 +280,6 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             Win rate
@@ -324,7 +327,6 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             Net Copy Amnt
@@ -354,7 +356,6 @@ const Copytrade = () => {
                               fontWeight: 400,
                               fontSize: "12px",
                               color: "#BAC2CC",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             Win Count
@@ -408,7 +409,6 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center",
                             }}
@@ -436,7 +436,6 @@ const Copytrade = () => {
                               color: "#BAC2CC",
                               fontWeight: 500,
                               fontSize: "12px",
-                              fontFamily: "DM Sans",
                             }}
                           >
                             <Image
@@ -454,7 +453,6 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center",
                             }}
@@ -482,7 +480,6 @@ const Copytrade = () => {
                               fontWeight: 700,
                               fontSize: "12px",
                               color: "#FFFFFF",
-                              fontFamily: "DM Sans",
                               alignItems: "center",
                               textAlign: "center",
                             }}

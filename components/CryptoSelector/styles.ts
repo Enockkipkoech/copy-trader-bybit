@@ -51,7 +51,7 @@ export const CoinName = styled.span`
   color: #FFFFFF;
   font-size: 20px;
   font-weight: 500;
-  font-family: 'Inter', sans-serif;
+ 
 `;
 
 export const NetworkInfo = styled.div`
@@ -63,7 +63,7 @@ export const NetworkInfo = styled.div`
 export const NetworkName = styled.span`
   color: rgba(255, 255, 255, 0.6);
   font-size: 16px;
-  font-family: 'Inter', sans-serif;
+ 
   background: rgba(42, 56, 64, 1);
   padding: 6px 10px;
   border-radius:4px;

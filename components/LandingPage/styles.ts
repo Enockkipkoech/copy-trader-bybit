@@ -93,7 +93,7 @@ export const TextSection = styled.div`
 `;
 export const Title = styled.h1`
   color: #ffffff;
-  font-family: "Inter", sans-serif;
+
   font-size: 40px;
   font-weight: 700;
   line-height: 52px;
@@ -123,7 +123,7 @@ export const Subtitle = styled.p`
   color: rgba(255, 255, 255, 0.6);
   font-size: 16px;
   line-height: 20.8px;
-  font-family: "Inter", sans-serif;
+
   margin-top: 24px;
   // max-width: 380px;
 `;
@@ -133,8 +133,7 @@ export const StyleLearnMoreLinkWrapper = styled.div`
   line-height: 15.62px;
   margin-top: 10px;
   a {
-    color: "#BAC2CC";
-    font-family: "DM Sans";
+    color: #bac2cc;
     font-size: 12px;
     font-weight: 400;
     text-align: center;
@@ -151,7 +150,7 @@ export const IntroBottomLinkContainer = styled.div`
   p,
   a {
     color: "#BAC2CC";
-    font-family: "DM Sans";
+
     font-size: 10px;
     font-weight: 400;
     text-align: center;

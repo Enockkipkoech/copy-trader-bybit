@@ -1,10 +1,12 @@
-/**
- * candleStick data also ref as KlineData in bybit
- */
-
-/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useMemo, useRef, useState } from "react";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { ChartContainer, ChartHeader, OngoingTradesContainer } from "./styles";
 import { createChart, IChartApi, ISeriesApi, Time } from "lightweight-charts";
 import { ICandlestickData, positionSide } from "@/types/chart";
@@ -13,6 +15,7 @@ import { useQuery } from "@apollo/client";
 import { MyCopyTrades_With_KlineData } from "@/queries/copy-trade";
 import ChartCardSkeleton from "../SkeletonLoader/chartCardSkeleton";
 import NoDataFound from "../NoDataFound";
+import { GoArrowUpRight, GoArrowDownLeft } from "react-icons/go";
 
 interface TradeInfor {
   entryPrice: number;
@@ -23,21 +26,26 @@ interface TradeInfor {
 
 const OngoingTrades = () => {
   const theme = useTheme();
-  const chartContainerRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const chartRefs = useRef<(IChartApi | null)[]>([]);
-  const candlestickSeriesRefs = useRef<(ISeriesApi<"Candlestick"> | null)[]>(
-    []
-  );
-  const priceLineRefs = useRef<(any | null)[]>([]);
-  const stopLossLineRefs = useRef<(any | null)[]>([]);
-  const takeProfitLineRefs = useRef<(any | null)[]>([]);
-  const baselineSeriesRefs = useRef<(ISeriesApi<"Baseline"> | null)[]>([]);
+  const chartContainerRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const chartRefs = useRef<Record<number, IChartApi | null>>({});
+  const candlestickSeriesRefs = useRef<
+    Record<number, ISeriesApi<"Candlestick"> | null>
+  >({});
+  const priceLineRefs = useRef<Record<number, any | null>>({});
+  const stopLossLineRefs = useRef<Record<number, any | null>>({});
+  const takeProfitLineRefs = useRef<Record<number, any | null>>({});
+  const baselineSeriesRefs = useRef<
+    Record<number, ISeriesApi<"Baseline"> | null>
+  >({});
 
   const [tradeCreatedAt, setTradeCreatedAt] = useState("");
   const [tradeUpdatedAt, setTradeUpdatedAt] = useState("");
   const [tradeData, setTradeData] = useState<Record<number, TradeInfor>>({});
-
-  const [isrefreshing, setIsRefreshing] = useState(false);
+  const [candlestickData, setCandlestickData] = useState<
+    Record<string, ICandlestickData[]>
+  >({});
+  const [isLoadingCandles, setIsLoadingCandles] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [clickCount, setClickCount] = useState(0);
 
   const {
@@ -47,51 +55,77 @@ const OngoingTrades = () => {
     refetch,
   } = useQuery(MyCopyTrades_With_KlineData, {
     variables: { where: { status: "Ongoing" } },
+    pollInterval: 20000,
   });
 
-  useEffect(() => {
-    // Refetch every 20 second
-    const interval = setInterval(() => {
-      refetch();
-    }, 20000);
-    return () => clearInterval(interval);
-  }, [refetch]);
-
-  const handleAction = async () => {
-    if (clickCount >= 5) return; // Stop further retries after 5 clicks
+  const handleAction = useCallback(() => {
+    if (isRefreshing) return; // Prevent multiple refreshes at once
+    setClickCount((prevCount) => prevCount + 1);
 
     setIsRefreshing(true);
-    setClickCount((prev) => prev + 1); // Increment click count
+    refetch().finally(() => setIsRefreshing(false));
+  }, [refetch, isRefreshing]);
 
+  const fetchCandlestickBySymbol = async (symbol: string) => {
     try {
-      const res = await refetch(); // Attempt to refresh the data
-      if (res) {
-        console.log("Data refreshed successfully:", res);
-      } else {
-        console.log("No data found.");
-      }
+      setIsLoadingCandles(true);
+      const response = await fetch(
+        ` /api/candlesticks?instId=${symbol}&interval=15&daysAgo=7`
+      );
+      const data = await response.json();
+      setCandlestickData((prevData) => ({
+        ...prevData,
+        [symbol]: data,
+      }));
+      setIsLoadingCandles(false);
     } catch (error) {
-      console.error("Refresh failed:", error);
-    } finally {
-      setIsRefreshing(false);
+      setIsLoadingCandles(false);
+      console.error(`Failed to fetch candlestick data for ${symbol}`, error);
     }
   };
+  
+  // useEffect(() => {
+  //   const fetchAllCandlestickData = async () => {
+  //     if (!CandlestickData?.myCopyTrades) return;
+
+  //     const fetchPromises = CandlestickData.myCopyTrades.map(
+  //       async (item: any) => {
+  //         const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+  //         if (symbol) {
+  //           await fetchCandlestickBySymbol(symbol);
+  //         }
+  //       }
+  //     );
+
+  //     await Promise.all(fetchPromises);
+  //   };
+
+  //   fetchAllCandlestickData();
+
+  //   // Refetch candlestick data every 20 seconds
+  //   const interval = setInterval(fetchAllCandlestickData, 20000);
+
+  //   return () => clearInterval(interval);
+  // }, [CandlestickData]);
 
   const allCopyTradeInfor = useMemo(() => {
-    return CandlestickData?.myCopyTrades?.map((item: any) => ({
-      Trader: item.shiller,
-      position: item.TradeInformation.side,
-      stopLoss: item.TradeInformation.stopLoss,
-      takeProfit: item.TradeInformation.takeProfit,
-      entryPrice: item.TradeInformation.avgEntryPrice,
-      candleStick: item.TradeInformation.trade.klineData,
-      symbol: item.TradeInformation.trade.klineData[0]?.symbol,
-      createdAt: item.TradeInformation.createdAt,
-      updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
-    }));
-  }, [CandlestickData]);
+    return CandlestickData?.myCopyTrades?.map((item: any) => {
+      const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
 
-  // console.log("allCopyTradeInfor", allCopyTradeInfor);
+      return {
+        Trader: item.shiller,
+        position: item.TradeInformation.side,
+        stopLoss: item.TradeInformation.stopLoss,
+        takeProfit: item.TradeInformation.takeProfit,
+        entryPrice: item.TradeInformation.avgEntryPrice,
+        candleStick: item.TradeInformation.trade.klineData || [],
+        symbol,
+        createdAt: item.TradeInformation.createdAt,
+        updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+        tokenImage: item.TradeInformation.trade.tokenImage,
+      };
+    });
+  }, [CandlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -124,29 +158,33 @@ const OngoingTrades = () => {
 
   const updateCandlestickData = async (
     candleStickData: ICandlestickData[],
-    index: number
+    traderId: number
   ) => {
-    // if (!tradeData[index]) return;
+    // if (!tradeData[traderId]) return;
 
     const candlestickData = await fetchCandlestickData(candleStickData);
 
-    candlestickSeriesRefs.current[index]?.setData(candlestickData);
+    candlestickSeriesRefs.current[traderId]?.setData(candlestickData);
 
-    if (candlestickSeriesRefs.current[index]) {
-      candlestickSeriesRefs.current[index].setData(candlestickData);
+    if (candlestickSeriesRefs.current[traderId]) {
+      candlestickSeriesRefs.current[traderId].setData(candlestickData);
 
       if (candlestickData.length > 0) {
-        if (tradeData[index] && priceLineRefs.current[index]) {
-          candlestickSeriesRefs.current[index].removePriceLine(
-            priceLineRefs.current[index]
+        if (tradeData[traderId] && priceLineRefs.current[traderId]) {
+          candlestickSeriesRefs.current[traderId].removePriceLine(
+            priceLineRefs.current[traderId]
           );
         }
 
-        if (tradeData[index] && tradeData[index].entryPrice !== null) {
-          priceLineRefs.current[index] = candlestickSeriesRefs.current[
-            index
+        if (
+          tradeData[traderId] &&
+          tradeData[traderId].entryPrice !== null &&
+          tradeData[traderId].entryPrice !== 0
+        ) {
+          priceLineRefs.current[traderId] = candlestickSeriesRefs.current[
+            traderId
           ].createPriceLine({
-            price: tradeData[index].entryPrice!,
+            price: tradeData[traderId].entryPrice!,
             color: theme.chart.upColor,
             lineWidth: 1,
             lineStyle: 1,
@@ -156,16 +194,20 @@ const OngoingTrades = () => {
         }
       }
 
-      if (tradeData[index] && takeProfitLineRefs.current[index]) {
-        candlestickSeriesRefs.current[index].removePriceLine(
-          takeProfitLineRefs.current[index]
+      if (tradeData[traderId] && takeProfitLineRefs.current[traderId]) {
+        candlestickSeriesRefs.current[traderId].removePriceLine(
+          takeProfitLineRefs.current[traderId]
         );
       }
-      if (tradeData[index] && tradeData[index].takeProfitPrice !== null) {
-        takeProfitLineRefs.current[index] = candlestickSeriesRefs.current[
-          index
+      if (
+        tradeData[traderId] &&
+        tradeData[traderId].takeProfitPrice !== null &&
+        tradeData[traderId].takeProfitPrice !== 0
+      ) {
+        takeProfitLineRefs.current[traderId] = candlestickSeriesRefs.current[
+          traderId
         ].createPriceLine({
-          price: tradeData[index].takeProfitPrice!,
+          price: tradeData[traderId].takeProfitPrice!,
           color: theme.chart.upColor,
           lineWidth: 1,
           lineStyle: 1,
@@ -174,17 +216,25 @@ const OngoingTrades = () => {
         });
       }
 
-      if (tradeData[index] && stopLossLineRefs.current[index]) {
-        candlestickSeriesRefs.current[index].removePriceLine(
-          stopLossLineRefs.current[index]
+      if (
+        tradeData[traderId] &&
+        stopLossLineRefs.current[traderId] &&
+        tradeData[traderId].stopLossPrice !== null
+      ) {
+        candlestickSeriesRefs.current[traderId].removePriceLine(
+          stopLossLineRefs.current[traderId]
         );
       }
 
-      if (tradeData[index] && tradeData[index].stopLossPrice !== null) {
-        stopLossLineRefs.current[index] = candlestickSeriesRefs.current[
-          index
+      if (
+        tradeData[traderId] &&
+        tradeData[traderId].stopLossPrice !== null &&
+        tradeData[traderId].stopLossPrice !== 0
+      ) {
+        stopLossLineRefs.current[traderId] = candlestickSeriesRefs.current[
+          traderId
         ].createPriceLine({
-          price: tradeData[index].stopLossPrice,
+          price: tradeData[traderId].stopLossPrice,
           color: theme.chart.downColor,
           lineWidth: 1,
           lineStyle: 1,
@@ -195,25 +245,39 @@ const OngoingTrades = () => {
     }
   };
 
-  const updateTargetZone = (index: number) => {
-    if (!baselineSeriesRefs.current[index]) return;
+  const updateTargetZone = (traderId: number) => {
+    if (!baselineSeriesRefs.current[traderId]) return;
+
+    // Check if any of the key values are 0, and return early if so
+    const trade = tradeData[traderId];
+    if (
+      !trade ||
+      trade.entryPrice === 0 ||
+      trade.takeProfitPrice === 0 ||
+      trade.stopLossPrice === 0
+    ) {
+      baselineSeriesRefs.current[traderId].setData([]); // Clear baseline data
+      return;
+    }
 
     const baselineData = [];
-    const startTime = Math.floor(new Date(tradeCreatedAt).getTime() / 1000);
+    const endTime = Math.floor(Date.now() / 1000); // Current time in seconds
+    const startTime = endTime - 10; // Last 10 seconds
 
-    for (let i = startTime; i <= Math.floor(Date.now() / 1000); i += 60) {
+    for (let i = startTime; i <= endTime; i += 1) {
       const time = i as Time;
-      const value = tradeData[index] && tradeData[index].entryPrice;
+      const value = trade.entryPrice;
       baselineData.push({ time, value });
     }
 
-    baselineSeriesRefs.current[index].setData(baselineData);
+    baselineSeriesRefs.current[traderId].setData(baselineData);
   };
 
-  const initializeChart = (index: number) => {
-    if (!chartContainerRefs.current[index] || chartRefs.current[index]) return;
+  const initializeChart = (traderId: number) => {
+    if (!chartContainerRefs.current[traderId] || chartRefs.current[traderId])
+      return;
 
-    const chartElement = chartContainerRefs.current[index];
+    const chartElement = chartContainerRefs.current[traderId];
 
     const chart = createChart(chartElement, {
       width: chartElement.clientWidth,
@@ -251,54 +315,54 @@ const OngoingTrades = () => {
     const baselineSeries = chart.addBaselineSeries({
       baseValue: {
         type: "price",
-        price: tradeData[index] && tradeData[index].takeProfitPrice,
+        price: tradeData[traderId] && tradeData[traderId].takeProfitPrice,
       },
       topLineColor:
-        tradeData[index] && tradeData[index].positionSide === "Buy"
+        tradeData[traderId] && tradeData[traderId].positionSide === "Buy"
           ? `${theme.chart.takeProfitColor}`
           : `${theme.chart.stopLossColor}`,
       topFillColor1:
-        tradeData[index] && tradeData[index].positionSide === "Buy"
+        tradeData[traderId] && tradeData[traderId].positionSide === "Buy"
           ? `${theme.chart.takeProfitColor}90`
           : `${theme.chart.stopLossColor}90`,
       topFillColor2:
-        tradeData[index] && tradeData[index].positionSide === "Buy"
+        tradeData[traderId] && tradeData[traderId].positionSide === "Buy"
           ? `${theme.chart.takeProfitColor}10`
           : `${theme.chart.stopLossColor}10`,
       bottomLineColor:
-        tradeData[index] && tradeData[index].positionSide === "Buy"
+        tradeData[traderId] && tradeData[traderId].positionSide === "Buy"
           ? `${theme.chart.takeProfitColor}`
           : `${theme.chart.stopLossColor}`,
       bottomFillColor1:
-        tradeData[index] && tradeData[index].positionSide === "Buy"
+        tradeData[traderId] && tradeData[traderId].positionSide === "Buy"
           ? `${theme.chart.takeProfitColor}10`
           : `${theme.chart.stopLossColor}10`,
       bottomFillColor2:
-        tradeData[index] && tradeData[index].positionSide === "Buy"
+        tradeData[traderId] && tradeData[traderId].positionSide === "Buy"
           ? `${theme.chart.takeProfitColor}60`
           : `${theme.chart.stopLossColor}60`,
     });
 
-    chartRefs.current[index] = chart;
-    candlestickSeriesRefs.current[index] = candlestickSeries;
-    baselineSeriesRefs.current[index] = baselineSeries;
+    chartRefs.current[traderId] = chart;
+    candlestickSeriesRefs.current[traderId] = candlestickSeries;
+    baselineSeriesRefs.current[traderId] = baselineSeries;
 
     const resizeObserver = new ResizeObserver(() => {
-      if (chartRefs.current[index] && chartContainerRefs.current[index]) {
-        chartRefs.current[index].resize(
-          chartContainerRefs.current[index].clientWidth,
-          chartContainerRefs.current[index].clientHeight
+      if (chartRefs.current[traderId] && chartContainerRefs.current[traderId]) {
+        chartRefs.current[traderId].resize(
+          chartContainerRefs.current[traderId].clientWidth,
+          chartContainerRefs.current[traderId].clientHeight
         );
       }
     });
 
-    resizeObserver.observe(chartContainerRefs.current[index]);
+    resizeObserver.observe(chartContainerRefs.current[traderId]);
 
     return () => {
       resizeObserver.disconnect();
-      chartRefs.current[index]?.remove();
-      chartRefs.current[index] = null;
-      candlestickSeriesRefs.current[index] = null;
+      chartRefs.current[traderId]?.remove();
+      chartRefs.current[traderId] = null;
+      candlestickSeriesRefs.current[traderId] = null;
     };
   };
 
@@ -306,49 +370,49 @@ const OngoingTrades = () => {
     if (!allCopyTradeInfor || allCopyTradeInfor.length === 0) return;
 
     // Initialize charts
-    const cleanupChart = allCopyTradeInfor.map((_item: any, index: number) =>
-      initializeChart(index)
-    );
+    const cleanupChart = allCopyTradeInfor.map((item: any) => {
+      return initializeChart(item.Trader.id);
+    });
 
     // Prepare and set initial trade data
-    allCopyTradeInfor.forEach((item: any, index: number) => {
+    allCopyTradeInfor.forEach((item: any) => {
       if (item.candleStick.length > 0) {
         const initialTradeData: Record<number, TradeInfor> = {
-          [index]: {
+          [item.Trader.id]: {
             entryPrice: item.entryPrice,
             takeProfitPrice: item.takeProfit,
             stopLossPrice: item.stopLoss,
             positionSide: item.position,
           },
         };
-        updateCandlestickData(item.candleStick, index);
-        updateTargetZone(index);
+        updateCandlestickData(item.candleStick, item.Trader.id);
+        updateTargetZone(item.Trader.id);
         setTradeCreatedAt(item.createdAt);
         setTradeUpdatedAt(item.updatedAt);
-        setTradeData(initialTradeData); // Batch update trade data
+        setTradeData((prevData) => ({ ...prevData, ...initialTradeData })); // Batch update trade data
       }
     });
 
     // Interval to periodically update trade data
     const intervalId = setInterval(() => {
-      allCopyTradeInfor.forEach((item: any, index: number) => {
+      allCopyTradeInfor.forEach((item: any) => {
         if (item.candleStick.length > 0) {
           const updatedTradeData: Record<number, TradeInfor> = {
-            [index]: {
+            [item.Trader.id]: {
               entryPrice: item.entryPrice,
               takeProfitPrice: item.takeProfit,
               stopLossPrice: item.stopLoss,
               positionSide: item.position,
             },
           };
-          updateCandlestickData(item.candleStick, index);
-          updateTargetZone(index);
+          updateCandlestickData(item.candleStick, item.Trader.id);
+          updateTargetZone(item.Trader.id);
           setTradeCreatedAt(item.createdAt);
-          setTradeData(updatedTradeData); // Batch update trade data
+          setTradeData((prevData) => ({ ...prevData, ...updatedTradeData })); // Batch update trade data
           setTradeUpdatedAt(item.updatedAt);
         }
       });
-    }, 10000);
+    }, 60000);
 
     // Cleanup on unmount
     return () => {
@@ -363,7 +427,7 @@ const OngoingTrades = () => {
     [allCopyTradeInfor]
   );
 
-  if (loading || isrefreshing) {
+  if (loading || isRefreshing) {
     return <ChartCardSkeleton />;
   } else if (
     !allCopyTradeInfor ||
@@ -374,48 +438,70 @@ const OngoingTrades = () => {
         description="No active trades"
         action={clickCount < 5 ? handleAction : undefined}
         actionText={clickCount < 5 ? "Refresh" : undefined}
-        loading={isrefreshing}
+        loading={isRefreshing}
+        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
+
       />
     );
   }
 
   return (
     <>
-      {memoizedCopyTradeInfor?.map(
-        (item: any, index: number) =>
-          item.candleStick.length > 0 && (
-            <OngoingTradesContainer key={index}>
-              <div>
-                <div role="button" className="trader_details">
-                  <img src={item.Trader?.photo} alt="" />
-                  <article className="name_bio">
-                    <h3 className="name">{item.Trader?.name}</h3>
-                    <p className="bio">Trader</p>
-                  </article>
-                </div>
-              </div>
-              <ChartHeader>
-                <label>
-                  <span>{item.symbol}</span>
-                </label>
-                <label>
-                  <span>
-                    pos:{" "}
-                    {tradeData[index] && tradeData[index].positionSide === "Buy"
-                      ? "long"
-                      : "short"}
-                  </span>
-                </label>
-              </ChartHeader>
+      {memoizedCopyTradeInfor?.map((item: any) => {
+        if (item.candleStick.length === 0) return null;
+        const positionSide = tradeData[item.Trader.id]?.positionSide;
+        const isBuy = positionSide === "Buy";
+        const uniquieId = item.Trader.id;
 
-              <ChartContainer
-                ref={(el) => {
-                  chartContainerRefs.current[index] = el;
-                }}
-              />
-            </OngoingTradesContainer>
-          )
-      )}
+        return (
+          <OngoingTradesContainer key={uniquieId}>
+            <div>
+              <div role="button" className="trader_details">
+                <img src={item.Trader?.photo} alt="trader" />
+                <article className="name_bio">
+                  <h3 className="name">{item.Trader?.name}</h3>
+                  <p className="bio">Trader</p>
+                </article>
+              </div>
+            </div>
+            <ChartHeader>
+              <label>
+                <img src={item.tokenImage} alt={item.symbol} />
+                <span>
+                  {item.symbol.replace("USDT", "")}
+                  <span className="usdt">USDT</span>
+                </span>
+              </label>
+              <label style={{ background: isBuy ? "#02C17315" : "#F83F5B15" }}>
+                {isBuy ? (
+                  <GoArrowUpRight
+                    style={{
+                      color: "#02C173",
+                      fontSize: "18px",
+                    }}
+                  />
+                ) : (
+                  <GoArrowDownLeft
+                    style={{
+                      color: "#F83F5B",
+                      fontSize: "18px",
+                    }}
+                  />
+                )}
+                <span style={{ color: isBuy ? "#02C173" : "#F83F5B" }}>
+                  {isBuy ? "long" : "short"}
+                </span>
+              </label>
+            </ChartHeader>
+
+            <ChartContainer
+              ref={(el) => {
+                chartContainerRefs.current[item.Trader.id] = el;
+              }}
+            />
+          </OngoingTradesContainer>
+        );
+      })}
     </>
   );
 };

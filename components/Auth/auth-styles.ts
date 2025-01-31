@@ -8,8 +8,6 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
   padding: "20px",
   background: theme.colors.background,
   color: theme.colors.text,
-  fontFamily: "Inter",
-  alignItems: "center",
   ".back_button": {
     display: "flex",
     width: "100%",
@@ -20,7 +18,6 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
   },
 
   p: {
-    fontFamily: "DM Sans",
     fontSize: "16px",
     fontStyle: "normal",
     fontWeight: 400,
@@ -34,7 +31,6 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
   },
 
   ".resendBtnAstext": {
-    fontFamily: "DM Sans",
     fontSize: "16px",
     fontStyle: "normal",
     color: theme.colors.primary,
@@ -65,8 +61,6 @@ export const AuthWrapper = styled("div")(({ theme }) => ({
 
 export const TypoGetStarted = styled("h1")(({ theme }) => ({
   color: theme.colors.text,
-  fontFamily: "Inter",
-  fontSize: "28px",
   fontStyle: "normal",
   fontWeight: "600",
   lineHeight: "110%",
@@ -111,8 +105,6 @@ export const OtpInputBox = styled("div")(({ theme }) => ({
     backgroundColor: "#222E34",
     color: theme.colors.text,
     fontSize: "16px",
-    fontFamily: "Inter",
-    fontWeight: 600,
     "&:focus": {
       outline: "none",
       border: `1px solid ${theme.colors.primary}`,

@@ -58,7 +58,7 @@ export const HomeWrapper = styled.div`
 
   h1 {
     font-size: 20px;
-    font-family: "DM Sans";
+
     font-weight: 700;
     color: #ffffff;
     text-align: start;
@@ -67,7 +67,7 @@ export const HomeWrapper = styled.div`
   ,
   .content {
     color: #bac2cc;
-    font-family: "DM Sans";
+
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
@@ -103,7 +103,9 @@ export const CarouselContainer = styled.div`
   }
 `;
 
-export const CarouselCustomDotsContainer = styled.div`
+export const CarouselCustomDotsContainer = styled.div<{
+  $customDotsTop?: string;
+}>`
   display: flex;
   align-items: center;
   position: absolute;
@@ -125,10 +127,10 @@ export const CarouselCustomDotsContainer = styled.div`
     border-radius: 50%;
     background: var(--Grayscale-500, #a6a6a6);
     z-index: 2;
-    top: 15px;
+    top: ${(props) => props?.$customDotsTop || "15px"};
 
     &.active {
-      background: #D6FC3E;
+      background: #d6fc3e;
       height: 8px;
       width: 20px;
       border-radius: 24px;
@@ -166,7 +168,6 @@ export const ProfileCard = styled.div`
 
 export const ProSubTitle = styled.div`
   display: flex;
-  /* font-family: 'DM Sans'; */
   font-size: 14px;
   font-weight: 500;
   color: #ffffff;

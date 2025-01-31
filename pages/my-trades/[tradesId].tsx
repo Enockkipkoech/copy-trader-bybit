@@ -4,32 +4,16 @@ import MyTradesModal from "@/components/Modals/MyTradesModal";
 import {
   MyTradeDetailsFlexColumn,
   MyTradeDetailsContainer,
-  MyTradeDetailsFlex
+  MyTradeDetailsFlex,
 } from "@/components/MyTrades/styles";
 import { COPYTRADESINFO_QUERY } from "@/queries/copy-trade";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
+import { formattedDateTime } from "@/utils/formatTimeStamp";
 import { useQuery } from "@apollo/client";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
-import styled, { keyframes } from "styled-components";
-
-const spin = keyframes`
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-`;
-
-const Spinner = styled.div`
-  border: 4px solid rgba(0, 0, 0, 0.1);
-  border-top: 4px solid #3498db;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: ${spin} 1s linear infinite;
-`;
+import { GoArrowDownLeft, GoArrowUpRight } from "react-icons/go";
 
 const MyTradeDetails = () => {
   const [showModal, setShowModal] = useState(false);
@@ -39,7 +23,7 @@ const MyTradeDetails = () => {
 
   const { data, loading, error } = useQuery(COPYTRADESINFO_QUERY, {
     variables: { where: { bybitOrderId } },
-    skip: !bybitOrderId
+    skip: !bybitOrderId,
   });
   const handlesCloseModal = () => {
     setShowModal(false);
@@ -53,39 +37,47 @@ const MyTradeDetails = () => {
     return (
       <div
         style={{
-          height: "55vh",
+          height: "60vh",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           alignContent: "center",
-          width: "100%"
+          width: "100%",
         }}
       >
-        <Spinner />
+        <DotLottieReact
+          src="https://lottie.host/ac514799-95a0-44f7-9374-e40f1a95bd9a/t47WxIWN9i.lottie"
+          loop
+          autoplay
+        />
       </div>
     );
 
-  if (error) return <p>Error: {error.message}</p>;
+  if (error) return <span>Error: {error.message}</span>;
   const tradeInformation = data?.tradeInformation;
 
   if (!tradeInformation || tradeInformation.length === 0) {
     return (
       <div
         style={{
-          height: "25vh",
+          height: "50vh",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           alignContent: "center",
-          width: "100%"
+          width: "100%",
         }}
       >
+        <DotLottieReact
+          src="https://lottie.host/bac9a73c-9169-4d27-bd2f-859dc37b2448/cTQWc4LTCG.lottie"
+          loop
+          autoplay
+        />
         <span
           style={{
             color: "#575B66",
             fontWeight: 400,
             fontSize: "13px",
-            fontFamily: "DM Sans"
           }}
         >
           No closed trades details found!.
@@ -103,14 +95,14 @@ const MyTradeDetails = () => {
             alignItems: "center",
             gap: "33px",
             marginTop: "47px",
-            marginBottom: "10px"
+            marginBottom: "10px",
           }}
         >
           <div
             style={{
               display: "flex",
               gap: "10px",
-              alignItems: "center"
+              alignItems: "center",
             }}
           >
             <TokenIcon>
@@ -122,7 +114,7 @@ const MyTradeDetails = () => {
                         width: "32px",
                         height: "32px",
                         borderRadius: "50%",
-                        background: "#BAC2CC"
+                        background: "#BAC2CC",
                       }}
                     ></div>
                   )
@@ -130,26 +122,42 @@ const MyTradeDetails = () => {
                 alt={trader.status}
               />
             </TokenIcon>
-            <span className="token">{trader?.trade.token}</span>
+            <span
+              style={{
+                fontSize: "14px",
+                fontWeight: "400",
+                lineHeight: " 20.8px",
+                color: "rgba(255, 255, 255, 0.90)",
+              }}
+            >
+              {/* {trader?.trade.token} */}
+              {trader?.trade?.token.replace("USDT", "")}
+              <span style={{ color: "#A7ABAD" }}>USDT</span>
+            </span>
           </div>
           <div
             style={{
-              width: "47px",
+              width: "max-content",
               height: "23px",
               background:
                 trader.side === "Buy"
                   ? "rgba(40, 164, 112, 0.15)"
                   : "rgba(252, 66, 74, 0.15)",
-              padding: "5px 12px",
-              borderRadius: "6px",
+              padding: "5px 8px",
+              borderRadius: "24px",
               color: trader.side === "Buy" ? "#28A470" : "#FC424A",
               fontWeight: 500,
               fontSize: "11px",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center"
+              justifyContent: "center",
             }}
           >
+            {trader.side === "Buy" ? (
+              <GoArrowUpRight size={17} />
+            ) : (
+              <GoArrowDownLeft size={17} />
+            )}
             {trader.side}
           </div>
         </div>
@@ -160,7 +168,7 @@ const MyTradeDetails = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "18px"
+                gap: "18px",
               }}
             >
               <div
@@ -174,7 +182,7 @@ const MyTradeDetails = () => {
                   overflow: "hidden",
                   fontSize: "11px",
                   color: "#A7ABAD",
-                  fontWeight: 700
+                  fontWeight: 700,
                 }}
               >
                 {trader.copyTrades[0]?.shiller?.name}
@@ -192,7 +200,7 @@ const MyTradeDetails = () => {
                   cursor: "pointer",
                   width: "22px",
                   height: "22px",
-                  justifyContent: "center"
+                  justifyContent: "center",
                 }}
               >
                 <img src="/mytrades/detail.svg" alt="plus" />
@@ -204,7 +212,7 @@ const MyTradeDetails = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "15px"
+                gap: "15px",
               }}
             >
               <span
@@ -215,7 +223,7 @@ const MyTradeDetails = () => {
                   color:
                     trader.copyTrades[0]?.closedPnl > 0.0
                       ? "#28A745"
-                      : "#E73F3F"
+                      : "#E73F3F",
                 }}
               >
                 {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
@@ -224,32 +232,10 @@ const MyTradeDetails = () => {
                   value={parseFloat(trader.copyTrades[0]?.closedPnl || 0)}
                 />
               </span>
-              {/* <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minWidth: "58px",
-                  height: "26px",
-                  background: "#00D25B26",
-                  borderRadius: "6px",
-                  fontSize: "10px",
-                  fontWeight: 400,
-                  lineHeight: "13px",
-                  color: "#02C173",
-                  padding: "5px 12px"
-                }}
-              >
-                +9.34%
-              </div> */}
             </div>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>
         <MyTradeDetailsContainer style={{ gap: "6px" }}>
-          {/* <MyTradeDetailsFlex>
-            <span className="title">Fees</span>
-            <span className="value">$0.8</span>
-          </MyTradeDetailsFlex> */}
           <MyTradeDetailsFlex>
             <span className="title">Entry price</span>
             <span className="value">
@@ -272,6 +258,12 @@ const MyTradeDetails = () => {
             <span className="title">Stop Loss</span>
             <span className="value">
               $<FormatWithSubscriptZeros value={trader.stopLoss} />
+            </span>
+          </MyTradeDetailsFlex>
+          <MyTradeDetailsFlex>
+            <span className="title">Date</span>
+            <span className="value">
+              {formattedDateTime(trader.createdAt, "date")}
             </span>
           </MyTradeDetailsFlex>
         </MyTradeDetailsContainer>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ClosedTrades from "@/components/MyTrades/ClosedTrades";
 import Layout from "@/components/Layout";
 import OngoingTrades from "@/components/MyTrades/OngoingTrades";
@@ -56,6 +56,15 @@ const MyTrades = () => {
     fontWeight: 400,
     fontSize: "12px",
   });
+
+  //if query has tab value to 1, set selectedTab to 1
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tab = urlParams.get("tab");
+    if (tab) {
+      setSelectedTab(parseInt(tab));
+    }
+  }, []);
 
   return (
     <Layout>

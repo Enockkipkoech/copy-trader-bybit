@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const SwapContainer = styled.div`
   position: relative;
@@ -15,8 +15,6 @@ export const SwapWrapper = styled.div`
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 480px;
-  padding: 0 20px;
 `;
 
 export const TopBar = styled.div`
@@ -41,12 +39,12 @@ export const SwapCard = styled.div`
   display: flex;
   border-radius: 18px;
   background: #222e34;
-  padding: 24px;
-  width: 345px;
+  padding: 10px;
+  width: 100%;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-margin-bottom: 26%;
+  margin-bottom: 26%;
 `;
 
 export const TabsContainer = styled.div`
@@ -55,13 +53,11 @@ export const TabsContainer = styled.div`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
-  
 `;
 
 export const TabList = styled.div`
   display: flex;
   gap: 16px;
-  
 `;
 
 interface TabProps {
@@ -69,10 +65,9 @@ interface TabProps {
 }
 
 export const Tab = styled.button<TabProps>`
-  color: ${props => props.active ? '#ffffff' : '#7185A9'};
-  font-family: Poppins;
+  color: ${(props) => (props.active ? "#ffffff" : "#7185A9")};
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   background: none;
   border: none;
   cursor: pointer;
@@ -100,7 +95,7 @@ export const SwapBox = styled.div`
   padding: 16px;
   display: flex;
   flex-direction: column;
-  background: #28363D;
+  background: #28363d;
   border-radius: 10px;
   gap: 8px;
 `;
@@ -119,7 +114,8 @@ export const SwapGridText = styled.div`
 export const SwapText = styled.div`
   font-size: 14px;
   color: #707a83;
-  font-weight: 500;
+  font-weight: 400;
+  
 `;
 
 export const TokenSelect = styled.button`
@@ -148,7 +144,7 @@ export const TokenImage = styled.img`
 export const TokenSymbol = styled.span`
   color: white;
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 400;
 `;
 
 interface DropdownIconProps {
@@ -156,7 +152,7 @@ interface DropdownIconProps {
 }
 
 export const DropdownIcon = styled.div<DropdownIconProps>`
-  transform: ${props => props.open ? 'rotate(180deg)' : 'rotate(0deg)'};
+  transform: ${(props) => (props.open ? "rotate(180deg)" : "rotate(0deg)")};
   transition: transform 0.2s;
 `;
 
@@ -189,13 +185,13 @@ export const DropdownItem = styled.button`
   }
 `;
 
-
 export const TokenInfo = styled.div`
   display: flex;
   justify-content: space-between;
   width: 100%;
   color: #707a83;
   font-size: 12px;
+  
 `;
 
 export const SwapButton = styled.button`
@@ -208,7 +204,7 @@ export const SwapButton = styled.button`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: #FFFFFF;
+  color: #ffffff;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -234,6 +230,8 @@ export const ExchangeRate = styled.div`
   font-size: 12px;
   margin: 20px 0;
   width: 90%;
+  
+  font-weight: 400;
 `;
 
 export const ConnectButton = styled.button`
@@ -243,22 +241,21 @@ export const ConnectButton = styled.button`
   border: none;
   border-radius: 8px;
   color: #c4c5c7;
-  font-weight: 700;
+  
+  font-weight: 400;
   font-size: 14px;
   cursor: pointer;
   transition: opacity 0.2s;
-  &:hover {
-    opacity: 0.9;
-  }
 `;
 
 export const MaxButtonStyled = styled.button`
   background: none;
   border: none;
   padding: 0;
-  color: #D6FC3E;
+  color: #d6fc3e;
   cursor: pointer;
-  font-weight: 700;
+  
+  font-weight: 400;
   margin-left: 4px;
   transition: opacity 0.2s ease;
 
@@ -289,15 +286,17 @@ export const TokenAmount = styled.input`
   border: none;
   background: transparent;
   font-size: 24px;
-  font-weight: 500;
+  
+  font-weight: 400;
   text-align: right;
   outline: none;
   color: #ffffff;
   padding: 4px 8px;
-  opacity: ${props => props.disabled ? "0.5" : "1"};
+  opacity: ${(props) => (props.disabled ? "0.5" : "1")};
 `;
 
 export const TokenUsdValue = styled.span`
   color: #6c757d;
   font-size: 14px;
+  
 `;

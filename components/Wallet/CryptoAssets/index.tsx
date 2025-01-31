@@ -1,10 +1,9 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Fade } from "react-awesome-reveal";
 import * as AssetStyles from "@/components/Transactions/styles";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
-import { FiatWallet, Iwallet } from "@/types/wallet";
-import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
-import { useQuery } from "@apollo/client";
+import { Iwallet } from "@/types/wallet";
+import WalletLoadersAssetsAndTx from "@/components/SkeletonLoader/walletLoadersAssetsAndTx";
 
 const Hr24Change = ({ value }: { value: number }) => {
   const isNegative = value < 0;
@@ -22,31 +21,19 @@ const Hr24Change = ({ value }: { value: number }) => {
 
 interface CryptoAsset {
   assets: Iwallet[];
-  fiatWallet: FiatWallet;
+  isLoadingAssets?: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  currencyRates: any;
 }
 
-const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
-  const {
-    data: currencyRates,
-    // loading: isLoadingCurrencyRates,
-    refetch: refetchCurrencyRates,
-  } = useQuery(CURRENCY_RATES_CONVERTER, {
-    variables: {
-      input: {
-        base_currency: "USD",
-        currency: "KES",
-        value: fiatWallet.balance.toString(),
-      },
-    },
-  });
-
-  //refetch currency rates every 30 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      refetchCurrencyRates();
-    }, 30000);
-    return () => clearInterval(interval);
-  }, [refetchCurrencyRates]);
+const CryptoAssets: React.FC<CryptoAsset> = ({
+  assets,
+  isLoadingAssets,
+  currencyRates,
+}) => {
+  if (isLoadingAssets) {
+    return <WalletLoadersAssetsAndTx isAssets={true} />;
+  }
 
   return (
     <AssetStyles.TransactionsList>
@@ -55,29 +42,30 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
           <AssetStyles.TransactionItem key={index}>
             <AssetStyles.LeftSection>
               <AssetStyles.IconWrapper>
-                <img src={`/currency/${asset.symbol}.svg`} alt="crypto" />
+                <img src={`/currency/${asset?.symbol}.svg`} alt="crypto" />
               </AssetStyles.IconWrapper>
               <AssetStyles.TransactionInfo>
                 <AssetStyles.TransactionType>
-                  {asset.symbol}
+                  {asset?.symbol}
                 </AssetStyles.TransactionType>
                 <AssetStyles.TransactionDate style={{ gap: "1px" }}>
-                  <FormatWithSubscriptZeros value={asset.info.price} />
-                  {Hr24Change({ value: asset.info.percent_change_24h })}
+                  <FormatWithSubscriptZeros value={asset?.info?.price} />
+                  {Hr24Change({ value: asset?.info?.percent_change_24h })}
                 </AssetStyles.TransactionDate>
               </AssetStyles.TransactionInfo>
             </AssetStyles.LeftSection>
             <AssetStyles.RightSection>
               <AssetStyles.CryptoAmount style={{ color: "#fff" }}>
-                <FormatWithSubscriptZeros value={parseFloat(asset.balance)} />
+                <FormatWithSubscriptZeros value={parseFloat(asset?.balance)} />
                 &nbsp;
                 {asset.symbol}
               </AssetStyles.CryptoAmount>
               <AssetStyles.FiatAmount>
+                &asymp;&nbsp;
                 <FormatWithSubscriptZeros
-                  value={parseFloat(asset.amountInUsd)}
+                  value={parseFloat(asset?.amountInUsd)}
                 />
-                &nbsp; USD
+                &nbsp;USD
               </AssetStyles.FiatAmount>
             </AssetStyles.RightSection>
           </AssetStyles.TransactionItem>
@@ -85,31 +73,33 @@ const CryptoAssets: React.FC<CryptoAsset> = ({ assets, fiatWallet }) => {
 
         <AssetStyles.TransactionItem>
           <AssetStyles.LeftSection>
-            <AssetStyles.IconWrapper>
-              <img src={`/currency/USD.svg`} alt="crypto" />
+            <AssetStyles.IconWrapper
+              style={{
+                backgroundColor: "#ffffff10",
+              }}
+            >
+              <img
+                src={`/currency/USD.svg`}
+                alt="crypto"
+                style={{ width: "28px", height: "28px" }}
+              />
             </AssetStyles.IconWrapper>
             <AssetStyles.TransactionInfo>
               <AssetStyles.TransactionType>USD</AssetStyles.TransactionType>
-              <AssetStyles.TransactionDate style={{ gap: "1px" }}>
-                {/* <FormatWithSubscriptZeros value={0.0} /> */}
-                {/* {Hr24Change({ value: 0 })} */}
-              </AssetStyles.TransactionDate>
+              <AssetStyles.TransactionDate
+                style={{ gap: "1px" }}
+              ></AssetStyles.TransactionDate>
             </AssetStyles.TransactionInfo>
           </AssetStyles.LeftSection>
           <AssetStyles.RightSection>
             <AssetStyles.CryptoAmount style={{ color: "#fff" }}>
               <FormatWithSubscriptZeros
-                value={parseFloat(currencyRates.currencyRate.data.value)}
+                value={
+                  parseFloat(currencyRates?.currencyRate?.data?.value) ?? 0
+                }
               />
-              &nbsp;
-              {/* {asset.symbol} */}
+              &nbsp;USD
             </AssetStyles.CryptoAmount>
-            <AssetStyles.FiatAmount>
-              <FormatWithSubscriptZeros
-                value={parseFloat(currencyRates.currencyRate.data.value)}
-              />
-              &nbsp; USD
-            </AssetStyles.FiatAmount>
           </AssetStyles.RightSection>
         </AssetStyles.TransactionItem>
       </Fade>

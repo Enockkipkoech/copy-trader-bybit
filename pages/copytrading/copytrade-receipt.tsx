@@ -83,7 +83,6 @@ const CopyTradereceipt = () => {
               <ItemsColumn style={{ gap: "5px" }}>
                 <span
                   style={{
-                    fontFamily: "Inter",
                     fontSize: "14px",
                     fontWeight: 600,
                     color: "#FFFFFF",
@@ -93,7 +92,6 @@ const CopyTradereceipt = () => {
                 </span>
                 <span
                   style={{
-                    fontFamily: "DM Sans",
                     fontSize: "12px",
                     fontWeight: 400,
                     color: "#FFFFFF",
@@ -112,7 +110,6 @@ const CopyTradereceipt = () => {
             >
               <span
                 style={{
-                  fontFamily: "Inter",
                   fontSize: "16px",
                   fontWeight: 600,
                   color: "#FFFFFF",
@@ -123,7 +120,6 @@ const CopyTradereceipt = () => {
               </span>
               <span
                 style={{
-                  fontFamily: "DM Sans",
                   fontSize: "12px",
                   fontWeight: 400,
                   color: "#FFFFFF",
@@ -143,10 +139,9 @@ const CopyTradereceipt = () => {
                 alignItems: "flex-end",
               }}
             >
-              <span className="amount">1</span>
+              <span style={{color:"#fff"}}>1</span>
               <span
                 style={{
-                  fontFamily: "DM Sans",
                   fontSize: "12px",
                   fontWeight: 400,
                   color: "#FFFFFF",
@@ -201,21 +196,18 @@ const ValuesContainer = styled.div`
   border-radius: 10px;
 
   .value {
-    font-family: Inter;
     font-size: 16px;
     font-weight: 600;
     line-height: 20.8px;
     color: #ffffff;
   }
   .label {
-    font-family: DM Sans;
     font-size: 11px;
     font-weight: 400;
     line-height: 15px;
     color: #ffffff;
   }
   .increment {
-    font-family: Inter;
     font-size: 16px;
     font-weight: 600;
     line-height: 20.8px;

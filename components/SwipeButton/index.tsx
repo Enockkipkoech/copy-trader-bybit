@@ -39,7 +39,10 @@ const SwipeButton = memo(() => {
     setIsDragging(false);
 
     const containerWidth = containerRef.current?.offsetWidth || 0;
-    const threshold = containerWidth * 0.7;
+    const threshold =
+      window.innerWidth <= 480
+        ? containerWidth * 0.5 // 50% threshold for small screens
+        : containerWidth * 0.7; // Original 70% for larger screens
 
     if (position > threshold) {
       setPosition(0);

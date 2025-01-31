@@ -22,7 +22,7 @@ const Settings = () => {
 
   const handleToggleSms = () => {
     //TODO: Implement SMS toggle
-    console.log("SMS Toggled");
+    // console.log("SMS Toggled");
     setIsSmsChecked(!isSmsChecked);
   };
 

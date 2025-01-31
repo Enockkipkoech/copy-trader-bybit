@@ -61,7 +61,7 @@ export const BalanceLabel = styled.div`
   font-size: 14px;
   font-weight: 400;
   margin-bottom: 8px;
-  font-family: Inter;
+  
 `;
 
 export const BalanceAmount = styled.div`
@@ -69,7 +69,7 @@ export const BalanceAmount = styled.div`
   font-weight: 600;
   color: #ffffff;
   line-height:52px
-  font-family: Inter;
+  
 
 `;
 
@@ -78,7 +78,7 @@ export const BalanceChange = styled.div`
   align-items: center;
   justify-content: center;
   gap: 4px;
-  font-family: Inter;
+  
   font-size: 16px;
   font-weight: 500;
 
@@ -92,7 +92,7 @@ export const BalanceChange = styled.div`
   }
 
   .text {
-    font-family: DM Sans;
+   
     font-size: 16px;
     font-weight: 400;
     line-height: 20.83px;
@@ -171,7 +171,6 @@ export const IconCircle = styled.div`
 `;
 
 export const ActionLabel = styled.span`
-  font-family: Poppins;
   font-size: 14px;
   font-weight: 400;
   line-height: 21px;
@@ -190,10 +189,10 @@ export const TabBar = styled("div")(({ theme }) => ({
   gap: "10px",
   margin: "20px 0 8px 0",
   width: "100%",
+  alignItems: "center",
   button: {
     padding: "0",
     border: "none",
-    fontFamily: "DM Sans",
     fontSize: "16px",
     fontWeight: 500,
     cursor: "pointer",

@@ -46,7 +46,6 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     color: "#BAC2CC",
     textAlign: "start",
     width: "100%",
-    fontFamily: "DM Sans",
   },
   ".items-flex": {
     display: "flex",
@@ -61,21 +60,18 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     lineHeight: "normal",
     color: "#707A83",
     width: "100%",
-    fontFamily: "Poppins",
   },
   ".currecncy-symbol": {
     fontSize: "14px",
     fontWeight: 700,
     lineHeight: "normal",
     color: "#BAC2CC",
-    fontFamily: "DM Sans",
   },
   ".rate": {
     fontSize: "14px",
     fontWeight: 500,
     lineHeight: "normal",
     color: "#FFF",
-    fontFamily: "Inter",
   },
   ".flex-column": {
     display: "flex",
@@ -87,14 +83,13 @@ const ContainerWrapper = styled("div")(({ theme }) => ({
     fontWeight: 400,
     lineHeight: "normal",
     color: "rgba(255, 255, 255, 0.50)",
-    fontFamily: "Inter",
   },
 }));
 
 interface BuySellModalProps {
   fee: number;
   rate: number;
-  onConfirm: () => void;
+  onConfirm: () => Promise<void>;
   onClose: () => void;
   // isloading?: boolean;
   imgSrcFrom?: string;
@@ -120,11 +115,15 @@ const BuySellModal = ({
   const [isConfirming, setIsConfirming] = useState(false);
 
   const handleConfirm = async () => {
+    if (isConfirming) return;
+
     setIsConfirming(true);
     try {
-      onConfirm();
+      await onConfirm();
     } catch (error) {
-      console.error('Error during confirmation:', error);
+      if (error instanceof Error) {
+        // console.error("Error during confirmation:", error);
+      }
     } finally {
       setIsConfirming(false);
     }
@@ -160,10 +159,7 @@ const BuySellModal = ({
                 </TokenIcon>
                 <span className="token">{tokenFrom}</span>
               </div>
-              <span className="currency">
-                ${/* <FormatWithSubscriptZeros value={amountFrom || 0} /> */}
-                {amountFrom}
-              </span>
+              <span className="currency">${amountFrom}</span>
             </div>
             <div className="flex-column">
               <div
@@ -184,7 +180,6 @@ const BuySellModal = ({
                   textAlign: "end",
                 }}
               >
-                {/* <FormatWithSubscriptZeros value={amountTo || 0} /> */}
                 {amountTo}
               </span>
             </div>
@@ -230,12 +225,20 @@ const BuySellModal = ({
               style={{
                 background: "#D6FC3E26",
                 color: "#D6FC3E",
-                //   hover
+                opacity: isConfirming ? 0.5 : 1,
+                cursor: isConfirming ? "not-allowed" : "pointer",
               }}
             >
               Cancel
             </YellowButton>
-            <YellowButton onClick={handleConfirm} disabled={isConfirming}>
+            <YellowButton
+              onClick={handleConfirm}
+              disabled={isConfirming}
+              style={{
+                opacity: isConfirming ? 0.5 : 1,
+                cursor: isConfirming ? "not-allowed" : "pointer",
+              }}
+            >
               {isConfirming ? "Confirming..." : "Confirm"}
             </YellowButton>
           </div>

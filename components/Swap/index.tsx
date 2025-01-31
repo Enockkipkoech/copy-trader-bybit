@@ -4,6 +4,8 @@ import { TfiExchangeVertical } from "react-icons/tfi";
 import { IoChevronDown } from "react-icons/io5";
 import { useMutation, useQuery } from "@apollo/client";
 import toast from "react-hot-toast";
+import SwapHistory from "../SwapHistory";
+
 
 import TokenModal from "../Modals/tokenModal";
 import {
@@ -13,7 +15,7 @@ import {
   TabsContainer,
   TabList,
   Tab,
-  IconsGrid,
+  // IconsGrid,
   BoxGrid,
   SwapBox,
   SwapBox2,
@@ -131,6 +133,21 @@ const SwapComponent = () => {
   const [error, setError] = useState<string | null>(null);
   const [isFromModalOpen, setIsFromModalOpen] = useState(false);
   const [isToModalOpen, setIsToModalOpen] = useState(false);
+  
+
+  const validateAmount = (amount: string, balance: string): string | null => {
+    if (!amount || amount === "0") return null;
+
+    const numAmount = parseFloat(amount);
+    const numBalance = parseFloat(balance || "0");
+
+    if (isNaN(numAmount)) return "Please enter a valid amount";
+    if (numAmount <= 0) return "Amount must be greater than 0";
+    if (numAmount > numBalance)
+      return `Insufficient ${fromToken.symbol} balance`;
+
+    return null;
+  };
 
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -166,7 +183,6 @@ const SwapComponent = () => {
         resetForm();
 
         setTimeout(() => {
-          router.push("/swap-history");
         }, 1000);
       } else if (transaction?.errorMessage) {
         setError(transaction.errorMessage);
@@ -227,21 +243,32 @@ const SwapComponent = () => {
 
   const handleFromAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
-    if (value === "" || /^\d*\.?\d*$/.test(value)) {
-      const numValue = parseFloat(value);
-      const availableBalance = parseFloat(fromToken.balance || "0");
 
-      setError(null);
-      if (value === "" || isNaN(numValue)) {
-        setFromAmount("");
-        setToAmount("");
-      } else if (numValue > availableBalance) {
+    
+    if (value === "" || /^\d*\.?\d*$/.test(value)) {
+   
+      const availableBalance = parseFloat(fromToken.balance || "0");
+      const inputAmount = parseFloat(value);
+
+      
+      if (
+        value === "" ||
+        (inputAmount <= availableBalance && !isNaN(inputAmount))
+      ) {
+        setFromAmount(value);
+        setError(null);
+
+        
+        if (value === "") {
+          setToAmount("");
+        } else {
+          const estimatedOutput = calculateEstimatedOutput(value);
+          setToAmount(estimatedOutput);
+        }
+      }
+
+      if (inputAmount > availableBalance && !isNaN(inputAmount)) {
         setError(`Insufficient ${fromToken.symbol} balance`);
-        setFromAmount(value);
-        setToAmount(calculateEstimatedOutput(value));
-      } else {
-        setFromAmount(value);
-        setToAmount(calculateEstimatedOutput(value));
       }
     }
   };
@@ -256,8 +283,9 @@ const SwapComponent = () => {
 
   const handleMaxClick = () => {
     if (fromToken.balance) {
-      setFromAmount(fromToken.balance);
-      setToAmount(calculateEstimatedOutput(fromToken.balance));
+      const maxAmount = parseFloat(fromToken.balance).toFixed(6);
+      setFromAmount(maxAmount);
+      setToAmount(calculateEstimatedOutput(maxAmount));
       setError(null);
     }
   };
@@ -269,16 +297,12 @@ const SwapComponent = () => {
   };
 
   const handleSwap = async () => {
-    if (!fromAmount || parseFloat(fromAmount) <= 0) {
-      setError("Please enter a valid amount");
-      return;
-    }
-
-    const numAmount = parseFloat(fromAmount);
-    const availableBalance = parseFloat(fromToken.balance || "0");
-
-    if (numAmount > availableBalance) {
-      setError(`Insufficient ${fromToken.symbol} balance`);
+    const validationError = validateAmount(
+      fromAmount,
+      fromToken.balance || "0"
+    );
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
@@ -303,6 +327,7 @@ const SwapComponent = () => {
       toast.error(swapError.message || "Failed to execute swap");
     }
   };
+
   const handleFromTokenSelect = (token: Token) => {
     if (token.symbol === toToken.symbol) {
       setToToken(fromToken);
@@ -329,14 +354,14 @@ const SwapComponent = () => {
             <TabList>
               <Tab active={true}>Swap</Tab>
             </TabList>
-            <IconsGrid>
+            {/* <IconsGrid>
               <TokenImage
                 src="/timer.svg"
                 alt="History"
                 onClick={() => router.push("/swap-history")}
                 style={{ cursor: "pointer" }}
               />
-            </IconsGrid>
+            </IconsGrid> */}
           </TabsContainer>
 
           <BoxGrid>
@@ -372,6 +397,9 @@ const SwapComponent = () => {
                   onChange={handleFromAmountChange}
                   placeholder="0.00"
                   disabled={isLoading}
+                  maxLength={10}
+                  pattern="[0-9]*"
+                  inputMode="decimal"
                 />
               </TokenGrid>
 
@@ -412,6 +440,9 @@ const SwapComponent = () => {
                   readOnly
                   placeholder="0.00"
                   disabled={true}
+                  maxLength={10}
+                  pattern="[0-9]*"
+                  inputMode="decimal"  
                 />
               </TokenGrid>
 
@@ -454,6 +485,7 @@ const SwapComponent = () => {
           onSelect={handleToTokenSelect}
           selectedToken={toToken}
         />
+        <SwapHistory />
       </SwapWrapper>
     </SwapContainer>
   );

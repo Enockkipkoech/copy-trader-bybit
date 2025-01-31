@@ -28,7 +28,7 @@ const Navbar = () => {
 
   useEffect(() => {
     if (notificationData) {
-      const unreadNotifications = notificationData?.myNotifications.filter(
+      const unreadNotifications = notificationData?.myNotifications?.filter(
         (notification: Notification) => notification.status !== "Read"
       );
       setUReadCount(unreadNotifications.length);
@@ -39,6 +39,8 @@ const Navbar = () => {
   const handleBack = () => {
     if (previousPath.current === "/auth") {
       router.push("/");
+    } else if (router.pathname === "/my-trades/[tradesId]") {
+      router.push("/my-trades?tab=1");
     } else {
       router.back();
     }
@@ -80,7 +82,7 @@ const Navbar = () => {
         <IoChevronBackOutline size={22} />
       </IconButtons>
       <div className="right_side">
-        {router.asPath === "/profile-information" ? (
+        {router.asPath === "/profile" ? (
           <IconButtons onClick={() => router.push("/profile-edit")}>
             <FiEdit2 size={20} />
           </IconButtons>
