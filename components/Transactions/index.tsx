@@ -146,9 +146,10 @@ const Transactions = () => {
           <NoDataFound
             style={{
               minHeight: "200px !important",
-              maxHeight: "200px !important",
-              height: "200px !important",
+              // maxHeight: "200px !important",
+              // height: "200px !important",
             }}
+            lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
             description="No transactions available"
           />
         )}

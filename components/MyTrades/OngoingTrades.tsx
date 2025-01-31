@@ -435,7 +435,7 @@ const OngoingTrades = () => {
   ) {
     return (
       <NoDataFound
-        description="No active trades"
+        description="No active trades available"
         action={clickCount < 5 ? handleAction : undefined}
         actionText={clickCount < 5 ? "Refresh" : undefined}
         loading={isRefreshing}
