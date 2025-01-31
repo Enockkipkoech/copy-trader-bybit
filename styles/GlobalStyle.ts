@@ -12,7 +12,6 @@ const GlobalStyle = createGlobalStyle`
 
   html,
   body {
-    max-width: 100vw;
     font-family: ${lexend.style.fontFamily};
   }
 

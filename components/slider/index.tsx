@@ -11,100 +11,13 @@ import { SwipeButton } from "./SwipeButton";
 import Link from "next/link";
 import Footer from "./Footer";
 import { SlideContent } from "./types";
+import { useSlider } from "@/hooks/useSlider";
 
 
 interface AdvancedSliderProps {
   slides: SlideContent[]
   onComplete?: () => void
   autoPlayInterval?: number
-}
-
-function useSlider({ slides, onComplete }: { slides: SlideContent[]; onComplete?: () => void }) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [offset, setOffset] = useState(0)
-  const [isDragging, setIsDragging] = useState(false)
-  const [startX, setStartX] = useState(0)
-  const [direction, setDirection] = useState<"left" | "right" | null>(null)
-
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (index !== currentIndex) {
-        setDirection(index > currentIndex ? "right" : "left")
-        setCurrentIndex(index)
-        if (index === slides.length && onComplete) {
-          onComplete()
-        }
-      }
-    },
-    [currentIndex, slides.length, onComplete]
-  )
-
-  useEffect(() => {
-    if (trackRef.current) {
-      setOffset(-trackRef.current.clientWidth * currentIndex)
-    }
-  }, [currentIndex])
-
-  const handleMouseDown = useCallback(
-    (e: MouseEvent) => {
-      setIsDragging(true)
-      setStartX(e.clientX)
-    },
-    []
-  )
-
-  const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
-      if (!isDragging || !trackRef.current) return
-      const dx = e.clientX - startX
-      trackRef.current.style.transform = `translate3d(${offset + dx}px, 0, 0)`
-    },
-    [isDragging, startX, offset]
-  )
-
-  const handleMouseUp = useCallback(
-    (e: MouseEvent) => {
-      if (!isDragging) return
-      const dx = e.clientX - startX
-      if (Math.abs(dx) > 50) {
-        if (dx < 0 && currentIndex < slides.length - 1) {
-          goToSlide(currentIndex + 1)
-        } else if (dx > 0 && currentIndex > 0) {
-          goToSlide(currentIndex - 1)
-        }
-      }
-      setIsDragging(false)
-    },
-    [isDragging, startX, currentIndex, slides.length, goToSlide]
-  )
-
-  useEffect(() => {
-    const container = containerRef.current
-    if (container) {
-      container.addEventListener("mousedown", handleMouseDown)
-      window.addEventListener("mousemove", handleMouseMove)
-      window.addEventListener("mouseup", handleMouseUp)
-    }
-    return () => {
-      if (container) {
-        container.removeEventListener("mousedown", handleMouseDown)
-      }
-      window.removeEventListener("mousemove", handleMouseMove)
-      window.removeEventListener("mouseup", handleMouseUp)
-    }
-  }, [handleMouseDown, handleMouseMove, handleMouseUp])
-
-  return {
-    containerRef,
-    trackRef,
-    currentIndex,
-    offset,
-    isDragging,
-    direction,
-    goToSlide
-  }
 }
 
 export const Slider = memo(function AdvancedSlider({
