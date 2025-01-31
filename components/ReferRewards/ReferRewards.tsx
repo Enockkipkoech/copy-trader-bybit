@@ -49,7 +49,7 @@ const ReferRewards = () => {
   }) => {
     return (
       <CarouselCustomDotsContainer
-        customDotsTop="5px"
+        $customDotsTop="5px"
         style={{ display: itemsCount === 1 ? "none" : "" }}
       >
         {Array.from({ length: itemsCount }).map((_, index) => (
