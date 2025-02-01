@@ -22,6 +22,12 @@ export const NoDataFoundWrapper = styled("div")<INodatafound>(
 
       ".lottie-container": {
         height: "240px",
+        width: "240px",
+
+        canvas: {
+          width: "100%",
+          height: "100%",
+        },
       },
 
       img: {

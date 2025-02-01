@@ -12,8 +12,10 @@ import WalletLoadersAssetsAndTx from "../SkeletonLoader/walletLoadersAssetsAndTx
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 import NoDataFound from "../NoDataFound";
 import { OutlineButton } from "../common/common-styles";
+import { Iwallet } from "@/types/wallet";
+import { GoArrowUpRight, GoArrowDownLeft } from "react-icons/go";
 
-const Transactions = () => {
+const Transactions = ({ assets }: { assets: Iwallet[] }) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { isAuthenticated, user } = useAuth();
   const userId = user?.id || null;
@@ -85,40 +87,77 @@ const Transactions = () => {
                   <header>
                     {transaction.date === formattedDateTime(Date.now(), "date")
                       ? "Today"
+                      : transaction.date ===
+                        formattedDateTime(Date.now() - 86400000, "date")
+                      ? "Yesterday"
                       : transaction.date}
                   </header>
                   {transaction.transactions.map(
-                    (transaction: ITransaction, index: number) => (
-                      <S.TransactionItem key={index}>
-                        <S.LeftSection>
-                          <S.IconWrapper
-                            $isPositive={transaction.type === "Deposit"}
-                          >
-                            {transaction.type === "Deposit" ? (
-                              <HiArrowDownRight size={20} strokeWidth={2} />
-                            ) : (
-                              <HiArrowUpRight size={20} strokeWidth={2} />
+                    (transaction: ITransaction, index: number) => {
+                      const assetUsdPrice = assets.find(
+                        (asset) => asset.symbol === transaction.tokenSymbol
+                      )?.info.price;
+
+                      console.log("assetUsdPrice", transaction);
+
+                      return (
+                        <S.TransactionItem key={index}>
+                          <S.LeftSection>
+                            <S.IconWrapper
+                              $isPositive={transaction.type === "Deposit"}
+                            >
+                              {transaction.type === "Deposit" ? (
+                                <HiArrowDownRight
+                                  strokeWidth={2}
+                                  style={{
+                                    color: "#02C173",
+                                    fontSize: "18px",
+                                  }}
+                                />
+                              ) : (
+                                <HiArrowUpRight
+                                  strokeWidth={2}
+                                  style={{
+                                    color: "#F83F5B",
+                                    fontSize: "18px",
+                                  }}
+                                />
+                              )}
+                            </S.IconWrapper>
+                            <S.TransactionInfo>
+                              <S.TransactionType>
+                                {transaction.type}
+                              </S.TransactionType>
+                            </S.TransactionInfo>
+                          </S.LeftSection>
+                          <S.RightSection>
+                            <S.CryptoAmount
+                              $isPositive={transaction.type === "Deposit"}
+                            >
+                              {transaction.type === "Deposit" ? "+" : "-"}
+                              <FormatWithSubscriptZeros
+                                value={parseFloat(transaction.value)}
+                              />
+                              &nbsp;{transaction.tokenSymbol}
+                            </S.CryptoAmount>
+                            {assetUsdPrice && (
+                              <S.FiatAmount>
+                                &asymp;&nbsp;
+                                {
+                                  <FormatWithSubscriptZeros
+                                    value={
+                                      parseFloat(transaction.value) /
+                                      assetUsdPrice
+                                    }
+                                  />
+                                }
+                                &nbsp;USD
+                              </S.FiatAmount>
                             )}
-                          </S.IconWrapper>
-                          <S.TransactionInfo>
-                            <S.TransactionType>
-                              {transaction.type}
-                            </S.TransactionType>
-                          </S.TransactionInfo>
-                        </S.LeftSection>
-                        <S.RightSection>
-                          <S.CryptoAmount
-                            $isPositive={transaction.type === "Deposit"}
-                          >
-                            {transaction.type === "Deposit" ? "+" : "-"}
-                            <FormatWithSubscriptZeros
-                              value={parseFloat(transaction.value)}
-                            />
-                            &nbsp;{transaction.tokenSymbol}
-                          </S.CryptoAmount>
-                        </S.RightSection>
-                      </S.TransactionItem>
-                    )
+                          </S.RightSection>
+                        </S.TransactionItem>
+                      );
+                    }
                   )}
                 </S.TransactionsByDateWrapper>
               ))}

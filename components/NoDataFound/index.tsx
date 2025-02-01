@@ -33,7 +33,7 @@ const NoDataFound: React.FC<INodatafound> = ({
     >
       {lottieSrc ? (
         <div className="lottie-container">
-          <DotLottieReact src={lottieSrc} loop autoplay />
+          <DotLottieReact src={lottieSrc} loop={false} autoplay />
         </div>
       ) : imgSrc ? (
         <img src={imgSrc} alt="error" />

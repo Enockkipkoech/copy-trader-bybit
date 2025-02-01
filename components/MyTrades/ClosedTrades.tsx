@@ -154,6 +154,9 @@ const ClosedTrades = () => {
             <header>
               {tradeData.date === formattedDateTime(Date.now(), "date")
                 ? "Today"
+                : tradeData.date ===
+                  formattedDateTime(Date.now() - 86400000, "date")
+                ? "Yesterday"
                 : tradeData.date}
             </header>
             {tradeData.trades.map((trader, index) => (

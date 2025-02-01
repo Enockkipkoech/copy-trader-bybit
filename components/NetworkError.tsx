@@ -28,7 +28,7 @@ const NetworkError: React.FC = () => {
     <OfflineWrappr>
       <DotLottieReact
         src="https://lottie.host/bac9a73c-9169-4d27-bd2f-859dc37b2448/cTQWc4LTCG.lottie"
-        loop
+        loop={false}
         autoplay
       />
       <h1 className="heading">Network Error</h1>
