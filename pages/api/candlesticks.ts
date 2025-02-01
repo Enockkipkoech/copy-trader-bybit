@@ -149,7 +149,7 @@ export default async function handler(
 
     if (!instId) {
       res.status(400).json({
-        error: "Missing required query parameters: instId and interval",
+        error: "Missing required query parameters: instId",
       });
       return;
     }
