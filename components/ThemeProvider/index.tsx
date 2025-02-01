@@ -1,5 +1,5 @@
 // components/ThemeProvider/index.tsx
-import React, { createContext, useContext, useCallback } from "react";
+import React, { createContext, useContext, useCallback, JSX } from "react";
 import { ThemeProvider as StyledThemeProvider } from "styled-components";
 import { lightTheme, darkTheme } from "../../styles/theme";
 import GlobalStyle from "../../styles/GlobalStyle";
@@ -19,9 +19,24 @@ export const useTheme = () => {
   return context;
 };
 
+/**
+ * ThemeProvider component that provides theme context to its children.
+ *
+ * @param {Object} props - The component props.
+ * @param {React.ReactNode} props.children - The child components to be wrapped by the ThemeProvider.
+ *
+ * @returns {JSX.Element | null} The ThemeProvider component with theme context or null if the theme is not loaded.
+ *
+ * @example
+ * <ThemeProvider>
+ *   <App />
+ * </ThemeProvider>
+ */
 const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
-}) => {
+}: {
+  children: React.ReactNode;
+}): JSX.Element | null => {
   const [isDarkMode, setIsDarkMode] = React.useState(true);
   const [isThemeLoaded, setIsThemeLoaded] = React.useState(false);
 
