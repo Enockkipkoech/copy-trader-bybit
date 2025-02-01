@@ -1,11 +1,12 @@
-import React, { useEffect, useRef, useCallback, useState, memo } from "react"
+import React, { useState, useRef, useCallback, useEffect, memo } from "react"
+import useEmblaCarousel from "embla-carousel-react"
+import Autoplay from "embla-carousel-autoplay"
 import * as S from "./styles"
 import { DotIndicator } from "./DotsSlider"
 import { SwipeButton } from "./SwipeButton"
 import Link from "next/link"
 import Footer from "./Footer"
 import { SlideContent } from "./types"
-import { useSlider } from "@/hooks/useSlider"
 
 interface SliderProps {
   slides: SlideContent[]
@@ -18,123 +19,44 @@ export const Slider = memo(function Slider({
   onComplete,
   autoPlayInterval = 5000
 }: SliderProps) {
-  const {
-    containerRef,
-    trackRef,
-    extendedSlides,
-    currentIndex,
-    offset,
-    isDragging,
-    direction,
-    isAnimating,
-    getRealIndex,
-    handleDragStart,
-    handleDragMove,
-    handleDragEnd,
-    goNext,
-    // goPrev
-  } = useSlider({ slides, onComplete })
-
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-  const autoPlayRef = useRef<NodeJS.Timeout | null>(null)
-
-  const handleMouseMove = useCallback(
-    (e: MouseEvent) => handleDragMove(e.clientX),
-    [handleDragMove]
+  const autoplayRef = useRef(
+    Autoplay({ delay: autoPlayInterval, stopOnInteraction: false })
   )
+  const [emblaRef, embla] = useEmblaCarousel({ loop: true }, [autoplayRef.current])
+  const [selectedIndex, setSelectedIndex] = useState(0)
 
-  const handleMouseUp = useCallback(() => {
-    handleDragEnd()
-    window.removeEventListener("mousemove", handleMouseMove)
-    window.removeEventListener("mouseup", handleMouseUp)
-  }, [handleDragEnd, handleMouseMove])
-
-  const next = useCallback(() => goNext(), [goNext])
-  // const prev = useCallback(() => goPrev(), [goPrev])
-
-  const handleAutoPlay = useCallback(() => {
-    if (autoPlayRef.current) clearInterval(autoPlayRef.current)
-    if (isAutoPlaying && slides.length > 1) {
-      autoPlayRef.current = setInterval(next, autoPlayInterval)
-    }
-  }, [isAutoPlaying, slides.length, next, autoPlayInterval])
+  const onSelect = useCallback(() => {
+    if (!embla) return
+    const index = embla.selectedScrollSnap()
+    setSelectedIndex(index)
+    if (onComplete && index === slides.length - 1) onComplete()
+  }, [embla, onComplete, slides.length])
 
   useEffect(() => {
-    handleAutoPlay()
-    return () => {
-      if (autoPlayRef.current) clearInterval(autoPlayRef.current)
-    }
-  }, [handleAutoPlay])
-
-  const handleInteraction = useCallback(() => {
-    setIsAutoPlaying(false)
-    if (autoPlayRef.current) clearInterval(autoPlayRef.current)
-    setTimeout(() => setIsAutoPlaying(true), autoPlayInterval * 2)
-  }, [autoPlayInterval])
-
-  const handleMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      handleInteraction()
-      handleDragStart(e.clientX, e.clientY)
-      window.addEventListener("mousemove", handleMouseMove)
-      window.addEventListener("mouseup", handleMouseUp)
-    },
-    [handleInteraction, handleDragStart, handleMouseMove, handleMouseUp]
-  )
-
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-
-    const onTouchStart = (e: TouchEvent) => {
-      handleInteraction()
-      handleDragStart(e.touches[0].clientX, e.touches[0].clientY)
-    }
-    const onTouchMove = (e: TouchEvent) => handleDragMove(e.touches[0].clientX)
-    const onTouchEnd = () => handleDragEnd()
-
-    track.addEventListener("touchstart", onTouchStart, { passive: false })
-    track.addEventListener("touchmove", onTouchMove, { passive: false })
-    track.addEventListener("touchend", onTouchEnd)
-
-    return () => {
-      track.removeEventListener("touchstart", onTouchStart)
-      track.removeEventListener("touchmove", onTouchMove)
-      track.removeEventListener("touchend", onTouchEnd)
-      if (autoPlayRef.current) clearInterval(autoPlayRef.current)
-    }
-  }, [handleInteraction, handleDragStart, handleDragMove, handleDragEnd, trackRef])
+    if (!embla) return
+    embla.on("select", onSelect)
+    onSelect()
+  }, [embla, onSelect])
 
   return (
-    <S.Container $isActive={getRealIndex() === 0} ref={containerRef}>
-      <S.Navigation>
-        <S.Track
-          ref={trackRef}
-          $offset={offset}
-          $isDragging={isDragging}
-          $isAnimating={isAnimating}
-          onMouseDown={handleMouseDown}
-        >
-          {extendedSlides.map((slide, i) => (
-            <S.Slide
-              key={`${slide.id}-${i}`}
-              $isActive={i === currentIndex}
-              $direction={direction}
-              $isAnimating={isAnimating}
-            >
+    <S.Container $isActive={selectedIndex === 0}>
+      <S.Embla ref={emblaRef}>
+        <S.EmblaContainer>
+          {slides.map((slide, i) => (
+            <S.EmblaSlide key={`${slide.id}-${i}`}>
               <S.Image $image={slide.image} />
-              <S.Title $isActive={i === currentIndex}>{slide.title}</S.Title>
+              <S.Title $isActive={i === selectedIndex}>{slide.title}</S.Title>
               <S.Text>{slide.text}</S.Text>
-            </S.Slide>
+            </S.EmblaSlide>
           ))}
-        </S.Track>
-        <DotIndicator
-          currentIndex={getRealIndex()}
-          total={slides.length}
-          goToSlide={next}
-        />
-      </S.Navigation>
-      <SwipeButton goToNextSlide={next} />
+        </S.EmblaContainer>
+      </S.Embla>
+      <DotIndicator
+        currentIndex={selectedIndex}
+        total={slides.length}
+        goToSlide={() => embla && embla.scrollNext()}
+      />
+      <SwipeButton />
       <S.LearnMoreLinkWrapper>
         <Link href="/learn-more">Learn More about Dollars App</Link>
       </S.LearnMoreLinkWrapper>
