@@ -28,6 +28,25 @@ interface AuthProviderProps {
 }
 
 // Implement the AuthProvider
+/**
+ * AuthProvider component that provides authentication context to its children.
+ *
+ * @param {AuthProviderProps} props - The properties for the AuthProvider component.
+ * @param {React.ReactNode} props.children - The child components that will have access to the authentication context.
+ *
+ * @returns {JSX.Element} The AuthProvider component.
+ *
+ * @remarks
+ * This component uses the `useQuery` hook to fetch the current user data and manages the authentication state.
+ * It also tracks route changes to store the previous path and refetches the user data every 2 minutes.
+ *
+ * @example
+ * ```tsx
+ * <AuthProvider>
+ *   <YourComponent />
+ * </AuthProvider>
+ * ```
+ */
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -48,11 +67,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     };
   }, [router]);
 
-  const {
-    loading: isLoading,
-    data,
-    refetch,
-  } = useQuery(GET_CURRENT_USER_QUERY);
+  const { loading: isLoading, data } = useQuery(GET_CURRENT_USER_QUERY, {
+    pollInterval: 2 * 60 * 1000, // Poll every 2 minutes
+  });
 
   useEffect(() => {
     if (data) {
@@ -64,15 +81,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setIsAuthenticated(false);
     }
   }, [data, router]);
-
-  useEffect(() => {
-    //refetch every 5 minutes
-    const interval = setInterval(() => {
-      refetch();
-    }, 300000);
-
-    return () => clearInterval(interval);
-  }, [refetch]);
 
   return (
     <AuthContext.Provider

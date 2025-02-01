@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { JSX, useEffect } from "react";
 import { useRouter } from "next/router";
 import { useAuth } from "./Authprovider";
 import Cookies from "js-cookie";
@@ -9,7 +9,31 @@ interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
+/**
+ * ProtectedRoute component ensures that only authenticated users can access certain routes.
+ * It redirects unauthenticated users to the login page and handles session expiration.
+ *
+ * @component
+ * @param {ProtectedRouteProps} props - The props for the ProtectedRoute component.
+ * @param {React.ReactNode} props.children - The child components to render if the user is authenticated.
+ *
+ * @returns {JSX.Element} The rendered component.
+ *
+ * @example
+ * <ProtectedRoute>
+ *   <YourProtectedComponent />
+ * </ProtectedRoute>
+ *
+ * @remarks
+ * This component uses the `useAuth` hook to get the user's authentication status and the `useRouter` hook
+ * to manage route navigation. It also checks for public paths that do not require authentication.
+ *
+ * @function
+ * @name ProtectedRoute
+ */
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
+  children,
+}: ProtectedRouteProps): JSX.Element => {
   const { user, isLoading, isAuthenticated } = useAuth();
   const router = useRouter();
 
@@ -19,7 +43,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     "/learn-more",
     "/policy/terms",
     "/policy/cookie",
-    "/policy/privacy"
+    "/policy/privacy",
   ];
 
   const isPublicPath = (path: string): boolean => {
@@ -48,7 +72,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     } else if (isSessionExpired) {
       handleSessionExpired();
     }
-  }, [router.pathname, isAuthenticated, user, isLoading]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.pathname, isAuthenticated]); //Monitor only pathname and isAuthenticated to avoid infinite loop
 
   if (isLoading && !isPublicPath(router.pathname)) {
     return <InitialLoader />;

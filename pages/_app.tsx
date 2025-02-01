@@ -14,7 +14,6 @@ import MetadataProvider from "@/context/useMetadata";
 import "react-alice-carousel/lib/alice-carousel.css";
 import NetworkError from "@/components/NetworkError";
 
-
 // Types for page and layout props
 export type NextPageWithLayout<P = object, IP = P> = NextPage<P, IP> & {
   getLayout?: (page: ReactElement) => ReactNode;
@@ -39,16 +38,18 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
   /**
    * The component hierarchy is as follows:
+   * - MetadataProvider
    * - ThemeProvider
    * - ApolloWrapper: Provides Apollo Client context for GraphQL queries.
    * - AuthProvider: Manages user authentication state and provides it to the rest of the app.
    * - ProtectedRoute: Protects routes that require authentication.
    *
-   * The order is mandatory for the first 3 components:
-   * 0. ThemeProvider
-   * 1. ApolloWrapper must wrap AuthProvider because GraphQL queries depend on the Apollo context.
-   * 2. AuthProvider must wrap ProtectedRoute to ensure authentication state is available before attempting to access protected routes.
-   * 3. ProtectedRoute must wrap the rest of the app to protect routes that require authentication.
+   * The order is mandatory for the first 4 components:
+   * 0. MetadataProvider
+   * 1. ThemeProvider
+   * 2. ApolloWrapper must wrap AuthProvider because GraphQL queries depend on the Apollo context.
+   * 3. AuthProvider must wrap ProtectedRoute to ensure authentication state is available before attempting to access protected routes.
+   * 4. ProtectedRoute must wrap the rest of the app to protect routes that require authentication.
    *
    */
 

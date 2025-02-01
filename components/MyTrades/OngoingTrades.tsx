@@ -118,7 +118,7 @@ const OngoingTrades = () => {
         stopLoss: item.TradeInformation.stopLoss,
         takeProfit: item.TradeInformation.takeProfit,
         entryPrice: item.TradeInformation.avgEntryPrice,
-        candleStick: item.TradeInformation.trade.klineData || [],
+        candleStick: item.TradeInformation.trade.klineData,
         symbol,
         createdAt: item.TradeInformation.createdAt,
         updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
