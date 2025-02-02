@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { JSX, useEffect } from "react";
 import { useRouter } from "next/router";
 import { useAuth } from "./Authprovider";
 import Cookies from "js-cookie";
@@ -9,38 +9,73 @@ interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
+/**
+ * ProtectedRoute component ensures that only authenticated users can access certain routes.
+ * It redirects unauthenticated users to the login page and handles session expiration.
+ *
+ * @component
+ * @param {ProtectedRouteProps} props - The props for the ProtectedRoute component.
+ * @param {React.ReactNode} props.children - The child components to render if the user is authenticated.
+ *
+ * @returns {JSX.Element} The rendered component.
+ *
+ * @example
+ * <ProtectedRoute>
+ *   <YourProtectedComponent />
+ * </ProtectedRoute>
+ *
+ * @remarks
+ * This component uses the `useAuth` hook to get the user's authentication status and the `useRouter` hook
+ * to manage route navigation. It also checks for public paths that do not require authentication.
+ *
+ * @function
+ * @name ProtectedRoute
+ */
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
+  children,
+}: ProtectedRouteProps): JSX.Element => {
   const { user, isLoading, isAuthenticated } = useAuth();
   const router = useRouter();
-  const excludedRoutes = ["/", "/auth", "/learn-more"]; // Routes that don't need protection
+
+  const publicPaths = [
+    "/",
+    "/auth",
+    "/learn-more",
+    "/policy/terms",
+    "/policy/cookie",
+    "/policy/privacy",
+  ];
+
+  const isPublicPath = (path: string): boolean => {
+    const isExactMatch = publicPaths.includes(path);
+    const isPolicyPath = path.startsWith("/policy/");
+    return isExactMatch || isPolicyPath;
+  };
+
+  const handleSessionExpired = () => {
+    Cookies.remove("token");
+    localStorage.removeItem("token");
+    toast.error("Session expired, please login again");
+    router.push("/auth");
+  };
 
   useEffect(() => {
+    const currentPath = router.pathname;
+    if (isPublicPath(currentPath)) return;
+
     const token = Cookies.get("token") || localStorage.getItem("token");
-    if (!user && !token && !excludedRoutes.includes(router.pathname)) {
+    const shouldRedirect = !user && !token;
+    const isSessionExpired = token && !isLoading && !user;
+
+    if (shouldRedirect) {
       router.push("/auth");
-    } else if (
-      token &&
-      !isLoading &&
-      !excludedRoutes.includes(router.pathname)
-    ) {
-      if (!user) {
-        toast.error("Session expired, please login again");
-
-        //remove token from cookies and local storage
-        Cookies.remove("token");
-        localStorage.removeItem("token");
-
-        //timeout out and route to auth
-        setTimeout(() => {
-          router.push("/auth");
-        }, 2000);
-      }
+    } else if (isSessionExpired) {
+      handleSessionExpired();
     }
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router.pathname, isAuthenticated]); // Depend only on the pathname to prevent continuous redirects
+  }, [router.pathname, isAuthenticated]); //Monitor only pathname and isAuthenticated to avoid infinite loop
 
-  if (isLoading && !excludedRoutes.includes(router.pathname)) {
+  if (isLoading && !isPublicPath(router.pathname)) {
     return <InitialLoader />;
   }
 
