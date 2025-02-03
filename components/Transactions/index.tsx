@@ -13,7 +13,6 @@ import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovide
 import NoDataFound from "../NoDataFound";
 import { OutlineButton } from "../common/common-styles";
 import { Iwallet } from "@/types/wallet";
-import { GoArrowUpRight, GoArrowDownLeft } from "react-icons/go";
 
 const Transactions = ({ assets }: { assets: Iwallet[] }) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
