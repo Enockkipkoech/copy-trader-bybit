@@ -41,7 +41,7 @@ const Auth = () => {
 
     // Only navigate if the user is authenticated and hasn't already been redirected
     if (token && !authUserLoading) {
-      router.push("/copytrading");
+      router.replace("/copytrading");
     }
   }, [router, authUserLoading]); // Ensure this effect only runs when the router or loading state changes
 
