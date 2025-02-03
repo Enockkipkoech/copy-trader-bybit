@@ -264,7 +264,23 @@ const CopyTradeSingle = () => {
                     gap: "5px",
                   }}
                 >
-                  <ProSubTitle>{traderData.name}</ProSubTitle>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "5px",
+                      alignItems: "center",
+                    }}
+                  >
+                    <ProSubTitle>{traderData.name}</ProSubTitle>
+                    <img
+                      src="/verified.svg"
+                      alt="verified"
+                      style={{
+                        height: "16px",
+                        width: "16px",
+                      }}
+                    />
+                  </div>
                   <span
                     style={{
                       color: "#BAC2CC",
@@ -785,7 +801,7 @@ const ActionButton = styled.button`
 `;
 
 const ErrorMessage = styled.div`
-  color: #F83F5B;
+  color: #f83f5b;
   font-size: 12px;
   margin-bottom: -8px;
 `;
