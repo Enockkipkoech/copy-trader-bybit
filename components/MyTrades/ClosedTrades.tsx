@@ -124,7 +124,7 @@ const ClosedTrades = () => {
     return (
       <NoDataFound
         description="No closed trades available."
-        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
+        lottieSrc="https://lottie.host/9852a992-866b-4aa4-9ddf-b9de20870d4d/SoGxbVJQvN.lottie"
         action={async () => {
           setIsRefreshing(true);
           const res = await refetchclosedSalesData();
