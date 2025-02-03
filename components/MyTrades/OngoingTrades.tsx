@@ -78,12 +78,11 @@ const OngoingTrades = () => {
     });
   }, [refetch, isRefreshing]);
 
+  // Fetch candlestick data for a given symbol
   const fetchCandlestickBySymbol = async (symbol: string) => {
     try {
       setIsLoadingCandles(true);
-      const response = await fetch(
-        ` /api/candlesticks?instId=${symbol}&interval=15&daysAgo=7`
-      );
+      const response = await fetch(` /api/candlesticks?instId=${symbol}`);
       const data = await response.json();
       setCandlestickData((prevData) => ({
         ...prevData,
@@ -96,49 +95,56 @@ const OngoingTrades = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchAllCandlestickData = async () => {
-      if (!CandlestickData?.myCopyTrades) return;
+  // useEffect(() => {
+  //   const fetchAllCandlestickData = async () => {
+  //     if (!CandlestickData?.myCopyTrades) return;
 
-      const fetchPromises = CandlestickData.myCopyTrades.map(
-        async (item: any) => {
-          const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
-          if (symbol) {
-            await fetchCandlestickBySymbol(symbol);
-          }
-        }
-      );
+  //     const fetchPromises = CandlestickData.myCopyTrades.map(
+  //       async (item: any) => {
+  //         const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+  //         if (symbol) {
+  //           await fetchCandlestickBySymbol(symbol);
+  //         }
+  //       }
+  //     );
 
-      await Promise.all(fetchPromises);
-    };
+  //     await Promise.all(fetchPromises);
+  //   };
 
-    fetchAllCandlestickData();
+  //   fetchAllCandlestickData();
 
-    // Refetch candlestick data every 20 seconds
-    const interval = setInterval(fetchAllCandlestickData, 20000);
+  //   // Refetch candlestick data every 20 seconds
+  //   const interval = setInterval(fetchAllCandlestickData, 20000);
 
-    return () => clearInterval(interval);
-  }, [CandlestickData]);
+  //   return () => clearInterval(interval);
+  // }, [CandlestickData]);
 
   const allCopyTradeInfor = useMemo(() => {
-    return CandlestickData?.myCopyTrades?.map((item: any) => {
-      const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+    return CandlestickData?.myCopyTrades
+      ?.map((item: any) => {
+        const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
 
-      return {
-        Trader: item.shiller,
-        position: item.TradeInformation.side,
-        stopLoss: item.TradeInformation.stopLoss,
-        takeProfit: item.TradeInformation.takeProfit,
-        entryPrice: item.TradeInformation.avgEntryPrice,
-        candleStick:
-          candlestickData[symbol] || item.TradeInformation.trade.klineData,
-        symbol,
-        createdAt: item.TradeInformation.createdAt,
-        updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
-        tokenImage: item.TradeInformation.trade.tokenImage,
-      };
-    });
-  }, [CandlestickData, candlestickData]);
+        return {
+          Trader: item.shiller,
+          position: item.TradeInformation.side,
+          stopLoss: item.TradeInformation.stopLoss,
+          takeProfit: item.TradeInformation.takeProfit,
+          entryPrice: item.TradeInformation.avgEntryPrice,
+          // candleStick:
+          //   candlestickData[symbol] || item.TradeInformation.trade.klineData,
+          candleStick: item.TradeInformation.trade.klineData,
+          symbol,
+          createdAt: item.TradeInformation.createdAt,
+          updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+          tokenImage: item.TradeInformation.trade.tokenImage,
+        };
+      })
+      .slice()
+      .sort(
+        (a: any, b: any) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+  }, [CandlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -435,10 +441,10 @@ const OngoingTrades = () => {
     // eslint-disable-next-line
   }, [theme, allCopyTradeInfor, tradeCreatedAt, tradeUpdatedAt]);
 
-  const memoizedCopyTradeInfor = useMemo(
-    () => allCopyTradeInfor,
-    [allCopyTradeInfor]
-  );
+  // const memoizedCopyTradeInfor = useMemo(
+  //   () => allCopyTradeInfor,
+  //   [allCopyTradeInfor]
+  // );
 
   if (loading || isRefreshing) {
     return <ChartCardSkeleton />;
@@ -459,7 +465,7 @@ const OngoingTrades = () => {
 
   return (
     <>
-      {memoizedCopyTradeInfor?.map((item: any) => {
+      {allCopyTradeInfor.map((item: any) => {
         if (item.candleStick.length === 0) return null;
         const positionSide = tradeData[item.Trader.id]?.positionSide;
         const isBuy = positionSide === "Buy";
