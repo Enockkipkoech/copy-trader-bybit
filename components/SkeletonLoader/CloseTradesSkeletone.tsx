@@ -22,35 +22,45 @@ const ClosedTradeSkeleton = () => {
                 flexDirection: "row",
                 gap: "20px",
                 width: "100%",
-                alignItems: "center"
+                alignItems: "center",
+                justifyContent: "space-between",
               }}
             >
-              <Skeleton
-                circle={true}
-                width={50}
-                height={50}
-                style={{ zIndex: 1 }}
-              />
-              <Skeleton
-                className="name"
-                width={100}
-                height={10}
-                style={{ zIndex: 1,borderRadius: "1.5rem" }}
-              />
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "center",
+                }}
+              >
+                <Skeleton
+                  circle={true}
+                  width={50}
+                  height={50}
+                  style={{ zIndex: 1 }}
+                />
+                <Skeleton
+                  className="name"
+                  width={100}
+                  height={10}
+                  style={{ zIndex: 1, borderRadius: "1.5rem" }}
+                />
+              </div>
+
               <div
                 style={{ display: "flex", flexDirection: "row", gap: "10px" }}
               >
                 <Skeleton
                   className="name"
-                  width={60}
+                  width={40}
                   height={10}
-                  style={{ zIndex: 1,borderRadius: "1.5rem" }}
+                  style={{ zIndex: 1, borderRadius: "1.5rem" }}
                 />
                 <Skeleton
                   className="name"
-                  width={59}
+                  width={50}
                   height={10}
-                  style={{ zIndex: 1,borderRadius: "1.5rem" }}
+                  style={{ zIndex: 1, borderRadius: "1.5rem" }}
                 />
               </div>
             </div>
@@ -59,7 +69,7 @@ const ClosedTradeSkeleton = () => {
                 display: "flex",
                 flexDirection: "row",
                 gap: "10px",
-                justifyContent: "space-between"
+                justifyContent: "space-between",
               }}
             >
               <div
@@ -67,20 +77,20 @@ const ClosedTradeSkeleton = () => {
                   display: "flex",
                   flexDirection: "row",
                   gap: "20px",
-                  justifyContent: "center"
+                  justifyContent: "center",
                 }}
               >
                 <Skeleton
                   className="bio"
                   width={100}
                   height={10}
-                  style={{ zIndex: 1,borderRadius: "1.5rem" }}
+                  style={{ zIndex: 1, borderRadius: "1.5rem" }}
                 />
                 <Skeleton
                   className="bio"
                   width={50}
                   height={10}
-                  style={{ zIndex: 1,borderRadius: "1.5rem" }}
+                  style={{ zIndex: 1, borderRadius: "1.5rem" }}
                 />
               </div>
 
@@ -88,7 +98,7 @@ const ClosedTradeSkeleton = () => {
                 className="bio"
                 width={70}
                 height={10}
-                style={{ zIndex: 1,borderRadius: "1.5rem" }}
+                style={{ zIndex: 1, borderRadius: "1.5rem" }}
               />
             </div>
           </div>

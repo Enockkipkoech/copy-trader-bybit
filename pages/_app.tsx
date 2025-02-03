@@ -25,11 +25,28 @@ type AppPropsWithLayout = AppProps & {
 
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? ((page) => page);
+  const [isOnline, setIsOnline] = useState(true);
 
   const [isMounted, setIsMounted] = useState(false); //
 
   useEffect(() => {
     setIsMounted(true);
+  }, []);
+
+  // Track network status
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    // Add event listeners for online/offline events
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
+    // Cleanup event listeners
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
   }, []);
 
   if (!isMounted) {
@@ -56,19 +73,22 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <MetadataProvider newMetadata={pageProps.metadata}>
       <ThemeProvider>
-        <ApolloWrapper>
-          <AuthProvider>
-            <ProtectedRoute>
-              <FavoritesTradersProvider>
-                <ProfileUpdateAlertProvider>
-                  {getLayout(<Component {...pageProps} />)}
-                  <Toaster />
-                  <NetworkError />
-                </ProfileUpdateAlertProvider>
-              </FavoritesTradersProvider>
-            </ProtectedRoute>
-          </AuthProvider>
-        </ApolloWrapper>
+        {!isOnline ? (
+          <NetworkError />
+        ) : (
+          <ApolloWrapper>
+            <AuthProvider>
+              <ProtectedRoute>
+                <FavoritesTradersProvider>
+                  <ProfileUpdateAlertProvider>
+                    {getLayout(<Component {...pageProps} />)}
+                    <Toaster />
+                  </ProfileUpdateAlertProvider>
+                </FavoritesTradersProvider>
+              </ProtectedRoute>
+            </AuthProvider>
+          </ApolloWrapper>
+        )}
       </ThemeProvider>
     </MetadataProvider>
   );
