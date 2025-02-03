@@ -24,10 +24,9 @@ import LogoutModal from "../Modals/logoutModal";
 import Cookies from "js-cookie";
 import { GoChevronRight } from "react-icons/go";
 
-
 const Information = () => {
-    const [showLogoutModal, setShowLogoutModal] = useState(false);
-  
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+
   const { user } = useAuth();
   const router = useRouter();
   const [imageError, setImageError] = useState(false);
@@ -72,12 +71,12 @@ const Information = () => {
     );
   };
 
-   const handleLogout = () => {
-      Cookies.remove("token");
-      localStorage.removeItem("token");
-      setShowLogoutModal(false);
-      router.push("/auth");
-    };
+  const handleLogout = () => {
+    Cookies.remove("token");
+    localStorage.removeItem("token");
+    setShowLogoutModal(false);
+    router.push("/auth");
+  };
 
   return (
     // <ProfieContainer>

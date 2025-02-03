@@ -95,8 +95,6 @@ const Transactions = ({ assets }: { assets: Iwallet[] }) => {
                         (asset) => asset.symbol === transaction.tokenSymbol
                       )?.info.price;
 
-                      console.log("assetUsdPrice", transaction);
-
                       return (
                         <S.TransactionItem key={index}>
                           <S.LeftSection>

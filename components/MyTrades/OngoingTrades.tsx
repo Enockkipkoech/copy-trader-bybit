@@ -55,8 +55,16 @@ const OngoingTrades = () => {
     refetch,
   } = useQuery(MyCopyTrades_With_KlineData, {
     variables: { where: { status: "Ongoing" } },
-    pollInterval: 20000,
   });
+
+  //useEffect refetch every 20 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetch();
+    }, 20000);
+
+    return () => clearInterval(interval);
+  }, [refetch]);
 
   const handleAction = useCallback(() => {
     if (isRefreshing) return; // Prevent multiple refreshes at once
@@ -416,7 +424,7 @@ const OngoingTrades = () => {
           setTradeUpdatedAt(item.updatedAt);
         }
       });
-    }, 60000);
+    }, 10000); // Update every 10 seconds
 
     // Cleanup on unmount
     return () => {
