@@ -6,6 +6,7 @@ import { User } from "@/types/auth";
 
 interface AuthContextType {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   isAuthenticated: boolean;
   previousPath: React.RefObject<string | null>;
   isLoading: boolean;
@@ -84,7 +85,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated, previousPath, isLoading }}
+      value={{ user, isAuthenticated, previousPath, isLoading, setUser }}
     >
       {children}
     </AuthContext.Provider>

@@ -7,7 +7,6 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 import styled from "styled-components";
 import {
-  // ProfieContainer,
   ProfileWrapper,
   ProfileHeader,
   HeaderGrid,
@@ -24,15 +23,16 @@ import {
 } from "./styles";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
 import { Fade } from "react-awesome-reveal";
+import Loader from "../common/Loader";
 
 const AVATARS = [
   "/Avatar.svg",
   "/Avatar2.svg",
   "/Avatar3.svg",
   "/Avatar4.svg",
-
   "/Avatar6.svg",
 ];
+const DEFAULT_AVATAR = "/avatarC.svg";
 
 const AvatarPopover = styled.div`
   position: absolute;
@@ -76,6 +76,7 @@ const AvatarWrapper = styled.div`
   overflow: hidden;
   cursor: pointer;
   transition: border-color 0.2s ease;
+  z-index: 1;
 
   &:hover {
     border-color: #007bff;
@@ -92,6 +93,7 @@ const AvatarWrapper = styled.div`
     font-size: 12px;
     padding: 8px 4px;
     text-align: center;
+    z-index: 2;
   }
 `;
 
@@ -122,8 +124,6 @@ type FormData = {
 };
 
 type EditableFieldName = keyof EditingState;
-
-const DEFAULT_AVATAR = "/avatarC.svg";
 
 const getValidImageUrl = (url: string | null | undefined): string => {
   if (!url) return DEFAULT_AVATAR;
@@ -174,7 +174,6 @@ const Edit = () => {
     photo: "",
   });
 
-  //check and compare the initial form data with the user data
   const [initialFormData, setInitialFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
@@ -196,12 +195,11 @@ const Edit = () => {
       };
       setFormData(initialData);
       setInitialFormData(initialData);
-      
-      // Set initial field existence
+
       setHasInitialEmail(!!user?.email);
       setHasInitialPhone(!!user?.phone);
     }
-  }, [user])
+  }, [user]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -230,13 +228,14 @@ const Edit = () => {
   };
 
   const toggleEdit = (field: EditableFieldName) => {
-    // Prevent editing email and phone if they already exist
-    if ((field === 'email' && hasInitialEmail) || 
-        (field === 'phone' && hasInitialPhone)) {
+    if (
+      (field === "email" && hasInitialEmail) ||
+      (field === "phone" && hasInitialPhone)
+    ) {
       toast.error(`Cannot edit existing ${field}`);
       return;
     }
-    
+
     setIsEditing((prev) => ({
       ...prev,
       [field]: !prev[field],
@@ -255,7 +254,6 @@ const Edit = () => {
   const handleSave = async () => {
     if (isSubmitting || updateLoading) return;
 
-    // Check if anything has changed before submitting
     const isChanged = Object.keys(formData).some(
       (key) =>
         formData[key as keyof FormData] !==
@@ -345,156 +343,48 @@ const Edit = () => {
       <Grid2>
         <GridHeader>Edit Personal Info</GridHeader>
         <Fade style={{ width: "100%" }} triggerOnce cascade duration={500}>
-          <GridTab>
-            <GridTabItem2>
-              <GridTitle2>First Name</GridTitle2>
-              {isEditing.firstName ? (
-                <input
-                  type="text"
-                  value={formData.firstName}
-                  onChange={(e) => handleChange("firstName", e.target.value)}
-                  style={{
-                    padding: "8px",
-                    border: "1px solid #ccc",
-                    borderRadius: "4px",
-                    fontSize: "14px",
-                    width: "100%",
-                  }}
-                />
-              ) : (
-                <SubTitle2>{formData.firstName}</SubTitle2>
-              )}
-            </GridTabItem2>
-            <div>
-              <IconButton3 onClick={() => toggleEdit("firstName")}>
-                <FiEdit2 size={13} fill="#8F94A3" />
-              </IconButton3>
-            </div>
-          </GridTab>
-
-          <GridTab>
-            <GridTabItem2>
-              <GridTitle2>Last Name</GridTitle2>
-              {isEditing.lastName ? (
-                <input
-                  type="text"
-                  value={formData.lastName}
-                  onChange={(e) => handleChange("lastName", e.target.value)}
-                  style={{
-                    padding: "8px",
-                    border: "1px solid #ccc",
-                    borderRadius: "4px",
-                    fontSize: "14px",
-                    width: "100%",
-                  }}
-                />
-              ) : (
-                <SubTitle2>{formData.lastName}</SubTitle2>
-              )}
-            </GridTabItem2>
-            <div>
-              <IconButton3 onClick={() => toggleEdit("lastName")}>
-                <FiEdit2 size={13} fill="#8F94A3" />
-              </IconButton3>
-            </div>
-          </GridTab>
-
-          <GridTab>
-            <GridTabItem2>
-              <GridTitle2>Email</GridTitle2>
-              {hasInitialEmail ? (
-                <DisabledField>
-                  <FiLock size={12} />
-                  <span>Cannot edit existing email</span>
-                  <SubTitle2>{formData.email}</SubTitle2>
-                </DisabledField>
-              ) : isEditing.email ? (
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => handleChange("email", e.target.value)}
-                  style={{
-                    padding: "8px",
-                    border: "1px solid #ccc",
-                    borderRadius: "4px",
-                    fontSize: "14px",
-                    width: "100%",
-                  }}
-                />
-              ) : (
-                <SubTitle2>{formData.email || "No email added"}</SubTitle2>
-              )}
-            </GridTabItem2>
-            {!hasInitialEmail && (
-              <div>
-                <IconButton3 onClick={() => toggleEdit("email")}>
-                  <FiEdit2 size={13} fill="#8F94A3" />
-                </IconButton3>
-              </div>
-            )}
-          </GridTab>
-
-          <GridTab>
-            <GridTabItem2>
-              <GridTitle2>Phone Number</GridTitle2>
-              {hasInitialPhone ? (
-                <DisabledField>
-                  <FiLock size={12} />
-                  <span>Cannot edit existing phone number</span>
-                  <SubTitle2>{formData.phone}</SubTitle2>
-                </DisabledField>
-              ) : isEditing.phone ? (
-                <input
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => handleChange("phone", e.target.value)}
-                  style={{
-                    padding: "8px",
-                    border: "1px solid #ccc",
-                    borderRadius: "4px",
-                    fontSize: "14px",
-                    width: "100%",
-                  }}
-                />
-              ) : (
-                <SubTitle2>{formData.phone || "No phone number added"}</SubTitle2>
-              )}
-            </GridTabItem2>
-            {!hasInitialPhone && (
-              <div>
-                <IconButton3 onClick={() => toggleEdit("phone")}>
-                  <FiEdit2 size={13} fill="#8F94A3" />
-                </IconButton3>
-              </div>
-            )}
-          </GridTab>
-
-          <GridTab>
-            <GridTabItem2>
-              <GridTitle2>Username</GridTitle2>
-              {isEditing.username ? (
-                <input
-                  type="text"
-                  value={formData.username}
-                  onChange={(e) => handleChange("username", e.target.value)}
-                  style={{
-                    padding: "8px",
-                    border: "1px solid #ccc",
-                    borderRadius: "4px",
-                    fontSize: "14px",
-                    width: "100%",
-                  }}
-                />
-              ) : (
-                <SubTitle2>{formData.username}</SubTitle2>
-              )}
-            </GridTabItem2>
-            <div>
-              <IconButton3 onClick={() => toggleEdit("username")}>
-                <FiEdit2 size={13} fill="#8F94A3" />
-              </IconButton3>
-            </div>
-          </GridTab>
+          {renderEditableField(
+            "First Name",
+            "firstName",
+            formData.firstName,
+            isEditing.firstName,
+            handleChange,
+            toggleEdit
+          )}
+          {renderEditableField(
+            "Last Name",
+            "lastName",
+            formData.lastName,
+            isEditing.lastName,
+            handleChange,
+            toggleEdit
+          )}
+          {renderEditableField(
+            "Email",
+            "email",
+            formData.email,
+            isEditing.email,
+            handleChange,
+            toggleEdit,
+            hasInitialEmail
+          )}
+          {renderEditableField(
+            "Phone Number",
+            "phone",
+            formData.phone,
+            isEditing.phone,
+            handleChange,
+            toggleEdit,
+            hasInitialPhone
+          )}
+          {renderEditableField(
+            "Username",
+            "username",
+            formData.username,
+            isEditing.username,
+            handleChange,
+            toggleEdit
+          )}
 
           <SaveButton
             onClick={handleSave}
@@ -505,12 +395,63 @@ const Edit = () => {
               width: "100%",
             }}
           >
-            {isSubmitting || updateLoading ? "Saving..." : "Save"}
+            {isSubmitting || updateLoading ? (
+              <Loader loaderMsg="Saving..." />
+            ) : (
+              "Save"
+            )}
           </SaveButton>
         </Fade>
       </Grid2>
     </ProfileWrapper>
   );
 };
+
+const renderEditableField = (
+  title: string,
+  field: EditableFieldName,
+  value: string,
+  isEditing: boolean,
+  handleChange: (field: keyof Omit<FormData, "photo">, value: string) => void,
+  toggleEdit: (field: EditableFieldName) => void,
+  isDisabled?: boolean
+) => (
+  <GridTab>
+    <GridTabItem2>
+      <GridTitle2>{title}</GridTitle2>
+      {isDisabled ? (
+        <DisabledField>
+          <FiLock size={12} />
+          <SubTitle2>{value}</SubTitle2>
+        </DisabledField>
+      ) : isEditing ? (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => handleChange(field, e.target.value)}
+          style={{
+            padding: "2px",
+            backgroundColor: "transparent",
+            outline: "none",
+            border: "none",
+            borderBottom: "1px solid yellow",
+            color: "#FFFFFF",
+            fontSize: "14px",
+            width: "100%",
+          }}
+        />
+      ) : (
+        <SubTitle2>{value}</SubTitle2>
+      )}
+    </GridTabItem2>
+    {!isDisabled && (
+      <div>
+        <IconButton3 onClick={() => toggleEdit(field)}>
+          <FiEdit2 size={13} fill="#8F94A3" />
+        </IconButton3>
+      </div>
+    )}
+  </GridTab>
+);
 
 export default Edit;

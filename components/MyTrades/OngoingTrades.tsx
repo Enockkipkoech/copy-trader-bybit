@@ -55,15 +55,27 @@ const OngoingTrades = () => {
     refetch,
   } = useQuery(MyCopyTrades_With_KlineData, {
     variables: { where: { status: "Ongoing" } },
-    pollInterval: 20000,
   });
+
+  //useEffect refetch every 20 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetch();
+    }, 20000);
+
+    return () => clearInterval(interval);
+  }, [refetch]);
 
   const handleAction = useCallback(() => {
     if (isRefreshing) return; // Prevent multiple refreshes at once
     setClickCount((prevCount) => prevCount + 1);
 
     setIsRefreshing(true);
-    refetch().finally(() => setIsRefreshing(false));
+    refetch().finally(() => {
+      setTimeout(() => {
+        setIsRefreshing(false);
+      }, 2500); // Stay for about 2.5 second
+    });
   }, [refetch, isRefreshing]);
 
   const fetchCandlestickBySymbol = async (symbol: string) => {
@@ -412,7 +424,7 @@ const OngoingTrades = () => {
           setTradeUpdatedAt(item.updatedAt);
         }
       });
-    }, 60000);
+    }, 10000); // Update every 10 seconds
 
     // Cleanup on unmount
     return () => {

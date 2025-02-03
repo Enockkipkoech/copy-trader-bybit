@@ -27,6 +27,7 @@ const Auth = () => {
   const [OtpValue, setOtpValue] = useState("");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [resendTimer, setResendTimer] = useState<number | null>(10); // Initial countdown value
+  const debounceRef = useRef<NodeJS.Timeout | null>(null); // Ref to store the debounce timer ID
 
   const [authUser, { loading: authUserLoading }] = useMutation(AUTH_USER_QUERY);
   const [authVerifyOtp, { loading: authVerifyOtpLoading }] =
@@ -40,13 +41,32 @@ const Auth = () => {
 
     // Only navigate if the user is authenticated and hasn't already been redirected
     if (token && !authUserLoading) {
-      router.push("/copytrading");
+      router.replace("/copytrading");
     }
   }, [router, authUserLoading]); // Ensure this effect only runs when the router or loading state changes
+
+  const validate = (value: string): boolean => {
+    const pattern =
+      /^(?:\+254|254|0)?[17][0-9]{8}$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
+    const valid = pattern.test(value);
+    setIsValid(valid);
+    return valid;
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setEmailPhoneValue(e.target.value);
     setIsValid(true);
+
+    // Clear previous timeout if there's any
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
+    // Set a new timeout to validate after 500ms
+    debounceRef.current = setTimeout(() => {
+      const isValidInput = validate(e.target.value);
+      setIsValid(isValidInput); // Update validation status
+    }, 500); // 500ms debounce delay
   };
 
   const handleOtpChange = (index: number, newValue: string): void => {
@@ -74,11 +94,7 @@ const Auth = () => {
   const handleAuth = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const pattern =
-        /^(?:\+254|254|0)?[17][0-9]{8}$|^[\w-\.]+@([\w-]+\.)+[\w-]{2,}$/;
-      const valid = pattern.test(emailPhoneValue);
-      setIsValid(valid);
-      if (!valid) return;
+      if (!validate(emailPhoneValue)) return;
 
       const { data } = await authUser({
         variables: { data: { phone: emailPhoneValue } },
@@ -310,7 +326,11 @@ const Auth = () => {
                 }}
               />
             </InputBox>
-            <YellowButton $sx={{ width: "100%" }} type="submit">
+            <YellowButton
+              $sx={{ width: "100%" }}
+              type="submit"
+              disabled={!isValid}
+            >
               {authUserLoading ? <Loader loaderMsg="loading..." /> : "Continue"}
             </YellowButton>
           </form>

@@ -194,7 +194,7 @@ const Wallet = () => {
           ))}
         </TabBar>
 
-        {activeTab === "transactions" && <Transactions />}
+        {activeTab === "transactions" && <Transactions assets={assets}/>}
         {activeTab === "assets" && (
           <CryptoAssets
             assets={assets}

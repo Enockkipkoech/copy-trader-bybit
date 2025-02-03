@@ -47,7 +47,7 @@ const MyTradeDetails = () => {
       >
         <DotLottieReact
           src="https://lottie.host/ac514799-95a0-44f7-9374-e40f1a95bd9a/t47WxIWN9i.lottie"
-          loop
+          loop={false}
           autoplay
         />
       </div>
@@ -70,7 +70,7 @@ const MyTradeDetails = () => {
       >
         <DotLottieReact
           src="https://lottie.host/bac9a73c-9169-4d27-bd2f-859dc37b2448/cTQWc4LTCG.lottie"
-          loop
+          loop={false}
           autoplay
         />
         <span
