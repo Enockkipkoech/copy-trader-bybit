@@ -441,10 +441,10 @@ const OngoingTrades = () => {
     // eslint-disable-next-line
   }, [theme, allCopyTradeInfor, tradeCreatedAt, tradeUpdatedAt]);
 
-  // const memoizedCopyTradeInfor = useMemo(
-  //   () => allCopyTradeInfor,
-  //   [allCopyTradeInfor]
-  // );
+  const memoizedCopyTradeInfor = useMemo(
+    () => allCopyTradeInfor,
+    [allCopyTradeInfor]
+  );
 
   if (loading || isRefreshing) {
     return <ChartCardSkeleton />;
@@ -465,7 +465,7 @@ const OngoingTrades = () => {
 
   return (
     <>
-      {allCopyTradeInfor.map((item: any) => {
+      {memoizedCopyTradeInfor.map((item: any) => {
         if (item.candleStick.length === 0) return null;
         const positionSide = tradeData[item.Trader.id]?.positionSide;
         const isBuy = positionSide === "Buy";
