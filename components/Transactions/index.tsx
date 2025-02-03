@@ -6,7 +6,6 @@ import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
 import { formattedDateTime } from "@/utils/formatTimeStamp";
 import FormatWithSubscriptZeros from "@/utils/decimal-checker";
 import { Fade } from "react-awesome-reveal";
-// import { MdErrorOutline } from "react-icons/md";
 import { ITransaction } from "@/types/transactions";
 import WalletLoadersAssetsAndTx from "../SkeletonLoader/walletLoadersAssetsAndTx";
 import { useAuth } from "@/context/auth-provider-and-protected-route/Authprovider";
@@ -15,8 +14,7 @@ import { OutlineButton } from "../common/common-styles";
 import { Iwallet } from "@/types/wallet";
 
 const Transactions = ({ assets }: { assets: Iwallet[] }) => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { isAuthenticated, user } = useAuth();
+  const { user } = useAuth();
   const userId = user?.id || null;
 
   const [initialDisplayOfTxNumber, setInitialDisplayOfTxNumber] =

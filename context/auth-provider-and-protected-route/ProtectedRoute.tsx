@@ -34,7 +34,7 @@ interface ProtectedRouteProps {
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   children,
 }: ProtectedRouteProps): JSX.Element => {
-  const { user, isLoading, isAuthenticated } = useAuth();
+  const { user, isLoading, isAuthenticated, setUser } = useAuth();
   const router = useRouter();
 
   const publicPaths = [
@@ -55,6 +55,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const handleSessionExpired = () => {
     Cookies.remove("token");
     localStorage.removeItem("token");
+    setUser(null);
     toast.error("Session expired, please login again");
     router.push("/auth");
   };

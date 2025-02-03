@@ -63,7 +63,11 @@ const OngoingTrades = () => {
     setClickCount((prevCount) => prevCount + 1);
 
     setIsRefreshing(true);
-    refetch().finally(() => setIsRefreshing(false));
+    refetch().finally(() => {
+      setTimeout(() => {
+        setIsRefreshing(false);
+      }, 2500); // Stay for about 2.5 second
+    });
   }, [refetch, isRefreshing]);
 
   const fetchCandlestickBySymbol = async (symbol: string) => {
