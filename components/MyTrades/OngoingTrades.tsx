@@ -130,14 +130,15 @@ const OngoingTrades = () => {
         stopLoss: item.TradeInformation.stopLoss,
         takeProfit: item.TradeInformation.takeProfit,
         entryPrice: item.TradeInformation.avgEntryPrice,
-        candleStick: item.TradeInformation.trade.klineData,
+        candleStick:
+          candlestickData[symbol] || item.TradeInformation.trade.klineData,
         symbol,
         createdAt: item.TradeInformation.createdAt,
         updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
         tokenImage: item.TradeInformation.trade.tokenImage,
       };
     });
-  }, [CandlestickData]);
+  }, [CandlestickData, candlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {

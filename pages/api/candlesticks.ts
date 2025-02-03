@@ -144,6 +144,8 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+
   try {
     const { instId, interval, daysAgo } = req.query;
 
