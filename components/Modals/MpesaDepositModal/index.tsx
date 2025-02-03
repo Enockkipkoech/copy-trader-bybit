@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ModalContent, ModalOverlay, FormGroup, Label, Input } from "./styles";
 import { useMutation } from "@apollo/client";
 import { MpesaDepositMutation } from "@/queries/mpesa-txns";
@@ -12,6 +12,8 @@ interface MpesaDepositModalProps {
   onClose: () => void;
 }
 
+const phonePattern = /^(?:\+254|254|0)?[17][0-9]{8}$/;
+
 const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
   isOpen,
   onClose,
@@ -22,7 +24,11 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
   const [mpesaDeposit, { loading }] = useMutation(MpesaDepositMutation);
   const [isPhoneValid, setIsPhoneValid] = useState(true);
   const [isAmountValid, setIsAmountValid] = useState(true);
-  const [formData, setFormData] = useState({ phone: user?.phone || "", amount: "" });
+  const [formData, setFormData] = useState({
+    phone: user?.phone || "",
+    amount: "",
+  });
+  const debounceRef = useRef<NodeJS.Timeout | null>(null); // Ref to store the debounce timer ID
 
   useEffect(() => {
     if (user?.phone) {
@@ -47,10 +53,17 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
       [name]: name === "amount" ? formatAmount(sanitizedValue) : sanitizedValue,
     }));
 
-    // on input validation
+    // Validate phone number
     if (name === "phone") {
-      const phonePattern = /^(?:\+254|254|0)?[17][0-9]{8}$/;
-      setIsPhoneValid(phonePattern.test(sanitizedValue));
+      setIsPhoneValid(true); // Reset validation status
+
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+
+      debounceRef.current = setTimeout(() => {
+        setIsPhoneValid(phonePattern.test(sanitizedValue)); // Update validation status
+      }, 500); // 500ms debounce delay
     }
 
     if (name === "amount") {
@@ -68,7 +81,6 @@ const MpesaDepositModal: React.FC<MpesaDepositModalProps> = ({
 
   const validateForm = () => {
     // Validate phone number
-    const phonePattern = /^(?:\+254|254|0)?[17][0-9]{8}$/;
     const isPhoneValid = phonePattern.test(formData.phone);
     setIsPhoneValid(isPhoneValid);
     if (!isPhoneValid) return "Please enter a valid phone number";

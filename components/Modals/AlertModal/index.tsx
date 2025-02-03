@@ -4,10 +4,7 @@ import { YellowButton } from "@/components/common/common-styles";
 import Loader from "@/components/common/Loader";
 import { IoCloseSharp } from "react-icons/io5";
 import { Fade } from "react-awesome-reveal";
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-
-
-
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 interface AlertModalProps {
   /**
@@ -90,7 +87,7 @@ const AlertModal = ({
         <IoCloseSharp />
       </button>
       {imageSrc && <img src={imageSrc} alt="Alert" />}
-      {lottieSrc && <DotLottieReact src={lottieSrc} loop autoplay />}
+      {lottieSrc && <DotLottieReact src={lottieSrc} loop={false} autoplay />}
       <article>
         <h2 id="alert-modal-header">{header}</h2>
         <p id="alert-modal-message">{message}</p>
