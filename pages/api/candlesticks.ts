@@ -1,57 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import axios from "axios";
-import crypto from "crypto";
-
-const apiKey = process.env.BYBIT_API_KEY || "";
-const secretKey = process.env.BYBIT_SECRET_KEY || "";
-
-/**
- * Generates a signature using HMAC-SHA256 encryption for authentication.
- * @param timestamp - The timestamp for the request.
- * @param method - The HTTP method (e.g., GET, POST).
- * @param requestPath - The API endpoint path.
- * @param body - The request body (if any).
- * @returns The generated signature.
- */
-const createSignature = (
-  timestamp: string,
-  method: string,
-  requestPath: string,
-  body: string
-) => {
-  try {
-    const message = timestamp + method + requestPath + body;
-    return crypto
-      .createHmac("sha256", secretKey)
-      .update(message)
-      .digest("base64");
-  } catch (error) {
-    console.error("Error creating signature:", error);
-  }
-};
-
-/**
- * Constructs the headers required for an API request.
- * @param method - The HTTP method (e.g., GET, POST).
- * @param requestPath - The API endpoint path.
- * @param body - The request body (if any).
- * @returns The constructed headers.
- */
-const getHeaders = (method: string, requestPath: string, body: string = "") => {
-  try {
-    const timestamp = new Date().toISOString();
-    const signature = createSignature(timestamp, method, requestPath, body);
-
-    return {
-      "X-BAPI-API-KEY": apiKey,
-      "X-BAPI-SIGN": signature,
-      "X-BAPI-TIMESTAMP": timestamp,
-      "Content-Type": "application/json",
-    };
-  } catch (error) {
-    console.error("Error getting headers:", error);
-  }
-};
 
 type CandleData = [
   string, //0 timestamp -> Opening time of the candlestick, Unix timestamp format in milliseconds, e.g. 1597026383085
@@ -113,7 +61,9 @@ const getCandlesticksBybit = async ({
 
     const requestPath = `/v5/market/kline?category=inverse&symbol=${instId}&interval=${interval}&start=${startTime}&end=${endTime}`;
 
-    const headers = getHeaders("GET", requestPath);
+    const headers = {
+      "Content-Type": "application/json",
+    };
 
     const response = await axios.get("https://api.bybit.com" + requestPath, {
       headers,
@@ -144,7 +94,16 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  // Set CORS headers
+  res.setHeader("Access-Control-Allow-Origin", "*"); // Allow all origins (replace with your frontend domain in production)
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  // Handle preflight requests
+  if (req.method === "OPTIONS") {
+    res.status(200).end();
+    return;
+  }
 
   try {
     const { instId, interval, daysAgo } = req.query;
