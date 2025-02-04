@@ -454,7 +454,7 @@ const OngoingTrades = () => {
   ) {
     return (
       <NoDataFound
-        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
+        lottieSrc="https://lottie.host/9852a992-866b-4aa4-9ddf-b9de20870d4d/SoGxbVJQvN.lottie"
         description="No active trades available"
         action={clickCount < 5 ? handleAction : undefined}
         actionText={clickCount < 5 ? "Refresh" : undefined}
