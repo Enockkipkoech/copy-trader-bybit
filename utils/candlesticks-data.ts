@@ -91,8 +91,7 @@ async function getHistoricalKlineData(
   }
 }
 
-
-// symbol: 'BTCUSD', interval: 1, daysAgo: 7 
+// symbol: 'BTCUSD', interval: 1, daysAgo: 7
 
 export const getKlineData = async (
   symbol: string,
