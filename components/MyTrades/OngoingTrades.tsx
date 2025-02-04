@@ -78,7 +78,7 @@ const OngoingTrades = () => {
     });
   }, [refetch, isRefreshing]);
 
-  // Fetch candlestick data for a given symbol
+  //TODO: Fetch candlestick data for a given symbol
   const fetchCandlestickBySymbol = async (symbol: string) => {
     try {
       setIsLoadingCandles(true);
@@ -94,6 +94,8 @@ const OngoingTrades = () => {
       console.error(`Failed to fetch candlestick data for ${symbol}`, error);
     }
   };
+
+  //TODO: use this useEffect to fetch candlestick data for all symbols
 
   // useEffect(() => {
   //   const fetchAllCandlestickData = async () => {
@@ -130,6 +132,7 @@ const OngoingTrades = () => {
           stopLoss: item.TradeInformation.stopLoss,
           takeProfit: item.TradeInformation.takeProfit,
           entryPrice: item.TradeInformation.avgEntryPrice,
+          //TODO: replace this with the actual candlestick data from /api/candlesticks?instId={symbol}
           // candleStick:
           //   candlestickData[symbol] || item.TradeInformation.trade.klineData,
           candleStick: item.TradeInformation.trade.klineData,
