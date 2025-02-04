@@ -492,11 +492,11 @@ const SwapWrapper = styled("div")(() => ({
     cursor: "pointer",
 
     "&:hover": {
-      background: "#36485299",
+      // background: "#36485299",
     },
 
     "&:active": {
-      background: "#2D3B42",
+      // background: "#2D3B42",
     },
   },
 
