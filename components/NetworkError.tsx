@@ -26,16 +26,16 @@ const NetworkError: React.FC = () => {
 
   return (
     <NoDataFound
-      description="Seems like you have a network problem"
-      lottieSrc="https://lottie.host/bac9a73c-9169-4d27-bd2f-859dc37b2448/cTQWc4LTCG.lottie"
+      description="Connection Error"
+      // lottieSrc="https://lottie.host/bac9a73c-9169-4d27-bd2f-859dc37b2448/cTQWc4LTCG.lottie"
       action={() => {
         setBack(true);
         router.back();
         setBack(false);
         // console.log(res);
       }}
-      // imgSrc="/404.svg"
-      actionText="Refresh"
+      imgSrc="/error.png"
+      actionText="Try again"
       loading={back}
     />
   );
