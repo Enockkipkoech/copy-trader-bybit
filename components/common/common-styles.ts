@@ -119,6 +119,7 @@ export const YellowButton = styled("button")<ButtonProps>(({ $sx }) => {
 
     "&:disabled": {
       cursor: "not-allowed",
+      backgroundColor: "#D6FC3E99",
     },
   };
 });

@@ -74,7 +74,7 @@ const Profile = () => {
 
   return (
     <>
-      <ProfieContainer>
+      <ProfieContainer >
         <ProfileWrapper>
           <ProfileHeader>
             <HeaderGrid>

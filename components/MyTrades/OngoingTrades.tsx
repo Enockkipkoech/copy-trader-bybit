@@ -55,23 +55,34 @@ const OngoingTrades = () => {
     refetch,
   } = useQuery(MyCopyTrades_With_KlineData, {
     variables: { where: { status: "Ongoing" } },
-    pollInterval: 20000,
   });
+
+  //useEffect refetch every 20 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetch();
+    }, 20000);
+
+    return () => clearInterval(interval);
+  }, [refetch]);
 
   const handleAction = useCallback(() => {
     if (isRefreshing) return; // Prevent multiple refreshes at once
     setClickCount((prevCount) => prevCount + 1);
 
     setIsRefreshing(true);
-    refetch().finally(() => setIsRefreshing(false));
+    refetch().finally(() => {
+      setTimeout(() => {
+        setIsRefreshing(false);
+      }, 2500); // Stay for about 2.5 second
+    });
   }, [refetch, isRefreshing]);
 
+  // Fetch candlestick data for a given symbol
   const fetchCandlestickBySymbol = async (symbol: string) => {
     try {
       setIsLoadingCandles(true);
-      const response = await fetch(
-        ` /api/candlesticks?instId=${symbol}&interval=15&daysAgo=7`
-      );
+      const response = await fetch(` /api/candlesticks?instId=${symbol}`);
       const data = await response.json();
       setCandlestickData((prevData) => ({
         ...prevData,
@@ -109,22 +120,30 @@ const OngoingTrades = () => {
   // }, [CandlestickData]);
 
   const allCopyTradeInfor = useMemo(() => {
-    return CandlestickData?.myCopyTrades?.map((item: any) => {
-      const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+    return CandlestickData?.myCopyTrades
+      ?.map((item: any) => {
+        const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
 
-      return {
-        Trader: item.shiller,
-        position: item.TradeInformation.side,
-        stopLoss: item.TradeInformation.stopLoss,
-        takeProfit: item.TradeInformation.takeProfit,
-        entryPrice: item.TradeInformation.avgEntryPrice,
-        candleStick: item.TradeInformation.trade.klineData || [],
-        symbol,
-        createdAt: item.TradeInformation.createdAt,
-        updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
-        tokenImage: item.TradeInformation.trade.tokenImage,
-      };
-    });
+        return {
+          Trader: item.shiller,
+          position: item.TradeInformation.side,
+          stopLoss: item.TradeInformation.stopLoss,
+          takeProfit: item.TradeInformation.takeProfit,
+          entryPrice: item.TradeInformation.avgEntryPrice,
+          // candleStick:
+          //   candlestickData[symbol] || item.TradeInformation.trade.klineData,
+          candleStick: item.TradeInformation.trade.klineData,
+          symbol,
+          createdAt: item.TradeInformation.createdAt,
+          updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
+          tokenImage: item.TradeInformation.trade.tokenImage,
+        };
+      })
+      .slice()
+      .sort(
+        (a: any, b: any) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
   }, [CandlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
@@ -412,7 +431,7 @@ const OngoingTrades = () => {
           setTradeUpdatedAt(item.updatedAt);
         }
       });
-    }, 60000);
+    }, 10000); // Update every 10 seconds
 
     // Cleanup on unmount
     return () => {
@@ -435,7 +454,7 @@ const OngoingTrades = () => {
   ) {
     return (
       <NoDataFound
-        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
+        lottieSrc="https://lottie.host/9852a992-866b-4aa4-9ddf-b9de20870d4d/SoGxbVJQvN.lottie"
         description="No active trades available"
         action={clickCount < 5 ? handleAction : undefined}
         actionText={clickCount < 5 ? "Refresh" : undefined}
@@ -446,7 +465,7 @@ const OngoingTrades = () => {
 
   return (
     <>
-      {memoizedCopyTradeInfor?.map((item: any) => {
+      {memoizedCopyTradeInfor.map((item: any) => {
         if (item.candleStick.length === 0) return null;
         const positionSide = tradeData[item.Trader.id]?.positionSide;
         const isBuy = positionSide === "Buy";

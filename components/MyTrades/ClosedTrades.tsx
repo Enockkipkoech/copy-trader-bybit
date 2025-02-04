@@ -124,7 +124,7 @@ const ClosedTrades = () => {
     return (
       <NoDataFound
         description="No closed trades available."
-        lottieSrc="https://lottie.host/81ca1434-961a-494c-9203-78c363f3322f/emKvLB5yx5.lottie"
+        lottieSrc="https://lottie.host/9852a992-866b-4aa4-9ddf-b9de20870d4d/SoGxbVJQvN.lottie"
         action={async () => {
           setIsRefreshing(true);
           const res = await refetchclosedSalesData();
@@ -154,6 +154,9 @@ const ClosedTrades = () => {
             <header>
               {tradeData.date === formattedDateTime(Date.now(), "date")
                 ? "Today"
+                : tradeData.date ===
+                  formattedDateTime(Date.now() - 86400000, "date")
+                ? "Yesterday"
                 : tradeData.date}
             </header>
             {tradeData.trades.map((trader, index) => (
@@ -170,11 +173,9 @@ const ClosedTrades = () => {
                 <div
                   style={{
                     display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "flex-start",
-                    height: "100%",
-                    gap: "20px",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    width: "100%",
                   }}
                 >
                   <div
@@ -192,57 +193,6 @@ const ClosedTrades = () => {
                       <span style={{ color: "#A7ABAD" }}>USDT</span>
                     </span>
                   </div>
-
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: "7px",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <span className="amount">
-                      {(trader.copyTrades[0]?.amount).toFixed(3)}&nbsp;USDT
-                    </span>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "10px",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          padding: "4px 8px",
-                          borderRadius: "24px",
-                          width: "max-content",
-                          background: "#303F47",
-                          color: "rgba(255, 255, 255, 0.7)",
-                          fontWeight: 400,
-                          fontSize: "12px",
-                        }}
-                      >
-                        Leverage
-                      </div>
-                      <span className="leverage">
-                        X {trader.copyTrades[0]?.leverage}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    //   gap: "3px",
-                    alignItems: "flex-end",
-                    height: "100%",
-                  }}
-                >
                   <div
                     style={{
                       display: "flex",
@@ -294,30 +244,70 @@ const ClosedTrades = () => {
                       {trader.side}
                     </div>
                   </div>
-
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    width: "100%",
+                    alignItems: "center",
+                    
+                  }}
+                >
                   <div
                     style={{
-                      gap: "3px",
                       display: "flex",
-                      flexDirection: "column",
-                      alignItems: "flex-end",
+                      gap: "7px",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    <span
-                      className="amount-change"
+                    <span className="amount">
+                      {(trader.copyTrades[0]?.amount).toFixed(3)}&nbsp;USDT
+                    </span>
+                    <div
                       style={{
-                        color:
-                          trader.copyTrades[0]?.closedPnl > 0.0
-                            ? "#28A745"
-                            : "#E73F3F",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        justifyContent: "center",
                       }}
                     >
-                      {trader.copyTrades[0]?.closedPnl > 0 ? "+$" : "-$"}
-                      <FormatWithSubscriptZeros
-                        value={trader.copyTrades[0]?.closedPnl || 0}
-                      />
-                    </span>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          padding: "4px 8px",
+                          borderRadius: "24px",
+                          width: "max-content",
+                          background: "#303F47",
+                          color: "rgba(255, 255, 255, 0.7)",
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        Leverage
+                      </div>
+                      <span className="leverage">
+                        X {trader.copyTrades[0]?.leverage}
+                      </span>
+                    </div>
                   </div>
+
+                  <span
+                    className="amount-change"
+                    style={{
+                      color:
+                        trader.copyTrades[0]?.closedPnl > 0.0
+                          ? "#28A745"
+                          : "#E73F3F",
+                    }}
+                  >
+                    {trader.copyTrades[0]?.closedPnl > 0 ? "+$" : "-$"}
+                    <FormatWithSubscriptZeros
+                      value={trader.copyTrades[0]?.closedPnl || 0}
+                    />
+                  </span>
                 </div>
               </MyTradeContainer>
             ))}

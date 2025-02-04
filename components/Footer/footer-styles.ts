@@ -59,6 +59,7 @@ export const FooterWrapper = styled("footer")(({ theme }) => ({
       fontSize: "10px",
       color: theme.colors.text,
       fontWeight: 600,
+      userSelect: "none",
     },
 
     "&:active": {

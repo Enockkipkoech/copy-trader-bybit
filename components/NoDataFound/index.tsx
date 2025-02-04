@@ -27,13 +27,13 @@ const NoDataFound: React.FC<INodatafound> = ({
   return (
     <NoDataFoundWrapper
       style={style}
-      lottieSrc={lottieSrc}
-      title={title}
-      description={description}
+      $lottieSrc={lottieSrc}
+      $title={title}
+      $description={description}
     >
       {lottieSrc ? (
         <div className="lottie-container">
-          <DotLottieReact src={lottieSrc} loop autoplay />
+          <DotLottieReact src={lottieSrc} loop={false} autoplay />
         </div>
       ) : imgSrc ? (
         <img src={imgSrc} alt="error" />
