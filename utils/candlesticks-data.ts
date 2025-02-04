@@ -1,4 +1,3 @@
-import { NextApiRequest, NextApiResponse } from "next";
 import { KlineIntervalV3, RestClientV5 } from "bybit-api";
 import { CandlestickData, Time } from "lightweight-charts";
 
@@ -92,46 +91,24 @@ async function getHistoricalKlineData(
   }
 }
 
-interface CandlestickRequestBody {
-  symbol: string;
-  interval: KlineIntervalV3;
-  daysAgo?: number;
-}
 
-/**
- * API handler for candlestick data
- * @usage post /api/candlesticks-data
- * @body {
-    "symbol":"BTCUSDT",
-    "interval":1,
-    "daysAgo":7
-    }
- */
+// symbol: 'BTCUSD', interval: 1, daysAgo: 7 
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse
-) {
+export const getKlineData = async (
+  symbol: string,
+  interval: KlineIntervalV3,
+  daysAgo?: number
+) => {
   try {
-    if (req.method !== "POST") {
-      return res.status(405).json({ error: "Method not allowed" });
-    }
-
-    const { symbol, interval, daysAgo }: Partial<CandlestickRequestBody> =
-      req.body;
-
     if (!symbol || !interval) {
-      return res.status(400).json({
-        error:
-          "Missing required query parameters: symbol and interval are required",
-      });
+      return [];
     }
 
     const cacheKey = `${symbol}-${interval}-${daysAgo}`;
     const cachedData = cache[cacheKey];
 
     if (cachedData && cachedData.timestamp > Date.now() - CACHE_DURATION) {
-      return res.status(200).json(cachedData.data);
+      return cachedData.data;
     }
 
     const candlesticks = await getHistoricalKlineData(
@@ -145,13 +122,8 @@ export default async function handler(
       data: candlesticks,
     };
 
-    res.status(200).json(candlesticks);
+    return candlesticks;
   } catch (error) {
-    console.error("Error in API handler:", error);
-    res.status(500).json({
-      error: "Internal server error",
-      message:
-        error instanceof Error ? error.message : "Unknown error occurred",
-    });
+    console.error("Error fetching kline data:", error);
   }
-}
+};

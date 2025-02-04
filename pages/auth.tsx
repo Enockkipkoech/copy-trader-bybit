@@ -18,8 +18,12 @@ import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
 import Loader from "@/components/common/Loader";
 import Cookies from "js-cookie";
 import toast from "react-hot-toast";
+import { getKlineData } from "@/utils/candlesticks-data";
 
 const Auth = () => {
+  const kLineData = getKlineData("BTCUSD", "1", 30);
+  console.log(kLineData);
+
   const router = useRouter();
   const [emailPhoneValue, setEmailPhoneValue] = useState("");
   const [isValid, setIsValid] = useState(true);
