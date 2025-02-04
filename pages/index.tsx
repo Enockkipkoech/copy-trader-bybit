@@ -1,4 +1,21 @@
+import { useMediaQuery } from "react-responsive";
 import { Slider } from "@/components/slider";
+import { NextPage } from "next";
+import styled from "styled-components";
+
+const Container = styled.div`
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+`;
+
+const StyledIframe = styled.iframe`
+  width: 100%;
+  height: 100%;
+  border: none;
+`;
 
 const slides = [
   {
@@ -17,10 +34,19 @@ const slides = [
     id: "3",
     image: "/trading.svg",
     title: "Grow Your Portfolio",
-    text: "Start Any Amount, Scale with Confidence"
-  }
+    text: "Start Any Amount, Scale with Confidence",
+  },
 ];
 
-export default function OnboardingPage() {
-  return <Slider slides={slides} />;
-}
+const OnboardingPage: NextPage = () => {
+  const isMobile = useMediaQuery({ maxWidth: 768 });
+  return isMobile ? (
+    <Slider slides={slides} />
+  ) : (
+    <Container>
+      <StyledIframe src="https://dollarsapp.ai/" />
+    </Container>
+  );
+};
+
+export default OnboardingPage;
