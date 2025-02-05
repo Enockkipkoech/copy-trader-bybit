@@ -2,7 +2,6 @@ import LayoutWithoutNavbar from "@/components/LayoutWithoutNavbar";
 import NoDataFound from "@/components/NoDataFound";
 import { useRouter } from "next/router";
 import React, { useState } from "react";
-// import Link from "next/link";
 
 const NotFoundPage = () => {
   const [back, setBack] = useState(false);
@@ -18,7 +17,6 @@ const NotFoundPage = () => {
           setBack(true);
           router.back();
           setBack(false);
-          // console.log(res);
         }}
         actionText="Go Back Home"
         loading={back}
