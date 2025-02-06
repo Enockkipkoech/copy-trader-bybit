@@ -227,7 +227,6 @@ const MyTradeDetails = () => {
                 }}
               >
                 {trader.copyTrades[0]?.closedPnl > 0.0 ? "+$" : "-$"}
-                {/* {(trader.copyTrades[0]?.closedPnl || 0).toFixed(6)} */}
                 <FormatWithSubscriptZeros
                   value={parseFloat(trader.copyTrades[0]?.closedPnl || 0)}
                 />

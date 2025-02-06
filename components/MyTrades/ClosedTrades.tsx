@@ -61,7 +61,6 @@ const ClosedTrades = () => {
     data: closedSalesData,
     refetch: refetchclosedSalesData,
     loading: loadingclosedSalesData,
-    // error: closedSalesDataErrors
   } = useQuery(COPYTRADESINFO_QUERY, {
     variables: {},
   });
@@ -71,7 +70,6 @@ const ClosedTrades = () => {
   const closedTradesInformation = closedSalesData?.tradeInformation || [];
 
   // Filter trades with non-empty copyTrades
-
   const filteredTrades: TradeInformation[] = closedTradesInformation
     .filter(
       (trade: TradeInformation) =>
@@ -93,7 +91,6 @@ const ClosedTrades = () => {
     return () => clearInterval(intervalId);
   }, [refetchclosedSalesData]);
 
-  // console.log("filteredTrades", filteredTrades);
 
   const groupClosedTradesByDate = (filteredTrades: TradeInformation[]) => {
     // Group transactions by date
@@ -117,7 +114,6 @@ const ClosedTrades = () => {
   };
   const groupedTrades = groupClosedTradesByDate(filteredTrades);
 
-  // console.log("groups", groupClosedTradesByDate(filteredTrades));
   if (loadingclosedSalesData || isrefreshing) {
     return <ClosedTradeSkeleton />;
   } else if (filteredTrades.length === 0) {
@@ -130,7 +126,6 @@ const ClosedTrades = () => {
           const res = await refetchclosedSalesData();
           if (res) {
             setIsRefreshing(false);
-            // console.log(res);
           }
         }}
         actionText="refresh"

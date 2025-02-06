@@ -186,8 +186,8 @@ const Copytrade = () => {
                             src="/verified.svg"
                             alt="verified"
                             style={{
-                              height: "16px",
-                              width: "16px",
+                              height: "15px",
+                              width: "15px",
                             }}
                           />
 
