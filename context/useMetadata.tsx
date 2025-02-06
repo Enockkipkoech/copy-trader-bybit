@@ -1,4 +1,4 @@
-import React, { JSX, ReactNode } from "react";
+import React, { ReactNode } from "react";
 import Head from "next/head";
 import Script from "next/script";
 
@@ -41,16 +41,16 @@ const defaultMetadata: IMetadata = {
  * for the application. It uses the Head component to set various meta tags for SEO,
  * Open Graph, and Twitter. It also includes Google Analytics script for tracking.
  *
- * @param {MetadataProviderProps} props - The props for the MetadataProvider component.
- * @param {React.ReactNode} props.children - The child components to be rendered within the provider.
- * @param {object} props.newMetadata - The new metadata to be merged with the default metadata.
+ * @param MetadataProviderProps props - The props for the MetadataProvider component.
+ * @param React.ReactNode props.children - The child components to be rendered within the provider.
+ * @param object props.newMetadata - The new metadata to be merged with the default metadata.
  *
- * @returns {JSX.Element} The MetadataProvider component with meta tags and Google Analytics script.
+ * @returns JSX.Element The MetadataProvider component with meta tags and Google Analytics script.
  */
 const MetadataProvider: React.FC<MetadataProviderProps> = ({
   children,
   newMetadata,
-}: MetadataProviderProps): JSX.Element => {
+}) => {
   const metadata = { ...defaultMetadata, ...newMetadata };
 
   return (
