@@ -21,26 +21,27 @@ const slides = [
   {
     id: "1",
     image: "/circular-icons.svg",
-    title: "Make Money Copying Experts",
+    title: "Make <span>Money</span> Copying Experts",
     text: "You don't need extensive knowledge - just follow and copy Trading Pros",
   },
   {
     id: "2",
     image: "/wallet-card.svg",
-    title: "Smart Trading Made Simple",
+    title: "Smart <span>Trading</span> Made Simple",
     text: "No Complex Analysis Needed, Get Consistent Returns",
   },
   {
     id: "3",
     image: "/trading.svg",
-    title: "Grow Your Portfolio",
+    title: "Grow <span>Your</span> Portfolio",
     text: "Start Any Amount, Scale with Confidence",
   },
 ];
 
 const OnboardingPage: NextPage = () => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
-  return isMobile ? (
+  const environment = process.env.NODE_ENV;
+  return isMobile || environment !== "production" ? (
     <Slider slides={slides} />
   ) : (
     <Container>

@@ -16,7 +16,7 @@ const successAnimation = keyframes`
 
 const Container = styled.div<{ $isDragging: boolean; $isSuccess: boolean }>`
   position: relative;
-  width: min(100%, 90vw);
+  width: min(90%, 90vw);
   height: 72px;
   display: flex;
   align-items: center;
@@ -61,12 +61,12 @@ const IconContainer = styled.div<{ $offsetX: number; $isSuccess: boolean }>`
   ${({ $isSuccess }) =>
     $isSuccess &&
     css`
-      background: #D6FC3E;
+      background: #d6fc3e;
       svg {
         stroke: #000;
       }
     `}
-    z-index: 3;
+  z-index: 3;
 `;
 
 const ArrowIcon = styled.div<{ $index: number; $isDragging: boolean }>`
@@ -168,14 +168,26 @@ export const SwipeButton = ({
     };
     const touchEnd = () => handleEnd();
 
+    const mouseDown = (e: MouseEvent) => handleStart(e.clientX);
+    const mouseMove = (e: MouseEvent) => handleMove(e.clientX);
+    const mouseUp = () => handleEnd();
+
     button.addEventListener("touchstart", touchStart, { passive: true });
     button.addEventListener("touchmove", touchMove, { passive: false });
     button.addEventListener("touchend", touchEnd);
+
+    button.addEventListener("mousedown", mouseDown);
+    button.addEventListener("mousemove", mouseMove);
+    button.addEventListener("mouseup", mouseUp);
 
     return () => {
       button.removeEventListener("touchstart", touchStart);
       button.removeEventListener("touchmove", touchMove);
       button.removeEventListener("touchend", touchEnd);
+
+      button.removeEventListener("mousedown", mouseDown);
+      button.removeEventListener("mousemove", mouseMove);
+      button.removeEventListener("mouseup", mouseUp);
     };
   }, [handleStart, handleMove, handleEnd]);
 

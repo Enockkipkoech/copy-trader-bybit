@@ -109,8 +109,8 @@ const Auth = () => {
       }
       return data;
     } catch (error) {
-      toast.error("An error occurred while authenticating.");
-      console.error("Auth Error:", error);
+      toast.error("An error occurred. if issue persist call our support");
+      console.log("Auth Error:", error);
     }
   };
 
@@ -165,7 +165,8 @@ const Auth = () => {
             "An error occurred during verification, please try again"
         );
       } else {
-        console.error("Verify Error:", error);
+        toast.error("An error occurred, if issue persist call our support");
+        // console.error("Verify Error:", error);
       }
     }
   };
@@ -182,7 +183,12 @@ const Auth = () => {
         toast.error(data.authUser.msg || "Failed to send OTP");
       }
     } catch (error) {
-      console.error("an error occurred, please try again", error);
+      toast.error(
+        error instanceof Error
+          ? error.message || "an error occurred, please try again"
+          : "An error occurred, if issue persist call our support"
+      );
+      // console.error("an error occurred, please try again", error);
     }
   };
 
