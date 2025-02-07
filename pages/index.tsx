@@ -46,7 +46,7 @@ const OnboardingPage: NextPage = () => {
   useEffect(() => {
     if (!isMobile && environment === "production") {
       window.location.replace(
-        "https://dollarsapp.ai/?utm_source=api.dollarsapp.ai"
+        "https://dollarsapp.ai/?utm_source=app.dollarsapp.ai"
       );
     }
   }, [isMobile, environment]);
