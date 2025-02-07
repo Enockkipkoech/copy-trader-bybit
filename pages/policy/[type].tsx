@@ -19,7 +19,7 @@ export default function PolicyPage({ policyData }: PolicyPageProps) {
   };
 
   const handleDecline = () => {
-    // Implement decline logic here
+    // Implement decline logic here 
     console.log("Policy declined");
     router.push("/");
   };
