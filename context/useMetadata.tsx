@@ -45,7 +45,7 @@ const defaultMetadata: IMetadata = {
  * @param React.ReactNode props.children - The child components to be rendered within the provider.
  * @param object props.newMetadata - The new metadata to be merged with the default metadata.
  *
- * @returns JSX.Element The MetadataProvider component with meta tags and Google Analytics script.
+ * @returns JSX.ElementThe MetadataProvider component with meta tags and Google Analytics script.
  */
 const MetadataProvider: React.FC<MetadataProviderProps> = ({
   children,

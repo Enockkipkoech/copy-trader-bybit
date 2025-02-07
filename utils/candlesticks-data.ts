@@ -1,5 +1,5 @@
+import { ICandlestickData } from "@/types/chart";
 import { KlineIntervalV3, RestClientV5 } from "bybit-api";
-import { CandlestickData, Time } from "lightweight-charts";
 
 // Initialize the Bybit client
 const client = new RestClientV5({
@@ -9,10 +9,19 @@ const client = new RestClientV5({
   enable_time_sync: true,
 });
 
+type CandleData = [
+  string, //0 timestamp -> Opening time of the candlestick, Unix timestamp format in milliseconds, e.g. 1597026383085
+  string, //1 open -> Opening price
+  string, //2 high -> Highest price
+  string, //3 low -> Lowest price
+  string, //4 close -> Closing price
+  string, //5 volume -> Volume
+  string //6 turnover -> Turnover
+];
 // Cache configuration
 interface CacheEntry {
   timestamp: number;
-  data: CandlestickData[];
+  data: ICandlestickData[];
 }
 
 const cache: Record<string, CacheEntry> = {};
@@ -52,11 +61,11 @@ async function validateSymbol(symbol: string): Promise<string> {
 }
 
 // Get historical kline data
-async function getHistoricalKlineData(
+export async function getHistoricalKlineData(
   symbol: string,
   interval: KlineIntervalV3,
   daysAgo: number = 30
-): Promise<CandlestickData[]> {
+) {
   try {
     const validSymbol = await validateSymbol(symbol);
 
@@ -66,7 +75,7 @@ async function getHistoricalKlineData(
     const response = await client.getKline({
       category: "linear",
       symbol: validSymbol,
-      interval,
+      interval: interval,
       start: startTime,
       end: endTime,
       limit: 1000,
@@ -76,15 +85,18 @@ async function getHistoricalKlineData(
       throw new Error(`Failed to fetch data: ${response.retMsg}`);
     }
 
-    return response.result.list.map(
-      (kline: [string, string, string, string, string, string, string]) => ({
-        time: (parseInt(kline[0], 10) / 1000) as Time,
-        open: parseFloat(kline[1]),
-        high: parseFloat(kline[2]),
-        low: parseFloat(kline[3]),
-        close: parseFloat(kline[4]),
-      })
-    );
+    if (response.retCode === 0 && response.retMsg === "OK") {
+      return response.result.list.map((candle: CandleData) => ({
+        startTime: candle[0],
+        openPrice: candle[1],
+        highPrice: candle[2],
+        lowPrice: candle[3],
+        closePrice: candle[4],
+        symbol: validSymbol,
+        createdAt: new Date(parseInt(candle[0])).toISOString(),
+        __typename: "CandlestickData",
+      }));
+    }
   } catch (error) {
     console.error("Error fetching historical kline data:", error);
     throw error;
@@ -116,12 +128,13 @@ export const getKlineData = async (
       daysAgo ?? 30
     );
 
-    cache[cacheKey] = {
-      timestamp: Date.now(),
-      data: candlesticks,
-    };
-
-    return candlesticks;
+    if (candlesticks) {
+      cache[cacheKey] = {
+        timestamp: Date.now(),
+        data: candlesticks,
+      };
+      return candlesticks;
+    }
   } catch (error) {
     console.error("Error fetching kline data:", error);
   }

@@ -11,11 +11,12 @@ import { ChartContainer, ChartHeader, OngoingTradesContainer } from "./styles";
 import { createChart, IChartApi, ISeriesApi, Time } from "lightweight-charts";
 import { ICandlestickData, positionSide } from "@/types/chart";
 import { useTheme } from "styled-components";
-import { useQuery } from "@apollo/client";
 import { MyCopyTrades_With_KlineData } from "@/queries/copy-trade";
 import ChartCardSkeleton from "../SkeletonLoader/chartCardSkeleton";
 import NoDataFound from "../NoDataFound";
 import { GoArrowUpRight, GoArrowDownLeft } from "react-icons/go";
+import { getKlineData } from "@/utils/candlesticks-data";
+import { useQuery } from "@apollo/client";
 
 interface TradeInfor {
   entryPrice: number;
@@ -82,11 +83,10 @@ const OngoingTrades = () => {
   const fetchCandlestickBySymbol = async (symbol: string) => {
     try {
       setIsLoadingCandles(true);
-      const response = await fetch(` /api/candlesticks?instId=${symbol}`);
-      const data = await response.json();
+      const data = await getKlineData(symbol, "15", 7);
       setCandlestickData((prevData) => ({
         ...prevData,
-        [symbol]: data,
+        [symbol]: data as ICandlestickData[],
       }));
       setIsLoadingCandles(false);
     } catch (error) {
@@ -97,29 +97,29 @@ const OngoingTrades = () => {
 
   //TODO: use this useEffect to fetch candlestick data for all symbols
 
-  // useEffect(() => {
-  //   const fetchAllCandlestickData = async () => {
-  //     if (!CandlestickData?.myCopyTrades) return;
+  useEffect(() => {
+    const fetchAllCandlestickData = async () => {
+      if (!CandlestickData?.myCopyTrades) return;
 
-  //     const fetchPromises = CandlestickData.myCopyTrades.map(
-  //       async (item: any) => {
-  //         const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
-  //         if (symbol) {
-  //           await fetchCandlestickBySymbol(symbol);
-  //         }
-  //       }
-  //     );
+      const fetchPromises = CandlestickData.myCopyTrades.map(
+        async (item: any) => {
+          const symbol = item.TradeInformation.trade.klineData[0]?.symbol;
+          if (symbol) {
+            await fetchCandlestickBySymbol(symbol);
+          }
+        }
+      );
 
-  //     await Promise.all(fetchPromises);
-  //   };
+      await Promise.all(fetchPromises);
+    };
 
-  //   fetchAllCandlestickData();
+    fetchAllCandlestickData();
 
-  //   // Refetch candlestick data every 20 seconds
-  //   const interval = setInterval(fetchAllCandlestickData, 20000);
+    // Refetch candlestick data every 20 seconds
+    const interval = setInterval(fetchAllCandlestickData, 30000);
 
-  //   return () => clearInterval(interval);
-  // }, [CandlestickData]);
+    return () => clearInterval(interval);
+  }, [CandlestickData]);
 
   const allCopyTradeInfor = useMemo(() => {
     return CandlestickData?.myCopyTrades
@@ -132,10 +132,9 @@ const OngoingTrades = () => {
           stopLoss: item.TradeInformation.stopLoss,
           takeProfit: item.TradeInformation.takeProfit,
           entryPrice: item.TradeInformation.avgEntryPrice,
-          //TODO: replace this with the actual candlestick data from /api/candlesticks?instId={symbol}
-          // candleStick:
-          //   candlestickData[symbol] || item.TradeInformation.trade.klineData,
-          candleStick: item.TradeInformation.trade.klineData,
+          candleStick:
+            candlestickData[symbol] || item.TradeInformation.trade.klineData,
+          // candleStick: item.TradeInformation.trade.klineData,
           symbol,
           createdAt: item.TradeInformation.createdAt,
           updatedAt: item.TradeInformation.trade.klineData[0]?.startTime,
@@ -147,7 +146,7 @@ const OngoingTrades = () => {
         (a: any, b: any) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       );
-  }, [CandlestickData]);
+  }, [CandlestickData, candlestickData]);
 
   const fetchCandlestickData = async (data: ICandlestickData[]) => {
     try {
@@ -182,7 +181,7 @@ const OngoingTrades = () => {
     candleStickData: ICandlestickData[],
     traderId: number
   ) => {
-    // if (!tradeData[traderId]) return;
+    if (!tradeData[traderId]) return;
 
     const candlestickData = await fetchCandlestickData(candleStickData);
 
@@ -269,7 +268,6 @@ const OngoingTrades = () => {
 
   const updateTargetZone = (traderId: number) => {
     if (!baselineSeriesRefs.current[traderId]) return;
-
     // Check if any of the key values are 0, and return early if so
     const trade = tradeData[traderId];
     if (
@@ -451,9 +449,10 @@ const OngoingTrades = () => {
 
   if (loading || isRefreshing) {
     return <ChartCardSkeleton />;
-  } else if (
-    !allCopyTradeInfor ||
-    allCopyTradeInfor.every((item: any) => item.candleStick.length === 0)
+  }
+  if (
+    !memoizedCopyTradeInfor ||
+    memoizedCopyTradeInfor.every((item: any) => item.candleStick.length === 0)
   ) {
     return (
       <NoDataFound
