@@ -45,7 +45,10 @@ const OnboardingPage: NextPage = () => {
     <Slider slides={slides} />
   ) : (
     <Container>
-      <StyledIframe src="https://dollarsapp.ai/" />
+      <StyledIframe
+        src="https://dollarsapp.ai/"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+      />
     </Container>
   );
 };
