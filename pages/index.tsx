@@ -51,7 +51,8 @@ const OnboardingPage: NextPage = () => {
     }
   }, [isMobile, environment]);
 
-  return isMobile && environment !== "production" ? (
+  return (isMobile && environment === "production") ||
+    (!isMobile && environment !== "production") ? (
     <Slider slides={slides} />
   ) : (
     <Container>
