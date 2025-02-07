@@ -2,6 +2,7 @@ import { useMediaQuery } from "react-responsive";
 import { Slider } from "@/components/slider";
 import { NextPage } from "next";
 import styled from "styled-components";
+import { useEffect } from "react";
 
 const Container = styled.div`
   width: 100vw;
@@ -40,15 +41,21 @@ const slides = [
 
 const OnboardingPage: NextPage = () => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
-  const environment = process.env.NODE_ENV;
-  return isMobile || environment !== "production" ? (
+  const environment = process.env.NEXT_PUBLIC_ENV;
+
+  useEffect(() => {
+    if (!isMobile && environment === "production") {
+      window.location.replace(
+        "https://dollarsapp.ai/?utm_source=api.dollarsapp.ai"
+      );
+    }
+  }, [isMobile, environment]);
+
+  return isMobile && environment !== "production" ? (
     <Slider slides={slides} />
   ) : (
     <Container>
-      <StyledIframe
-        src="https://dollarsapp.ai/"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-      />
+      <StyledIframe src="https://dollarsapp.ai/" />
     </Container>
   );
 };
