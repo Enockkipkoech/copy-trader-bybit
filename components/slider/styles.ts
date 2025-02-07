@@ -14,7 +14,8 @@ const titleFadeUp = keyframes`
 export const Container = styled.div<{ $isActive: boolean }>`
   display: flex;
   width: 100%;
-  height: 100dvh;
+  min-height: 100dvh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   // justify-content: space-evenly;
