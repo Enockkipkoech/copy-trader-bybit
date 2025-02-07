@@ -14,10 +14,10 @@ const titleFadeUp = keyframes`
 export const Container = styled.div<{ $isActive: boolean }>`
   display: flex;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  // justify-content: space-evenly;
   align-items: center;
   overflow: hidden;
   background: ${({ $isActive }) =>
@@ -25,6 +25,8 @@ export const Container = styled.div<{ $isActive: boolean }>`
       ? "url('/bg-one.svg') no-repeat center left"
       : "url('/ellipse-bg.svg') no-repeat center top"};
   background-size: 100% 50%;
+  overflow-y: auto;
+  overflow-x: hidden;
 
   @media (min-width: 768px) {
     max-width: 375px;
