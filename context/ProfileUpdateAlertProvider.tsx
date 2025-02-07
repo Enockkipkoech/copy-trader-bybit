@@ -27,9 +27,6 @@ const ProfileUpdateAlertProvider: React.FC<{ children: React.ReactNode }> = ({
         setIsDelayComplete(true); // Set delay as complete
       }, 20000); // 20-second delay
     }
-
-    // Update previousPath on route change
-    previousPath.current = router.asPath;
   }, [router.asPath, previousPath]); // Track only router.asPath
 
   useEffect(() => {
